@@ -205,10 +205,10 @@ window.KHOA = {
  "3": {
   "texts": [
    {
-    "t": "Những người này là ai",
-    "hz": "这些是谁",
+    "t": "Người nhà bạn là những ai",
+    "hz": "哪些是你的家人",
     "lines": [
-     "A|这些 都 是 谁？|zhèxiē dōu shì shéi?|Những người này là ai vậy?",
+     "A|哪些 是 你 的 家人？|nǎxiē shì nǐ de jiārén?|Những ai là người nhà bạn?",
      "B|这些 都 是 我 的 家人。 这 是 我 爸爸 和 妈妈。|zhèxiē dōu shì wǒ de jiārén. zhè shì wǒ bàba hé māma.|Đây đều là người nhà mình. Đây là bố và mẹ mình.",
      "A|这 是 你 姐姐 吧？|zhè shì nǐ jiějie ba?|Đây là chị gái bạn phải không?",
      "B|不 是， 是 我 妹妹， 她 十九 岁。|bú shì, shì wǒ mèimei, tā shíjiǔ suì.|Không phải, là em gái mình, em ấy mười chín tuổi.",
@@ -327,7 +327,7 @@ window.KHOA = {
      "A|先生， 请问， 您 是 医生 吗？|xiānsheng, qǐngwèn, nín shì yīshēng ma?|Thưa ông, xin hỏi, ông là bác sĩ ạ?",
      "B|不 是， 我 是 病人。|bú shì, wǒ shì bìngrén.|Không, tôi là bệnh nhân.",
      "A|医生 去 哪儿 了？|yīshēng qù nǎr le?|Bác sĩ đi đâu rồi ạ?",
-     "B|医生 来 了， 是 那 个 女人。|yīshēng lái le, shì nà ge nǚrén.|Bác sĩ đến rồi, là cô kia.",
+     "B|医生 在 那儿， 是 那 个 女人。|yīshēng zài nàr, shì nà ge nǚrén.|Bác sĩ ở đằng kia, là cô kia.",
      "A|那 个 男人 呢？ 那 两 个 老人 呢？|nà ge nánrén ne? nà liǎng ge lǎorén ne?|Còn anh kia? Còn hai cụ già kia?",
      "B|他们 都 是 病人。|tāmen dōu shì bìngrén.|Họ đều là bệnh nhân."
     ]
@@ -339,9 +339,9 @@ window.KHOA = {
      "A|小姐， 你 好！ 你 是 我 的 网友 吗？|xiǎojie, nǐ hǎo! nǐ shì wǒ de wǎngyǒu ma?|Chào chị! Chị là bạn trên mạng của tôi phải không?",
      "B|不 是， 我 没有 网友。|bú shì, wǒ méiyǒu wǎngyǒu.|Không, tôi không có bạn trên mạng.",
      "A|对不起！|duìbuqǐ!|Xin lỗi!",
-     "B|没关系。 那 个 女孩儿 是 她 吧？|méiguānxi. nà ge nǚháir shì tā ba?|Không sao. Cô gái kia là bạn ấy phải không?",
+     "B|没关系。 那 个 女孩儿 是不是 她？|méiguānxi. nà ge nǚháir shìbushì tā?|Không sao. Cô gái kia có phải bạn ấy không?",
      "A|不 是 她， 是 别人。|bú shì tā, shì biéren.|Không phải bạn ấy, là người khác.",
-     "B|你 的 网友 没有 来 吧。|nǐ de wǎngyǒu méiyǒu lái ba.|Chắc bạn trên mạng của anh chưa đến."
+     "B|你 的 网友 没有 来 这儿 吧。|nǐ de wǎngyǒu méiyǒu lái zhèr ba.|Chắc bạn trên mạng của anh chưa đến đây."
     ]
    }
   ],
@@ -868,10 +868,10 @@ window.KHOA = {
   "texts": [
    {
     "t": "Bạn sống ở đâu",
-    "hz": "你住在哪儿",
+    "hz": "你住在哪里",
     "lines": [
-     "A|你 住 在 哪儿？|nǐ zhù zài nǎr?|Bạn sống ở đâu?",
-     "B|我 住 在 学校。 你 呢？|wǒ zhù zài xuéxiào. nǐ ne?|Mình ở trong trường. Còn bạn?",
+     "A|你 住 在 哪里？|nǐ zhù zài nǎlǐ?|Bạn sống ở đâu?",
+     "B|我 住 在 学校， 那里 很 好。 你 呢？|wǒ zhù zài xuéxiào, nàlǐ hěn hǎo. nǐ ne?|Mình ở trong trường, ở đó rất tốt. Còn bạn?",
      "A|我 住 在 家里。|wǒ zhù zài jiālǐ.|Mình ở nhà.",
      "B|你 家 有 几 个 房间？|nǐ jiā yǒu jǐ ge fángjiān?|Nhà bạn có mấy phòng?",
      "A|楼上 有 三 间， 楼下 有 一 间， 有 两 个 洗手间。|lóushàng yǒu sān jiān, lóuxià yǒu yì jiān, yǒu liǎng ge xǐshǒujiān.|Trên lầu có ba phòng, dưới lầu có một phòng, có hai nhà vệ sinh.",
@@ -895,7 +895,7 @@ window.KHOA = {
     "t": "Phòng của tôi",
     "hz": "我的房间",
     "lines": [
-     "|我 家 在 三 楼， 房子 很 好。|wǒ jiā zài sān lóu, fángzi hěn hǎo.|Nhà tôi ở tầng ba, nhà rất đẹp.",
+     "|我 家 在 三 楼， 这里 的 房子 很 好。|wǒ jiā zài sān lóu, zhèlǐ de fángzi hěn hǎo.|Nhà tôi ở tầng ba, nhà ở đây rất đẹp.",
      "|我 的 房间 有 床、 桌子 和 电脑， 没有 电视。|wǒ de fángjiān yǒu chuáng, zhuōzi hé diànnǎo, méiyǒu diànshì.|Phòng tôi có giường, bàn và máy tính, không có ti vi.",
      "|爸爸 喜欢 看 电视， 他 的 房间 有 一 个 电视机。|bàba xǐhuan kàn diànshì, tā de fángjiān yǒu yí ge diànshìjī.|Bố thích xem ti vi, phòng bố có một cái ti vi.",
      "|星期天 我 在家 洗 衣服， 我 想 星期 一 穿。|xīngqītiān wǒ zàijiā xǐ yīfu, wǒ xiǎng xīngqī yī chuān.|Chủ nhật tôi giặt quần áo ở nhà, tôi muốn mặc vào thứ Hai."
@@ -1053,7 +1053,7 @@ window.KHOA = {
      "B|你 怎么 回去？|nǐ zěnme huíqu?|Bạn về bằng cách nào?",
      "A|我 走路 回去。 你 来 过 我 家 吗？|wǒ zǒulù huíqu. nǐ lái guo wǒ jiā ma?|Mình đi bộ về. Bạn đến nhà mình bao giờ chưa?",
      "B|没有 来 过。|méiyǒu lái guo.|Chưa đến bao giờ.",
-     "A|你 也 来 吧， 我们 走！|nǐ yě lái ba, wǒmen zǒu!|Bạn cũng đến đi, chúng mình đi nào!"
+     "A|你 跟 我 来 吧， 我们 走！|nǐ gēn wǒ lái ba, wǒmen zǒu!|Bạn đi cùng mình đi, chúng mình đi nào!"
     ]
    },
    {
@@ -1251,8 +1251,8 @@ window.KHOA = {
      "A|您 好！ 您 想 买 什么？|nín hǎo! nín xiǎng mǎi shénme?|Chào bác! Bác muốn mua gì ạ?",
      "B|我 想 买 水果。 这 个 多少 钱？|wǒ xiǎng mǎi shuǐguǒ. zhè ge duōshao qián?|Tôi muốn mua hoa quả. Quả này bao nhiêu tiền?",
      "A|五 块 三 毛。|wǔ kuài sān máo.|Năm tệ ba hào.",
-     "B|太 贵 了！ 那 个 呢？|tài guì le! nà ge ne?|Đắt quá! Còn quả kia?",
-     "A|那 个 四 块。|nà ge sì kuài.|Quả kia bốn tệ.",
+     "B|太 贵 了！ 有 别的 吗？|tài guì le! yǒu biéde ma?|Đắt quá! Có loại khác không?",
+     "A|有， 那 个 四 块。|yǒu, nà ge sì kuài.|Có, quả kia bốn tệ.",
      "B|好， 我 买 三 个。 给 你 钱。|hǎo, wǒ mǎi sān ge. gěi nǐ qián.|Được, tôi mua ba quả. Gửi tiền."
     ]
    },
@@ -1478,7 +1478,7 @@ window.KHOA = {
      "B|我 不 想 动。|wǒ bù xiǎng dòng.|Con không muốn cử động.",
      "A|我 教 你 一 个 动作。|wǒ jiāo nǐ yí ge dòngzuò.|Mẹ dạy con một động tác.",
      "B|什么 动作？|shénme dòngzuò?|Động tác gì ạ?",
-     "A|先 坐 起来， 下 床， 去 关 电视！|xiān zuò qǐlai, xià chuáng, qù guān diànshì!|Ngồi dậy trước đã, xuống giường, rồi đi tắt ti vi!"
+     "A|电视 开 着， 你 先 下 床， 去 关 电视！|diànshì kāi zhe, nǐ xiān xià chuáng, qù guān diànshì!|Ti vi đang bật, con xuống giường trước, rồi đi tắt ti vi!"
     ]
    }
   ],
@@ -1757,7 +1757,7 @@ window.KHOA = {
      "|今天 天气 不 好， 风 很 大， 下午 下雨 了。|jīntiān tiānqì bù hǎo, fēng hěn dà, xiàwǔ xiàyǔ le.|Hôm nay thời tiết xấu, gió to, buổi chiều mưa.",
      "|弟弟 想 出去 玩儿， 妈妈 说： 外边 有 雨， 别 出去。|dìdi xiǎng chūqu wánr, māma shuō: wàibian yǒu yǔ, bié chūqu.|Em trai muốn ra ngoài chơi, mẹ nói: Bên ngoài có mưa, đừng ra ngoài.",
      "|弟弟 生气 了， 爸爸 说： 别 生气， 我们 看 电影 吧！|dìdi shēngqì le, bàba shuō: bié shēngqì, wǒmen kàn diànyǐng ba!|Em trai giận, bố nói: Đừng giận, chúng ta xem phim đi!",
-     "|弟弟 笑 了， 他 很 高兴。|dìdi xiào le, tā hěn gāoxìng.|Em trai cười, em rất vui."
+     "|弟弟 高兴 地 笑 了。|dìdi gāoxìng de xiào le.|Em trai vui vẻ cười."
     ]
    },
    {
@@ -1826,38 +1826,113 @@ window.KHOA = {
  "20": {
   "texts": [
    {
-    "t": "Trà hay nước",
-    "hz": "茶还是水",
-    "lines": [
-     "A|你 喝 茶 还是 喝 水？|nǐ hē chá háishi hē shuǐ?|Bạn uống trà hay uống nước?",
-     "B|我 喝 一点儿 茶。|wǒ hē yìdiǎnr chá.|Mình uống chút trà.",
-     "A|你 常常 来 这 个 饭店 吗？|nǐ chángcháng lái zhè ge fàndiàn ma?|Bạn hay đến quán này không?",
-     "B|常 来， 这 个 饭店 的 包子 最 好吃。|cháng lái, zhè ge fàndiàn de bāozi zuì hǎochī.|Hay đến, bánh bao quán này ngon nhất.",
-     "A|真的 吗？ 还有 什么 好吃？|zhēnde ma? háiyǒu shénme hǎochī?|Thật không? Còn có gì ngon nữa?",
-     "B|面条儿 也 非常 好吃。 我们 一起 吃 吧。|miàntiáor yě fēicháng hǎochī. wǒmen yìqǐ chī ba.|Mì cũng rất ngon. Chúng ta cùng ăn nhé."
-    ]
-   },
-   {
-    "t": "Đợi một chút",
-    "hz": "等一下儿",
+    "t": "Đang tìm điện thoại",
+    "hz": "你正在干什么",
     "lines": [
      "A|你 正在 干什么？ 我们 要 走 了。|nǐ zhèngzài gànshénme? wǒmen yào zǒu le.|Bạn đang làm gì đấy? Chúng mình sắp đi rồi.",
-     "B|请 等 一下儿， 我 正 找 手机 呢。|qǐng děng yíxiàr, wǒ zhèng zhǎo shǒujī ne.|Đợi một chút, mình đang tìm điện thoại.",
-     "A|还 没 找到 吗？ 你 再 看 一下儿 桌子 下边。|hái méi zhǎodào ma? nǐ zài kàn yíxiàr zhuōzi xiàbian.|Vẫn chưa tìm thấy à? Bạn xem lại dưới bàn một chút đi.",
-     "B|找到 了！ 要 打车 吗？|zhǎodào le! yào dǎchē ma?|Thấy rồi! Có cần bắt taxi không?",
-     "A|不用， 不 远， 走路 去 就 行。|búyòng, bù yuǎn, zǒulù qù jiù xíng.|Không cần, không xa, đi bộ là được.",
-     "B|我们 最好 快 一点儿。|wǒmen zuìhǎo kuài yìdiǎnr.|Chúng ta tốt nhất là nhanh lên một chút."
+     "B|我 正 找 手机 呢， 还 没 找到。|wǒ zhèng zhǎo shǒujī ne, hái méi zhǎodào.|Mình đang tìm điện thoại, vẫn chưa thấy.",
+     "A|你 去 房间 再 找 一 次 吧。|nǐ qù fángjiān zài zhǎo yí cì ba.|Bạn vào phòng tìm lại một lần nữa đi.",
+     "B|找到 了， 在 床 上！ 我们 要 打车 吗？|zhǎodào le, zài chuáng shang! wǒmen yào dǎchē ma?|Thấy rồi, ở trên giường! Chúng ta có cần bắt taxi không?",
+     "A|不 远， 走路 去 就 行。|bù yuǎn, zǒulù qù jiù xíng.|Không xa, đi bộ là được."
     ]
    },
    {
-    "t": "Học cùng nhau",
-    "hz": "一起学习",
+    "t": "Quán quen",
+    "hz": "你常来吗",
     "lines": [
-     "|我们 班 有些 同学 常常 一块儿 学习。|wǒmen bān yǒuxiē tóngxué chángcháng yíkuàir xuéxí.|Một số bạn lớp tôi thường học cùng nhau.",
-     "|有的 喜欢 在 图书馆， 有的 喜欢 在家。|yǒude xǐhuan zài túshūguǎn, yǒude xǐhuan zàijiā.|Có bạn thích ở thư viện, có bạn thích ở nhà.",
-     "|我 不大 喜欢 在家 学习， 最 喜欢 去 图书馆。|wǒ búdà xǐhuan zàijiā xuéxí, zuì xǐhuan qù túshūguǎn.|Tôi không thích học ở nhà lắm, thích nhất là đến thư viện.",
-     "|昨天 有一些 汉字 我 不 会 写， 同学 教 了 我 一些。|zuótiān yǒuyìxiē hànzì wǒ bú huì xiě, tóngxué jiāo le wǒ yìxiē.|Hôm qua có một số chữ Hán tôi không biết viết, bạn học dạy tôi một ít.",
-     "|学习 了 两 个 小时， 我们 就 去 吃饭 了。|xuéxí le liǎng ge xiǎoshí, wǒmen jiù qù chīfàn le.|Học hai tiếng, chúng tôi liền đi ăn."
+     "A|你 常 来 这 个 饭店 吗？|nǐ cháng lái zhè ge fàndiàn ma?|Bạn hay đến quán này không?",
+     "B|常常 来， 这儿 的 包子 很 好吃。|chángcháng lái, zhèr de bāozi hěn hǎochī.|Hay đến, bánh bao ở đây rất ngon.",
+     "A|你 昨天 也 来 了 吗？|nǐ zuótiān yě lái le ma?|Hôm qua bạn cũng đến à?",
+     "B|昨天 没 来， 我 太 忙 了。|zuótiān méi lái, wǒ tài máng le.|Hôm qua không đến, mình bận quá.",
+     "A|你 还 想 吃 别的 吗？|nǐ hái xiǎng chī biéde ma?|Bạn còn muốn ăn món khác không?",
+     "B|我 还 想 吃 面条儿。|wǒ hái xiǎng chī miàntiáor.|Mình còn muốn ăn mì."
+    ]
+   },
+   {
+    "t": "Chị gái tôi",
+    "hz": "我姐姐",
+    "lines": [
+     "|我 姐姐 比 我 大 三 岁， 她 跟 我 一样 高。|wǒ jiějie bǐ wǒ dà sān suì, tā gēn wǒ yíyàng gāo.|Chị gái hơn tôi ba tuổi, chị cao bằng tôi.",
+     "|从 星期 一 到 星期 五， 她 认真 地 工作， 常常 很 晚 回家。|cóng xīngqī yī dào xīngqī wǔ, tā rènzhēn de gōngzuò, chángcháng hěn wǎn huíjiā.|Từ thứ Hai đến thứ Sáu chị làm việc chăm chỉ, thường về nhà rất muộn.",
+     "|星期天 她 不 上班， 就 跟 我 去 玩儿。|xīngqītiān tā bú shàngbān, jiù gēn wǒ qù wánr.|Chủ nhật chị không đi làm thì đi chơi với tôi.",
+     "|我们 一边 走路， 一边 说话， 她 常 笑 着 听 我 说。|wǒmen yìbiān zǒulù, yìbiān shuōhuà, tā cháng xiào zhe tīng wǒ shuō.|Chúng tôi vừa đi vừa nói chuyện, chị hay cười nghe tôi nói.",
+     "|回家 的 时候， 她 说： 我们 下次 再 来！|huíjiā de shíhou, tā shuō: wǒmen xiàcì zài lái!|Lúc về nhà, chị nói: Lần sau chúng ta lại đến nhé!"
+    ]
+   }
+  ],
+  "qs": [
+   {
+    "q": "||Trong bài 1, B tìm thấy điện thoại ở đâu?",
+    "o": [
+     "床 上|chuáng shang",
+     "桌子 上|zhuōzi shang",
+     "车上|chēshang"
+    ],
+    "e": [
+     0,
+     3
+    ]
+   },
+   {
+    "q": "||Trong bài 2, hôm qua vì sao B không đến?",
+    "o": [
+     "太 忙 了|tài máng le",
+     "生病 了|shēngbìng le",
+     "下雨 了|xiàyǔ le"
+    ],
+    "e": [
+     1,
+     3
+    ]
+   },
+   {
+    "q": "星期天 姐姐 做 什么？|xīngqītiān jiějie zuò shénme?|Trong bài 3, Chủ nhật chị gái làm gì?",
+    "o": [
+     "去 玩儿|qù wánr",
+     "上班|shàngbān",
+     "学习|xuéxí"
+    ],
+    "e": [
+     2,
+     2
+    ]
+   }
+  ]
+ },
+ "21": {
+  "texts": [
+   {
+    "t": "Món nào ngon nhất",
+    "hz": "什么最好吃",
+    "lines": [
+     "A|你 想 喝 什么？|nǐ xiǎng hē shénme?|Bạn muốn uống gì?",
+     "B|我 想 喝 一点儿 茶。|wǒ xiǎng hē yìdiǎnr chá.|Mình muốn uống chút trà.",
+     "A|这 个 饭店 的 什么 最 好吃？|zhè ge fàndiàn de shénme zuì hǎochī?|Món gì của quán này ngon nhất?",
+     "B|包子 最 好吃， 面条儿 也 非常 好吃。|bāozi zuì hǎochī, miàntiáor yě fēicháng hǎochī.|Bánh bao ngon nhất, mì cũng rất ngon.",
+     "A|这儿 的 人 真 多！|zhèr de rén zhēn duō!|Ở đây đông người thật!",
+     "B|是， 最好 早 一点儿 来。|shì, zuìhǎo zǎo yìdiǎnr lái.|Đúng thế, tốt nhất là đến sớm một chút."
+    ]
+   },
+   {
+    "t": "Đi Bắc Kinh",
+    "hz": "你去过北京吗",
+    "lines": [
+     "A|你 去 过 北京 吗？|nǐ qù guo Běijīng ma?|Bạn đã đến Bắc Kinh chưa?",
+     "B|去 过， 去年 我 跟 朋友 去 的。|qù guo, qùnián wǒ gēn péngyou qù de.|Đến rồi, năm ngoái mình đi cùng bạn.",
+     "A|从 你 家 到 北京 远 吗？|cóng nǐ jiā dào Běijīng yuǎn ma?|Từ nhà bạn đến Bắc Kinh xa không?",
+     "B|非常 远， 坐 飞机 要 四 个 小时。|fēicháng yuǎn, zuò fēijī yào sì ge xiǎoshí.|Rất xa, đi máy bay mất bốn tiếng.",
+     "A|我 也 想 去 玩儿。|wǒ yě xiǎng qù wánr.|Mình cũng muốn đi chơi.",
+     "B|你 最好 十 月 去， 有些 地方 十 月 最 好看。|nǐ zuìhǎo shí yuè qù, yǒuxiē dìfang shí yuè zuì hǎokàn.|Bạn tốt nhất là đi tháng Mười, có những nơi tháng Mười đẹp nhất."
+    ]
+   },
+   {
+    "t": "Lớp chúng tôi",
+    "hz": "我们班",
+    "lines": [
+     "|下课 的 时候， 我们 班 有的 同学 回家， 有的 同学 去 图书馆。|xiàkè de shíhou, wǒmen bān yǒude tóngxué huíjiā, yǒude tóngxué qù túshūguǎn.|Lúc tan học, lớp tôi có bạn về nhà, có bạn đến thư viện.",
+     "|我 最 喜欢 图书馆， 那儿 没有 人 说话。|wǒ zuì xǐhuan túshūguǎn, nàr méiyǒu rén shuōhuà.|Tôi thích thư viện nhất, ở đó không ai nói chuyện.",
+     "|昨天 有一些 汉字 我 不 会 写。|zuótiān yǒuyìxiē hànzì wǒ bú huì xiě.|Hôm qua có một số chữ Hán tôi không biết viết.",
+     "|我 问 同学， 她 非常 认真 地 教 了 我 一些。|wǒ wèn tóngxué, tā fēicháng rènzhēn de jiāo le wǒ yìxiē.|Tôi hỏi bạn học, bạn ấy rất tận tình dạy tôi một ít."
     ]
    }
   ],
@@ -1875,97 +1950,87 @@ window.KHOA = {
     ]
    },
    {
-    "q": "||Trong bài 2, B đang tìm gì?",
+    "q": "坐 飞机 要 多少 时间？|zuò fēijī yào duōshao shíjiān?|Trong bài 2, đi máy bay mất bao lâu?",
     "o": [
-     "手机|shǒujī",
-     "钱包|qiánbāo",
-     "书包|shūbāo"
+     "四 个 小时|sì ge xiǎoshí",
+     "三 个 小时|sān ge xiǎoshí",
+     "两 个 小时|liǎng ge xiǎoshí"
     ],
     "e": [
      1,
-     1
+     3
     ]
    },
    {
-    "q": "他 最 喜欢 在 哪儿 学习？|tā zuì xǐhuan zài nǎr xuéxí?|Trong bài 3, người kể thích học ở đâu nhất?",
+    "q": "他 最 喜欢 去 哪儿？|tā zuì xǐhuan qù nǎr?|Trong bài 3, người kể thích đến đâu nhất?",
     "o": [
      "图书馆|túshūguǎn",
-     "家里|jiālǐ",
-     "教学楼|jiàoxuélóu"
+     "书店|shūdiàn",
+     "电影院|diànyǐngyuàn"
     ],
     "e": [
      2,
-     2
-    ]
-   },
-   {
-    "q": "昨天 他们 学习 了 多少 时间？|zuótiān tāmen xuéxí le duōshao shíjiān?|Trong bài 3, hôm qua họ học bao lâu?",
-    "o": [
-     "两 个 小时|liǎng ge xiǎoshí",
-     "一 个 小时|yí ge xiǎoshí",
-     "三 个 小时|sān ge xiǎoshí"
-    ],
-    "e": [
-     2,
-     4
+     1
     ]
    }
   ]
  },
- "21": {
+ "22": {
   "texts": [
    {
-    "t": "Ở đây có ai ngồi không",
-    "hz": "这儿有人吗",
+    "t": "Trà hay nước",
+    "hz": "茶还是水",
     "lines": [
-     "A|请问， 这儿 有 人 吗？|qǐngwèn, zhèr yǒu rén ma?|Xin hỏi, chỗ này có ai chưa?",
-     "B|没有， 请坐。 你 也 常 来 这里 吗？|méiyǒu, qǐngzuò. nǐ yě cháng lái zhèlǐ ma?|Chưa, mời ngồi. Bạn cũng hay đến đây à?",
-     "A|常 来， 我 觉得 这儿 非常 好。 你 是不是 我们 学校 的 学生？|cháng lái, wǒ juéde zhèr fēicháng hǎo. nǐ shìbushì wǒmen xuéxiào de xuésheng?|Hay đến, mình thấy chỗ này rất tốt. Bạn có phải sinh viên trường mình không?",
-     "B|是， 我 在 这里 学 汉语。 你 住 在 哪里？|shì, wǒ zài zhèlǐ xué Hànyǔ. nǐ zhù zài nǎlǐ?|Phải, mình học tiếng Hán ở đây. Bạn sống ở đâu?",
-     "A|我 住 在 学校 里。|wǒ zhù zài xuéxiào li.|Mình sống trong trường."
+     "A|你 喝 茶 还是 喝 水？|nǐ hē chá háishi hē shuǐ?|Bạn uống trà hay uống nước?",
+     "B|喝 茶 吧， 谢谢！|hē chá ba, xièxie!|Cho mình trà, cảm ơn!",
+     "A|家里 还有 包子， 你 要 吗？|jiālǐ háiyǒu bāozi, nǐ yào ma?|Trong nhà còn có bánh bao, bạn ăn không?",
+     "B|真的 吗？ 我 正 想 吃 呢！|zhēnde ma? wǒ zhèng xiǎng chī ne!|Thật à? Mình đang muốn ăn đây!",
+     "A|你 等 一下儿， 我 去 拿。|nǐ děng yíxiàr, wǒ qù ná.|Bạn đợi một chút, mình đi lấy.",
+     "B|我 跟 你 一起 去 拿。|wǒ gēn nǐ yìqǐ qù ná.|Mình đi lấy cùng bạn."
     ]
    },
    {
-    "t": "Mua những cái nào",
-    "hz": "买哪些",
+    "t": "Cùng đi xem phim",
+    "hz": "一块儿去看电影",
     "lines": [
-     "A|你 要 买 哪些 书？|nǐ yào mǎi nǎxiē shū?|Bạn muốn mua những quyển nào?",
-     "B|这儿 的 书 我 都 有 了， 我 想 看 那儿 的。|zhèr de shū wǒ dōu yǒu le, wǒ xiǎng kàn nàr de.|Sách ở đây mình đều có rồi, mình muốn xem bên đó.",
-     "A|那里 的 书 都 是 外语 书。|nàlǐ de shū dōu shì wàiyǔ shū.|Sách ở đó đều là sách ngoại ngữ.",
-     "B|没关系， 我 会 一点儿 外语。|méiguānxi, wǒ huì yìdiǎnr wàiyǔ.|Không sao, mình biết chút ngoại ngữ.",
-     "A|我 在 这儿 等 你。|wǒ zài zhèr děng nǐ.|Mình đợi bạn ở đây."
+     "A|星期天 你 在家 还是 出去？|xīngqītiān nǐ zàijiā háishi chūqu?|Chủ nhật bạn ở nhà hay ra ngoài?",
+     "B|这 个 星期 很 累， 我 不大 想 出去。|zhè ge xīngqī hěn lèi, wǒ búdà xiǎng chūqu.|Tuần này mệt quá, mình không muốn ra ngoài lắm.",
+     "A|我们 一块儿 去 看 电影 吧， 下午 两 点 的。|wǒmen yíkuàir qù kàn diànyǐng ba, xiàwǔ liǎng diǎn de.|Chúng ta cùng đi xem phim đi, suất hai giờ chiều.",
+     "B|要 买 票 吗？|yào mǎi piào ma?|Có phải mua vé không?",
+     "A|不用， 我 有 票。|búyòng, wǒ yǒu piào.|Không cần, mình có vé.",
+     "B|太 好 了！ 我 上午 休息 一下儿， 下午 跟 你 去。|tài hǎo le! wǒ shàngwǔ xiūxi yíxiàr, xiàwǔ gēn nǐ qù.|Hay quá! Buổi sáng mình nghỉ một chút, buổi chiều đi với bạn."
     ]
    },
    {
-    "t": "Thư viện",
+    "t": "Thư viện của chúng tôi",
     "hz": "我们的图书馆",
     "lines": [
-     "|这里 是 我们 的 图书馆。|zhèlǐ shì wǒmen de túshūguǎn.|Đây là thư viện của chúng tôi.",
-     "|一 楼 有 很 多 中文 书， 那些 书 都 很 新。|yī lóu yǒu hěn duō Zhōngwén shū, nàxiē shū dōu hěn xīn.|Tầng một có nhiều sách tiếng Trung, những quyển đó đều mới.",
+     "|下课 的 时候， 我 常 跟 同学 一起 去 图书馆。|xiàkè de shíhou, wǒ cháng gēn tóngxué yìqǐ qù túshūguǎn.|Lúc tan học, tôi hay cùng bạn học đến thư viện.",
+     "|一 楼 有 很 多 中文 书， 还有 一些 外语 书， 那些 书 都 很 新。|yī lóu yǒu hěn duō Zhōngwén shū, háiyǒu yìxiē wàiyǔ shū, nàxiē shū dōu hěn xīn.|Tầng một có nhiều sách tiếng Trung, còn có một ít sách ngoại ngữ, những sách đó đều mới.",
      "|二 楼 有 电脑， 学生 能 在 那里 上网。|èr lóu yǒu diànnǎo, xuésheng néng zài nàlǐ shàngwǎng.|Tầng hai có máy tính, sinh viên có thể lên mạng ở đó.",
-     "|我 最 喜欢 来 这儿 看 书。|wǒ zuì xǐhuan lái zhèr kàn shū.|Tôi thích nhất là đến đây đọc sách."
+     "|我 最 喜欢 来 这儿 看 书， 我 觉得 这儿 非常 好。|wǒ zuì xǐhuan lái zhèr kàn shū, wǒ juéde zhèr fēicháng hǎo.|Tôi thích nhất là đến đây đọc sách, tôi thấy chỗ này rất tốt."
     ]
    }
   ],
   "qs": [
    {
-    "q": "||Trong bài 1, A sống ở đâu?",
+    "q": "||Trong bài 1, B muốn uống gì?",
     "o": [
-     "学校 里|xuéxiào li",
-     "医院 旁边|yīyuàn pángbiān",
-     "家里|jiālǐ"
+     "茶|chá",
+     "水|shuǐ",
+     "牛奶|niúnǎi"
     ],
     "e": [
      0,
-     4
+     1
     ]
    },
    {
-    "q": "那里 的 书 是 什么 书？|nàlǐ de shū shì shénme shū?|Trong bài 2, sách ở đó là sách gì?",
+    "q": "电影 是 几 点 的？|diànyǐng shì jǐ diǎn de?|Trong bài 2, phim chiếu lúc mấy giờ?",
     "o": [
-     "外语 书|wàiyǔ shū",
-     "中文 书|Zhōngwén shū",
-     "课本|kèběn"
+     "两 点|liǎng diǎn",
+     "三 点|sān diǎn",
+     "九 点|jiǔ diǎn"
     ],
     "e": [
      1,
@@ -1981,70 +2046,6 @@ window.KHOA = {
     ],
     "e": [
      2,
-     2
-    ]
-   }
-  ]
- },
- "22": {
-  "texts": [
-   {
-    "t": "Bạn đã đến Bắc Kinh chưa",
-    "hz": "你去过北京吗",
-    "lines": [
-     "A|你 去 过 北京 吗？|nǐ qù guo Běijīng ma?|Bạn đã đến Bắc Kinh chưa?",
-     "B|去 过， 去年 我 跟 朋友 一起 去 的。|qù guo, qùnián wǒ gēn péngyou yìqǐ qù de.|Đến rồi, năm ngoái mình đi cùng bạn.",
-     "A|从 你 家 到 北京 远 吗？|cóng nǐ jiā dào Běijīng yuǎn ma?|Từ nhà bạn đến Bắc Kinh xa không?",
-     "B|很 远， 坐 飞机 要 四 个 小时。|hěn yuǎn, zuò fēijī yào sì ge xiǎoshí.|Rất xa, đi máy bay mất bốn tiếng.",
-     "A|你 还 去 过 别的 地方 吗？|nǐ hái qù guo biéde dìfang ma?|Bạn còn đến nơi nào khác không?",
-     "B|没 去 过。|méi qù guo.|Chưa."
-    ]
-   },
-   {
-    "t": "Chị gái tôi",
-    "hz": "我姐姐",
-    "lines": [
-     "|我 姐姐 比 我 大 三 岁， 她 跟 我 一样 高。|wǒ jiějie bǐ wǒ dà sān suì, tā gēn wǒ yíyàng gāo.|Chị gái hơn tôi ba tuổi, chị cao bằng tôi.",
-     "|从 星期 一 到 星期 五， 她 认真 地 工作。|cóng xīngqī yī dào xīngqī wǔ, tā rènzhēn de gōngzuò.|Từ thứ Hai đến thứ Sáu chị làm việc chăm chỉ.",
-     "|星期天 她 高兴 地 跟 我 去 玩儿。|xīngqītiān tā gāoxìng de gēn wǒ qù wánr.|Chủ nhật chị vui vẻ đi chơi với tôi.",
-     "|我们 一边 走路， 一边 说话， 她 常 笑 着 听 我 说。|wǒmen yìbiān zǒulù, yìbiān shuōhuà, tā cháng xiào zhe tīng wǒ shuō.|Chúng tôi vừa đi vừa nói chuyện, chị hay cười nghe tôi nói."
-    ]
-   }
-  ],
-  "qs": [
-   {
-    "q": "他 跟 谁 去 了 北京？|tā gēn shéi qù le Běijīng?|Trong bài 1, B đi Bắc Kinh với ai?",
-    "o": [
-     "朋友|péngyou",
-     "姐姐|jiějie",
-     "同学|tóngxué"
-    ],
-    "e": [
-     0,
-     1
-    ]
-   },
-   {
-    "q": "坐 飞机 要 多少 时间？|zuò fēijī yào duōshao shíjiān?|Trong bài 1, đi máy bay mất bao lâu?",
-    "o": [
-     "四 个 小时|sì ge xiǎoshí",
-     "三 个 小时|sān ge xiǎoshí",
-     "两 个 小时|liǎng ge xiǎoshí"
-    ],
-    "e": [
-     0,
-     3
-    ]
-   },
-   {
-    "q": "星期天 姐姐 做 什么？|xīngqītiān jiějie zuò shénme?|Trong bài 2, Chủ nhật chị gái làm gì?",
-    "o": [
-     "去 玩儿|qù wánr",
-     "上班|shàngbān",
-     "学习|xuéxí"
-    ],
-    "e": [
-     1,
      2
     ]
    }
