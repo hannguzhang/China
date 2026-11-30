@@ -1,5 +1,5 @@
 /* ================= Bài khóa của từng bài (tab "Bài khóa" trong Học từ vựng; dữ liệu: js/data-khoa.js) =================
-   Nội dung tự soạn theo bố cục giáo trình: hai bài khóa, từ mới của bài có trong bài khóa, ngữ pháp, câu hỏi.
+   Nội dung tự soạn theo bố cục giáo trình: hai đến năm bài khóa, từ mới của bài có trong bài khóa, ngữ pháp, câu hỏi.
    Chỉ ghi XP và số liệu luyện tập, không đổi mức nhớ SRS: S.done['khoa-<bài>'] số lần làm câu hỏi, S.best['khoa-<bài>'] phần trăm cao nhất. */
 (function(){
 const A=window.App, {ALLWORDS,S,$,$$,esc,shuffle,ICON,speak}=A;
@@ -26,7 +26,7 @@ A.khoa.render=(M,n)=>{
     <p class="rgloss" id="kgloss" aria-live="polite">Chạm vào một từ để xem nghĩa. Từ mới của bài có gạch chân.</p>
     ${nws.length?`<div class="sec"><h3>Từ mới trong bài khóa</h3><div class="kwords">${nws.map(w=>`<button class="kword" data-w="${w.h}"><span class="hz">${w.h}</span> ${A.pyHTML(w.p)} <span>${esc(w.m)}</span></button>`).join('')}</div></div>`:''}
     ${gr.length?`<div class="sec"><h3>Ngữ pháp</h3><p class="glink" style="margin:0">${gr.map(x=>`<button class="linkbtn" data-kg="1">${esc(x.g.t)}</button>`).join(' · ')}</p></div>`:''}
-    <div class="sec"><h3>Câu hỏi bài ${n}</h3><p class="meta">Hỏi về cả hai bài khóa.${best!=null?` Tốt nhất ${best}%.`:''}</p><div class="qlist" id="kqs"></div><div id="kres"></div></div>`;
+    <div class="sec"><h3>Câu hỏi bài ${n}</h3><p class="meta">Hỏi về các bài khóa của bài này.${best!=null?` Tốt nhất ${best}%.`:''}</p><div class="qlist" id="kqs"></div><div id="kres"></div></div>`;
   const box=$('#ktext'), tog=()=>{M.classList.toggle('nopy',!V.py);box.classList.toggle('showvi',V.vi)}; tog();
   A.onCleanup(()=>{stop=true;run++;M.classList.remove('nopy')});
   const again=()=>A.khoa.render(M,n), quiet=()=>{run++;if('speechSynthesis' in window)speechSynthesis.cancel()};
