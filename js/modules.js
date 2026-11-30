@@ -143,7 +143,8 @@ function charPinyin(c){
   return '';
 }
 A.charPinyin=charPinyin;
-A.register('viet',root=>{A.setMain(root);writeView(root)});
+/* A.vietPick: chữ được chọn sẵn khi mở từ Kho từ */
+A.register('viet',root=>{A.setMain(root);const p=A.vietPick;A.vietPick=null;writeView(root,p)});
 function writeView(root,pick){
   A.cleanup();
   const us=A.unitSelect(()=>writeView(root));

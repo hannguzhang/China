@@ -165,8 +165,11 @@ const QA=(()=>{const out=[],seen=new Set();
 /* câu trả lời nhiễu không được hợp với câu hỏi: "他是谁？" ↔ "他是医生", câu hỏi có/không ↔ câu trả lời giờ giấc, "茶还是水？" ↔ "我想喝牛奶" */
 const WHO_W=new Set(CATS.find(c=>c.k==='who').w.map(w=>w.h).concat(['工人']));
 const personAns=a=>/是/.test(a.h)&&a.tokens.some(t=>WHO_W.has(t));
+const FOODV=/吃|喝|要|买/;
 const clash=(x,y)=>x.fam===y.fam||x.a.h===y.a.h||(x.fam==='who'&&personAns(y.a))||(y.fam==='who'&&personAns(x.a))
   ||(x.fam==='what'&&/工作|做什么/.test(x.q.h)&&personAns(y.a))||(y.fam==='what'&&/工作|做什么/.test(y.q.h)&&personAns(x.a))
+  /* hỏi có/không về ăn, uống, mua thì câu trả lời "tôi muốn …" cũng hợp: 你喝牛奶吗？ ↔ 我要一杯茶 */
+  ||(x.fam==='state'&&FOODV.test(x.q.h)&&FOODV.test(y.a.h))||(y.fam==='state'&&FOODV.test(y.q.h)&&FOODV.test(x.a.h))
   ||([x.fam,y.fam].includes('state')&&[x.fam,y.fam].includes('time'))||([x.fam,y.fam].includes('choice')&&[x.fam,y.fam].includes('what'));
 const pictIn=t=>[...new Set(t.filter(x=>PSET.has(x)))];
 /* hội thoại 2 lượt và câu đơn có đúng một từ có hình */
@@ -289,7 +292,7 @@ function checkHsk(Q){
   ['l3','r1','r2','r3'].forEach(k=>{const qs=Q.filter(q=>q.sec+q.part===k),a=qs.map(q=>q.opts.findIndex(o=>o.ok));if(new Set(a).size!==a.length)err.push(`Phần ${k}: hai câu cùng một đáp án`)});
   return err;
 }
-A.hskBuild=buildHsk; A.hskCheck=checkHsk; A.hskPools={QA,DPAIRS,SPIC,STATE,PICT};
+A.hskBuild=buildHsk; A.hskCheck=checkHsk; A.hskPools={QA,DPAIRS,SPIC,STATE,PICT,clash};
 
 const PNAME={l1:'Nghe · Phần 1',l2:'Nghe · Phần 2',l3:'Nghe · Phần 3',l4:'Nghe · Phần 4',r1:'Đọc · Phần 1',r2:'Đọc · Phần 2',r3:'Đọc · Phần 3',r4:'Đọc · Phần 4'};
 const PDESC={l1:'Nghe, chọn hình đúng (A, B hoặc C).',l2:'Nghe câu hỏi, chọn câu trả lời đúng.',l3:'Nghe hội thoại, chọn hình phù hợp trong các hình A–F.',l4:'Nghe một đoạn và câu hỏi, chọn đáp án đúng.',
@@ -365,6 +368,8 @@ function radOf(r){return RADS.find(x=>x.vars.includes(r))||RADS.find(x=>x.vars.i
 function radExamples(rad){
   return Object.entries(CHAR_RAD).filter(([c,r])=>radOf(r)===rad).map(([c])=>ALLWORDS.find(w=>w.h===c)).filter(Boolean);
 }
+/* bộ thủ của một chữ (dùng ở Kho từ, Sơ đồ từ ghép) */
+A.radInfo=c=>CHAR_RAD[c]?{part:CHAR_RAD[c],rad:radOf(CHAR_RAD[c])}:null;
 A.register('bothu',root=>{A.setMain(root);radView(root,0,'')});
 function radView(root,st,q,sel){
   A.cleanup();

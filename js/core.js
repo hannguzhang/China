@@ -317,7 +317,7 @@ function runMC(cfg){
     i++;
     if(i>=R.length||(cfg.lives&&lives<=0)){
       if(cfg.onFinish)try{cfg.onFinish({correct,total:answered,count:R.length})}catch(e){}
-      showResult({title:cfg.title,score,correct,total:answered,xp:score/4+3,replay:cfg.replay,back:cfg.back,backLabel:cfg.backLabel||'Chọn bài khác',bestKey:cfg.key?cfg.key+'-'+S.unit:null});
+      showResult({title:cfg.title,score,correct,total:answered,xp:score/4+3,replay:cfg.replay,back:cfg.back,backLabel:cfg.backLabel||'Chọn bài khác',bestKey:cfg.key&&!cfg.noBest?cfg.key+'-'+S.unit:null});
     } else show();
   }
   show();
@@ -347,8 +347,8 @@ function unitSelect(onChange){
 const ROUTES={}, NAVG=[
   {g:'home',l:'Trang chủ',s:'Trang chủ',ic:'首',items:[['home','Trang chủ']]},
   {g:'hocg',l:'Học',s:'Học',ic:'学',items:[['pinyin','Pinyin'],['hoc','Học từ vựng'],['nguphap','Ngữ pháp']]},
-  {g:'luyen',l:'Luyện',s:'Luyện',ic:'练',items:[['mua','Mưa từ vựng'],['viet','Luyện viết'],['noi','Luyện nói'],['shadow','Shadowing'],['hoithoai','Hội thoại']]},
-  {g:'tra',l:'Tra cứu & kiểm tra',s:'Tra cứu',ic:'查',items:[['bothu','Bộ thủ'],['thi','Kiểm tra']]},
+  {g:'luyen',l:'Luyện',s:'Luyện',ic:'练',items:[['mua','Mưa từ vựng'],['viet','Luyện viết'],['noi','Luyện nói'],['shadow','Shadowing'],['hoithoai','Hội thoại'],['quiz','Mini quiz'],['chinhta','Chép chính tả'],['sodo','Sơ đồ từ ghép']]},
+  {g:'tra',l:'Tra cứu & kiểm tra',s:'Tra cứu',ic:'查',items:[['tukho','Kho từ'],['bothu','Bộ thủ'],['thi','Kiểm tra']]},
   {g:'tiendo',l:'Tiến độ',s:'Tiến độ',ic:'进',items:[['lichsu','Lịch sử']]}];
 const NAV=NAVG.flatMap(x=>x.items);
 function navHTML(){
@@ -407,6 +407,10 @@ const MODS=[
   ['shadow','跟','Shadowing','Nghe từng câu rồi nói đuổi theo ngay, có ngắt chờ, lặp câu, nghe chay và đối chiếu chữ nhận diện được.','Mới'],
   ['hoithoai','话','Hội thoại','10 hội thoại theo tình huống, nghe từng câu và đóng vai.'],
   ['nguphap','语','Lượng từ & ngữ pháp','16 điểm ngữ pháp HSK 1, 20 lượng từ thông dụng, kèm bài tập.'],
+  ['quiz','测','Mini quiz','Chọn phạm vi, dạng bài và số câu: Trung → Việt, Việt → Trung, đúng/sai, nhìn hình, điền từ, đối đáp.','Mới'],
+  ['chinhta','听','Chép chính tả','Nghe câu rồi gõ lại bằng chữ Hán hoặc pinyin, web so từng chữ.','Mới'],
+  ['sodo','词','Sơ đồ từ ghép','Một chữ Hán nối với các từ chứa nó, kèm bài điền chữ còn thiếu.','Mới'],
+  ['tukho','典','Kho từ',`Tra ${ALLWORDS.length} từ theo chữ, pinyin hoặc nghĩa; xem câu ví dụ, bộ thủ, thứ tự nét và từ cùng chữ.`,'Mới'],
   ['bothu','部','214 bộ thủ','Tra bộ thủ theo số nét, xem ví dụ trong từ HSK và chơi đoán nghĩa.'],
   ['thi','考','Kiểm tra tổng hợp cấp 1','Đề luyện tập nội bộ 40 câu nghe và đọc theo danh sách GF0025-2021, bấm giờ, chấm điểm, xem lại câu sai.'],
   ['lichsu','历','Lịch sử học','Lịch các ngày đã học, số phút, XP, từ mới mỗi ngày và nhật ký từng bài. Sao lưu tiến độ sang máy khác.'],

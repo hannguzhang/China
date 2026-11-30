@@ -12,7 +12,7 @@ const st=k=>(S.stats||{})[k]||0;
 function track(cfg,r,k,ok){
   const now=Date.now(), key=cfg&&cfg.key;
   /* tỷ lệ sai theo bài */
-  const U=(r.word&&r.word.U)||(r.sent&&r.sent.U)||(key&&['ptone','ppair','pword','rad','gq','mq'].includes(key)?0:S.unit);
+  const U=(r.word&&r.word.U)||(r.sent&&r.sent.U)||(key&&['ptone','ppair','pword','rad','gq','mq','mini'].includes(key)?0:S.unit);
   if(U){bump(`u:${U}:a`);if(!ok)bump(`u:${U}:w`)}
   /* số liệu luyện tập theo từng từ (đã luyện bao nhiêu lần, sai bao nhiêu): tách riêng khỏi mức nhớ SRS */
   if(r.word&&r.word.h){bump(`wa:${r.word.h}`);if(!ok)bump(`ww:${r.word.h}`)}

@@ -16,6 +16,10 @@ Web tự học tiếng Trung cho người mới bắt đầu, theo danh sách t�
 | Luyện nói | Đọc to câu/từ: hiện câu trình duyệt nhận diện được, từ nào chưa nhận diện và *độ khớp nhận diện văn bản (tham khảo)*, không phải điểm phát âm. Luyện phát âm thanh 1–4, cặp âm dễ nhầm, biến điệu (thanh 3, 不, 一) bằng ghi âm tự nghe lại (không lưu, không gửi đi) |
 | Hội thoại | 10 tình huống, nghe cả bài, đóng vai A/B có chấm điểm, luyện xếp câu |
 | Ngữ pháp | 16 điểm ngữ pháp HSK 1, 20 lượng từ, bài tập điền từ và sắp xếp câu |
+| Kho từ | Tra 506 từ theo chữ Hán, pinyin hoặc nghĩa; trang từng từ có câu ví dụ, bộ thủ, thứ tự nét, từ cùng chữ, lượng từ |
+| Mini quiz | 6 dạng bài và chế độ tổng hợp, chọn phạm vi và số câu; chỉ để luyện, không đổi mức nhớ SRS |
+| Chép chính tả | Nghe câu mẫu rồi gõ lại bằng chữ Hán hoặc pinyin không dấu, so từng chữ |
+| Sơ đồ từ ghép | Chữ Hán có mặt trong từ 4 từ trở lên, kèm bài điền chữ còn thiếu |
 | Bộ thủ | 214 bộ thủ lọc theo số nét, ví dụ chữ HSK 1, trò chơi đoán nghĩa |
 | Shadowing | Nghe từng câu rồi nói đuổi theo: nhại theo có ngắt chờ, lặp câu, nghe chay, chấm độ khớp |
 | Kiểm tra tổng hợp cấp 1 – GF0025-2021 | Đề luyện tập nội bộ 40 câu nghe + đọc, 30 phút, chấm điểm và xem lại câu sai (không phải đề thi HSK chính thức) |
@@ -49,6 +53,7 @@ js/speech.js       giọng nói dùng chung: phản hồi nhận diện, quyền
 js/hoc.js          học từ vựng theo bài
 js/modules.js      Mưa từ vựng, Luyện viết, Pinyin, Luyện nói
 js/modules2.js     Kiểm tra tổng hợp, Bộ thủ, Hội thoại, Ngữ pháp
+js/modules3.js     Kho từ, Mini quiz, Chép chính tả, Sơ đồ từ ghép
 js/shadow.js       Shadowing
 js/history.js      Lịch sử học, sao lưu và khôi phục
 js/sync.js         Đồng bộ (Firebase)
