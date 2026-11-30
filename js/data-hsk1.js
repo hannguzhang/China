@@ -1,8 +1,10 @@
 /* HSK 3.0 cấp 1 — 506 từ (theo danh sách chuẩn GF0025-2021), chia 22 bài theo chủ đề.
-   Các hư từ cốt lõi (是 不 吗 呢 很 也 好 的 · 这 那 什么 哪儿 有 没有 了 · 在 和 吧 太 都 怎么) được đặt ở bài 1–3
-   để câu mẫu của mọi bài chỉ dùng từ của bài đó và các bài trước (kiểm tra: python3 tools/kiem-tra-cau-mau.py).
+   Các hư từ cốt lõi (是 不 吗 呢 很 也 好 的 · 这 那 哪 什么 哪儿 有 没有 了 · 在 和 吧 太 都 怎么 这些 那些) được đặt ở bài 1–3,
+   các động từ và từ chức năng hay dùng được đặt sớm hơn chủ đề của chúng: 去 来 做 (bài 4) · 要 想 喜欢 看 买 (bài 7) · 会 能 (bài 9)
+   · 从 过 (bài 12) · 比 (bài 18) · 别 (bài 19).
+   Câu mẫu của mọi bài chỉ dùng từ của bài đó và các bài trước (kiểm tra: python3 tools/kiem-tra-cau-mau.py).
    Mỗi dòng từ: chữ|pinyin (cách âm tiết bằng dấu cách)|nghĩa tiếng Việt
-   Mỗi từ đều có ít nhất một câu ví dụ; câu nằm ở bài của từ học muộn nhất trong câu.
+   Mỗi từ đều có ít nhất một câu ví dụ; câu nằm ở bài của từ học muộn nhất trong câu (trừ một số câu ôn lại ở bài sau).
    Mỗi dòng câu: các từ cách nhau bằng dấu cách|pinyin|nghĩa */
 window.HSK1_RAW = [
 ["Đại từ & lời chào","你我他",`
@@ -82,7 +84,8 @@ window.HSK1_RAW = [
 哪儿|nǎr|ở đâu
 有|yǒu|có
 没有|méi yǒu|không có; chưa
-了|le|rồi (trợ từ)`,`
+了|le|rồi (trợ từ)
+哪|nǎ|nào`,`
 你 几 岁？|nǐ jǐ suì?|Bạn mấy tuổi?
 这 个 多少 块？|zhè ge duōshao kuài?|Cái này bao nhiêu đồng?
 这 是 第 一 次。|zhè shì dì yī cì.|Đây là lần đầu tiên.
@@ -127,7 +130,9 @@ window.HSK1_RAW = [
 吧|ba|nhé, chứ (trợ từ)
 太|tài|quá
 都|dōu|đều
-怎么|zěn me|thế nào, sao`,`
+怎么|zěn me|thế nào, sao
+这些|zhè xiē|những cái này
+那些|nà xiē|những cái kia`,`
 这 是 我 爸爸 和 妈妈。|zhè shì wǒ bàba hé māma.|Đây là bố và mẹ tôi.
 我 有 一 个 哥哥。|wǒ yǒu yí ge gēge.|Tôi có một anh trai.
 她 的 女儿 两 岁。|tā de nǚ'ér liǎng suì.|Con gái cô ấy hai tuổi.
@@ -167,7 +172,10 @@ window.HSK1_RAW = [
 小姐|xiǎo jie|cô (nên dùng cẩn thận khi gọi người lạ)
 病人|bìng rén|bệnh nhân
 网友|wǎng yǒu|bạn trên mạng
-别人|bié ren|người khác`,`
+别人|bié ren|người khác
+去|qù|đi
+来|lái|đến
+做|zuò|làm`,`
 她 是 我 的 老师。|tā shì wǒ de lǎoshī.|Cô ấy là giáo viên của tôi.
 我 爸爸 是 医生。|wǒ bàba shì yīshēng.|Bố tôi là bác sĩ.
 他 是 我 的 好 朋友。|tā shì wǒ de hǎo péngyou.|Anh ấy là bạn tốt của tôi.
@@ -290,7 +298,12 @@ window.HSK1_RAW = [
 杯子|bēi zi|cái cốc
 好吃|hǎo chī|ngon
 饿|è|đói
-渴|kě|khát`,`
+渴|kě|khát
+要|yào|muốn; cần; sẽ
+想|xiǎng|muốn; nghĩ; nhớ
+喜欢|xǐ huan|thích
+看|kàn|xem, nhìn
+买|mǎi|mua`,`
 你 吃 什么？|nǐ chī shénme?|Bạn ăn gì?
 一 杯 茶， 谢谢。|yì bēi chá, xièxie.|Cho tôi một cốc trà, cảm ơn.
 这 个 菜 很 好吃。|zhè ge cài hěn hǎochī.|Món này rất ngon.
@@ -371,7 +384,9 @@ window.HSK1_RAW = [
 忘|wàng|quên
 忘记|wàng jì|quên
 认真|rèn zhēn|chăm chỉ, nghiêm túc
-试|shì|thử`,`
+试|shì|thử
+会|huì|biết (làm); sẽ
+能|néng|có thể`,`
 你 说 汉语 吗？|nǐ shuō Hànyǔ ma?|Bạn có nói tiếng Hán không?
 这 个 字 怎么 写？|zhè ge zì zěnme xiě?|Chữ này viết thế nào?
 我 明白 了。|wǒ míngbai le.|Tôi hiểu rồi.
@@ -488,8 +503,6 @@ window.HSK1_RAW = [
 书 里 有 很 多 知识。|shū lǐ yǒu hěn duō zhīshi.|Trong sách có rất nhiều kiến thức.`],
 
 ["Đi lại","去来",`
-去|qù|đi
-来|lái|đến
 来到|lái dào|đến nơi
 到|dào|đến
 回|huí|về
@@ -509,7 +522,9 @@ window.HSK1_RAW = [
 起来|qǐ lai|đứng dậy
 坐|zuò|ngồi; đi (xe)
 坐下|zuò xia|ngồi xuống
-站|zhàn|đứng; trạm`,`
+站|zhàn|đứng; trạm
+从|cóng|từ
+过|guò|đã từng; đi qua`,`
 你 去 哪儿？|nǐ qù nǎr?|Bạn đi đâu?
 我 走路 去 学校。|wǒ zǒulù qù xuéxiào.|Tôi đi bộ đến trường.
 请 进来 坐 吧。|qǐng jìnlai zuò ba.|Mời vào ngồi nhé.
@@ -607,7 +622,6 @@ window.HSK1_RAW = [
 我 在 北京 大学 学习 汉语。|wǒ zài Běijīng dàxué xuéxí Hànyǔ.|Tôi học tiếng Hán ở Đại học Bắc Kinh.`],
 
 ["Mua sắm & nơi chốn","买",`
-买|mǎi|mua
 贵|guì|đắt
 元|yuán|đồng (nhân dân tệ)
 毛|máo|hào (0,1 tệ)
@@ -658,7 +672,6 @@ window.HSK1_RAW = [
 ["Sở thích & giải trí","玩",`
 爱|ài|yêu
 爱好|ài hào|sở thích
-喜欢|xǐ huan|thích
 电影|diàn yǐng|phim
 球|qiú|quả bóng
 打球|dǎ qiú|chơi bóng
@@ -704,7 +717,6 @@ window.HSK1_RAW = [
 工作|gōng zuò|làm việc; công việc
 开会|kāi huì|họp
 请假|qǐng jià|xin nghỉ
-做|zuò|làm
 干|gàn|làm
 干什么|gàn shén me|làm gì
 事|shì|việc
@@ -748,14 +760,12 @@ window.HSK1_RAW = [
 我 有时 走路 上班。|wǒ yǒushí zǒulù shàngbān.|Tôi có lúc đi bộ đi làm.`],
 
 ["Nhìn, nghe, nghĩ","看听",`
-看|kàn|xem, nhìn
 看见|kàn jiàn|nhìn thấy
 看到|kàn dào|thấy
 看病|kàn bìng|khám bệnh
 听|tīng|nghe
 听到|tīng dào|nghe thấy
 听见|tīng jiàn|nghe thấy
-想|xiǎng|muốn; nghĩ; nhớ
 觉得|jué de|cảm thấy
 知道|zhī dào|biết
 认识|rèn shi|quen biết
@@ -765,10 +775,7 @@ window.HSK1_RAW = [
 名字|míng zi|tên
 介绍|jiè shào|giới thiệu
 告诉|gào su|nói cho biết
-得到|dé dào|nhận được
-会|huì|biết (làm); sẽ
-能|néng|có thể
-要|yào|muốn; cần; sẽ`,`
+得到|dé dào|nhận được`,`
 你 叫 什么 名字？|nǐ jiào shénme míngzi?|Bạn tên là gì?
 你 认识 他 吗？|nǐ rènshi tā ma?|Bạn có quen anh ấy không?
 我 不 知道。|wǒ bù zhīdào.|Tôi không biết.
@@ -827,7 +834,8 @@ window.HSK1_RAW = [
 错|cuò|sai
 差|chà|kém
 行|xíng|được, ổn
-重|zhòng|nặng`,`
+重|zhòng|nặng
+比|bǐ|so với`,`
 今天 很 冷。|jīntiān hěn lěng.|Hôm nay rất lạnh.
 你 说 的 对。|nǐ shuō de duì.|Bạn nói đúng.
 汉语 不 太 难。|Hànyǔ bú tài nán.|Tiếng Hán không khó lắm.
@@ -877,7 +885,8 @@ window.HSK1_RAW = [
 雨|yǔ|mưa
 下雨|xià yǔ|trời mưa
 树|shù|cây
-山|shān|núi`,`
+山|shān|núi
+别|bié|đừng`,`
 你 身体 好 吗？|nǐ shēntǐ hǎo ma?|Bạn có khỏe không?
 今天 天气 很 好。|jīntiān tiānqì hěn hǎo.|Hôm nay thời tiết rất đẹp.
 明天 会 下雨。|míngtiān huì xiàyǔ.|Ngày mai sẽ mưa.
@@ -955,15 +964,12 @@ window.HSK1_RAW = [
 我 有一些 中国 朋友。|wǒ yǒuyìxiē Zhōngguó péngyou.|Tôi có một vài người bạn Trung Quốc.`],
 
 ["Hỏi & chỉ định","什么",`
-哪|nǎ|nào
 哪里|nǎ lǐ|ở đâu
 哪些|nǎ xiē|những cái nào
 这儿|zhèr|ở đây
 这里|zhè lǐ|ở đây
-这些|zhè xiē|những cái này
 那儿|nàr|ở đó
 那里|nà lǐ|ở đó
-那些|nà xiē|những cái kia
 是不是|shì bu shì|có phải không`,`
 这 是 什么？|zhè shì shénme?|Đây là cái gì?
 你 家 在 哪儿？|nǐ jiā zài nǎr?|Nhà bạn ở đâu?
@@ -988,11 +994,7 @@ window.HSK1_RAW = [
 ["Trợ từ & giới từ","的了",`
 地|de|một cách (trợ từ)
 着|zhe|đang (trợ từ tiếp diễn)
-过|guò|đã từng; đi qua
 跟|gēn|với, cùng
-从|cóng|từ
-比|bǐ|so với
-别|bié|đừng
 别的|bié de|cái khác`,`
 你 好 吗？ 我 很 好， 你 呢？|nǐ hǎo ma? wǒ hěn hǎo, nǐ ne?|Bạn khỏe không? Tôi khỏe, còn bạn?
 我 去 过 中国。|wǒ qù guo Zhōngguó.|Tôi đã từng đến Trung Quốc.
