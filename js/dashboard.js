@@ -56,7 +56,7 @@ function unitSteps(n){
     {k:'vocab',t:`Học từ mới bài ${n} bằng flashcard`,detail:`${intro}/${ws.length} từ đã học`,done:intro===ws.length,
       route:'hoc',prep:()=>{S.unit=n;S.tab='flash';S.fscope='unit';S.prev=false}},
     /* xong khi đã trả lời hết câu hỏi bài khóa của bài (S.done['khoa-n'], js/khoa.js) */
-    ...(A.khoa&&A.khoa.has(n)?[{k:'khoa',t:`Đọc bài khóa bài ${n}`,detail:'Hai bài khóa và 3 câu hỏi',done:d('khoa'),
+    ...(A.khoa&&A.khoa.has(n)?[{k:'khoa',t:`Đọc bài khóa bài ${n}`,detail:`${window.KHOA[n].texts.length} bài khóa và ${window.KHOA[n].qs.length} câu hỏi`,done:d('khoa'),
       route:'hoc',prep:()=>{S.unit=n;S.tab='khoa';S.prev=false}}]:[]),
     /* chỉ bài có điểm ngữ pháp (js/grammar.js); xong khi đã làm bài tập ngữ pháp của bài (S.done['gram-n']) */
     ...(A.gram&&A.gram.forUnit(n).length?[{k:'gram',t:`Ngữ pháp bài ${n}`,detail:A.gram.forUnit(n).map(x=>x.g.t).join(' · '),done:d('gram'),
