@@ -175,6 +175,47 @@ window.READINGS = [
   ]
  },
  {
+  "id": "r5",
+  "t": "Trời mưa",
+  "hz": "下雨了",
+  "unit": 19,
+  "lines": [
+   "今天 天气 不 好， 外边 下雨 了。|jīntiān tiānqì bù hǎo, wàibian xiàyǔ le.|Hôm nay thời tiết không tốt, bên ngoài mưa rồi.",
+   "风 很 大， 也 很 冷。|fēng hěn dà, yě hěn lěng.|Gió rất to, trời cũng rất lạnh.",
+   "我 不 想 出去， 在 家里 看 电影。|wǒ bù xiǎng chūqu, zài jiālǐ kàn diànyǐng.|Tôi không muốn ra ngoài, ở nhà xem phim.",
+   "明天 天气 很 好， 我 要 跟 朋友 去 山 上 玩儿。|míngtiān tiānqì hěn hǎo, wǒ yào gēn péngyou qù shān shang wánr.|Ngày mai thời tiết đẹp, tôi sẽ cùng bạn lên núi chơi."
+  ],
+  "qs": [
+   {
+    "q": "今天 外边 冷 不 冷？|jīntiān wàibian lěng bu lěng?|Hôm nay bên ngoài có lạnh không?",
+    "o": [
+     "很 冷|hěn lěng",
+     "不 冷|bù lěng",
+     "很 热|hěn rè"
+    ],
+    "e": 1
+   },
+   {
+    "q": "他 今天 做 什么？|tā jīntiān zuò shénme?|Hôm nay anh ấy làm gì?",
+    "o": [
+     "看 电影|kàn diànyǐng",
+     "去 山 上 玩儿|qù shān shang wánr",
+     "打球|dǎqiú"
+    ],
+    "e": 2
+   },
+   {
+    "q": "明天 他 跟 谁 去 玩儿？|míngtiān tā gēn shéi qù wánr?|Ngày mai anh ấy đi chơi với ai?",
+    "o": [
+     "朋友|péngyou",
+     "爸爸|bàba",
+     "老师|lǎoshī"
+    ],
+    "e": 3
+   }
+  ]
+ },
+ {
   "id": "r7",
   "t": "Đi Bắc Kinh",
   "hz": "去北京",
@@ -226,6 +267,47 @@ window.READINGS = [
   ]
  },
  {
+  "id": "r10",
+  "t": "Ngày chủ nhật",
+  "hz": "星期天",
+  "unit": 19,
+  "lines": [
+   "星期天 我 不 上班， 早上 九 点 起床。|xīngqītiān wǒ bú shàngbān, zǎoshang jiǔ diǎn qǐchuáng.|Chủ nhật tôi không đi làm, chín giờ sáng mới dậy.",
+   "上午 我 在 家里 洗 衣服。|shàngwǔ wǒ zài jiālǐ xǐ yīfu.|Buổi sáng tôi ở nhà giặt quần áo.",
+   "下午 我 跟 朋友 去 打球， 很 累， 也 很 高兴。|xiàwǔ wǒ gēn péngyou qù dǎqiú, hěn lèi, yě hěn gāoxìng.|Buổi chiều tôi cùng bạn đi chơi bóng, rất mệt, cũng rất vui.",
+   "晚上 我 女朋友 来 我 家， 我们 一边 吃饭， 一边 看 电视。|wǎnshang wǒ nǚpéngyou lái wǒ jiā, wǒmen yìbiān chīfàn, yìbiān kàn diànshì.|Buổi tối bạn gái đến nhà tôi, chúng tôi vừa ăn cơm vừa xem ti vi."
+  ],
+  "qs": [
+   {
+    "q": "星期天 他 几 点 起床？|xīngqītiān tā jǐ diǎn qǐchuáng?|Chủ nhật anh ấy dậy lúc mấy giờ?",
+    "o": [
+     "九 点|jiǔ diǎn",
+     "七 点|qī diǎn",
+     "八 点|bā diǎn"
+    ],
+    "e": 0
+   },
+   {
+    "q": "他 下午 做 什么？|tā xiàwǔ zuò shénme?|Buổi chiều anh ấy làm gì?",
+    "o": [
+     "打球|dǎqiú",
+     "洗 衣服|xǐ yīfu",
+     "看 电视|kàn diànshì"
+    ],
+    "e": 2
+   },
+   {
+    "q": "晚上 谁 来 他 家？|wǎnshang shéi lái tā jiā?|Buổi tối ai đến nhà anh ấy?",
+    "o": [
+     "女朋友|nǚpéngyou",
+     "老师|lǎoshī",
+     "妈妈|māma"
+    ],
+    "e": 3
+   }
+  ]
+ },
+ {
   "id": "r1",
   "t": "Một ngày của tôi",
   "hz": "我的一天",
@@ -263,6 +345,57 @@ window.READINGS = [
      "唱歌|chànggē"
     ],
     "e": 3
+   }
+  ]
+ },
+ {
+  "id": "r3",
+  "t": "Căn phòng của tôi",
+  "hz": "我的房间",
+  "unit": 20,
+  "lines": [
+   "这 是 我 的 房间， 不 大， 很 干净。|zhè shì wǒ de fángjiān, bú dà, hěn gānjìng.|Đây là phòng tôi, không rộng, rất sạch.",
+   "门 的 左边 是 床， 右边 是 桌子。|mén de zuǒbian shì chuáng, yòubian shì zhuōzi.|Bên trái cửa là giường, bên phải là bàn.",
+   "桌子 上 有 电脑、 书 和 一 杯 水。|zhuōzi shang yǒu diànnǎo, shū hé yì bēi shuǐ.|Trên bàn có máy tính, sách và một cốc nước.",
+   "房间 里 没有 电视。|fángjiān li méiyǒu diànshì.|Trong phòng không có ti vi.",
+   "我 常 在 这儿 学习， 也 在 这儿 听 歌。|wǒ cháng zài zhèr xuéxí, yě zài zhèr tīng gē.|Tôi thường học ở đây, cũng nghe nhạc ở đây."
+  ],
+  "qs": [
+   {
+    "q": "床 在 哪儿？|chuáng zài nǎr?|Giường ở đâu?",
+    "o": [
+     "门 的 左边|mén de zuǒbian",
+     "门 的 右边|mén de yòubian",
+     "桌子 的 右边|zhuōzi de yòubian"
+    ],
+    "e": 1
+   },
+   {
+    "q": "桌子 上 有 什么？|zhuōzi shang yǒu shénme?|Trên bàn có gì?",
+    "o": [
+     "电脑|diànnǎo",
+     "手机|shǒujī",
+     "书包|shūbāo"
+    ],
+    "e": 2
+   },
+   {
+    "q": "房间 里 没有 什么？|fángjiān li méiyǒu shénme?|Trong phòng không có gì?",
+    "o": [
+     "电视|diànshì",
+     "床|chuáng",
+     "桌子|zhuōzi"
+    ],
+    "e": 3
+   },
+   {
+    "q": "他 常 在 房间 里 做 什么？|tā cháng zài fángjiān li zuò shénme?|Anh ấy thường làm gì trong phòng?",
+    "o": [
+     "学习|xuéxí",
+     "吃饭|chīfàn",
+     "打球|dǎqiú"
+    ],
+    "e": 4
    }
   ]
  },
@@ -305,6 +438,47 @@ window.READINGS = [
      "多 走路|duō zǒulù"
     ],
     "e": 4
+   }
+  ]
+ },
+ {
+  "id": "r8",
+  "t": "Học tiếng Hán",
+  "hz": "学汉语",
+  "unit": 20,
+  "lines": [
+   "我 在 大学 学习 汉语。|wǒ zài dàxué xuéxí Hànyǔ.|Tôi học tiếng Hán ở trường đại học.",
+   "我 觉得 说 汉语 不 难， 写 汉字 很 难。|wǒ juéde shuō Hànyǔ bù nán, xiě hànzì hěn nán.|Tôi thấy nói tiếng Hán không khó, viết chữ Hán rất khó.",
+   "我 的 老师 是 中国 人， 她 教 我们 读 课文、 写 汉字。|wǒ de lǎoshī shì Zhōngguó rén, tā jiāo wǒmen dú kèwén, xiě hànzì.|Cô giáo tôi là người Trung Quốc, cô dạy chúng tôi đọc bài khóa, viết chữ Hán.",
+   "我 常常 跟 同学 说 汉语， 有时候 也 看 中国 电影。|wǒ chángcháng gēn tóngxué shuō Hànyǔ, yǒushíhou yě kàn Zhōngguó diànyǐng.|Tôi thường nói tiếng Hán với bạn học, thỉnh thoảng cũng xem phim Trung Quốc."
+  ],
+  "qs": [
+   {
+    "q": "他 觉得 什么 很 难？|tā juéde shénme hěn nán?|Anh ấy thấy cái gì rất khó?",
+    "o": [
+     "写 汉字|xiě hànzì",
+     "说 汉语|shuō Hànyǔ",
+     "看 电影|kàn diànyǐng"
+    ],
+    "e": 1
+   },
+   {
+    "q": "谁 教 他们 写 汉字？|shéi jiāo tāmen xiě hànzì?|Ai dạy họ viết chữ Hán?",
+    "o": [
+     "老师|lǎoshī",
+     "同学|tóngxué",
+     "朋友|péngyou"
+    ],
+    "e": 2
+   },
+   {
+    "q": "他 有时候 看 什么？|tā yǒushíhou kàn shénme?|Thỉnh thoảng anh ấy xem gì?",
+    "o": [
+     "中国 电影|Zhōngguó diànyǐng",
+     "电视|diànshì",
+     "地图|dìtú"
+    ],
+    "e": 3
    }
   ]
  },
@@ -360,10 +534,51 @@ window.READINGS = [
   ]
  },
  {
+  "id": "r4",
+  "t": "Đi mua sắm",
+  "hz": "买东西",
+  "unit": 21,
+  "lines": [
+   "昨天 我 跟 姐姐 去 商场 买 东西。|zuótiān wǒ gēn jiějie qù shāngchǎng mǎi dōngxi.|Hôm qua tôi cùng chị gái đến trung tâm thương mại mua đồ.",
+   "姐姐 买 了 一些 衣服， 我 买 了 一 个 书包。|jiějie mǎi le yìxiē yīfu, wǒ mǎi le yí ge shūbāo.|Chị mua ít quần áo, tôi mua một cái cặp sách.",
+   "书包 一百二十 块， 不 太 贵。|shūbāo yìbǎi'èrshí kuài, bú tài guì.|Cặp sách một trăm hai mươi tệ, không đắt lắm.",
+   "我 没 买 手机， 新 手机 太 贵 了。|wǒ méi mǎi shǒujī, xīn shǒujī tài guì le.|Tôi không mua điện thoại, điện thoại mới đắt quá."
+  ],
+  "qs": [
+   {
+    "q": "他 昨天 跟 谁 去 商场？|tā zuótiān gēn shéi qù shāngchǎng?|Hôm qua anh ấy đi trung tâm thương mại với ai?",
+    "o": [
+     "姐姐|jiějie",
+     "妈妈|māma",
+     "朋友|péngyou"
+    ],
+    "e": 0
+   },
+   {
+    "q": "姐姐 买 了 什么？|jiějie mǎi le shénme?|Chị gái mua gì?",
+    "o": [
+     "衣服|yīfu",
+     "书包|shūbāo",
+     "手机|shǒujī"
+    ],
+    "e": 1
+   },
+   {
+    "q": "书包 多少 钱？|shūbāo duōshao qián?|Cặp sách bao nhiêu tiền?",
+    "o": [
+     "一百二十 块|yìbǎi'èrshí kuài",
+     "一百 块|yìbǎi kuài",
+     "二十 块|èrshí kuài"
+    ],
+    "e": 2
+   }
+  ]
+ },
+ {
   "id": "r11",
   "t": "Quán ăn cạnh trường",
   "hz": "学校旁边的饭店",
-  "unit": 20,
+  "unit": 21,
   "lines": [
    "学校 旁边 有 一 家 饭店。|xuéxiào pángbiān yǒu yì jiā fàndiàn.|Cạnh trường có một quán ăn.",
    "那 家 饭店 的 包子 最 好吃， 面条儿 也 很 好吃。|nà jiā fàndiàn de bāozi zuì hǎochī, miàntiáor yě hěn hǎochī.|Bánh bao của quán đó ngon nhất, mì cũng rất ngon.",
@@ -410,225 +625,10 @@ window.READINGS = [
   ]
  },
  {
-  "id": "r3",
-  "t": "Căn phòng của tôi",
-  "hz": "我的房间",
-  "unit": 21,
-  "lines": [
-   "这 是 我 的 房间， 不 大， 很 干净。|zhè shì wǒ de fángjiān, bú dà, hěn gānjìng.|Đây là phòng tôi, không rộng, rất sạch.",
-   "门 的 左边 是 床， 右边 是 桌子。|mén de zuǒbian shì chuáng, yòubian shì zhuōzi.|Bên trái cửa là giường, bên phải là bàn.",
-   "桌子 上 有 电脑、 书 和 一 杯 水。|zhuōzi shang yǒu diànnǎo, shū hé yì bēi shuǐ.|Trên bàn có máy tính, sách và một cốc nước.",
-   "房间 里 没有 电视。|fángjiān li méiyǒu diànshì.|Trong phòng không có ti vi.",
-   "我 常 在 这儿 学习， 也 在 这儿 听 歌。|wǒ cháng zài zhèr xuéxí, yě zài zhèr tīng gē.|Tôi thường học ở đây, cũng nghe nhạc ở đây."
-  ],
-  "qs": [
-   {
-    "q": "床 在 哪儿？|chuáng zài nǎr?|Giường ở đâu?",
-    "o": [
-     "门 的 左边|mén de zuǒbian",
-     "门 的 右边|mén de yòubian",
-     "桌子 的 右边|zhuōzi de yòubian"
-    ],
-    "e": 1
-   },
-   {
-    "q": "桌子 上 有 什么？|zhuōzi shang yǒu shénme?|Trên bàn có gì?",
-    "o": [
-     "电脑|diànnǎo",
-     "手机|shǒujī",
-     "书包|shūbāo"
-    ],
-    "e": 2
-   },
-   {
-    "q": "房间 里 没有 什么？|fángjiān li méiyǒu shénme?|Trong phòng không có gì?",
-    "o": [
-     "电视|diànshì",
-     "床|chuáng",
-     "桌子|zhuōzi"
-    ],
-    "e": 3
-   },
-   {
-    "q": "他 常 在 房间 里 做 什么？|tā cháng zài fángjiān li zuò shénme?|Anh ấy thường làm gì trong phòng?",
-    "o": [
-     "学习|xuéxí",
-     "吃饭|chīfàn",
-     "打球|dǎqiú"
-    ],
-    "e": 4
-   }
-  ]
- },
- {
-  "id": "r4",
-  "t": "Đi mua sắm",
-  "hz": "买东西",
-  "unit": 22,
-  "lines": [
-   "昨天 我 跟 姐姐 去 商场 买 东西。|zuótiān wǒ gēn jiějie qù shāngchǎng mǎi dōngxi.|Hôm qua tôi cùng chị gái đến trung tâm thương mại mua đồ.",
-   "姐姐 买 了 一些 衣服， 我 买 了 一 个 书包。|jiějie mǎi le yìxiē yīfu, wǒ mǎi le yí ge shūbāo.|Chị mua ít quần áo, tôi mua một cái cặp sách.",
-   "书包 一百二十 块， 不 太 贵。|shūbāo yìbǎi'èrshí kuài, bú tài guì.|Cặp sách một trăm hai mươi tệ, không đắt lắm.",
-   "我 没 买 手机， 新 手机 太 贵 了。|wǒ méi mǎi shǒujī, xīn shǒujī tài guì le.|Tôi không mua điện thoại, điện thoại mới đắt quá."
-  ],
-  "qs": [
-   {
-    "q": "他 昨天 跟 谁 去 商场？|tā zuótiān gēn shéi qù shāngchǎng?|Hôm qua anh ấy đi trung tâm thương mại với ai?",
-    "o": [
-     "姐姐|jiějie",
-     "妈妈|māma",
-     "朋友|péngyou"
-    ],
-    "e": 0
-   },
-   {
-    "q": "姐姐 买 了 什么？|jiějie mǎi le shénme?|Chị gái mua gì?",
-    "o": [
-     "衣服|yīfu",
-     "书包|shūbāo",
-     "手机|shǒujī"
-    ],
-    "e": 1
-   },
-   {
-    "q": "书包 多少 钱？|shūbāo duōshao qián?|Cặp sách bao nhiêu tiền?",
-    "o": [
-     "一百二十 块|yìbǎi'èrshí kuài",
-     "一百 块|yìbǎi kuài",
-     "二十 块|èrshí kuài"
-    ],
-    "e": 2
-   }
-  ]
- },
- {
-  "id": "r5",
-  "t": "Trời mưa",
-  "hz": "下雨了",
-  "unit": 22,
-  "lines": [
-   "今天 天气 不 好， 外边 下雨 了。|jīntiān tiānqì bù hǎo, wàibian xiàyǔ le.|Hôm nay thời tiết không tốt, bên ngoài mưa rồi.",
-   "风 很 大， 也 很 冷。|fēng hěn dà, yě hěn lěng.|Gió rất to, trời cũng rất lạnh.",
-   "我 不 想 出去， 在 家里 看 电影。|wǒ bù xiǎng chūqu, zài jiālǐ kàn diànyǐng.|Tôi không muốn ra ngoài, ở nhà xem phim.",
-   "明天 天气 很 好， 我 要 跟 朋友 去 山 上 玩儿。|míngtiān tiānqì hěn hǎo, wǒ yào gēn péngyou qù shān shang wánr.|Ngày mai thời tiết đẹp, tôi sẽ cùng bạn lên núi chơi."
-  ],
-  "qs": [
-   {
-    "q": "今天 外边 冷 不 冷？|jīntiān wàibian lěng bu lěng?|Hôm nay bên ngoài có lạnh không?",
-    "o": [
-     "很 冷|hěn lěng",
-     "不 冷|bù lěng",
-     "很 热|hěn rè"
-    ],
-    "e": 1
-   },
-   {
-    "q": "他 今天 做 什么？|tā jīntiān zuò shénme?|Hôm nay anh ấy làm gì?",
-    "o": [
-     "看 电影|kàn diànyǐng",
-     "去 山 上 玩儿|qù shān shang wánr",
-     "打球|dǎqiú"
-    ],
-    "e": 2
-   },
-   {
-    "q": "明天 他 跟 谁 去 玩儿？|míngtiān tā gēn shéi qù wánr?|Ngày mai anh ấy đi chơi với ai?",
-    "o": [
-     "朋友|péngyou",
-     "爸爸|bàba",
-     "老师|lǎoshī"
-    ],
-    "e": 3
-   }
-  ]
- },
- {
-  "id": "r8",
-  "t": "Học tiếng Hán",
-  "hz": "学汉语",
-  "unit": 22,
-  "lines": [
-   "我 在 大学 学习 汉语。|wǒ zài dàxué xuéxí Hànyǔ.|Tôi học tiếng Hán ở trường đại học.",
-   "我 觉得 说 汉语 不 难， 写 汉字 很 难。|wǒ juéde shuō Hànyǔ bù nán, xiě hànzì hěn nán.|Tôi thấy nói tiếng Hán không khó, viết chữ Hán rất khó.",
-   "我 的 老师 是 中国 人， 她 教 我们 读 课文、 写 汉字。|wǒ de lǎoshī shì Zhōngguó rén, tā jiāo wǒmen dú kèwén, xiě hànzì.|Cô giáo tôi là người Trung Quốc, cô dạy chúng tôi đọc bài khóa, viết chữ Hán.",
-   "我 常常 跟 同学 说 汉语， 有时候 也 看 中国 电影。|wǒ chángcháng gēn tóngxué shuō Hànyǔ, yǒushíhou yě kàn Zhōngguó diànyǐng.|Tôi thường nói tiếng Hán với bạn học, thỉnh thoảng cũng xem phim Trung Quốc."
-  ],
-  "qs": [
-   {
-    "q": "他 觉得 什么 很 难？|tā juéde shénme hěn nán?|Anh ấy thấy cái gì rất khó?",
-    "o": [
-     "写 汉字|xiě hànzì",
-     "说 汉语|shuō Hànyǔ",
-     "看 电影|kàn diànyǐng"
-    ],
-    "e": 1
-   },
-   {
-    "q": "谁 教 他们 写 汉字？|shéi jiāo tāmen xiě hànzì?|Ai dạy họ viết chữ Hán?",
-    "o": [
-     "老师|lǎoshī",
-     "同学|tóngxué",
-     "朋友|péngyou"
-    ],
-    "e": 2
-   },
-   {
-    "q": "他 有时候 看 什么？|tā yǒushíhou kàn shénme?|Thỉnh thoảng anh ấy xem gì?",
-    "o": [
-     "中国 电影|Zhōngguó diànyǐng",
-     "电视|diànshì",
-     "地图|dìtú"
-    ],
-    "e": 3
-   }
-  ]
- },
- {
-  "id": "r10",
-  "t": "Ngày chủ nhật",
-  "hz": "星期天",
-  "unit": 22,
-  "lines": [
-   "星期天 我 不 上班， 早上 九 点 起床。|xīngqītiān wǒ bú shàngbān, zǎoshang jiǔ diǎn qǐchuáng.|Chủ nhật tôi không đi làm, chín giờ sáng mới dậy.",
-   "上午 我 在 家里 洗 衣服。|shàngwǔ wǒ zài jiālǐ xǐ yīfu.|Buổi sáng tôi ở nhà giặt quần áo.",
-   "下午 我 跟 朋友 去 打球， 很 累， 也 很 高兴。|xiàwǔ wǒ gēn péngyou qù dǎqiú, hěn lèi, yě hěn gāoxìng.|Buổi chiều tôi cùng bạn đi chơi bóng, rất mệt, cũng rất vui.",
-   "晚上 我 女朋友 来 我 家， 我们 一边 吃饭， 一边 看 电视。|wǎnshang wǒ nǚpéngyou lái wǒ jiā, wǒmen yìbiān chīfàn, yìbiān kàn diànshì.|Buổi tối bạn gái đến nhà tôi, chúng tôi vừa ăn cơm vừa xem ti vi."
-  ],
-  "qs": [
-   {
-    "q": "星期天 他 几 点 起床？|xīngqītiān tā jǐ diǎn qǐchuáng?|Chủ nhật anh ấy dậy lúc mấy giờ?",
-    "o": [
-     "九 点|jiǔ diǎn",
-     "七 点|qī diǎn",
-     "八 点|bā diǎn"
-    ],
-    "e": 0
-   },
-   {
-    "q": "他 下午 做 什么？|tā xiàwǔ zuò shénme?|Buổi chiều anh ấy làm gì?",
-    "o": [
-     "打球|dǎqiú",
-     "洗 衣服|xǐ yīfu",
-     "看 电视|kàn diànshì"
-    ],
-    "e": 2
-   },
-   {
-    "q": "晚上 谁 来 他 家？|wǎnshang shéi lái tā jiā?|Buổi tối ai đến nhà anh ấy?",
-    "o": [
-     "女朋友|nǚpéngyou",
-     "老师|lǎoshī",
-     "妈妈|māma"
-    ],
-    "e": 3
-   }
-  ]
- },
- {
   "id": "r12",
   "t": "Bạn học mới",
   "hz": "新同学",
-  "unit": 22,
+  "unit": 21,
   "lines": [
    "我们 班 来 了 一 个 新 同学， 是 女生。|wǒmen bān lái le yí ge xīn tóngxué, shì nǚshēng.|Lớp chúng tôi có một bạn mới, là nữ.",
    "她 比 我 高。|tā bǐ wǒ gāo.|Bạn ấy cao hơn tôi.",
