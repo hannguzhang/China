@@ -297,7 +297,7 @@ window.GRAMMAR = [
    q:[['我很好，你___？',['呢','吗','也'],'Tôi khỏe, còn bạn?']]},
   {t:'Tính từ làm vị ngữ với 很', f:'Chủ ngữ + 很 + Tính từ', d:'Tính từ đứng ngay sau chủ ngữ, thường có 很 đi kèm, không dùng 是. 很 ở đây nhiều khi chỉ để câu tự nhiên, không nhất thiết nghĩa là "rất".', ex:[['我很好。','Tôi khỏe.'],['他们也很好。','Họ cũng khỏe.']],
    q:[['你们___好。',['很','是','吗'],'Các bạn khỏe.'],['我也___好。',['很','是','的'],'Tôi cũng khỏe.']]},
-  {t:'Phủ định 不 và 没有', f:'不 + động từ/tính từ · 没有 + danh từ/động từ', d:'不 phủ định hiện tại, tương lai, thói quen, và phủ định 是. 没(有) phủ định 有 và việc đã xảy ra (sẽ học 没 ở bài 20).', ex:[['他不是我哥哥。','Anh ấy không phải anh trai tôi.'],['我没有姐姐。','Tôi không có chị gái.']],
+  {t:'Phủ định 不 và 没有', f:'不 + động từ/tính từ · 没有 + danh từ/động từ', d:'不 phủ định hiện tại, tương lai, thói quen, và phủ định 是. 没(有) phủ định 有 và việc đã xảy ra (没 sẽ học sau).', ex:[['他不是我哥哥。','Anh ấy không phải anh trai tôi.'],['我没有姐姐。','Tôi không có chị gái.']],
    q:[['我___哥哥。',['没有','不是','很'],'Tôi không có anh trai.'],['他___是我哥哥。',['不','没有','了'],'Anh ấy không phải anh trai tôi.']]},
   {t:'Sở hữu với 的', f:'Người/Vật + 的 + Danh từ', d:'"của". Cái được sở hữu đứng sau, ngược với tiếng Việt. Với người thân, bạn bè có thể bỏ 的: 我妈妈.', ex:[['这是我的。','Cái này là của tôi.'],['那是谁的？','Cái kia là của ai?']],
    q:[['这是你___。',['的','了','吗'],'Cái này là của bạn.']]},
@@ -310,17 +310,17 @@ window.GRAMMAR = [
   {t:'Trợ từ 了', f:'Động từ + 了 / Câu + 了', d:'Báo hiệu tình huống đã thay đổi ("rồi"), hoặc việc đã hoàn thành.', ex:[['我十岁了。','Tôi mười tuổi rồi.'],['我有两个了。','Tôi có hai cái rồi.']],
    q:[['我十岁___。',['了','的','吗'],'Tôi mười tuổi rồi.']]},
   {t:'Động từ năng nguyện', f:'想 / 要 / 会 / 能 + Động từ', d:'想: muốn · 要: cần, sẽ · 会: biết (học mà biết), sẽ · 能: có thể (có khả năng, điều kiện).', ex:[['我想喝水。','Tôi muốn uống nước.'],['我会说汉语。','Tôi biết nói tiếng Hán.']],
-   q:[['我___开车。(biết lái)',['会','想','在'],'Tôi biết lái xe.'],['我___吃米饭。(muốn ăn)',['想','会','是'],'Tôi muốn ăn cơm.']]},
-  {t:'Hỏi số lượng: 几 và 多少', f:'几 + lượng từ (dưới 10) · 多少 (số lớn)', d:'几 dùng khi số dự đoán nhỏ, bắt buộc có lượng từ. 多少 dùng cho số lớn, có thể bỏ lượng từ.', ex:[['你有几个哥哥？','Bạn có mấy anh trai?'],['这个多少块？','Cái này bao nhiêu đồng?']],
-   q:[['你有___个哥哥？',['几','多少','什么'],'Bạn có mấy anh trai?']]},
-  {t:'Câu hỏi chính phản', f:'Động từ + 不 + Động từ', d:'Lặp lại động từ/tính từ ở dạng khẳng định và phủ định để hỏi, không dùng 吗. Với 有 thì dùng 有没有.', ex:[['你好不好？','Bạn có khỏe không?'],['他是不是你哥哥？','Anh ấy có phải anh trai bạn không?']],
+   q:[['我___写汉字。(biết viết)',['会','想','在'],'Tôi biết viết chữ Hán.'],['我___吃米饭。(muốn ăn)',['想','会','是'],'Tôi muốn ăn cơm.']]},
+  {t:'Hỏi số lượng: 几 và 多少', f:'几 + lượng từ (dưới 10) · 多少 (số lớn)', d:'几 dùng khi số dự đoán nhỏ, bắt buộc có lượng từ. 多少 dùng cho số lớn, có thể bỏ lượng từ.', ex:[['你有几个？','Bạn có mấy cái?'],['这个多少块？','Cái này bao nhiêu đồng?']],
+   q:[['他___岁？',['几','多','什么'],'Em ấy mấy tuổi?']]},
+  {t:'Câu hỏi chính phản', f:'Động từ + 不 + Động từ', d:'Lặp lại động từ/tính từ ở dạng khẳng định và phủ định để hỏi, không dùng 吗. Với 有 thì dùng 有没有.', ex:[['你好不好？','Bạn có khỏe không?'],['你明天来不来？','Ngày mai bạn có đến không?']],
    q:[['你好___好？',['不','没有','吗'],'Bạn có khỏe không?']]},
   {t:'太…了', f:'太 + Tính từ + 了', d:'"… quá". Dùng để cảm thán, thường mang ý quá mức.', ex:[['太好了！','Tốt quá!'],['太多了！','Nhiều quá!']],
    q:[['太好___！',['了','的','吗'],'Tốt quá!']]},
-  {t:'Đang làm: 在 / 正在 … 呢', f:'Chủ ngữ + 在 + Động từ + (呢)', d:'Diễn tả hành động đang diễn ra. Có thể nói 正在 thay cho 在 (sẽ học ở bài 20).', ex:[['我在吃饭呢。','Tôi đang ăn cơm.'],['妈妈在喝茶。','Mẹ đang uống trà.']],
+  {t:'Đang làm: 在 / 正在 … 呢', f:'Chủ ngữ + 在 + Động từ + (呢)', d:'Diễn tả hành động đang diễn ra. Có thể nói 正在 thay cho 在 (sẽ học sau).', ex:[['我在吃饭呢。','Tôi đang ăn cơm.'],['妈妈在喝茶。','Mẹ đang uống trà.']],
    q:[['妈妈___吃饭呢。',['在','是','有'],'Mẹ đang ăn cơm.']]},
   {t:'So sánh với 比', f:'A + 比 + B + Tính từ', d:'"A … hơn B". Không dùng 很 trước tính từ.', ex:[['哥哥比我高。','Anh trai cao hơn tôi.'],['今天比昨天冷。','Hôm nay lạnh hơn hôm qua.']],
-   q:[['他___我忙。',['比','跟','和'],'Anh ấy bận hơn tôi.']]}
+   q:[['他___我忙。',['比','从','和'],'Anh ấy bận hơn tôi.']]}
 ];
 
 /* ===== Hội thoại ===== [người, câu (từ cách nhau), pinyin, nghĩa] */
