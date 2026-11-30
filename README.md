@@ -15,9 +15,10 @@ Web tự học tiếng Trung cho người mới bắt đầu, theo danh sách t�
 | Pinyin | Thanh điệu, 23 thanh mẫu, 36 vận mẫu có âm thanh; luyện nghe thanh điệu và cặp âm dễ nhầm |
 | Luyện nói | Đọc to câu/từ: hiện câu trình duyệt nhận diện được, từ nào chưa nhận diện và *độ khớp nhận diện văn bản (tham khảo)*, không phải điểm phát âm. Luyện phát âm thanh 1–4, cặp âm dễ nhầm, biến điệu (thanh 3, 不, 一) bằng ghi âm tự nghe lại (không lưu, không gửi đi) |
 | Hội thoại | 10 tình huống, nghe cả bài, đóng vai A/B có chấm điểm, luyện xếp câu |
-| Ngữ pháp | 16 điểm ngữ pháp HSK 1, 20 lượng từ, bài tập điền từ và sắp xếp câu |
+| Ngữ pháp | 42 thẻ ngữ pháp phủ 48 điểm cấp 1 của GF0025-2021 (đối chiếu qua bản chép phụ lục của AllSet Learning), lọc theo bài, 20 lượng từ, bài tập điền từ và sắp xếp câu |
 | Kho từ | Tra 506 từ theo chữ Hán, pinyin hoặc nghĩa; trang từng từ có câu ví dụ, bộ thủ, thứ tự nét, từ cùng chữ, lượng từ |
 | Mini quiz | 6 dạng bài và chế độ tổng hợp, chọn phạm vi và số câu; chỉ để luyện, không đổi mức nhớ SRS |
+| Đọc hiểu | 15 đoạn văn tự soạn chỉ dùng từ cấp 1, kèm câu hỏi; nghe từng câu, chạm từ xem nghĩa |
 | Chép chính tả | Nghe câu mẫu rồi gõ lại bằng chữ Hán hoặc pinyin không dấu, so từng chữ |
 | Sơ đồ từ ghép | Chữ Hán có mặt trong từ 4 từ trở lên, kèm bài điền chữ còn thiếu |
 | Bộ thủ | 214 bộ thủ lọc theo số nét, ví dụ chữ HSK 1, trò chơi đoán nghĩa |
@@ -28,7 +29,7 @@ Web tự học tiếng Trung cho người mới bắt đầu, theo danh sách t�
 ## Ghi chú
 
 - Âm thanh: phần Pinyin và 3 bài luyện nghe thanh điệu dùng ghi âm người thật (xem dưới). Các phần khác dùng giọng đọc có sẵn của thiết bị (Web Speech API), nên giọng và tốc độ có thể khác nhau giữa máy, hệ điều hành và trình duyệt; Safari trên iPhone/iPad không phải lúc nào cũng cho web dùng các giọng tải thêm trong Cài đặt. Web không bảo đảm có một giọng cụ thể. Luyện nói cần Chrome/Edge (máy tính, Android) hoặc Safari (iPhone) và quyền dùng micro.
-- **Ghi âm pinyin (phần Pinyin và 3 bài luyện nghe thanh điệu):** 271 âm tiết ghi âm người thật trong `audio/pinyin/` (tên file là pinyin có số thanh, ü viết là v: `ma3.mp3`, `nv3.mp3`). Nguồn: [audio-cmn](https://github.com/hugolpz/audio-cmn) (`64k/syllabs/`), giọng đọc **Chen Wang**, dự án do Hugo Lopez (PLIDAM, INALCO) quản lý, giấy phép **CC-BY-SA**. File chỉ đổi tên, không chỉnh sửa nội dung, và vẫn theo giấy phép CC-BY-SA. Âm tiết không có file (thanh nhẹ ma, de, le) dùng giọng trình duyệt.
+- **Ghi âm pinyin (phần Pinyin, bảng ghép âm và các bài luyện nghe pinyin):** 408 âm tiết × 4 thanh (1.632 file) ghi âm người thật trong `audio/pinyin/` (tên file là pinyin có số thanh, ü viết là v: `ma3.mp3`, `nv3.mp3`). Nguồn: [audio-cmn](https://github.com/hugolpz/audio-cmn) (`64k/syllabs/`), giọng đọc **Chen Wang**, dự án do Hugo Lopez (PLIDAM, INALCO) quản lý, giấy phép **CC-BY-SA**. File chỉ đổi tên, không chỉnh sửa nội dung, và vẫn theo giấy phép CC-BY-SA. Âm tiết không có file (thanh nhẹ ma, de, le) dùng giọng trình duyệt.
 - Danh sách từ: HSK 3.0 – GF0025-2021, cấp 1. Ngày 25/11/2026 đã đối chiếu với bộ dữ liệu cộng đồng [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (`wordlists/exclusive/new/1.json`, commit 7ac65bf, bản số hóa của bên thứ ba): 506/506 thẻ có trong danh sách, 0 trùng, 0 mục bổ sung. 25 từ ghi pinyin theo cách đọc thực tế (biến điệu 一/不, khinh thanh) khác cách ghi thanh gốc của bộ tham chiếu. Chi tiết trong `js/curriculum.js`.
 - Nghĩa tiếng Việt, câu mẫu, hội thoại và bài kiểm tra tổng hợp được biên soạn để tự học, không phải tài liệu chính thức.
 - Tiến độ học lưu trong trình duyệt của từng người (localStorage). Đồng bộ giữa các máy là tùy chọn: bấm Đồng bộ và đăng nhập Google, dữ liệu được gộp với bản trên Firebase.
@@ -43,9 +44,10 @@ css/style.css
 js/data-hsk1.js    506 từ + 456 câu mẫu theo bài
 tools/kiem-tra-cau-mau.py  kiểm tra câu mẫu: chỉ dùng từ đã học, mọi từ có câu ví dụ (python3 tools/kiem-tra-cau-mau.py)
 js/data-extra.js   pinyin, 214 bộ thủ, lượng từ, ngữ pháp, hội thoại
+js/data-gram2.js   26 thẻ ngữ pháp bổ sung
 js/core.js         trạng thái, giọng nói, router, trang chủ
 js/pinyin-audio.js phát ghi âm pinyin (playSyllable), dự phòng bằng giọng trình duyệt
-audio/pinyin/      271 file ghi âm âm tiết (audio-cmn, CC-BY-SA)
+audio/pinyin/      1.632 file ghi âm (408 âm tiết × 4 thanh) (audio-cmn, CC-BY-SA)
 js/curriculum.js   phiên bản chương trình, nguồn đối chiếu, metadata từ vựng
 js/srs.js          ôn tập cách quãng: lịch ôn, hàng đợi, chuyển dữ liệu cũ
 js/dashboard.js    trang chủ bảng điều khiển, lộ trình, ghi nhận lỗi và điểm yếu
@@ -53,7 +55,10 @@ js/speech.js       giọng nói dùng chung: phản hồi nhận diện, quyền
 js/hoc.js          học từ vựng theo bài
 js/modules.js      Mưa từ vựng, Luyện viết, Pinyin, Luyện nói
 js/modules2.js     Kiểm tra tổng hợp, Bộ thủ, Hội thoại, Ngữ pháp
+js/pybang.js       bảng ghép âm pinyin
 js/modules3.js     Kho từ, Mini quiz, Chép chính tả, Sơ đồ từ ghép
+js/data-read.js    đoạn văn đọc hiểu
+js/doc.js          Đọc hiểu
 js/shadow.js       Shadowing
 js/history.js      Lịch sử học, sao lưu và khôi phục
 js/sync.js         Đồng bộ (Firebase)

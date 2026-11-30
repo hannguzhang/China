@@ -347,7 +347,7 @@ function unitSelect(onChange){
 const ROUTES={}, NAVG=[
   {g:'home',l:'Trang chủ',s:'Trang chủ',ic:'首',items:[['home','Trang chủ']]},
   {g:'hocg',l:'Học',s:'Học',ic:'学',items:[['pinyin','Pinyin'],['hoc','Học từ vựng'],['nguphap','Ngữ pháp']]},
-  {g:'luyen',l:'Luyện',s:'Luyện',ic:'练',items:[['mua','Mưa từ vựng'],['viet','Luyện viết'],['noi','Luyện nói'],['shadow','Shadowing'],['hoithoai','Hội thoại'],['quiz','Mini quiz'],['chinhta','Chép chính tả'],['sodo','Sơ đồ từ ghép']]},
+  {g:'luyen',l:'Luyện',s:'Luyện',ic:'练',items:[['mua','Mưa từ vựng'],['viet','Luyện viết'],['noi','Luyện nói'],['shadow','Shadowing'],['hoithoai','Hội thoại'],['quiz','Mini quiz'],['dochieu','Đọc hiểu'],['chinhta','Chép chính tả'],['sodo','Sơ đồ từ ghép']]},
   {g:'tra',l:'Tra cứu & kiểm tra',s:'Tra cứu',ic:'查',items:[['tukho','Kho từ'],['bothu','Bộ thủ'],['thi','Kiểm tra']]},
   {g:'tiendo',l:'Tiến độ',s:'Tiến độ',ic:'进',items:[['lichsu','Lịch sử']]}];
 const NAV=NAVG.flatMap(x=>x.items);
@@ -406,8 +406,9 @@ const MODS=[
   ['noi','说','Luyện nói','Đọc to câu mẫu, xem chữ nào máy nhận diện được; ghi âm giọng mình để so với mẫu.'],
   ['shadow','跟','Shadowing','Nghe từng câu rồi nói đuổi theo ngay, có ngắt chờ, lặp câu, nghe chay và đối chiếu chữ nhận diện được.','Mới'],
   ['hoithoai','话','Hội thoại','10 hội thoại theo tình huống, nghe từng câu và đóng vai.'],
-  ['nguphap','语','Lượng từ & ngữ pháp','16 điểm ngữ pháp HSK 1, 20 lượng từ thông dụng, kèm bài tập.'],
+  ['nguphap','语','Lượng từ & ngữ pháp',`${(W.GRAMMAR||[]).length} thẻ ngữ pháp theo 48 điểm cấp 1 của GF0025-2021, 20 lượng từ thông dụng, kèm bài tập.`],
   ['quiz','测','Mini quiz','Chọn phạm vi, dạng bài và số câu: Trung → Việt, Việt → Trung, đúng/sai, nhìn hình, điền từ, đối đáp.','Mới'],
+  ['dochieu','读','Đọc hiểu','Đoạn văn ngắn chỉ dùng từ cấp 1, nghe từng câu, chạm từ xem nghĩa và trả lời câu hỏi.','Mới'],
   ['chinhta','听','Chép chính tả','Nghe câu rồi gõ lại bằng chữ Hán hoặc pinyin, web so từng chữ.','Mới'],
   ['sodo','词','Sơ đồ từ ghép','Một chữ Hán nối với các từ chứa nó, kèm bài điền chữ còn thiếu.','Mới'],
   ['tukho','典','Kho từ',`Tra ${ALLWORDS.length} từ theo chữ, pinyin hoặc nghĩa; xem câu ví dụ, bộ thủ, thứ tự nét và từ cùng chữ.`,'Mới'],

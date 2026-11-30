@@ -224,11 +224,11 @@ function pyBox(k,label){
 }
 function pinyinView(root,tab){
   /* S.pyDone chỉ ghi nhận "đã mở xem"; hoàn thành tính theo bài kiểm tra (js/dashboard.js · pyState) */
-  A.cleanup(); S.pyTab=tab; if(tab!=='prac'){if(!S.pyDone||typeof S.pyDone!=='object')S.pyDone={};S.pyDone[tab]=1} save();
+  A.cleanup(); S.pyTab=tab; if(tab!=='prac'&&tab!=='bang'){if(!S.pyDone||typeof S.pyDone!=='object')S.pyDone={};S.pyDone[tab]=1} save();
   root.innerHTML=`<h2 class="sect">Lộ trình Pinyin</h2>
   <p class="lead">Pinyin là cách ghi âm tiếng Trung bằng chữ Latin, gồm thanh mẫu (phụ âm đầu), vận mẫu (vần) và thanh điệu. Học theo thứ tự từ trái sang phải, chạm vào ô nào để nghe ví dụ.</p>
   ${A.voicePicker()}
-  <nav class="tabs" id="ptabs">${[['tone','1. Thanh điệu'],['ini','2. Thanh mẫu'],['fin','3. Vận mẫu'],['prac','4. Luyện nghe']].map(([k,l])=>`<button class="tab ${k===tab?'on':''}" data-t="${k}">${l}</button>`).join('')}</nav>
+  <nav class="tabs" id="ptabs">${[['tone','1. Thanh điệu'],['ini','2. Thanh mẫu'],['fin','3. Vận mẫu'],['bang','4. Bảng ghép âm'],['prac','5. Luyện nghe']].map(([k,l])=>`<button class="tab ${k===tab?'on':''}" data-t="${k}">${l}</button>`).join('')}</nav>
   <div id="pmain"></div>`;
   $('#ptabs').onclick=e=>{const b=e.target.closest('.tab');if(b)pinyinView(root,b.dataset.t)}; A.bindPicker();
   const M=$('#pmain'); A.setMain(M);
@@ -242,6 +242,8 @@ function pinyinView(root,tab){
         <li><span class="hz">一</span> yī trước thanh 4 đọc yí (<span class="hz">一个</span> yí ge), trước thanh 1, 2, 3 đọc yì (<span class="hz">一起</span> yìqǐ).</li>
         <li>Dấu thanh đặt trên nguyên âm chính theo thứ tự a → o → e → i, u, ü. Với iu và ui, dấu đặt trên chữ sau: liù, guì.</li></ul></div></div>
       <div class="row l" style="margin-top:12px"><button class="btn sm" data-gospm="tone" type="button">Luyện nói 4 thanh</button><button class="btn sm" data-gospm="sandhi" type="button">Luyện nói biến điệu (thanh 3, 不, 一)</button></div>`;
+  } else if(tab==='bang'){
+    A.pyTable(M);
   } else if(tab==='ini'||tab==='fin'){
     const groups=tab==='ini'?P.initials:P.finals;
     M.innerHTML=pyBox(tab,tab==='ini'?'Thanh mẫu':'Vận mẫu')+`<p class="note" style="margin:0 0 14px">Mô tả bằng chữ và so sánh với tiếng Việt chỉ là <b>gần đúng</b>, không có âm nào giống hoàn toàn. Cách chắc nhất là bấm nghe ghi âm mẫu và bắt chước, chú ý vị trí lưỡi, khẩu hình môi và có bật hơi hay không.</p>`+groups.map(g=>`<div class="pygroup"><h3>${g.g}</h3><div class="pygrid">${g.items.map(([l,h,p,tip])=>`<button class="pycell" data-h="${h}" data-p="${p}"><b>${l}</b><span class="ex"><span class="hz">${h}</span> ${p}</span><small>${tip}</small></button>`).join('')}</div></div>`).join('')

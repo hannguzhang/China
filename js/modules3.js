@@ -65,7 +65,7 @@ function kDetail(root){
   const due=c&&c.state!=='new'&&c.dueAt?(c.dueAt<=Date.now()?'đến hạn ôn':`ôn lại ${new Date(c.dueAt).toLocaleDateString('vi-VN')}`):'';
   const meas=window.MEASURE.filter(([h,,,e])=>e.split(' · ').some(x=>x.endsWith(w.h)&&x.includes(h)&&x!==w.h&&h!==w.h));
   const back=K.back;
-  root.innerHTML=`<button class="back" id="kback">← ${back==='sodo'?'Sơ đồ từ ghép':'Kho từ'}</button>
+  root.innerHTML=`<button class="back" id="kback">← ${{sodo:'Sơ đồ từ ghép',dochieu:'Đọc hiểu',pinyin:'Bảng ghép âm'}[back]||'Kho từ'}</button>
   <div class="kdet"><div class="khead">${pic(w.h,72)}<div><div class="kbig hz">${w.h}</div>${pyHTML(w.p)}<div class="kmean">${esc(w.m)}</div>
       <p class="meta">Bài ${w.U}: ${esc(UNITS[w.U-1].t)} · ${ST[stOf(w.h)]}${due?' · '+due:''}</p></div></div>
     <div class="row l"><button class="btn sm" id="ks">${ICON.spk} Nghe</button><button class="btn sm" id="kslow">Nghe chậm</button><button class="btn sm" id="kw">Luyện viết</button><button class="btn sm" id="kl">Mở bài ${w.U}</button></div></div>
@@ -76,7 +76,7 @@ function kDetail(root){
       ${more.length?`<p class="meta kmore">Từ cùng chữ: ${more.map(v=>`<button class="linkbtn hz" data-open="${v.h}">${v.h}</button>`).join(' ')}</p>`:''}</div></div>`}).join('')}</div></div>
   ${meas.length?`<div class="sec"><h3>Lượng từ đi kèm</h3><p>${meas.map(([h,p,u])=>`<b class="hz">${h}</b> ${esc(p)} <span class="meta">(${esc(u)})</span>`).join(' · ')}</p></div>`:''}
   <div class="sec"><h3>Câu ví dụ</h3>${ex.length?`<div class="slist">${ex.map((s,i)=>`<div class="srow"><button class="say" data-s="${i}" aria-label="Nghe câu">${ICON.spk}</button><span class="hz">${s.h.split(w.h).map(esc).join(`<mark>${w.h}</mark>`)}</span><span class="sp">${esc(s.p)}</span><span class="sm">${esc(s.m)} <span class="meta">· bài ${s.U}</span></span></div>`).join('')}</div>`:'<p class="meta">Chưa có câu ví dụ.</p>'}</div>`;
-  $('#kback').onclick=()=>{if(back==='sodo')return go('sodo');const y=K.y||0;kList(root);window.scrollTo(0,y)};
+  $('#kback').onclick=()=>{if(back)return go(back);const y=K.y||0;kList(root);window.scrollTo(0,y)};
   $('#ks').onclick=e=>speak(w.h,false,e.currentTarget); $('#kslow').onclick=e=>speak(w.h,true,e.currentTarget);
   const toUnit=()=>{S.unit=w.U;S.prev=false};
   $('#kw').onclick=()=>{toUnit();A.vietPick=chars[0];save();go('viet')};

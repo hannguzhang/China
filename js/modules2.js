@@ -472,7 +472,10 @@ function gramView(root,tab){
   const M=$('#gmain'); A.setMain(M);
   if(tab==='g'){
     /* "học ở Bài N": bài được gán tự động trong js/grammar.js, bấm để mở tab Ngữ pháp của bài đó */
-    M.innerHTML=`<div class="gpoints">${A.gram.list.map(x=>A.gram.card(x,{num:x.i+1,unitLink:true})).join('')}</div>`;
+    const gu=gramView.u||0, gl=A.gram.list.filter(x=>!gu||x.unit===gu), gus=[...new Set(A.gram.list.map(x=>x.unit))].sort((a,b)=>a-b);
+    M.innerHTML=`<div class="ctrl kctrl"><label>Học ở <select id="gfu"><option value="0">Tất cả (${A.gram.list.length} thẻ)</option>${gus.map(n=>`<option value="${n}" ${n===gu?'selected':''}>Bài ${n} (${A.gram.forUnit(n).length} thẻ)</option>`).join('')}</select></label></div>
+      <div class="gpoints">${gl.map(x=>A.gram.card(x,{num:x.i+1,unitLink:true})).join('')}</div>`;
+    $('#gfu').onchange=e=>{gramView.u=+e.target.value;gramView(root,'g')};
   } else if(tab==='m'){
     M.innerHTML=`<div class="tscroll"><table class="mtable"><thead><tr><th>Lượng từ</th><th>Dùng cho</th><th>Ví dụ</th></tr></thead><tbody>
       ${window.MEASURE.map(([h,p,u,ex])=>`<tr><td><button class="btn sm" data-h="${h}"><span class="hz" style="font-size:20px">${h}</span> ${p}</button></td><td>${esc(u)}</td><td><span class="hz" style="font-size:17px;font-weight:700;cursor:pointer" data-h="${esc(ex.replace(/ · /g,'，'))}">${esc(ex)}</span></td></tr>`).join('')}
