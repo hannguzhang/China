@@ -100,7 +100,8 @@ window.HSK1_RAW = [
 这 是 第二 次。|zhè shì dì'èr cì.|Đây là lần thứ hai.
 我 有 一半。|wǒ yǒu yíbàn.|Tôi có một nửa.
 这 是 你 的 吗？|zhè shì nǐ de ma?|Cái này là của bạn à?
-不 多， 很 少。|bù duō, hěn shǎo.|Không nhiều, rất ít.`],
+不 多， 很 少。|bù duō, hěn shǎo.|Không nhiều, rất ít.
+哪 个 是 你 的？|nǎ ge shì nǐ de?|Cái nào là của bạn?`],
 
 ["Gia đình","爸妈",`
 爸|bà|bố
@@ -147,7 +148,9 @@ window.HSK1_RAW = [
 我们 都 很 好。|wǒmen dōu hěn hǎo.|Chúng tôi đều khỏe.
 你 怎么 了？|nǐ zěnme le?|Bạn sao thế?
 是 你 哥哥 吧？|shì nǐ gēge ba?|Là anh trai bạn phải không?
-我 和 妹妹 都 在。|wǒ hé mèimei dōu zài.|Tôi và em gái đều ở đây.`],
+我 和 妹妹 都 在。|wǒ hé mèimei dōu zài.|Tôi và em gái đều ở đây.
+这些 都 是 你 的 吗？|zhèxiē dōu shì nǐ de ma?|Những cái này đều là của bạn à?
+那些 孩子 是 谁？|nàxiē háizi shì shéi?|Những đứa trẻ kia là ai?`],
 
 ["Con người & nghề nghiệp","人",`
 人|rén|người
@@ -205,7 +208,11 @@ window.HSK1_RAW = [
 她 有 男朋友 吗？|tā yǒu nánpéngyou ma?|Cô ấy có bạn trai không?
 他 是 我 的 网友。|tā shì wǒ de wǎngyǒu.|Anh ấy là bạn trên mạng của tôi.
 这 是 别人 的， 不 是 我 的。|zhè shì biéren de, bú shì wǒ de.|Cái này là của người khác, không phải của tôi.
-你 的 老师 是 男 的 吗？ 不， 是 女 的。|nǐ de lǎoshī shì nán de ma? bù, shì nǚ de.|Giáo viên của bạn là nam à? – Không, là nữ.`],
+你 的 老师 是 男 的 吗？ 不， 是 女 的。|nǐ de lǎoshī shì nán de ma? bù, shì nǚ de.|Giáo viên của bạn là nam à? – Không, là nữ.
+你 去 哪儿？|nǐ qù nǎr?|Bạn đi đâu?
+老师 来 了！|lǎoshī lái le!|Thầy cô đến rồi!
+你 爸爸 是 做 什么 的？|nǐ bàba shì zuò shénme de?|Bố bạn làm nghề gì?
+我 不 去， 你 呢？|wǒ bú qù, nǐ ne?|Tôi không đi, còn bạn?`],
 
 ["Giờ giấc trong ngày","天",`
 今天|jīn tiān|hôm nay
@@ -240,7 +247,11 @@ window.HSK1_RAW = [
 中午 你 在 哪儿？|zhōngwǔ nǐ zài nǎr?|Buổi trưa bạn ở đâu?
 你 有 时间 吗？|nǐ yǒu shíjiān ma?|Bạn có thời gian không?
 我 有 两 个 小时。|wǒ yǒu liǎng ge xiǎoshí.|Tôi có hai tiếng.
-一 天 有 二 十 四 个 小时。|yì tiān yǒu èr shí sì ge xiǎoshí.|Một ngày có hai mươi bốn tiếng.`],
+一 天 有 二 十 四 个 小时。|yì tiān yǒu èr shí sì ge xiǎoshí.|Một ngày có hai mươi bốn tiếng.
+今天 你 去 哪儿？|jīntiān nǐ qù nǎr?|Hôm nay bạn đi đâu?
+你 什么 时候 来？|nǐ shénme shíhou lái?|Khi nào bạn đến?
+我 晚上 七 点 来。|wǒ wǎnshang qī diǎn lái.|Tôi đến lúc bảy giờ tối.
+第二 天 他 来 了。|dì'èr tiān tā lái le.|Ngày thứ hai anh ấy đến.`],
 
 ["Năm, tháng, tuần","年月",`
 年|nián|năm
@@ -273,7 +284,10 @@ window.HSK1_RAW = [
 一 年 有 十 二 个 月。|yì nián yǒu shí èr ge yuè.|Một năm có mười hai tháng.
 今天 的 日期 是 几 号？|jīntiān de rìqī shì jǐ hào?|Hôm nay là ngày bao nhiêu?
 今天 是 我 的 生日。|jīntiān shì wǒ de shēngrì.|Hôm nay là sinh nhật tôi.
-我 今年 十 岁 了。|wǒ jīnnián shí suì le.|Năm nay tôi mười tuổi rồi.`],
+我 今年 十 岁 了。|wǒ jīnnián shí suì le.|Năm nay tôi mười tuổi rồi.
+上次 你 去 了 哪儿？ 下次 我 也 去。|shàngcì nǐ qù le nǎr? xiàcì wǒ yě qù.|Lần trước bạn đã đi đâu? Lần sau tôi cũng đi.
+我 马上 来！|wǒ mǎshàng lái!|Tôi đến ngay!
+他 最后 来。|tā zuìhòu lái.|Anh ấy đến cuối cùng.`],
 
 ["Ăn uống","吃喝",`
 吃|chī|ăn
@@ -315,7 +329,16 @@ window.HSK1_RAW = [
 早上 我 喝 牛奶， 吃 面包。|zǎoshang wǒ hē niúnǎi, chī miànbāo.|Buổi sáng tôi uống sữa, ăn bánh mì.
 这 是 谁 的 杯子？|zhè shì shéi de bēizi?|Đây là cốc của ai?
 你 吃 饭 了 吗？|nǐ chī fàn le ma?|Bạn ăn cơm chưa?
-我 吃 了 一半。|wǒ chī le yíbàn.|Tôi đã ăn một nửa.`],
+我 吃 了 一半。|wǒ chī le yíbàn.|Tôi đã ăn một nửa.
+我 饿 了， 我们 去 吃饭。|wǒ è le, wǒmen qù chīfàn.|Tôi đói rồi, chúng ta đi ăn cơm.
+你 想 吃 什么？|nǐ xiǎng chī shénme?|Bạn muốn ăn gì?
+我 想 吃 米饭。|wǒ xiǎng chī mǐfàn.|Tôi muốn ăn cơm.
+我 要 一 杯 茶。|wǒ yào yì bēi chá.|Tôi muốn một cốc trà.
+我 很 想 吃 水果。|wǒ hěn xiǎng chī shuǐguǒ.|Tôi rất muốn ăn hoa quả.
+你 想 买 什么？|nǐ xiǎng mǎi shénme?|Bạn muốn mua gì?
+我 喜欢 吃 菜， 不 喜欢 吃 肉。|wǒ xǐhuan chī cài, bù xǐhuan chī ròu.|Tôi thích ăn rau, không thích ăn thịt.
+你 在 看 什么？|nǐ zài kàn shénme?|Bạn đang xem gì thế?
+我 想 买 水果。|wǒ xiǎng mǎi shuǐguǒ.|Tôi muốn mua hoa quả.`],
 
 ["Ở trường","学校",`
 学|xué|học
@@ -400,7 +423,14 @@ window.HSK1_RAW = [
 你 记得 我 吗？|nǐ jìde wǒ ma?|Bạn còn nhớ tôi không?
 我 记住 了！|wǒ jìzhù le!|Tôi nhớ kỹ rồi!
 他 学习 很 认真。|tā xuéxí hěn rènzhēn.|Anh ấy học rất chăm chỉ.
-明天 考 汉语。|míngtiān kǎo Hànyǔ.|Ngày mai thi tiếng Hán.`],
+明天 考 汉语。|míngtiān kǎo Hànyǔ.|Ngày mai thi tiếng Hán.
+你 会 说 汉语 吗？|nǐ huì shuō Hànyǔ ma?|Bạn biết nói tiếng Hán không?
+我 会 说 中文。|wǒ huì shuō Zhōngwén.|Tôi biết nói tiếng Trung.
+我 想 学 中文。|wǒ xiǎng xué Zhōngwén.|Tôi muốn học tiếng Trung.
+你 会 说 什么 外语？|nǐ huì shuō shénme wàiyǔ?|Bạn biết nói ngoại ngữ gì?
+他 不 想 说话。|tā bù xiǎng shuōhuà.|Anh ấy không muốn nói chuyện.
+你 能 来 吗？|nǐ néng lái ma?|Bạn có thể đến không?
+你 能 教 我 写 汉字 吗？|nǐ néng jiāo wǒ xiě hànzì ma?|Bạn dạy tôi viết chữ Hán được không?`],
 
 ["Nhà cửa & đồ dùng","家",`
 家|jiā|nhà, gia đình
@@ -451,7 +481,11 @@ window.HSK1_RAW = [
 我 家 有 两 个 电视。|wǒ jiā yǒu liǎng ge diànshì.|Nhà tôi có hai cái ti vi.
 我 的 钱包 呢？|wǒ de qiánbāo ne?|Ví của tôi đâu?
 没有 电 了。|méiyǒu diàn le.|Mất điện rồi.
-有时候 我 在 家 吃 晚饭。|yǒushíhou wǒ zài jiā chī wǎnfàn.|Có khi tôi ăn tối ở nhà.`],
+有时候 我 在 家 吃 晚饭。|yǒushíhou wǒ zài jiā chī wǎnfàn.|Có khi tôi ăn tối ở nhà.
+后天 他 来 我 家。|hòutiān tā lái wǒ jiā.|Ngày kia anh ấy đến nhà tôi.
+我 去 洗 杯子。|wǒ qù xǐ bēizi.|Tôi đi rửa cốc.
+今天 你 想 穿 什么？|jīntiān nǐ xiǎng chuān shénme?|Hôm nay bạn muốn mặc gì?
+那些 东西 是 谁 的？|nàxiē dōngxi shì shéi de?|Những đồ kia là của ai?`],
 
 ["Phương hướng & vị trí","上下",`
 上|shàng|trên; lên
@@ -500,7 +534,9 @@ window.HSK1_RAW = [
 这 是 东， 那 是 西。|zhè shì dōng, nà shì xī.|Đây là phía đông, kia là phía tây.
 我 儿子 上 小学。|wǒ érzi shàng xiǎoxué.|Con trai tôi học tiểu học.
 书包 里 有 课本 和 本子。|shūbāo lǐ yǒu kèběn hé běnzi.|Trong cặp có sách giáo khoa và vở.
-书 里 有 很 多 知识。|shū lǐ yǒu hěn duō zhīshi.|Trong sách có rất nhiều kiến thức.`],
+书 里 有 很 多 知识。|shū lǐ yǒu hěn duō zhīshi.|Trong sách có rất nhiều kiến thức.
+你 上 来 吧。|nǐ shàng lái ba.|Bạn lên đây đi.
+他 下 来 了。|tā xià lái le.|Anh ấy xuống rồi.`],
 
 ["Đi lại","去来",`
 来到|lái dào|đến nơi
@@ -525,18 +561,8 @@ window.HSK1_RAW = [
 站|zhàn|đứng; trạm
 从|cóng|từ
 过|guò|đã từng; đi qua`,`
-你 去 哪儿？|nǐ qù nǎr?|Bạn đi đâu?
 我 走路 去 学校。|wǒ zǒulù qù xuéxiào.|Tôi đi bộ đến trường.
 请 进来 坐 吧。|qǐng jìnlai zuò ba.|Mời vào ngồi nhé.
-今天 你 去 哪儿？|jīntiān nǐ qù nǎr?|Hôm nay bạn đi đâu?
-后天 他 来 我 家。|hòutiān tā lái wǒ jiā.|Ngày kia anh ấy đến nhà tôi.
-你 什么 时候 来？|nǐ shénme shíhou lái?|Khi nào bạn đến?
-我 晚上 七 点 来。|wǒ wǎnshang qī diǎn lái.|Tôi đến lúc bảy giờ tối.
-第二 天 他 来 了。|dì'èr tiān tā lái le.|Ngày thứ hai anh ấy đến.
-上次 你 去 了 哪儿？ 下次 我 也 去。|shàngcì nǐ qù le nǎr? xiàcì wǒ yě qù.|Lần trước bạn đã đi đâu? Lần sau tôi cũng đi.
-我 马上 来！|wǒ mǎshàng lái!|Tôi đến ngay!
-他 最后 来。|tā zuìhòu lái.|Anh ấy đến cuối cùng.
-我 饿 了， 我们 去 吃饭。|wǒ è le, wǒmen qù chīfàn.|Tôi đói rồi, chúng ta đi ăn cơm.
 我们 走 吧。|wǒmen zǒu ba.|Chúng ta đi thôi.
 你 什么 时候 回家？|nǐ shénme shíhou huíjiā?|Khi nào bạn về nhà?
 我 晚上 六 点 回家。|wǒ wǎnshang liù diǎn huíjiā.|Tôi về nhà lúc sáu giờ tối.
@@ -553,9 +579,8 @@ window.HSK1_RAW = [
 我 到 了！|wǒ dào le!|Tôi đến rồi!
 我 坐 在 爸爸 和 妈妈 中间。|wǒ zuò zài bàba hé māma zhōngjiān.|Tôi ngồi giữa bố và mẹ.
 请 到 这边 来。|qǐng dào zhèbian lái.|Mời đến bên này.
-你 上 来 吧。|nǐ shàng lái ba.|Bạn lên đây đi.
-他 下 来 了。|tā xià lái le.|Anh ấy xuống rồi.
-我 去 洗 杯子。|wǒ qù xǐ bēizi.|Tôi đi rửa cốc.`],
+你 从 哪儿 来？|nǐ cóng nǎr lái?|Bạn từ đâu đến?
+他 来 过 我 家。|tā lái guo wǒ jiā.|Anh ấy từng đến nhà tôi.`],
 
 ["Xe cộ & địa điểm","车",`
 车|chē|xe
@@ -619,7 +644,14 @@ window.HSK1_RAW = [
 这 个 地方 很 好。|zhè ge dìfang hěn hǎo.|Nơi này rất tốt.
 地点 在 哪儿？|dìdiǎn zài nǎr?|Địa điểm ở đâu?
 我 有 北京 地图。|wǒ yǒu Běijīng dìtú.|Tôi có bản đồ Bắc Kinh.
-我 在 北京 大学 学习 汉语。|wǒ zài Běijīng dàxué xuéxí Hànyǔ.|Tôi học tiếng Hán ở Đại học Bắc Kinh.`],
+我 在 北京 大学 学习 汉语。|wǒ zài Běijīng dàxué xuéxí Hànyǔ.|Tôi học tiếng Hán ở Đại học Bắc Kinh.
+我 买 了 车票。|wǒ mǎi le chēpiào.|Tôi mua vé xe rồi.
+你 会 开车 吗？|nǐ huì kāichē ma?|Bạn biết lái xe không?
+你 是 哪 国 人？|nǐ shì nǎ guó rén?|Bạn là người nước nào?
+我 去 过 中国。|wǒ qù guo Zhōngguó.|Tôi đã từng đến Trung Quốc.
+我 去 过 北京。|wǒ qù guo Běijīng.|Tôi đã từng đến Bắc Kinh.
+他 从 北京 来。|tā cóng Běijīng lái.|Anh ấy đến từ Bắc Kinh.
+我们 过 马路 吧。|wǒmen guò mǎlù ba.|Chúng ta qua đường nhé.`],
 
 ["Mua sắm & nơi chốn","买",`
 贵|guì|đắt
@@ -658,7 +690,6 @@ window.HSK1_RAW = [
 商场 旁边 有 一 个 书店。|shāngchǎng pángbiān yǒu yí ge shūdiàn.|Bên cạnh trung tâm thương mại có một hiệu sách.
 我 给 妈妈 打电话。|wǒ gěi māma dǎdiànhuà.|Tôi gọi điện cho mẹ.
 这 是 你 的 包 吗？|zhè shì nǐ de bāo ma?|Đây là túi của bạn à?
-我 买 了 车票。|wǒ mǎi le chēpiào.|Tôi mua vé xe rồi.
 机票 贵 吗？|jīpiào guì ma?|Vé máy bay có đắt không?
 医院 在 东边。|yīyuàn zài dōngbian.|Bệnh viện ở phía đông.
 饭店 在 西边。|fàndiàn zài xībian.|Nhà hàng ở phía tây.
@@ -667,7 +698,8 @@ window.HSK1_RAW = [
 我 送 你 回家。|wǒ sòng nǐ huíjiā.|Tôi đưa bạn về nhà.
 我 花 了 很 多 钱。|wǒ huā le hěn duō qián.|Tôi đã tiêu rất nhiều tiền.
 你 的 钱包 在 地上。|nǐ de qiánbāo zài dìshang.|Ví của bạn ở dưới đất.
-教学楼 在 图书馆 旁边。|jiàoxuélóu zài túshūguǎn pángbiān.|Tòa nhà dạy học ở cạnh thư viện.`],
+教学楼 在 图书馆 旁边。|jiàoxuélóu zài túshūguǎn pángbiān.|Tòa nhà dạy học ở cạnh thư viện.
+这些 衣服 都 很 贵。|zhèxiē yīfu dōu hěn guì.|Những bộ quần áo này đều rất đắt.`],
 
 ["Sở thích & giải trí","玩",`
 爱|ài|yêu
@@ -707,7 +739,8 @@ window.HSK1_RAW = [
 我 开玩笑 呢！|wǒ kāiwánxiào ne!|Tôi đùa thôi mà!
 这 个 电影 很 好看。|zhè ge diànyǐng hěn hǎokàn.|Bộ phim này rất hay.
 他 笑 了。|tā xiào le.|Anh ấy cười rồi.
-我们 什么 时候 放假？|wǒmen shénme shíhou fàngjià?|Khi nào chúng ta được nghỉ?`],
+我们 什么 时候 放假？|wǒmen shénme shíhou fàngjià?|Khi nào chúng ta được nghỉ?
+我 喜欢 看 电影。|wǒ xǐhuan kàn diànyǐng.|Tôi thích xem phim.`],
 
 ["Việc hằng ngày","做",`
 起|qǐ|dậy
@@ -757,7 +790,9 @@ window.HSK1_RAW = [
 书 放 在 桌子 上 吧。|shū fàng zài zhuōzi shàng ba.|Để sách lên bàn nhé.
 谢谢 你 帮忙！|xièxie nǐ bāngmáng!|Cảm ơn bạn đã giúp!
 我 在 准备 考试。|wǒ zài zhǔnbèi kǎoshì.|Tôi đang chuẩn bị thi.
-我 有时 走路 上班。|wǒ yǒushí zǒulù shàngbān.|Tôi có lúc đi bộ đi làm.`],
+我 有时 走路 上班。|wǒ yǒushí zǒulù shàngbān.|Tôi có lúc đi bộ đi làm.
+我 明天 要 请假。|wǒ míngtiān yào qǐngjià.|Ngày mai tôi phải xin nghỉ.
+你 明天 想 干 什么？|nǐ míngtiān xiǎng gàn shénme?|Ngày mai bạn muốn làm gì?`],
 
 ["Nhìn, nghe, nghĩ","看听",`
 看见|kàn jiàn|nhìn thấy
@@ -779,25 +814,10 @@ window.HSK1_RAW = [
 你 叫 什么 名字？|nǐ jiào shénme míngzi?|Bạn tên là gì?
 你 认识 他 吗？|nǐ rènshi tā ma?|Bạn có quen anh ấy không?
 我 不 知道。|wǒ bù zhīdào.|Tôi không biết.
-你 会 说 汉语 吗？|nǐ huì shuō Hànyǔ ma?|Bạn biết nói tiếng Hán không?
-我 会 说 中文。|wǒ huì shuō Zhōngwén.|Tôi biết nói tiếng Trung.
 你 的 朋友 叫 什么 名字？|nǐ de péngyou jiào shénme míngzi?|Bạn của bạn tên là gì?
 小姐， 请问 你 叫 什么 名字？|xiǎojie, qǐngwèn nǐ jiào shénme míngzi?|Thưa cô, xin hỏi cô tên là gì?
-你 想 吃 什么？|nǐ xiǎng chī shénme?|Bạn muốn ăn gì?
-我 想 吃 米饭。|wǒ xiǎng chī mǐfàn.|Tôi muốn ăn cơm.
-我 要 一 杯 茶。|wǒ yào yì bēi chá.|Tôi muốn một cốc trà.
-我 很 想 吃 水果。|wǒ hěn xiǎng chī shuǐguǒ.|Tôi rất muốn ăn hoa quả.
-你 想 买 什么？|nǐ xiǎng mǎi shénme?|Bạn muốn mua gì?
-今天 你 想 穿 什么？|jīntiān nǐ xiǎng chuān shénme?|Hôm nay bạn muốn mặc gì?
-你 会 开车 吗？|nǐ huì kāichē ma?|Bạn biết lái xe không?
 我 不 认识 路。|wǒ bú rènshi lù.|Tôi không biết đường.
-我 想 学 中文。|wǒ xiǎng xué Zhōngwén.|Tôi muốn học tiếng Trung.
-你 会 说 什么 外语？|nǐ huì shuō shénme wàiyǔ?|Bạn biết nói ngoại ngữ gì?
-他 不 想 说话。|tā bù xiǎng shuōhuà.|Anh ấy không muốn nói chuyện.
 我 忘 了 他 的 名字。|wǒ wàng le tā de míngzi.|Tôi quên tên anh ấy rồi.
-我 明天 要 请假。|wǒ míngtiān yào qǐngjià.|Ngày mai tôi phải xin nghỉ.
-你 明天 想 干 什么？|nǐ míngtiān xiǎng gàn shénme?|Ngày mai bạn muốn làm gì?
-我 喜欢 看 电影。|wǒ xǐhuan kàn diànyǐng.|Tôi thích xem phim.
 你 看见 我 的 手机 了 吗？|nǐ kànjiàn wǒ de shǒujī le ma?|Bạn có nhìn thấy điện thoại của tôi không?
 我 看到 他 了。|wǒ kàndào tā le.|Tôi thấy anh ấy rồi.
 你 听见 了 吗？|nǐ tīngjiàn le ma?|Bạn nghe thấy không?
@@ -806,7 +826,6 @@ window.HSK1_RAW = [
 我们 什么 时候 见面？|wǒmen shénme shíhou jiànmiàn?|Khi nào chúng ta gặp mặt?
 请 告诉 我 你 的 名字。|qǐng gàosu wǒ nǐ de míngzi.|Xin cho tôi biết tên bạn.
 他 得到 了 一 个 好 工作。|tā dédào le yí ge hǎo gōngzuò.|Anh ấy có được một công việc tốt.
-你 能 来 吗？|nǐ néng lái ma?|Bạn có thể đến không?
 我 去 医院 看病。|wǒ qù yīyuàn kànbìng.|Tôi đi bệnh viện khám bệnh.`],
 
 ["Tính chất & đánh giá","大小",`
@@ -870,7 +889,8 @@ window.HSK1_RAW = [
 他 的 汉语 不 差。|tā de Hànyǔ bú chà.|Tiếng Hán của anh ấy không tệ.
 行！ 我 明天 来。|xíng! wǒ míngtiān lái.|Được! Mai tôi đến.
 这 个 包 很 重。|zhè ge bāo hěn zhòng.|Cái túi này rất nặng.
-这 个 动作 很 难。|zhè ge dòngzuò hěn nán.|Động tác này rất khó.`],
+这 个 动作 很 难。|zhè ge dòngzuò hěn nán.|Động tác này rất khó.
+我 比 他 高。|wǒ bǐ tā gāo.|Tôi cao hơn anh ấy.`],
 
 ["Sức khỏe, cảm xúc, thời tiết","天气",`
 病|bìng|bệnh
@@ -898,7 +918,11 @@ window.HSK1_RAW = [
 他 的 病 好 了。|tā de bìng hǎo le.|Bệnh của anh ấy khỏi rồi.
 我 身上 没有 钱。|wǒ shēnshang méiyǒu qián.|Trên người tôi không có tiền.
 你 洗 手 了 吗？|nǐ xǐ shǒu le ma?|Bạn rửa tay chưa?
-我们 去 山 上 玩儿 吧。|wǒmen qù shān shàng wánr ba.|Chúng ta lên núi chơi nhé.`],
+我们 去 山 上 玩儿 吧。|wǒmen qù shān shàng wánr ba.|Chúng ta lên núi chơi nhé.
+别 说 了！|bié shuō le!|Đừng nói nữa!
+别 忘记 明天 的 考试。|bié wàngjì míngtiān de kǎoshì.|Đừng quên bài thi ngày mai.
+别 生气！|bié shēngqì!|Đừng giận!
+别 动！|bié dòng!|Đừng động đậy!`],
 
 ["Phó từ thường dùng","很",`
 没|méi|không, chưa
@@ -974,13 +998,10 @@ window.HSK1_RAW = [
 这 是 什么？|zhè shì shénme?|Đây là cái gì?
 你 家 在 哪儿？|nǐ jiā zài nǎr?|Nhà bạn ở đâu?
 你 是 不 是 老师？|nǐ shì bu shì lǎoshī?|Bạn có phải là giáo viên không?
-你 是 哪 国 人？|nǐ shì nǎ guó rén?|Bạn là người nước nào?
 这儿 有 三 个 男生 和 两 个 女生。|zhèr yǒu sān ge nánshēng hé liǎng ge nǚshēng.|Ở đây có ba bạn nam và hai bạn nữ.
 那儿 有 很 多 老人 和 小孩儿。|nàr yǒu hěn duō lǎorén hé xiǎoháir.|Ở đó có nhiều người già và trẻ con.
 医生 在 这儿， 病人 在 那儿。|yīshēng zài zhèr, bìngrén zài nàr.|Bác sĩ ở đây, bệnh nhân ở kia.
 这儿 的 男人 和 女人 都 是 工人。|zhèr de nánrén hé nǚrén dōu shì gōngrén.|Đàn ông và phụ nữ ở đây đều là công nhân.
-这些 衣服 都 很 贵。|zhèxiē yīfu dōu hěn guì.|Những bộ quần áo này đều rất đắt.
-那些 东西 是 谁 的？|nàxiē dōngxi shì shéi de?|Những đồ kia là của ai?
 你 要 哪些？|nǐ yào nǎxiē?|Bạn muốn những cái nào?
 他 站 在 那儿。|tā zhàn zài nàr.|Anh ấy đứng ở đó.
 你 坐 这儿 吧。|nǐ zuò zhèr ba.|Bạn ngồi đây nhé.
@@ -997,19 +1018,10 @@ window.HSK1_RAW = [
 跟|gēn|với, cùng
 别的|bié de|cái khác`,`
 你 好 吗？ 我 很 好， 你 呢？|nǐ hǎo ma? wǒ hěn hǎo, nǐ ne?|Bạn khỏe không? Tôi khỏe, còn bạn?
-我 去 过 中国。|wǒ qù guo Zhōngguó.|Tôi đã từng đến Trung Quốc.
 我 跟 朋友 一起 吃饭。|wǒ gēn péngyou yìqǐ chīfàn.|Tôi ăn cơm cùng bạn.
-我 去 过 北京。|wǒ qù guo Běijīng.|Tôi đã từng đến Bắc Kinh.
-他 从 北京 来。|tā cóng Běijīng lái.|Anh ấy đến từ Bắc Kinh.
 我 跟 朋友 一起 去。|wǒ gēn péngyou yìqǐ qù.|Tôi đi cùng bạn.
-我们 过 马路 吧。|wǒmen guò mǎlù ba.|Chúng ta qua đường nhé.
-别 说 了！|bié shuō le!|Đừng nói nữa!
 你 要 别的 吗？|nǐ yào biéde ma?|Bạn có cần gì khác không?
-别 忘记 明天 的 考试。|bié wàngjì míngtiān de kǎoshì.|Đừng quên bài thi ngày mai.
 门 开 着。|mén kāi zhe.|Cửa đang mở.
 还有 别的 吗？|háiyǒu biéde ma?|Còn gì khác không?
-我 比 他 高。|wǒ bǐ tā gāo.|Tôi cao hơn anh ấy.
-他 认真 地 学习 汉语。|tā rènzhēn de xuéxí Hànyǔ.|Anh ấy học tiếng Hán một cách chăm chỉ.
-别 生气！|bié shēngqì!|Đừng giận!
-别 动！|bié dòng!|Đừng động đậy!`]
+他 认真 地 学习 汉语。|tā rènzhēn de xuéxí Hànyǔ.|Anh ấy học tiếng Hán một cách chăm chỉ.`]
 ];
