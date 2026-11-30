@@ -35,7 +35,7 @@ window.GRAMMAR.push(
   q:[['你___哪儿来？',['从','到','和'],'Bạn từ đâu đến?'],['从九点___十一点，我们上课。',['到','从','在'],'Từ chín giờ đến mười một giờ chúng tôi lên lớp.']]},
  {t:'和 và 跟', gf:'一17 一19', f:'A + 和 / 跟 + B · Chủ ngữ + 跟 / 和 + Người + Động từ', d:'Nối danh từ hoặc đại từ (và), hoặc nói làm cùng ai (với). Không dùng 和 để nối hai câu.', ex:[['我有哥哥和妹妹。','Tôi có anh trai và em gái.'],['我跟朋友回家。','Tôi về nhà cùng bạn.']],
   q:[['桌子上有书___本子。',['和','也','都'],'Trên bàn có sách và vở.'],['我___同学去学校。',['跟','从','很'],'Tôi cùng bạn học đến trường.']]},
- {t:'Câu hỏi lựa chọn với 还是', gf:'一19 一33 一47', f:'A + 还是 + B？', d:'Hỏi A hay B. Không thêm 吗 ở cuối câu.', ex:[['你喝茶还是喝水？','Bạn uống trà hay uống nước?'],['我们一起去还是你先去？','Chúng ta cùng đi hay bạn đi trước?']],
+ {t:'Câu hỏi lựa chọn với 还是', gf:'一19 一33 一47', f:'A + 还是 + B？', d:'Hỏi A hay B. Không thêm 吗 ở cuối câu.', ex:[['你喝茶还是喝水？','Bạn uống trà hay uống nước?'],['我们一块儿去还是你先去？','Chúng ta cùng đi hay bạn đi trước?']],
   q:[['你喝茶___喝牛奶？',['还是','和','也'],'Bạn uống trà hay uống sữa?'],['Câu nào đúng?',['你去还是他去？','你去还是他去吗？','你去和他去？'],'Bạn đi hay anh ấy đi?']]},
  {t:'Đề nghị với 吧', gf:'一22', f:'Câu + 吧', d:'Thêm 吧 ở cuối câu để rủ, đề nghị hoặc nói nhẹ đi: nhé, đi.', ex:[['我们去吧。','Chúng ta đi đi.'],['你来吧。','Bạn đến đi.'],['明天去吧。','Mai đi nhé.']],
   q:[['你们去___。',['吧','的','很'],'Các bạn đi đi.'],['请坐___。',['吧','的','很'],'Mời ngồi nhé.']]},
