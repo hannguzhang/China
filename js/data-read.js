@@ -125,6 +125,56 @@ window.READINGS = [
   ]
  },
  {
+  "id": "r2",
+  "t": "Nhà tôi",
+  "hz": "我的家",
+  "unit": 16,
+  "lines": [
+   "我 家 有 五 口 人： 爸爸、 妈妈、 哥哥、 妹妹 和 我。|wǒ jiā yǒu wǔ kǒu rén: bàba, māma, gēge, mèimei hé wǒ.|Nhà tôi có năm người: bố, mẹ, anh trai, em gái và tôi.",
+   "爸爸 是 医生， 妈妈 是 老师。|bàba shì yīshēng, māma shì lǎoshī.|Bố là bác sĩ, mẹ là giáo viên.",
+   "哥哥 在 北京 工作， 妹妹 是 小学生。|gēge zài Běijīng gōngzuò, mèimei shì xiǎoxuéshēng.|Anh trai làm việc ở Bắc Kinh, em gái là học sinh tiểu học.",
+   "今天 是 妈妈 的 生日， 哥哥 也 从 北京 回来 了。|jīntiān shì māma de shēngrì, gēge yě cóng Běijīng huílai le.|Hôm nay là sinh nhật mẹ, anh trai cũng từ Bắc Kinh về rồi."
+  ],
+  "qs": [
+   {
+    "q": "他 家 有 几 口 人？|tā jiā yǒu jǐ kǒu rén?|Nhà anh ấy có mấy người?",
+    "o": [
+     "五 口 人|wǔ kǒu rén",
+     "四 口 人|sì kǒu rén",
+     "三 口 人|sān kǒu rén"
+    ],
+    "e": 0
+   },
+   {
+    "q": "妈妈 做 什么 工作？|māma zuò shénme gōngzuò?|Mẹ làm nghề gì?",
+    "o": [
+     "老师|lǎoshī",
+     "医生|yīshēng",
+     "工人|gōngrén"
+    ],
+    "e": 1
+   },
+   {
+    "q": "哥哥 在 哪儿 工作？|gēge zài nǎr gōngzuò?|Anh trai làm việc ở đâu?",
+    "o": [
+     "北京|Běijīng",
+     "医院|yīyuàn",
+     "学校|xuéxiào"
+    ],
+    "e": 2
+   },
+   {
+    "q": "今天 是 谁 的 生日？|jīntiān shì shéi de shēngrì?|Hôm nay là sinh nhật ai?",
+    "o": [
+     "妈妈|māma",
+     "爸爸|bàba",
+     "妹妹|mèimei"
+    ],
+    "e": 3
+   }
+  ]
+ },
+ {
   "id": "r7",
   "t": "Đi Bắc Kinh",
   "hz": "去北京",
@@ -407,56 +457,6 @@ window.READINGS = [
      "打球|dǎqiú"
     ],
     "e": 4
-   }
-  ]
- },
- {
-  "id": "r2",
-  "t": "Nhà tôi",
-  "hz": "我的家",
-  "unit": 22,
-  "lines": [
-   "我 家 有 五 口 人： 爸爸、 妈妈、 哥哥、 妹妹 和 我。|wǒ jiā yǒu wǔ kǒu rén: bàba, māma, gēge, mèimei hé wǒ.|Nhà tôi có năm người: bố, mẹ, anh trai, em gái và tôi.",
-   "爸爸 是 医生， 妈妈 是 老师。|bàba shì yīshēng, māma shì lǎoshī.|Bố là bác sĩ, mẹ là giáo viên.",
-   "哥哥 在 北京 工作， 妹妹 是 小学生。|gēge zài Běijīng gōngzuò, mèimei shì xiǎoxuéshēng.|Anh trai làm việc ở Bắc Kinh, em gái là học sinh tiểu học.",
-   "今天 是 妈妈 的 生日， 哥哥 也 从 北京 回来 了。|jīntiān shì māma de shēngrì, gēge yě cóng Běijīng huílai le.|Hôm nay là sinh nhật mẹ, anh trai cũng từ Bắc Kinh về rồi."
-  ],
-  "qs": [
-   {
-    "q": "他 家 有 几 口 人？|tā jiā yǒu jǐ kǒu rén?|Nhà anh ấy có mấy người?",
-    "o": [
-     "五 口 人|wǔ kǒu rén",
-     "四 口 人|sì kǒu rén",
-     "三 口 人|sān kǒu rén"
-    ],
-    "e": 0
-   },
-   {
-    "q": "妈妈 做 什么 工作？|māma zuò shénme gōngzuò?|Mẹ làm nghề gì?",
-    "o": [
-     "老师|lǎoshī",
-     "医生|yīshēng",
-     "工人|gōngrén"
-    ],
-    "e": 1
-   },
-   {
-    "q": "哥哥 在 哪儿 工作？|gēge zài nǎr gōngzuò?|Anh trai làm việc ở đâu?",
-    "o": [
-     "北京|Běijīng",
-     "医院|yīyuàn",
-     "学校|xuéxiào"
-    ],
-    "e": 2
-   },
-   {
-    "q": "今天 是 谁 的 生日？|jīntiān shì shéi de shēngrì?|Hôm nay là sinh nhật ai?",
-    "o": [
-     "妈妈|māma",
-     "爸爸|bàba",
-     "妹妹|mèimei"
-    ],
-    "e": 3
    }
   ]
  },
