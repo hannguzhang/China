@@ -10,6 +10,7 @@ Web tự học tiếng Trung cho người mới bắt đầu, theo danh sách t�
 |---|---|
 | Trang chủ | Bảng điều khiển học tập: chọn điểm bắt đầu (chưa biết gì / đã biết pinyin), nút “Bắt đầu bài học tiếp theo”, việc cần làm hôm nay, tổng quan tiến độ, lộ trình 7 chặng nối các mô-đun sẵn có, điểm cần cải thiện (từ hay quên, thanh điệu, cặp âm, câu nghe sai, bài sai nhiều) |
 | Học từ vựng | 506 từ chia 22 bài (hư từ cơ bản ở bài 1–3), 456 câu mẫu chỉ dùng từ đã học, từ nào cũng có câu ví dụ; thẻ từ có pinyin tô màu thanh điệu, flashcard ôn tập cách quãng (SRS: 4 mức Quên/Khó/Tốt/Rất dễ, hàng đợi từ quá hạn → đến hạn → từ mới, mặc định 10 từ mới/ngày), 3 game (Ghép cặp, Thử thách tốc độ, Bắt thanh điệu) và 3 bài luyện nghe |
+| Bài khóa | Mỗi bài 2 bài khóa tự soạn (hội thoại, đoạn văn) chỉ dùng từ đã học, kèm từ mới, ngữ pháp, đóng vai và câu hỏi; nằm trong tab Bài khóa của Học từ vựng |
 | Mưa từ vựng | Nghĩa tiếng Việt hoặc âm thanh rơi xuống, gõ pinyin để bắn hạ; gõ số thanh điệu để nhân đôi điểm, có trùm cuối mỗi cấp và bám đuổi từ yếu |
 | Luyện viết | Xem thứ tự nét và tự viết trên ô Mễ tự cách, báo nét sai (dùng thư viện Hanzi Writer) |
 | Pinyin | Thanh điệu, 23 thanh mẫu, 36 vận mẫu có âm thanh; luyện nghe thanh điệu và cặp âm dễ nhầm |
@@ -55,6 +56,8 @@ js/speech.js       giọng nói dùng chung: phản hồi nhận diện, quyền
 js/hoc.js          học từ vựng theo bài
 js/modules.js      Mưa từ vựng, Luyện viết, Pinyin, Luyện nói
 js/modules2.js     Kiểm tra tổng hợp, Bộ thủ, Hội thoại, Ngữ pháp
+js/data-khoa.js    bài khóa 22 bài
+js/khoa.js         tab Bài khóa
 js/pybang.js       bảng ghép âm pinyin
 js/modules3.js     Kho từ, Mini quiz, Chép chính tả, Sơ đồ từ ghép
 js/data-read.js    đoạn văn đọc hiểu

@@ -11,7 +11,7 @@ function build(){
       <label class="prevt"><input type="checkbox" id="prev"> Ôn cả từ của các bài trước</label></aside>
     <section style="min-width:0"><div class="lhead" id="lhead"></div>
       <nav class="tabs" id="tabs">
-        <button class="tab" data-tab="vocab">Từ vựng</button><button class="tab" data-tab="flash">Flashcard</button>
+        <button class="tab" data-tab="vocab">Từ vựng</button><button class="tab" data-tab="khoa">Bài khóa</button><button class="tab" data-tab="flash">Flashcard</button>
         <button class="tab" data-tab="game">Trò chơi</button><button class="tab" data-tab="listen">Luyện nghe</button>
         <button class="tab" data-tab="gram" id="tgram">Ngữ pháp</button>
       </nav><div id="hmain"></div></section></div>`;
@@ -39,8 +39,10 @@ function renderTab(){
   const hasG=unitGram().length>0; $('#tgram').hidden=!hasG;
   if(S.tab==='gram'&&!hasG)S.tab='vocab';
   $$('.tab',root).forEach(t=>t.classList.toggle('on',t.dataset.tab===S.tab));
-  ({vocab:renderVocab,flash:startFlash,game:renderGames,listen:renderListen,gram:renderGram}[S.tab]||renderVocab)();
+  ({vocab:renderVocab,flash:startFlash,game:renderGames,listen:renderListen,gram:renderGram,khoa:renderKhoa}[S.tab]||renderVocab)();
 }
+
+const renderKhoa=()=>A.khoa.render(HM,S.unit);
 
 /* ---------- ngữ pháp của bài (điểm ngữ pháp được gán tự động trong js/grammar.js) ---------- */
 function renderGram(){
@@ -68,10 +70,10 @@ function renderVocab(){
   <div class="sec"><h3>Câu mẫu</h3><div class="slist">${u.sents.map((s,i)=>`<div class="srow"><button class="say" data-s="${i}" aria-label="Nghe câu">${ICON.spk}</button>
     <span class="hz">${s.h}</span><span class="sp">${esc(s.p)}</span><span class="sm">${esc(s.m)}</span></div>`).join('')}</div>
     ${unitGram().length?`<p class="glink">Ngữ pháp trong bài này: ${unitGram().map(x=>`<button class="linkbtn" data-gt="1">${esc(x.g.t)}</button>`).join(', ')}</p>`:''}</div>
-  <div class="row" style="margin-top:24px"><button class="btn primary" id="gof">Học bằng flashcard</button><button class="btn" id="gog">Chơi game ôn từ</button><a class="btn" href="#viet">Luyện viết bài này</a></div>`;
+  <div class="row" style="margin-top:24px"><button class="btn primary" id="gof">Học bằng flashcard</button><button class="btn" id="gok">Đọc bài khóa</button><button class="btn" id="gog">Chơi game ôn từ</button><a class="btn" href="#viet">Luyện viết bài này</a></div>`;
   $$('.wcard',HM).forEach(b=>b.onclick=()=>speak(u.words[b.dataset.i].h));
   $$('[data-s]',HM).forEach(b=>b.onclick=()=>speak(u.sents[b.dataset.s].h,false,b));
-  $('#gof').onclick=toTab('flash'); $('#gog').onclick=toTab('game');
+  $('#gof').onclick=toTab('flash'); $('#gok').onclick=toTab('khoa'); $('#gog').onclick=toTab('game');
   $$('[data-gt]',HM).forEach(b=>b.onclick=toTab('gram'));
 }
 

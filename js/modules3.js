@@ -65,7 +65,7 @@ function kDetail(root){
   const due=c&&c.state!=='new'&&c.dueAt?(c.dueAt<=Date.now()?'đến hạn ôn':`ôn lại ${new Date(c.dueAt).toLocaleDateString('vi-VN')}`):'';
   const meas=window.MEASURE.filter(([h,,,e])=>e.split(' · ').some(x=>x.endsWith(w.h)&&x.includes(h)&&x!==w.h&&h!==w.h));
   const back=K.back;
-  root.innerHTML=`<button class="back" id="kback">← ${{sodo:'Sơ đồ từ ghép',dochieu:'Đọc hiểu',pinyin:'Bảng ghép âm'}[back]||'Kho từ'}</button>
+  root.innerHTML=`<button class="back" id="kback">← ${{sodo:'Sơ đồ từ ghép',dochieu:'Đọc hiểu',pinyin:'Bảng ghép âm',hoc:'Bài khóa'}[back]||'Kho từ'}</button>
   <div class="kdet"><div class="khead">${pic(w.h,72)}<div><div class="kbig hz">${w.h}</div>${pyHTML(w.p)}<div class="kmean">${esc(w.m)}</div>
       <p class="meta">Bài ${w.U}: ${esc(UNITS[w.U-1].t)} · ${ST[stOf(w.h)]}${due?' · '+due:''}</p></div></div>
     <div class="row l"><button class="btn sm" id="ks">${ICON.spk} Nghe</button><button class="btn sm" id="kslow">Nghe chậm</button><button class="btn sm" id="kw">Luyện viết</button><button class="btn sm" id="kl">Mở bài ${w.U}</button></div></div>
