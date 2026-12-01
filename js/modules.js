@@ -347,8 +347,7 @@ function speakView(root){
   root.innerHTML=`<h2 class="sect">Luyện nói</h2>
   <p class="lead">${pron?'Nghe mẫu, bấm <b>Ghi âm</b> và đọc theo, rồi bấm <b>So sánh</b> để nghe mẫu và giọng bạn liền nhau. Phần này không chấm điểm: tai bạn là người so sánh tốt nhất.':'Nghe mẫu, bấm nút micro và đọc to. Web hiện câu trình duyệt nhận diện được và những từ chưa nhận diện được để bạn biết cần nghe lại từ nào.'}</p>
   <div class="ctrl"><div class="seg" id="spm">${SP_MODES.map(([k,l])=>`<button data-m="${k}" class="${mode===k?'on':''}">${l}</button>`).join('')}</div></div>
-  <div id="azbox">${pron?'':A.azure.settingsHTML()}</div><div id="spbody"></div>`;
-  if(!pron){const rebind=open=>{const z=$('#azbox');z.innerHTML=A.azure.settingsHTML();if(open)z.querySelector('details').open=true;A.azure.bindSettings(rebind);if(!A.speech.consentNeeded())readView($('#spbody'),mode,root)};A.azure.bindSettings(rebind)}
+  <div id="spbody"></div>`;
   $$('#spm button').forEach(b=>b.onclick=()=>{S.spMode=b.dataset.m;save();speakView(root)});
   const body=$('#spbody');
   if(A.speech.consentNeeded()){body.innerHTML=A.speech.consentHTML();A.speech.bindConsent(()=>speakView(root));return}
@@ -360,38 +359,30 @@ function readView(body,mode,root){
   const us=A.unitSelect(()=>speakView(root));
   const items=mode==='sent'?A.unitSents().map(s=>({h:s.h,p:s.p,m:s.m,tokens:s.tokens})):A.unitWords().map(w=>({h:w.h,p:pyPlain(w.p),m:w.m,tokens:[w.h]}));
   const done=items.filter(it=>S.speak[it.h]!=null).length;
-  const az=A.azure.ready(), can=A.SR||az;
-  body.innerHTML=`${can?'':`<div class="note warn">${A.speech.errorHelp('unsupported')}</div>`}
+  body.innerHTML=`${A.SR?'':`<div class="note warn">${A.speech.errorHelp('unsupported')}</div>`}
   ${us.html}
   <p class="meta">Đã luyện <b>${done}</b>/${items.length} ${mode==='sent'?'câu':'từ'} trong phạm vi này.</p>
-  ${az?`<p class="meta sdisc">Đang dùng chấm phát âm của Azure. ${A.azure.NOTE}</p>`:A.speech.DISCLAIMER}
+  ${A.speech.DISCLAIMER}
   <div class="slist speaklist">${items.map((it,i)=>`<div class="srow" id="sr${i}">
     <button class="say" data-i="${i}" aria-label="Nghe mẫu">${ICON.spk}</button>
     <span class="hz target">${esc(it.h)}</span>
-    <button class="mic big" data-i="${i}" aria-label="Bấm để nói" ${can?'':'disabled'}>${ICON.mic}<span>Nói</span></button>
+    <button class="mic big" data-i="${i}" aria-label="Bấm để nói" ${A.SR?'':'disabled'}>${ICON.mic}<span>Nói</span></button>
     <span class="sp">${esc(it.p)} · ${esc(it.m)}</span>
-    <div class="sres" id="rs${i}" aria-live="polite">${(S.pron||{})[it.h]?`<span class="meta">Đã luyện · điểm Azure lần gần nhất ${S.pron[it.h].s[0]} (tham khảo)</span>`:S.speak[it.h]!=null?`<span class="meta">Đã luyện · độ khớp nhận diện cao nhất ${S.speak[it.h]}% (tham khảo)</span>`:''}</div></div>`).join('')}</div>`;
+    <div class="sres" id="rs${i}" aria-live="polite">${S.speak[it.h]!=null?`<span class="meta">Đã luyện · độ khớp nhận diện cao nhất ${S.speak[it.h]}% (tham khảo)</span>`:''}</div></div>`).join('')}</div>`;
   us.bind();
   $$('.say',body).forEach(b=>b.onclick=()=>speak(items[b.dataset.i].h,false,b));
   $$('.mic',body).forEach(b=>b.onclick=()=>recordItem(items[+b.dataset.i],+b.dataset.i,b));
 }
 async function recordItem(it,i,btn){
   const out=$('#rs'+i);
-  if(!A.SR&&!A.azure.ready()){out.innerHTML=`<div class="note warn">${A.speech.errorHelp('unsupported')}</div>`;return}
-  if(btn.classList.contains('rec')){if(!A.azure.finish())A.stopListen();return}
-  A.stopListen();
+  if(!A.SR){out.innerHTML=`<div class="note warn">${A.speech.errorHelp('unsupported')}</div>`;return}
+  if(btn.classList.contains('rec')){A.stopListen();return}
   $$('.mic').forEach(m=>{m.classList.remove('rec');const s=m.querySelector('span');if(s)s.textContent='Nói'});
   btn.classList.add('rec'); const lab=btn.querySelector('span'); if(lab)lab.textContent='Dừng';
-  const again=`<div class="row l" style="margin-top:6px"><button class="btn sm" data-again="${i}" type="button">${ICON.spk} Nghe lại mẫu</button></div>`;
+  out.innerHTML='<span class="listening">● Đang nghe… hãy đọc to. Bấm <b>Dừng</b> khi đọc xong.</span>';
   try{
-    const got=await A.azure.hear(it,(st,note)=>{out.innerHTML=A.azure.stateText(st,note)});
-    if(got.az){
-      out.innerHTML=A.azure.resultHTML(it,got.az)+again; A.azure.bindResult(out,it,got.az);
-      const b=out.querySelector('[data-again]'); if(b)b.onclick=()=>speak(it.h,true,b);
-      A.speech.credit('read',it.h,'Luyện nói',`Nghe mẫu và đọc lại: ${it.h}`); return;
-    }
-    const alts=got.alts;
-    out.innerHTML=(got.note?`<div class="note warn">${esc(got.note)} Lượt này dùng nhận dạng của trình duyệt.</div>`:'')+A.speech.feedbackHTML(it.h,it.tokens,alts)+`<div class="row l" style="margin-top:6px"><button class="btn sm" data-again="${i}" type="button">${ICON.spk} Nghe lại mẫu</button></div>`;
+    const alts=await A.listen();
+    out.innerHTML=A.speech.feedbackHTML(it.h,it.tokens,alts)+`<div class="row l" style="margin-top:6px"><button class="btn sm" data-again="${i}" type="button">${ICON.spk} Nghe lại mẫu</button></div>`;
     const ag=out.querySelector('[data-again]'); if(ag)ag.onclick=()=>speak(it.h,true,ag);
     if(alts.length){
       const r=A.bestMatch(it.h,alts);
@@ -400,7 +391,7 @@ async function recordItem(it,i,btn){
       A.speech.credit('read',it.h,'Luyện nói',`Nghe mẫu và đọc lại: ${it.h}`);
     }
   }catch(e){
-    out.innerHTML=`<div class="note warn">${A.azure.helpFor(e)}</div>`;
+    out.innerHTML=`<div class="note warn">${A.speech.errorHelp(e.message)}</div>`;
   }finally{
     btn.classList.remove('rec'); if(lab)lab.textContent='Nói';
   }

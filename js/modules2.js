@@ -447,12 +447,12 @@ function dlgView(root,idx){
   <div class="ctrl"><button class="btn primary sm" id="dplay">${ICON.play} Nghe cả bài</button><button class="btn sm" id="droleA">Đóng vai A</button><button class="btn sm" id="droleB">Đóng vai B</button><button class="btn sm" id="dorder">Luyện xếp câu</button>
     <label><input type="checkbox" id="dpy"> Ẩn pinyin</label><label><input type="checkbox" id="dvi"> Ẩn nghĩa</label></div>
   <div class="note" id="dmsg">Chạm vào từng câu để nghe riêng câu đó.</div>
-  <div class="bubbles" id="bubs">${d.lines.map((l,i)=>`<div class="bub ${l.who}" id="b${i}"><span class="who">${l.who}</span><div class="body" data-i="${i}"><span class="hz">${A.tap(l.raw,true)}</span><span class="p">${esc(l.p)}</span><span class="m">${esc(l.m)}</span><span class="sc" id="sc${i}"></span><div class="dlgaz" id="az${i}"></div></div></div>`).join('')}</div>${A.extNote(d.lines.map(l=>l.raw))}`;
+  <div class="bubbles" id="bubs">${d.lines.map((l,i)=>`<div class="bub ${l.who}" id="b${i}"><span class="who">${l.who}</span><div class="body" data-i="${i}"><span class="hz">${A.tap(l.raw,true)}</span><span class="p">${esc(l.p)}</span><span class="m">${esc(l.m)}</span><span class="sc" id="sc${i}"></span></div></div>`).join('')}</div>${A.extNote(d.lines.map(l=>l.raw))}`;
   $$('[data-d]',root).forEach(b=>b.onclick=()=>dlgView(root,+b.dataset.d)); A.bindPicker();
   const bubs=$('#bubs');
   $('#dpy').onchange=e=>bubs.classList.toggle('hidepy',e.target.checked);
   $('#dvi').onchange=e=>bubs.classList.toggle('hidevi',e.target.checked);
-  $$('.body',root).forEach(b=>b.onclick=e=>{if(e.target.closest('.dlgaz'))return;if(!running)speak(d.lines[b.dataset.i].h)});
+  $$('.body',root).forEach(b=>b.onclick=()=>{if(!running)speak(d.lines[b.dataset.i].h)});
   const msg=t=>$('#dmsg').innerHTML=t;
   let stop=false; A.onCleanup(()=>{stop=true;A.stopListen()});
   const hl=i=>$$('.bub',root).forEach((b,j)=>b.classList.toggle('on',j===i));
@@ -464,24 +464,21 @@ function dlgView(root,idx){
   $('#dplay').onclick=()=>{if(running){stop=true;speechSynthesis.cancel();A.stopListen();running=false;hl(-1);msg('Đã dừng.')}else playAll()};
   async function rolePlay(r){
     if(running){stop=true;speechSynthesis.cancel();A.stopListen();await new Promise(x=>setTimeout(x,200))}
-    if(!A.SR&&!A.azure.ready()){msg(A.speech.errorHelp('unsupported'));return}
+    if(!A.SR){msg(A.speech.errorHelp('unsupported'));return}
     if(A.speech.consentNeeded()){msg(A.speech.consentHTML());A.speech.bindConsent(()=>rolePlay(r));return}
-    role=r; running=true; stop=false; const scores=[]; let az=0;
+    role=r; running=true; stop=false; const scores=[];
     $$('.bub',root).forEach(b=>b.classList.toggle('mine',b.classList.contains(r)));
     for(let i=0;i<d.lines.length&&!stop;i++){
       const l=d.lines[i]; hl(i); $('#b'+i).scrollIntoView({block:'nearest'});
       if(l.who!==r){msg(`Người ${l.who} đang nói…`);await speak(l.h);await new Promise(x=>setTimeout(x,300));continue}
       msg(`<b>Đến lượt bạn.</b> Hãy đọc: <span class="hz" style="font-weight:700">${l.h}</span>`);
-      let got; try{got=await A.azure.hear(l,(st,note)=>{if(st==='prep'||st==='send'||st==='fallback')msg(A.azure.stateText(st,note));else msg(`<b>Đến lượt bạn.</b> Hãy đọc: <span class="hz" style="font-weight:700">${l.h}</span>`)})}catch(e){msg(A.azure.helpFor(e));break}
-      if(stop||!$('#sc'+i))break;
-      if(got.az){const z=$('#az'+i);az++;scores.push(got.az.pron);$('#sc'+i).textContent=`Điểm Azure ${got.az.pron} (tham khảo)`;z.innerHTML=A.azure.resultHTML(l,got.az);A.azure.bindResult(z,l,got.az);continue}
-      const alts=got.alts;
+      let alts=[]; try{alts=await A.listen()}catch(e){msg(A.speech.errorHelp(e.message));break}
       const res=A.bestMatch(l.h,alts); scores.push(res.score);
       $('#sc'+i).textContent=alts.length?`Máy nhận diện: ${alts[0]} · khớp ${res.score}% (tham khảo)`:'Máy chưa nhận diện được, hãy nghe lại mẫu';
       $('#sc'+i).style.color='var(--muted)';
     }
     hl(-1); running=false;
-    if(scores.length&&!stop){const avg=Math.round(scores.reduce((a,b)=>a+b,0)/scores.length);msg(az===scores.length?`Hoàn thành vai ${r}. Điểm Azure trung bình ${avg} (tham khảo). Chạm vào chữ màu đỏ để nghe lại.`:`Hoàn thành vai ${r}. ${az?'Kết quả gồm cả điểm Azure và độ khớp nhận diện, trung bình':'Độ khớp nhận diện trung bình'} ${avg}${az?'':'%'} (tham khảo). Hãy nghe lại những câu máy chưa nhận diện đủ.`);A.addXP(5+scores.length,"Hội thoại: "+d.t,`Đóng vai ${r} · ${scores.length} câu`)}
+    if(scores.length&&!stop){const avg=Math.round(scores.reduce((a,b)=>a+b,0)/scores.length);msg(`Hoàn thành vai ${r}. Độ khớp nhận diện trung bình ${avg}% (tham khảo). Hãy nghe lại những câu máy chưa nhận diện đủ.`);A.addXP(5+scores.length,"Hội thoại: "+d.t,`Đóng vai ${r} · ${scores.length} câu`)}
   }
   $('#droleA').onclick=()=>rolePlay('A'); $('#droleB').onclick=()=>rolePlay('B');
   $('#dorder').onclick=()=>{const R=d.lines.filter(l=>l.tokens.length>1);A.orderGame(shuffle([...R]).slice(0,5),'Xếp câu · '+d.t,{back:()=>dlgView(root,idx),replay:()=>$('#dorder')&&dlgView(root,idx),bestKey:null,listenMode:true})};

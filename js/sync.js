@@ -30,8 +30,6 @@ function mergeState(L,R){
   /* số liệu lộ trình và điểm yếu: bộ đếm lấy giá trị lớn nhất, đánh dấu thì hợp lại */
   if(L.done||R.done)o.done=maxMap(L.done,R.done);
   if(L.stats||R.stats)o.stats=maxMap(L.stats,R.stats);
-  /* điểm phát âm theo câu (chỉ điểm): giữ lần chấm mới hơn */
-  if(L.pron||R.pron){o.pron={...(R.pron||{})};for(const [h,x] of Object.entries(L.pron||{})){const y=o.pron[h];if(!y||(x.t||0)>=(y.t||0))o.pron[h]=x}}
   if(L.pyDone||R.pyDone)o.pyDone={...(R.pyDone||{}),...(L.pyDone||{})};
   if(L.skipSteps||R.skipSteps)o.skipSteps={...(R.skipSteps||{}),...(L.skipSteps||{})};
   o.track=L.track||R.track||'';

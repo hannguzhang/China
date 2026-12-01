@@ -276,16 +276,15 @@ function pathBlock(){
     <p class="meta">Đang theo: <b>${S.track==='pinyin'?'Đã biết pinyin, học từ vựng':S.track==='zero'?'Bắt đầu từ con số 0':'chưa chọn'}</b> · <button class="linkbtn" id="dtrack" type="button">Đổi lựa chọn</button>. Không cần học hết 214 bộ thủ trước khi học từ vựng.</p></section>`;
 }
 function weakBlock(){
-  const ww=R().weakWords(5), tc=toneConfusions().slice(0,3), pw=pairWeak().slice(0,3), ws=weakSentences().slice(0,3), uw=unitWeak().slice(0,3), pc=A.azure?A.azure.weakChars(5):[];
+  const ww=R().weakWords(5), tc=toneConfusions().slice(0,3), pw=pairWeak().slice(0,3), ws=weakSentences().slice(0,3), uw=unitWeak().slice(0,3);
   const empty='<p class="meta">Chưa đủ dữ liệu. Làm thêm bài luyện để web biết bạn yếu ở đâu.</p>';
-  if(!ww.length&&!tc.length&&!pw.length&&!ws.length&&!uw.length&&!pc.length)return hasData()?`<section class="dsec"><h2 class="eyebrow">Điểm cần cải thiện</h2><p class="note">Chưa đủ dữ liệu. Khi bạn ôn flashcard, nghe đoán thanh, phân biệt cặp âm và làm bài nghe, web sẽ chỉ ra từ hay quên, thanh điệu hay nhầm, cặp âm, câu nghe sai và bài sai nhiều để bạn luyện lại.</p></section>`:'';
+  if(!ww.length&&!tc.length&&!pw.length&&!ws.length&&!uw.length)return hasData()?`<section class="dsec"><h2 class="eyebrow">Điểm cần cải thiện</h2><p class="note">Chưa đủ dữ liệu. Khi bạn ôn flashcard, nghe đoán thanh, phân biệt cặp âm và làm bài nghe, web sẽ chỉ ra từ hay quên, thanh điệu hay nhầm, cặp âm, câu nghe sai và bài sai nhiều để bạn luyện lại.</p></section>`:'';
   /* chỉ hiện những mục đã có dữ liệu */
   const box=(title,body,btn,id)=>body===empty?'':`<div class="wcardx"><h3>${title}</h3>${body}${btn?`<button class="btn sm" data-weak="${id}" type="button">${btn}</button>`:''}</div>`;
   return `<section class="dsec"><h2 class="eyebrow">Điểm cần cải thiện</h2><div class="wgridx">
     ${box('Từ hay quên',ww.length?`<ul>${ww.map(w=>{const c=S.review[w.h];return `<li><span class="hz">${w.h}</span> ${esc(A.pyPlain(w.p))} · ${esc(w.m)} <small>quên ${c.lapses||0}, sai ${c.flagged||0}</small></li>`}).join('')}</ul>`:empty,ww.length?'Ôn các từ này':'','words')}
     ${box('Thanh điệu hay nhầm',tc.length?`<ul>${tc.map(x=>`<li>Thanh ${x.a} → nhầm thành thanh ${x.b} <small>${x.n} lần</small></li>`).join('')}</ul>`:empty,tc.length?'Luyện nghe thanh':'','tone')}
     ${box('Cặp âm dễ nhầm',pw.length?`<ul>${pw.map(x=>`<li><b>${esc(x.p)}</b> <small>sai ${x.w}/${x.a}</small></li>`).join('')}</ul>`:empty,pw.length?'Luyện cặp âm':'','pair')}
-    ${box('Chữ đọc điểm thấp',pc.length?`<ul>${pc.map(x=>`<li><span class="hz">${esc(x.c)}</span> ${esc(A.charPinyin?A.charPinyin(x.c)||'':'')} <small>trung bình ${x.avg} điểm, ${x.n} lần · ${esc(x.ex)}</small></li>`).join('')}</ul><p class="meta">Điểm do Azure chấm, chỉ để tham khảo.</p>`:empty,pc.length?'Luyện nói':'','pron')}
     ${box('Câu nghe chưa đúng',ws.length?`<ul>${ws.map(s=>`<li><span class="hz">${s.h}</span><br><small>${esc(s.m)}</small></li>`).join('')}</ul>`:empty,ws.length?'Luyện nghe câu':'','sent')}
     ${box('Bài sai nhiều',uw.length?`<ul>${uw.map(x=>`<li>Bài ${x.u.n}: ${esc(x.u.t)} <small>sai ${Math.round(x.r*100)}% (${x.w}/${x.a})</small></li>`).join('')}</ul>`:empty,uw.length?`Ôn bài ${uw[0].u.n}`:'','unit')}
   </div></section>`;
@@ -312,7 +311,7 @@ function bind(root){
   $$('[data-path]',root).forEach(b=>b.onclick=()=>go(pathMap[b.dataset.path]));
   const uw=unitWeak()[0];
   const weakMap={words:{route:'hoc',prep:()=>{S.tab='flash';S.fscope='weak'}},tone:{route:'pinyin',prep:()=>{S.pyTab='prac'},auto:['pinyin','ptone']},
-    pair:{route:'pinyin',prep:()=>{S.pyTab='prac'},auto:['pinyin','ppair']},sent:{route:'hoc',prep:()=>{S.tab='listen'},auto:['listen','lsent']},pron:{route:'noi',prep:()=>{S.spMode='sent'}},
+    pair:{route:'pinyin',prep:()=>{S.pyTab='prac'},auto:['pinyin','ppair']},sent:{route:'hoc',prep:()=>{S.tab='listen'},auto:['listen','lsent']},
     unit:uw?{route:'hoc',prep:()=>{S.unit=uw.u.n;S.tab='game';S.prev=false}}:null};
   $$('[data-weak]',root).forEach(b=>b.onclick=()=>{const m=weakMap[b.dataset.weak.trim()];if(m)go(m)});
 }
