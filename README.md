@@ -29,6 +29,8 @@ Web tự học tiếng Trung cho người mới bắt đầu, theo danh sách t�
 
 ## Ghi chú
 
+- **Chấm phát âm bằng Azure** (`js/azure.js`, tùy chọn): nhập Key và Region của tài nguyên Azure Speech ở trang Luyện nói (nên chọn bậc F0 miễn phí). Dùng cho Luyện nói, Shadowing (chế độ Đọc & nhận diện) và đóng vai Hội thoại. Khóa chỉ nằm ở localStorage `hanngu30-azure` của máy đó: không đồng bộ Firebase, không vào file sao lưu, không có trong kho này. Âm thanh gửi tới Microsoft để chấm, web không lưu; `S.pron` chỉ giữ điểm. Speech SDK 1.50.0 chỉ tải khi ghi âm lần đầu. Chưa có khóa, lỗi khóa, hết lượt hay mất mạng thì dùng nhận dạng của trình duyệt. Điểm chỉ để tham khảo, không phải điểm thanh điệu riêng.
+
 - **Giải thích sau khi trả lời** (`js/explain.js`): mọi bài có đáp án hiện câu đúng, pinyin, nghĩa, vì sao đúng, vì sao đáp án kia không hợp, điều cần nhớ và một ví dụ tương tự. Trả lời đúng thì phần này thu gọn. Chỉ hiển thị, không ghi vào tiến độ hay SRS.
 - **Từ ngoài 506** (`js/data-mo-rong.js`): hội thoại, Shadowing, lượng từ và thẻ 可以 có một số từ ngoài danh sách, gạch chấm, chạm để xem nghĩa và nhãn (mở rộng · bổ sung để hiểu câu · kiến thức ngữ pháp). Các từ này không thành thẻ, không vào SRS, không tính vào 506.
 - Câu tiếng Trung, giải thích và ví dụ do web biên soạn, **chưa có giáo viên bản ngữ duyệt**. Thang điểm, mốc tự đánh giá của bài kiểm tra do web đặt, không phải tiêu chuẩn chính thức.

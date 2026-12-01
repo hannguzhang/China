@@ -899,3 +899,18 @@ select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid 
 .flashx{width:100%;margin-top:12px}
 @media (max-width:600px){.xrow{grid-template-columns:minmax(0,1fr)}.xsheet{bottom:84px}}
 .xslips{width:100%;text-align:left;margin:0 0 14px;display:flex;flex-direction:column;gap:10px}
+
+/* ===== Chấm phát âm Azure ===== */
+.azset{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:0 0 14px;background:var(--surface)} .azset summary{cursor:pointer;font-weight:600;padding:4px 0}
+.azform{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-items:end;margin:8px 0} .azform label{display:grid;gap:4px;font-size:13px;color:var(--muted);min-width:0}
+.azform input{font:inherit;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);min-width:0;width:100%}
+.azres{--azg:#2f7d4f;--azy:#9a6a00;--azr:#b3372f;text-align:left}
+.azscores{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px} .azs{border:1px solid var(--line);border-radius:12px;padding:6px 8px;text-align:center;background:var(--surface)} .azs b{display:block;font-size:22px;font-variant-numeric:tabular-nums} .azs small{font-size:11.5px;color:var(--muted)}
+.azs.az-g b{color:var(--azg)} .azs.az-y b{color:var(--azy)} .azs.az-r b{color:var(--azr)}
+.azchars{display:flex;flex-wrap:wrap;gap:6px} .azc{min-width:48px;border:2px solid;border-radius:12px;padding:4px 6px;display:flex;flex-direction:column;align-items:center;cursor:pointer;background:var(--surface);font:inherit;color:var(--ink)}
+.azc .hz{font-size:24px!important;font-weight:700;line-height:1.2} .azp{font-size:13px;color:var(--muted)} .azc small{font-size:12px;font-weight:600}
+.azc.az-g{border-color:var(--azg)} .azc.az-g .hz,.azc.az-g small{color:var(--azg)} .azc.az-y{border-color:var(--azy)} .azc.az-y .hz,.azc.az-y small{color:var(--azy)} .azc.az-r{border-color:var(--azr)} .azc.az-r .hz,.azc.az-r small{color:var(--azr)}
+.azc.az-o{border:2px dashed var(--azr);opacity:.85} .azc.az-o .hz{text-decoration:line-through;color:var(--azr)} .azc.az-o small{color:var(--azr)}
+.azinfo{margin:0;font-size:14px;color:var(--ink)} .azleg{margin:0;font-size:12.5px;color:var(--muted)} .azleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 8px} .azleg i:first-child{margin-left:0} .azleg .az-g{background:var(--azg)} .azleg .az-y{background:var(--azy)} .azleg .az-r{background:var(--azr)}
+.shaz:empty,.dlgaz:empty{display:none}
+@media (max-width:600px){.sres:has(.azres){grid-column:1/-1}}

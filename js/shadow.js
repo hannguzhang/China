@@ -79,8 +79,9 @@ function library(root){
 function player(root,id){
   A.cleanup(); const o=opt(); const it=find(id); if(!it){library(root);return}
   o.open=id; save();
+  const canHear=()=>A.SR||A.azure.ready();
   const L=it.lines; let cur=0, running=false, run=0;
-  const scores=new Array(L.length).fill(null);
+  const scores=new Array(L.length).fill(null); let azUsed=false;
   root.innerHTML=`<p class="crumb"><button class="linkbtn" id="shback" type="button">← Chọn bài khác</button></p>
   <h2 class="sect"><span class="hz" style="color:var(--jade);margin-right:10px">${esc(it.hz)}</span>${esc(it.t)}</h2>
   ${A.voicePicker()}
@@ -91,11 +92,11 @@ function player(root,id){
     <div class="ctrl"><label><input type="checkbox" id="shpy" ${o.py?'checked':''}> Pinyin</label><label><input type="checkbox" id="shvi" ${o.vi?'checked':''}> Nghĩa</label><label><input type="checkbox" id="shbl" ${o.blind?'checked':''}> Nghe chay (che chữ Hán)</label></div>
   </div>
   <div class="note" id="shmsg">${MODES.find(m=>m[0]===o.mode)[2]} Chạm vào một câu để bắt đầu từ câu đó.</div>
-  ${o.mode==='cham'?(A.SR?(A.speech.consentNeeded()?A.speech.consentHTML():A.speech.DISCLAIMER):`<div class="note warn">${A.speech.errorHelp('unsupported')}</div>`):''}
+  ${o.mode==='cham'?(canHear()?(A.speech.consentNeeded()?A.speech.consentHTML():A.azure.ready()?`<p class="meta sdisc">Đang dùng chấm phát âm của Azure (cài đặt ở trang <a href="#noi">Luyện nói</a>). ${A.azure.NOTE}</p>`:A.speech.DISCLAIMER):`<div class="note warn">${A.speech.errorHelp('unsupported')}</div>`):''}
   <ol class="shlines ${o.py?'':'hidepy'} ${o.vi?'':'hidevi'} ${o.blind?'blind':''}" id="shl">${L.map((l,i)=>`<li class="shl" id="sl${i}" data-i="${i}">
     <span class="shn">${l.who?esc(l.who):i+1}</span>
-    <div class="shtx"><span class="hz">${A.tap(l.raw,true)}</span><span class="p">${esc(l.p)}</span><span class="m">${esc(l.m)}</span><span class="shsc" id="ss${i}"></span></div>
-    <span class="shact"><button class="iconbtn" data-say="${i}" aria-label="Nghe câu ${i+1}" type="button">${ICON.spk}</button>${A.SR?`<button class="iconbtn" data-rec="${i}" aria-label="Đọc câu ${i+1} để chấm" type="button">${ICON.mic}</button>`:''}</span>
+    <div class="shtx"><span class="hz">${A.tap(l.raw,true)}</span><span class="p">${esc(l.p)}</span><span class="m">${esc(l.m)}</span><span class="shsc" id="ss${i}"></span><div class="shaz" id="sa${i}"></div></div>
+    <span class="shact"><button class="iconbtn" data-say="${i}" aria-label="Nghe câu ${i+1}" type="button">${ICON.spk}</button>${canHear()?`<button class="iconbtn" data-rec="${i}" aria-label="Đọc câu ${i+1} để chấm" type="button">${ICON.mic}</button>`:''}</span>
     <i class="shbar"><b id="sb${i}"></b></i></li>`).join('')}</ol>${A.extNote(L.map(l=>l.raw))}
   <div class="shdock"><button class="btn sm" id="shprev" type="button" aria-label="Câu trước">⏮</button>
     <button class="btn primary" id="shgo" type="button">${ICON.play} Bắt đầu</button>
@@ -132,8 +133,10 @@ function player(root,id){
     if(A.speech.consentNeeded()){msg('Hãy bấm "Đồng ý, dùng micro" ở phía trên trước khi đọc.');halt();return null}
     msg(`<b>Đến lượt bạn.</b> Đọc: <span class="hz" style="font-weight:700">${L[i].h}</span>`);
     $('#sl'+i).classList.add('rec');
-    let alts=[]; try{alts=await A.listen()}catch(e){$('#sl'+i).classList.remove('rec');msg(A.speech.errorHelp(e.message));return null}
-    $('#sl'+i).classList.remove('rec');
+    let got; try{got=await A.azure.hear(L[i],(st,note)=>{if(st==='prep'||st==='send'||st==='fallback')msg(A.azure.stateText(st,note));else msg(`<b>Đến lượt bạn.</b> Đọc: <span class="hz" style="font-weight:700">${L[i].h}</span>`)})}catch(e){$('#sl'+i)&&$('#sl'+i).classList.remove('rec');msg(A.azure.helpFor(e));return null}
+    if(!$('#sl'+i))return null; $('#sl'+i).classList.remove('rec');
+    if(got.az){const r=got.az,bx=$('#sa'+i);scores[i]=Math.max(scores[i]??0,r.pron);azUsed=true;$('#ss'+i).textContent='';bx.innerHTML=A.azure.resultHTML(L[i],r);A.azure.bindResult(bx,L[i],r);msg(`Điểm Azure câu ${i+1}: <b>${r.pron}</b> (tham khảo).`);return r.pron}
+    const alts=got.alts; $('#sa'+i).innerHTML='';
     const r=A.bestMatch(L[i].h,alts); scores[i]=Math.max(scores[i]??0,r.score);
     const el=$('#ss'+i); el.innerHTML=alts.length?`<span class="mk">${A.markHTML(r.a,r.ma)}</span> Máy nhận diện: ${esc(alts[0])} · khớp ${r.score}% (tham khảo)`:'Máy chưa nhận diện được, hãy nghe lại câu mẫu';
     el.className='shsc mid';
@@ -147,7 +150,7 @@ function player(root,id){
         msg(`Đang nghe câu ${i+1}${o.rep>1?` (lần ${k+1}/${o.rep})`:''}…`);
         const dur=await sayTimed(i); if(off())break;
         if(o.mode==='nhai'){msg('<b>Nói theo ngay!</b> Bắt chước thanh điệu và nhịp câu.');await bar(i,Math.max(1500,dur*1.25+500))}
-        else if(o.mode==='cham'&&A.SR){await record(i);await wait(500)}
+        else if(o.mode==='cham'&&canHear()){await record(i);await wait(500)}
         else await wait(o.rep>1?600:350);
       }
     }
@@ -158,7 +161,8 @@ function player(root,id){
     const done=scores.filter(x=>x!=null);
     const avg=done.length?Math.round(done.reduce((a,b)=>a+b,0)/done.length):null;
     let txt=`Xong cả bài! `;
-    if(avg!=null){const old=o.best[id];if(old==null||avg>old)o.best[id]=avg;txt+=`Độ khớp nhận diện trung bình ${avg}% (tham khảo). `}
+    if(avg!=null&&azUsed)txt+=`Điểm Azure trung bình ${avg} (tham khảo). `;
+    else if(avg!=null){const old=o.best[id];if(old==null||avg>old)o.best[id]=avg;txt+=`Độ khớp nhận diện trung bình ${avg}% (tham khảo). `}
     txt+=o.mode==='nghe'?'Giờ chuyển sang “Nhại theo” để nói đuổi theo nhé.':o.blind?'Rất tốt, bạn đã nghe chay được cả bài.':'Thử bật “Nghe chay” để luyện khó hơn.';
     msg(txt);
     const xp=o.mode==='nghe'?2:L.length*(o.mode==='cham'?2:1);
@@ -171,7 +175,7 @@ function player(root,id){
   $('#shgo').onclick=()=>{if(running){halt();msg('Đã dừng. Bấm “Tiếp tục” để nghe tiếp từ câu này.')}else playFrom(cur>=L.length?0:cur)};
   const jump=async d=>{const n=Math.min(L.length-1,Math.max(0,cur+d));const was=running;halt();await wait(150);mark(n);if(was)playFrom(n)};
   $('#shprev').onclick=()=>jump(-1); $('#shnext').onclick=()=>jump(1);
-  $$('.shtx',root).forEach(t=>t.onclick=async()=>{const i=+t.parentNode.dataset.i;halt();await wait(150);playFrom(i)});
+  $$('.shtx',root).forEach(t=>t.onclick=async e=>{if(e.target.closest('.shaz'))return;const i=+t.parentNode.dataset.i;halt();await wait(150);playFrom(i)});
   $$('[data-say]',root).forEach(b=>b.onclick=async e=>{e.stopPropagation();halt();const i=+b.dataset.say;mark(i);speak(L[i].h,rate(),b)});
   $$('[data-rec]',root).forEach(b=>b.onclick=async e=>{e.stopPropagation();halt();const i=+b.dataset.rec;mark(i);await record(i)});
   A.setKey(e=>{
