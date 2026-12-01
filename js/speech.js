@@ -71,7 +71,7 @@ const CAN_REC=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&wi
 let rec=null, stream=null, chunks=[], urls=[];
 async function recStart(){
   if(!CAN_REC)throw Object.assign(new Error('unsupported'),{code:'unsupported'});
-  stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  A.audioSession('play-and-record'); stream=await navigator.mediaDevices.getUserMedia({audio:true});
   chunks=[]; rec=new MediaRecorder(stream);
   rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
   rec.start();
@@ -83,7 +83,7 @@ function recStop(){
     rec.stop();
   });
 }
-function release(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}rec=null}
+function release(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;A.audioSession('auto')}rec=null}
 const recording=()=>!!(rec&&rec.state==='recording');
 function playUrl(u){return new Promise(res=>{if(!u)return res();const a=new Audio(u);a.onended=a.onerror=()=>res();a.play().catch(()=>res())})}
 function cleanupRec(){try{if(rec&&rec.state!=='inactive')rec.stop()}catch(e){}release();urls.forEach(u=>URL.revokeObjectURL(u));urls=[]}

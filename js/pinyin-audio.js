@@ -1,11 +1,11 @@
-/* ================= Ghi âm người thật cho phần Pinyin =================
+/* ================= Ghi âm người thật: âm tiết Pinyin và từ vựng =================
    File: audio/pinyin/<pinyin có số thanh>.mp3 (ü viết là v: nv3 = nǚ). Nguồn: audio-cmn (github.com/hugolpz/audio-cmn),
    giọng đọc Chen Wang, giấy phép CC-BY-SA. Có 408 âm tiết × 4 thanh (1.632 file); chỉ tải khi bấm nghe.
    playSyllable(pinyin, btn, {h, slow, noTTS}): (noTTS: không dùng giọng máy, dùng cho bảng ghép âm)
    - có file thì phát file; không có file (vd. thanh nhẹ ma5) hoặc phát lỗi thì quay về speak(h) như cũ;
    - file đã nghe được lưu vào Cache Storage của trình duyệt, nên khi mất mạng vẫn phát được;
    - một phần tử <audio> dùng chung, phát cái mới thì dừng cái cũ.
-   Không thay speak(): các phần khác của web vẫn dùng giọng trình duyệt. */
+   A.speak (js/core.js) tự dùng ghi âm khi văn bản là đúng một từ có ghi âm; câu vẫn dùng giọng máy. */
 (function(){
 const A=window.App, W=window, DIR='audio/pinyin/', CACHE='hanngu-pinyin-audio-v1';
 /* 408 âm tiết, mỗi âm đủ thanh 1–4 (408 × 4 = 1.632 file) */
@@ -47,37 +47,57 @@ function unlock(){if(unlocked)return;unlocked=true;try{const a=audio();a.muted=t
 
 /* lấy file: ưu tiên bản đã lưu (chạy được khi mất mạng), chưa có thì tải và lưu lại */
 const blobs=new Map();
-async function source(name){
-  if(blobs.has(name))return blobs.get(name);
-  const url=DIR+name+'.mp3';
+async function source(key,url,cache){
+  if(blobs.has(key))return blobs.get(key);
   let res=null;
-  try{if('caches' in W){const c=await caches.open(CACHE);res=await c.match(url);if(!res){const r=await fetch(url);if(!r.ok)throw new Error(r.status);await c.put(url,r.clone());res=r}}}catch(e){res=null}
+  try{if('caches' in W){const c=await caches.open(cache);res=await c.match(url);if(!res){const r=await fetch(url);if(!r.ok)throw new Error(r.status);await c.put(url,r.clone());res=r}}}catch(e){res=null}
   if(!res){try{const r=await fetch(url);if(r.ok)res=r}catch(e){}}
   if(!res)return null;
-  const u=URL.createObjectURL(await res.blob()); blobs.set(name,u); return u;
+  const u=URL.createObjectURL(await res.blob()); blobs.set(key,u); return u;
 }
 function stop(){if(el&&!el.paused)try{el.pause()}catch(e){}; if(cur){const c=cur;cur=null;c()}}
 
-function playSyllable(p,btn,{h,slow,noTTS}={}){
-  const name=pyNum(p), fallback=()=>noTTS?(A.toast('Chưa tải được ghi âm này, hãy kiểm tra mạng'),Promise.resolve()):A.speak(h||p,!!slow,btn);
-  if(!HAVE.has(name))return fallback();
+/* phát một file (âm tiết hoặc từ). Một phần tử <audio> dùng chung nên không bao giờ chồng tiếng; bấm cái mới thì cái cũ dừng và promise của nó xong ngay.
+   btn: lớp 'loading' khi đang tải, 'playing' khi đang phát. Lỗi hoặc tải quá lâu → fallback(). Trình duyệt chặn vì chưa có thao tác chạm → im lặng, không thay bằng giọng máy. */
+function clip(key,url,btn,{rate=1,cache=CACHE,fallback}={}){
   if('speechSynthesis' in W)speechSynthesis.cancel();
   stop();
   return new Promise(resolve=>{
-    let over=false; const tok={};
-    const end=(useFallback)=>{if(over)return;over=true;if(btn)btn.classList.remove('playing');if(cur===tok.f)cur=null;
-      if(useFallback)fallback().then(resolve);else resolve()};
-    tok.f=()=>end(false); cur=tok.f;
-    if(btn)btn.classList.add('playing');
-    source(name).then(u=>{
-      if(over)return; if(!u)return end(true);
-      const a=audio(); a.onended=()=>end(false); a.onerror=()=>end(true);
-      a.muted=false; a.src=u; a.playbackRate=slow?0.75:1; try{a.preservesPitch=true;a.webkitPreservesPitch=true}catch(e){}
-      const pr=a.play(); if(pr&&pr.catch)pr.catch(err=>{if(err&&err.name==='AbortError')end(false);else end(true)});
-      setTimeout(()=>end(false),8000);
+    let over=false, t=0; const tok={}, state=x=>{if(btn){btn.classList.toggle('loading',x==='loading');btn.classList.toggle('playing',x==='loading'||x==='playing')}if(A.onAudioState)A.onAudioState(x,key)};
+    const end=x=>{if(over)return;over=true;clearTimeout(t);state(x);if(cur===tok.f)cur=null;
+      if(x==='error'&&fallback)fallback().then(resolve);else resolve()};
+    tok.f=()=>end('end'); cur=tok.f; state('loading'); t=setTimeout(()=>end('error'),6000);
+    source(key,url,cache).then(u=>{
+      if(over)return; if(!u)return end('error');
+      const a=audio(); if(A.audioSession)A.audioSession('playback');
+      a.onended=()=>end('end'); a.onerror=()=>end('error'); a.onplaying=()=>{if(!over){clearTimeout(t);t=setTimeout(()=>end('end'),8000);state('playing')}};
+      a.muted=false; a.src=u; a.defaultPlaybackRate=rate; a.playbackRate=rate; try{a.preservesPitch=true;a.webkitPreservesPitch=true}catch(e){}
+      const pr=a.play(); if(pr&&pr.catch)pr.catch(err=>{const n=err&&err.name;end(n==='AbortError'?'end':n==='NotAllowedError'?'blocked':'error')});
     });
   });
 }
+function playSyllable(p,btn,{h,slow,noTTS}={}){
+  const name=pyNum(p), fallback=()=>noTTS?(A.toast('Chưa tải được ghi âm này, hãy kiểm tra mạng'),Promise.resolve()):A.tts(h||p,!!slow,btn);
+  if(!HAVE.has(name))return fallback();
+  return clip(name,DIR+name+'.mp3',btn,{rate:slow?0.75:1,fallback});
+}
+
+/* ---------- ghi âm người thật cho từ vựng ----------
+   audio/tu/<mã Unicode từng chữ, nối bằng gạch>.mp3. Nguồn: audio-cmn 64k/hsk, giọng Yue Tan, CC-BY-SA; đã cắt lặng và cân âm lượng (tools/chuan-hoa-ghi-am.py).
+   Không có trong danh sách (window.WORD_AUDIO, js/data-am.js) thì: từ một âm tiết dùng ghi âm Pinyin, còn lại dùng giọng máy. Không ghép từng âm. */
+const WORDS=new Set((W.WORD_AUDIO||'').trim().split(/\s+/)), WDIR='audio/tu/', WCACHE='hanngu-tu-audio-v1';
+const WP=new Map(A.ALLWORDS.map(w=>[w.h,w.p.trim()]));
+const wfile=h=>[...h].map(c=>c.codePointAt(0).toString(16)).join('-')+'.mp3';
+/* nguồn phát của một từ: 'word' ghi âm cả từ · 'syl' ghi âm âm tiết · 'tts' giọng máy */
+function kind(h){if(WORDS.has(h))return 'word';const p=WP.get(h);return p&&!p.includes(' ')&&A.toneOf(p)>0&&has(p)?'syl':'tts'}
+function playWord(h,btn,{slow}={}){
+  const rate=typeof slow==='number'?Math.max(.55,Math.min(1.15,slow/.85)):slow?.75:1, fb=()=>A.tts(h,slow||false,btn), k=kind(h);
+  if(k==='word')return clip('w:'+h,WDIR+wfile(h),btn,{rate,cache:WCACHE,fallback:fb});
+  if(k==='syl'){const n=pyNum(WP.get(h));return clip(n,DIR+n+'.mp3',btn,{rate,fallback:fb})}
+  return fb();
+}
+function prefetch(h){const k=kind(h);if(k==='word')source('w:'+h,WDIR+wfile(h),WCACHE).catch(()=>{});else if(k==='syl'){const n=pyNum(WP.get(h));source(n,DIR+n+'.mp3',CACHE).catch(()=>{})}}
+A.wordAudio={has:h=>kind(h)!=='tts',kind,play:playWord,prefetch,file:wfile,count:()=>WORDS.size};
 
 /* nút Nghe / Nghe chậm của bài luyện nghe phần Pinyin (giống A.bindListen nhưng phát ghi âm) */
 function bindListenPy(h,p,auto=true){

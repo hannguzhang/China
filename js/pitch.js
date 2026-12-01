@@ -90,7 +90,7 @@ async function record(onRec){
   const ctx=new AC(); try{const p=ctx.resume&&ctx.resume();if(p&&p.catch)p.catch(()=>{})}catch(e){}      // trong cử chỉ bấm (Safari)
   if('speechSynthesis' in window)speechSynthesis.cancel(); if(A.stopSyllable)A.stopSyllable();
   try{
-    let stream; try{stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:false,noiseSuppression:false}})}catch(e){throw fail('mic',e.name)}
+    A.audioSession('play-and-record'); let stream; try{stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:false,noiseSuppression:false}})}catch(e){throw fail('mic',e.name)}
     const tracks=()=>stream.getTracks().forEach(t=>t.stop()); if(cur!==job){tracks();throw fail('cancel')}
     try{await ctx.resume()}catch(e){}
     return await new Promise((res,rej)=>{
@@ -104,7 +104,7 @@ async function record(onRec){
         if(t>6||(spoke>.12&&quiet>.85)||(spoke<=.12&&t>5))end(false)};
       src.connect(node);node.connect(mute);mute.connect(ctx.destination); if(onRec)onRec();
     });
-  }finally{try{ctx.close()}catch(e){} if(cur===job)cur=null}
+  }finally{try{ctx.close()}catch(e){} A.audioSession('auto'); if(cur===job)cur=null}
 }
 function loud(x){let m=0;for(let i=0;i<x.length;i++){const v=Math.abs(x[i]);if(v>m)m=v}if(m<.002)return x;const k=.8/m,o=new Float32Array(x.length);for(let i=0;i<x.length;i++)o[i]=x[i]*k;return o}
 /* bản ghi để tự nghe lại: chỉ trong bộ nhớ trang */

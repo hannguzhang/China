@@ -4,7 +4,7 @@
    - Cần ôn lại, từ mới: rate 'again'; từ đang ôn: flag (vào hàng ôn, không hạ mức nhớ).
    - Chỉ xem rồi sang từ khác: không đổi gì. */
 (function(){
-const A=window.App, {UNITS,ALLSENTS,S,save,$,$$,esc,pyHTML,pyPlain,ICON,speak,pic,toneOf}=A, L=A.lesson, R=()=>A.srs;
+const A=window.App, {UNITS,ALLSENTS,S,save,$,$$,esc,pyHTML,pyPlain,ICON,speak,pic}=A, L=A.lesson, R=()=>A.srs;
 let fresh=0, asked=0;                                     // số từ mới xem trong phiên, để nhắc nghỉ
 A.register('baihoc',root=>{
   A.setMain(root); const n=Math.min(UNITS.length,Math.max(1,S.unit||1)), v=A.lessonView; A.lessonView='';
@@ -27,11 +27,9 @@ function examples(w){
 }
 const hl=(s,h)=>s.raw.trim().split(/\s+/).map(t=>{const m=t.match(/^([^，。？！、：]*)(.*)$/);return (m[1]===h?`<mark>${esc(m[1])}</mark>`:[...h].length===1&&!s.tokens.includes(h)&&m[1].includes(h)?esc(m[1]).replace(h,`<mark>${h}</mark>`):A.tap(m[1]))+m[2]}).join('');
 const exHTML=(s,h,i)=>`<div class="vex"><button class="say" data-ex="${i}" aria-label="Nghe câu ví dụ">${ICON.spk}</button><div><div class="hz">${hl(s,h)}</div><div class="vexp">${esc(s.p)}</div><div class="vexm ${S.lvTest?'lvhid':''}">${esc(s.m)}</div></div></div>`;
-/* từ một âm tiết có ghi âm người thật thì dùng ghi âm, còn lại dùng giọng máy */
-const human=w=>{const y=w.p.split(' ');return y.length===1&&toneOf(y[0])>0&&A.hasSyllable(y[0])};
-function sayWord(w,b){hush();return human(w)?A.playSyllable(w.p,b,{h:w.h}):speak(w.h,false,b)}
-/* từ nhiều âm tiết luôn dùng giọng máy đọc cả từ, không ghép từng âm (sai biến điệu) */
-const srcText=w=>human(w)?'Ghi âm người thật':'speechSynthesis' in window?'Giọng máy':'Máy này không có giọng đọc';
+/* ghi âm cả từ → ghi âm âm tiết (từ một âm) → giọng máy; không ghép từng âm vì sai biến điệu (js/pinyin-audio.js) */
+function sayWord(w,b,slow){hush();return A.wordAudio.play(w.h,b,{slow})}
+const srcText=w=>A.wordAudio.has(w.h)?'Ghi âm người thật':'speechSynthesis' in window?'Giọng máy (chưa có ghi âm)':'Máy này không có giọng đọc';
 L.sayWord=sayWord; L.srcText=srcText;
 
 /* từ đang ở hàng ôn chỉ vì người học tự đưa vào (lịch gốc chưa tới): bấm Đã nhớ ngay không được tính là một lần ôn đúng hạn */
@@ -77,7 +75,7 @@ function play(root,n,deck,i,sub){
       <main class="lvmain">
         <section class="lvword">${pic(w.h,56)}<div class="lvhz hz">${w.h}</div><div class="lvpy">${pyHTML(w.p)}</div>
           <div class="lvmean ${test?'lvhid':''}" id="lvmean">${esc(w.m)}</div>${test?'<button class="btn sm" id="lvshow" type="button">Hiện nghĩa</button>':''}
-          <button class="lvsay" id="lvsay" type="button">${ICON.spk} Nghe <kbd>Space</kbd></button><small class="lvsrc">${srcText(w)}</small></section>
+          <div class="lvsays"><button class="lvsay" id="lvsay" type="button">${ICON.spk} Nghe <kbd>Space</kbd></button><button class="lvsay slow" id="lvslow" type="button" aria-label="Nghe chậm">Chậm</button></div><small class="lvsrc" id="lvsrc" aria-live="polite">${srcText(w)}</small></section>
         <section class="lvside">
           <div class="lvblock"><h3>Ví dụ</h3>${ex.length?exHTML(ex[0],w.h,0):'<p class="meta">Từ này chưa có câu ví dụ.</p>'}${ex.length>1?`<details class="lvmore"><summary>Xem thêm ${ex.length-1} ví dụ</summary>${ex.slice(1).map((s,k)=>exHTML(s,w.h,k+1)).join('')}</details>`:''}</div>
           <div class="lvblock"><h3>Luyện nói</h3><div id="lvtone"></div></div>
@@ -87,7 +85,14 @@ function play(root,n,deck,i,sub){
         <div class="lvgo"><button class="btn" id="lvprev" type="button" ${i===0?'disabled':''}>← <span>Từ trước</span></button><button class="btn primary" id="lvnext" type="button">${i===deck.length-1?'Tổng kết từ vựng':'Từ tiếp theo'} →</button></div></footer></div>`;
     window.scrollTo(0,0);
     $('#lvx').onclick=leave;
-    $('#lvsay').onclick=e=>sayWord(w,e.currentTarget);
+    $('#lvsay').onclick=e=>sayWord(w,e.currentTarget); $('#lvslow').onclick=e=>sayWord(w,e.currentTarget,true);
+    /* trạng thái phát của từ đang mở: đang tải, lỗi (đã chuyển sang giọng máy), bị chặn tự phát */
+    const sl=$('#lvsrc'); A.onAudioState=(x,k)=>{if(!sl.isConnected)return;const own=k==='w:'+w.h||k===(A.wordAudio.kind(w.h)==='syl'?A.pyNum(w.p):'');
+      if(own&&x==='error'){sl.textContent='Chưa tải được ghi âm, đang dùng giọng máy';sl.classList.add('warn')}
+      else if(own&&x==='blocked'){sl.textContent='Chạm Nghe để phát';sl.classList.add('warn')}
+      else if(own&&x==='playing'){sl.textContent=srcText(w);sl.classList.remove('warn')}};
+    A.onCleanup(()=>{A.onAudioState=null});
+    if(deck[i+1])A.wordAudio.prefetch(deck[i+1].h);
     $$('[data-ex]',root).forEach(b=>b.onclick=()=>speak(ex[+b.dataset.ex].h,false,b));
     $('#lvt').onchange=e=>{S.lvTest=e.target.checked;save();show()}; $('#lva').onchange=e=>{S.lvMute=!e.target.checked;save()};
     const sh=$('#lvshow'); if(sh)sh.onclick=()=>{$$('.lvhid',root).forEach(x=>x.classList.remove('lvhid'));sh.remove()};
@@ -100,7 +105,7 @@ function play(root,n,deck,i,sub){
     $('#lvnext').onclick=next; $('#lvprev').onclick=prev;
     A.setKey(e=>{if(e.target.closest&&e.target.closest('button,summary,[role=button]')&&(e.key===' '||e.key==='Enter'))return;
       if(e.key==='ArrowRight')next();else if(e.key==='ArrowLeft')prev();else if(e.code==='Space'){e.preventDefault();sayWord(w,$('#lvsay'))}});
-    if(!S.lvMute)A.addTimer(setTimeout(()=>sayWord(w,$('#lvsay')),260));
+    if(!S.lvMute&&A.canAuto())A.addTimer(setTimeout(()=>sayWord(w,$('#lvsay')),260));
   }
   /* nhắc nghỉ sau mỗi 10 từ mới, không chặn */
   function rest(){

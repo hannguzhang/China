@@ -149,20 +149,37 @@ if('speechSynthesis' in W){
   [400,1200,3000].forEach(t=>setTimeout(loadVoices,t));
   setTimeout(()=>{if(!voicesChecked){voicesChecked=true;refreshPicker()}},3200);
 }
+/* đúng một từ có ghi âm người thật thì phát ghi âm, còn lại (câu, từ chưa có ghi âm) dùng giọng máy */
 function speak(text,slow,btn,onb){
+  const t=String(text).replace(/\s+/g,''), w=W.App&&W.App.wordAudio;
+  if(!onb&&w&&w.has(t))return w.play(t,btn,{slow:typeof slow==='number'?slow:slow||(S.rate!==.85?S.rate:false)});
+  return tts(t,slow,btn,onb);
+}
+/* iPhone/iPad: phiên âm thanh 'playback' để không bị tắt theo nút im lặng (iOS có hỗ trợ), 'play-and-record' khi thu âm */
+function audioSession(type){try{if(navigator.audioSession&&navigator.audioSession.type!==type)navigator.audioSession.type=type}catch(e){}}
+let ttsTok=0, curU=null;
+function tts(text,slow,btn,onb){
   return new Promise(res=>{
     if(!('speechSynthesis' in W)){toast('Trình duyệt này không hỗ trợ đọc thành tiếng');return res()}
-    speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(String(text).replace(/\s+/g,''));
+    if(W.App&&W.App.stopSyllable)W.App.stopSyllable();
+    const busy=speechSynthesis.speaking||speechSynthesis.pending, tok=++ttsTok, state=x=>{if(W.App&&W.App.onAudioState)W.App.onAudioState(x,'tts')};
+    speechSynthesis.cancel(); audioSession('playback');
+    const u=curU=new SpeechSynthesisUtterance(String(text).replace(/\s+/g,''));      // giữ tham chiếu: Safari có thể thu hồi và không báo onend
     u.lang=zhVoice?zhVoice.lang:'zh-CN'; if(zhVoice)u.voice=zhVoice;
     u.rate=typeof slow==="number"?slow:slow?0.55:S.rate;
-    let done=false; const fin=()=>{if(done)return;done=true;if(btn)btn.classList.remove('playing');res()};
+    let done=false; const fin=()=>{if(done)return;done=true;if(btn)btn.classList.remove('playing');state('end');res()};
     if(btn)btn.classList.add('playing');
-    u.onend=fin; u.onerror=fin; if(onb)u.onboundary=e=>{try{onb(e.charIndex)}catch(x){}};
+    u.onend=fin; u.onerror=e=>{if(!['canceled','interrupted','not-allowed'].includes(e&&e.error)){state('error');toast('Không phát được giọng máy, hãy thử lại')}fin()}; if(onb)u.onboundary=e=>{try{onb(e.charIndex)}catch(x){}};
     setTimeout(fin, 1500+String(text).length*600/(u.rate||1)); // phòng khi trình duyệt không báo onend
-    speechSynthesis.speak(u);
+    const go=()=>{if(tok!==ttsTok)return fin();try{if(speechSynthesis.paused)speechSynthesis.resume();speechSynthesis.speak(u);state('tts')}catch(e){state('error');fin()}};
+    /* iOS nuốt câu mới nếu gọi ngay sau cancel() khi đang đọc dở */
+    if(IS_IOS&&busy)setTimeout(go,80);else go();
   });
 }
+/* iOS chỉ cho đọc sau lần chạm đầu tiên: mở khóa bằng một câu rỗng, và nhớ đã chạm hay chưa để không tự phát lúc trang vừa mở */
+let touched=false;
+['pointerdown','touchend','keydown'].forEach(ev=>W.addEventListener(ev,()=>{if(touched)return;touched=true;if(IS_IOS&&'speechSynthesis' in W)try{const u=new SpeechSynthesisUtterance('');u.volume=0;speechSynthesis.speak(u)}catch(e){}},{capture:true,passive:true}));
+const canAuto=()=>touched||!!(navigator.userActivation&&navigator.userActivation.hasBeenActive);
 /* gợi ý giọng hay hơn, tùy máy và trình duyệt */
 const UA=navigator.userAgent;
 const IS_IOS=/iPad|iPhone|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
@@ -170,7 +187,7 @@ const IS_MAC=/Macintosh/.test(UA)&&!IS_IOS;
 const IS_SAFARI=/Safari/.test(UA)&&!/Chrome|Chromium|CriOS|FxiOS|Edg|OPR|coc_coc|Firefox/i.test(UA);
 /* Không hứa một giọng cụ thể: danh sách giọng web nhìn thấy phụ thuộc thiết bị, hệ điều hành và trình duyệt.
    Ví dụ Safari (iPhone, iPad, Mac) không phải lúc nào cũng cho web dùng các giọng đã tải thêm trong Cài đặt. */
-const VOICE_BASE='Giọng đọc ở các phần (trừ phần Pinyin dùng ghi âm người thật) là giọng có sẵn của thiết bị, nên có thể khác nhau giữa các máy và trình duyệt, kể cả về tốc độ.';
+const VOICE_BASE='Từ vựng và âm tiết Pinyin dùng ghi âm người thật khi có. Câu và các từ chưa có ghi âm dùng giọng có sẵn của thiết bị, nên có thể khác nhau giữa các máy và trình duyệt, kể cả về tốc độ.';
 const VOICE_TIP=(IS_IOS
   ? `${VOICE_BASE} Trên iPhone/iPad, Safari có giới hạn riêng: các giọng tải thêm trong Cài đặt có thể không xuất hiện trên web, nên có khi chỉ có vài giọng mặc định.`
   : IS_MAC&&IS_SAFARI
@@ -214,7 +231,7 @@ function listen(){
   return new Promise((res,rej)=>{
     if(!SR) return rej(new Error('unsupported'));
     if(activeRec){try{activeRec.abort()}catch(e){}}
-    if('speechSynthesis' in W)speechSynthesis.cancel();
+    if('speechSynthesis' in W)speechSynthesis.cancel(); if(W.App.stopSyllable)W.App.stopSyllable(); audioSession('play-and-record');
     const r=new SR(); activeRec=r;
     r.lang='zh-CN'; r.interimResults=false; r.maxAlternatives=5; r.continuous=false;
     let got=false;
@@ -249,6 +266,7 @@ function recogWarn(){
 /* ---------- vòng đời màn hình ---------- */
 let keyHandler=null, raf=0, timers=[], cleanups=[];
 function cleanup(){
+  ttsTok++; if(W.App&&W.App.stopSyllable)W.App.stopSyllable();
   cancelAnimationFrame(raf); timers.forEach(t=>{clearInterval(t);clearTimeout(t)}); timers=[]; keyHandler=null;
   cleanups.splice(0).forEach(f=>{try{f()}catch(e){}});
 }
@@ -519,7 +537,7 @@ function pic(h,size=64){
 }
 
 W.App={UNITS,EMOJI,pic,dayStr,knownCount,ago,logAct,KEY,route:()=>route(),ALLWORDS,ALLSENTS,S,save,$,$$,box,unit,addXP,renderStats,toast,rand,shuffle,sample,esc,toneOf,retone,baseSyl,pyHTML,pyPlain,pyKeys,
-  unitWords,unitSents,distract,near,pyKey,sampleDistinct,mastery,ICON,speak,voiceWarn,voicePicker,bindPicker,listen,stopListen,SR,scoreSpeech,bestMatch,markHTML,recogWarn,strip,
+  unitWords,unitSents,distract,near,pyKey,sampleDistinct,mastery,ICON,speak,tts,audioSession,canAuto,voiceWarn,voicePicker,bindPicker,listen,stopListen,SR,scoreSpeech,bestMatch,markHTML,recogWarn,strip,
   cleanup,setKey:f=>keyHandler=f,addTimer:t=>timers.push(t),setRaf:r=>raf=r,onCleanup:f=>cleanups.push(f),
   main,setMain,showResult,runMC,menu,listenBtns,bindListen,unitSelect,register,start,mkSent};
 })();
