@@ -30,7 +30,7 @@ function vocabStat(n){
 function stages(n){
   const v=vocabStat(n), g=A.gram?A.gram.forUnit(n).length:0, games=['match','speed','vc','mem','lorder','tone'].filter(k=>doneN(`${k}-${n}`)).length, lis=['lword','lsent','lfill','lcomp'].filter(k=>doneN(`${k}-${n}`)).length, spk=['word','sent','khoa'].filter(k=>doneN(`spk${k}-${n}`)).length, fb=(S.best||{})['final-'+n];
   const out=[{k:'vocab',t:'Từ vựng',d:v.seen?`Đã xem ${v.seen}/${v.total} từ · đã nhớ ${v.known} · cần ôn ${v.need}`:v.srs?`${v.srs}/${v.total} từ đã học (theo lịch ôn)`:`${v.total} từ`,st:v.done?'done':skipped(n,'vocab')?'skip':v.seen||v.srs?'doing':'none'},
-    {k:'khoa',t:'Bài khóa',d:`${window.KHOA[n].texts.length} bài khóa, ${window.KHOA[n].qs.length} câu hỏi`,st:doneN('khoa-'+n)?'done':skipped(n,'khoa')?'skip':get(n).ti||get(n).ks?'doing':'none'}];
+    {k:'khoa',t:'Bài khóa',d:`${A.khoa?A.khoa.kinds(n):`${window.KHOA[n].texts.length} bài khóa`}, ${window.KHOA[n].qs.length} câu hỏi`,st:doneN('khoa-'+n)?'done':skipped(n,'khoa')?'skip':get(n).ti||get(n).ks?'doing':'none'}];
   if(g)out.push({k:'gram',t:'Ngữ pháp',d:`${Object.keys(get(n).gq||{}).length&&!doneN('gram-'+n)?`${Object.keys(get(n).gq).length}/`:''}${g} điểm`,st:doneN('gram-'+n)?'done':skipped(n,'gram')?'skip':get(n).gi||Object.keys(get(n).gq||{}).length?'doing':'none'});
   out.push({k:'game',t:'Trò chơi từ vựng',d:games?`Đã chơi ${games} trò`:'Chọn 2 trò bạn thích',st:games>=2?'done':games?'doing':'none',opt:true},
     {k:'listen',t:'Luyện nghe',d:`${lis}/4 cấp`,st:lis===4?'done':lis?'doing':'none',opt:true},

@@ -8,7 +8,8 @@ const cut=x=>{const [h,p,m]=x.split('|');return {raw:h,h:h.replace(/\s+/g,''),p:
 const DATA={}; for(const [n,k] of Object.entries(window.KHOA||{}))DATA[n]={
   texts:k.texts.map(t=>({...t,lines:t.lines.map(x=>{const i=x.indexOf('|');return {who:x.slice(0,i),...cut(x.slice(i+1))}})})),
   qs:k.qs.map(q=>({q:cut(q.q),o:q.o.map(cut),e:q.e}))};
-A.khoa={data:DATA,has:n=>!!DATA[n]};
+const isDlg=t=>t.lines.some(l=>l.who), kind=t=>isDlg(t)?'Hội thoại':'Đoạn văn';
+A.khoa={data:DATA,has:n=>!!DATA[n],isDlg,kinds:n=>{const d=DATA[n].texts.filter(isDlg).length,p=DATA[n].texts.length-d;return [d&&`${d} hội thoại`,p&&`${p} đoạn văn`].filter(Boolean).join(', ')}};
 const V={py:true,vi:false,t:0,hide:'',n:0};
 const toks=l=>l.raw.split(/\s+/).map(t=>{const m=t.match(/^(.*?)([，。？！、：]*)$/);return {w:m[1],e:m[2]}});
 const words=(l,n)=>toks(l).map(({w,e})=>`<span class="dwk">${WMAP.has(w)?`<button class="dw ${WMAP.get(w).U===n?'nw':''}" data-w="${w}">${w}</button>`:A.tap(w)}${e}</span>`).join('<wbr>');
@@ -16,15 +17,18 @@ const words=(l,n)=>toks(l).map(({w,e})=>`<span class="dwk">${WMAP.has(w)?`<butto
 A.khoa.render=(M,n,opt={})=>{
   A.cleanup(); const K=DATA[n], fl=opt.flow||''; if(fl==='text'&&V.t!==opt.t){V.t=opt.t;V.hide=''} if(V.n!==n){V.n=n;V.t=fl==='text'?opt.t:0;V.hide=''}
   if(fl==='quiz'){M.innerHTML='<div class="sec"><p class="meta">Trả lời theo nội dung các bài khóa vừa đọc. Muốn xem lại thì bấm Đọc lại.</p><div class="qlist" id="kqs"></div><div id="kres"></div></div>';return quiz()}
-  const T=K.texts[V.t], dlg=T.lines.some(l=>l.who); let run=0,stop=false;
+  const T=K.texts[V.t], dlg=isDlg(T); let run=0,stop=false;
   const nws=[...new Set(T.lines.flatMap(l=>toks(l).map(x=>x.w)))].map(w=>WMAP.get(w)).filter(w=>w&&w.U===n);
   const gr=A.gram?A.gram.forUnit(n):[], best=(S.best||{})['khoa-'+n];
-  M.innerHTML=`${fl?'':`<div class="ctrl"><div class="seg" id="kt">${K.texts.map((t,i)=>`<button data-v="${i}" class="${i===V.t?'on':''}">Bài khóa ${i+1}</button>`).join('')}</div></div>`}
-    <div class="rdhead"><h3 class="khoat"><span class="hz">${T.hz}</span> ${esc(T.t)}</h3>
-      <div class="row l"><button class="btn sm" id="kall">${ICON.play} Nghe cả bài</button><label class="rtog"><input type="checkbox" id="kpy" ${V.py?'checked':''}> Pinyin</label><label class="rtog"><input type="checkbox" id="kvi" ${V.vi?'checked':''}> Nghĩa</label>
+  M.innerHTML=`${fl?'':`<div class="ctrl"><div class="seg" id="kt">${K.texts.map((t,i)=>`<button data-v="${i}" class="${i===V.t?'on':''}">Bài khóa ${i+1}${isDlg(t)?'':' · Đoạn văn'}</button>`).join('')}</div></div>`}
+    <div class="rdhead"><h3 class="khoat"><span class="hz">${T.hz}</span> ${esc(T.t)} <span class="ktag ${dlg?'':'p'}">${kind(T)}</span></h3>
+      <div class="row l"><button class="btn sm" id="kall">${ICON.play} Nghe cả ${dlg?'bài':'đoạn'}</button><label class="rtog"><input type="checkbox" id="kpy" ${V.py?'checked':''}> Pinyin</label><label class="rtog"><input type="checkbox" id="kvi" ${V.vi?'checked':''}> Nghĩa</label>
       ${dlg?`<label class="rtog">Đóng vai <select id="khide"><option value="">không</option>${['A','B'].map(x=>`<option value="${x}" ${V.hide===x?'selected':''}>vai ${x}</option>`).join('')}</select></label>`:''}</div>
       ${V.hide&&dlg?`<p class="meta" style="margin:0 0 10px">Câu của vai ${V.hide} đang ẩn. Bấm “Nghe cả bài”, đến lượt mình thì tự nói; chạm vào câu để xem.</p>`:''}</div>
-    <div class="rtext" id="ktext">${T.lines.map((l,i)=>`<div class="rline ${l.who?'kdlg':''} ${V.hide&&l.who===V.hide?'khid':''}" id="kl${i}" data-i="${i}">${l.who?`<b class="kwho w${l.who}">${l.who}</b>`:''}<button class="say" data-l="${i}" aria-label="Nghe câu ${i+1}">${ICON.spk}</button><div class="ktx"><div class="hz">${words(l,n)}</div><div class="rpy">${esc(l.p)}</div><div class="rvi">${esc(l.m)}</div></div></div>`).join('')}</div>
+    ${dlg?'':`<div class="rtext kpara" id="ktext"><p class="kp hz">${T.lines.map((l,i)=>`<span class="ks" id="kl${i}" data-i="${i}">${words(l,n)}</span>`).join('')}</p>
+      <p class="kp rpy">${T.lines.map((l,i)=>`<span class="ks" data-i="${i}">${esc(l.p)}</span>`).join(' ')}</p><p class="kp rvi">${T.lines.map((l,i)=>`<span class="ks" data-i="${i}">${esc(l.m)}</span>`).join(' ')}</p>
+      <div class="kone"><span class="meta">Nghe từng câu</span>${T.lines.map((l,i)=>`<button class="kn" type="button" data-l="${i}" aria-label="Nghe câu ${i+1}">${i+1}</button>`).join('')}</div></div>`}
+    ${!dlg?'':`<div class="rtext" id="ktext">${T.lines.map((l,i)=>`<div class="rline ${l.who?'kdlg':''} ${V.hide&&l.who===V.hide?'khid':''}" id="kl${i}" data-i="${i}">${l.who?`<b class="kwho w${l.who}">${l.who}</b>`:''}<button class="say" data-l="${i}" aria-label="Nghe câu ${i+1}">${ICON.spk}</button><div class="ktx"><div class="hz">${words(l,n)}</div><div class="rpy">${esc(l.p)}</div><div class="rvi">${esc(l.m)}</div></div></div>`).join('')}</div>`}
     <p class="rgloss" id="kgloss" aria-live="polite">Chạm vào một từ để xem nghĩa. Từ mới của bài có gạch chân.</p>
     ${nws.length?`<div class="sec"><h3>Từ mới trong bài khóa</h3><div class="kwords">${nws.map(w=>`<button class="kword" data-w="${w.h}"><span class="hz">${w.h}</span> ${A.pyHTML(w.p)} <span>${esc(w.m)}</span></button>`).join('')}</div></div>`:''}
     ${fl?'':`${gr.length?`<div class="sec"><h3>Ngữ pháp</h3><p class="glink" style="margin:0">${gr.map(x=>`<button class="linkbtn" data-kg="1">${esc(x.g.t)}</button>`).join(' · ')}</p></div>`:''}
@@ -35,7 +39,7 @@ A.khoa.render=(M,n,opt={})=>{
   const kt=$('#kt'); if(kt)kt.onclick=e=>{const b=e.target.closest('button');if(!b)return;quiet();V.t=+b.dataset.v;V.hide='';again()};
   $('#kpy').onchange=e=>{V.py=e.target.checked;tog()}; $('#kvi').onchange=e=>{V.vi=e.target.checked;tog()};
   const sh=$('#khide'); if(sh)sh.onchange=e=>{quiet();V.hide=e.target.value;again()};
-  const hl=i=>$$('.rline',box).forEach((x,k)=>x.classList.toggle('on',k===i));
+  const hl=i=>$$('[data-i]',box).forEach(x=>x.classList.toggle('on',+x.dataset.i===i));
   $$('.rline',box).forEach(x=>x.onclick=()=>{if(x.classList.contains('khid'))x.classList.remove('khid')});
   $$('[data-l]',box).forEach(b=>b.onclick=e=>{e.stopPropagation();run++;const me=run,i=+b.dataset.l;hl(i);$('#kl'+i).classList.remove('khid');speak(T.lines[i].h,false,b).then(()=>{if(me===run&&!stop)hl(-1)})});
   const wait=ms=>new Promise(r=>setTimeout(r,ms));

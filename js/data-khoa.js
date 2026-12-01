@@ -50,6 +50,16 @@ window.KHOA = {
      "A|谢谢 你！|xièxie nǐ!|Cảm ơn bạn!",
      "B|没什么， 再见！|méishénme, zàijiàn!|Có gì đâu, tạm biệt!"
     ]
+   },
+   {
+    "t": "Lời hỏi thăm",
+    "hz": "你们好吗",
+    "lines": [
+     "|你们 好！ 你们 好 吗？|nǐmen hǎo! nǐmen hǎo ma?|Chào các bạn! Các bạn có khỏe không?",
+     "|我 很 好， 他 也 很 好。|wǒ hěn hǎo, tā yě hěn hǎo.|Mình khỏe, bạn ấy (nam) cũng khỏe.",
+     "|她 也 没事儿。|tā yě méishìr.|Bạn ấy (nữ) cũng không sao.",
+     "|谢谢 你们， 再见！|xièxie nǐmen, zàijiàn!|Cảm ơn các bạn, tạm biệt!"
+    ]
    }
   ],
   "qs": [
@@ -100,6 +110,18 @@ window.KHOA = {
      3,
      1
     ]
+   },
+   {
+    "q": "||Trong bài 5, bạn nữ (她) thế nào?",
+    "o": [
+     "没事儿|méishìr",
+     "对不起|duìbuqǐ",
+     "没关系|méiguānxi"
+    ],
+    "e": [
+     4,
+     2
+    ]
    }
   ]
  },
@@ -149,6 +171,17 @@ window.KHOA = {
      "A|这 是 第二 次。|zhè shì dì'èr cì.|Đây là lần thứ hai.",
      "B|两 次 不 多， 没事儿。|liǎng cì bù duō, méishìr.|Hai lần không nhiều, không sao đâu."
     ]
+   },
+   {
+    "t": "Của tôi, của bạn ấy",
+    "hz": "我的，他的",
+    "lines": [
+     "|我 九 岁， 他 十 岁。|wǒ jiǔ suì, tā shí suì.|Mình chín tuổi, bạn ấy mười tuổi.",
+     "|这 是 我 的， 那 是 他 的。|zhè shì wǒ de, nà shì tā de.|Đây là của mình, kia là của bạn ấy.",
+     "|我 有 六 个， 他 有 八 个。|wǒ yǒu liù ge, tā yǒu bā ge.|Mình có sáu cái, bạn ấy có tám cái.",
+     "|他 的 多， 我 的 少。|tā de duō, wǒ de shǎo.|Của bạn ấy nhiều, của mình ít.",
+     "|没关系， 六 个 也 很 好。|méiguānxi, liù ge yě hěn hǎo.|Không sao, sáu cái cũng tốt rồi."
+    ]
    }
   ],
   "qs": [
@@ -197,6 +230,18 @@ window.KHOA = {
     ],
     "e": [
      3,
+     2
+    ]
+   },
+   {
+    "q": "||Trong bài 5, \"tôi\" có mấy cái?",
+    "o": [
+     "六 个|liù ge",
+     "八 个|bā ge",
+     "十 个|shí ge"
+    ],
+    "e": [
+     4,
      2
     ]
    }
@@ -343,6 +388,17 @@ window.KHOA = {
      "A|不 是 她， 是 别人。|bú shì tā, shì biéren.|Không phải bạn ấy, là người khác.",
      "B|你 的 网友 没有 来 这儿 吧。|nǐ de wǎngyǒu méiyǒu lái zhèr ba.|Chắc bạn trên mạng của anh chưa đến đây."
     ]
+   },
+   {
+    "t": "Gia đình và bạn bè",
+    "hz": "家人和朋友",
+    "lines": [
+     "|我 爸爸 是 医生， 妈妈 是 老师。|wǒ bàba shì yīshēng, māma shì lǎoshī.|Bố tôi là bác sĩ, mẹ tôi là giáo viên.",
+     "|哥哥 是 工人， 我 是 学生。|gēge shì gōngrén, wǒ shì xuésheng.|Anh trai là công nhân, tôi là học sinh.",
+     "|我 有 两 个 好 朋友， 一 个 是 男生， 一 个 是 女生。|wǒ yǒu liǎng ge hǎo péngyou, yí ge shì nánshēng, yí ge shì nǚshēng.|Tôi có hai người bạn thân, một bạn nam, một bạn nữ.",
+     "|他们 都 是 我 的 同学。|tāmen dōu shì wǒ de tóngxué.|Các bạn ấy đều là bạn học của tôi.",
+     "|我 的 家人 和 朋友 都 很 好。|wǒ de jiārén hé péngyou dōu hěn hǎo.|Gia đình và bạn bè của tôi đều rất tốt."
+    ]
    }
   ],
   "qs": [
@@ -392,6 +448,18 @@ window.KHOA = {
     "e": [
      2,
      1
+    ]
+   },
+   {
+    "q": "||Trong bài 5, mẹ của \"tôi\" làm nghề gì?",
+    "o": [
+     "老师|lǎoshī",
+     "医生|yīshēng",
+     "工人|gōngrén"
+    ],
+    "e": [
+     4,
+     0
     ]
    }
   ]

@@ -967,3 +967,9 @@ body.lesson-on .page{padding-block:0;max-width:none;min-height:0;padding-left:ma
 @media (max-width:359.98px){.tonemb .row{flex-wrap:wrap}.lvgo .btn,.lvmk button{min-width:0}}
 @media (max-height:480px) and (min-width:560px){.lvtop{padding:4px 0}.lvnav{padding:5px 0 calc(5px + env(safe-area-inset-bottom,0px))}.lvgo .btn,.lvmk button{min-height:42px;padding-block:6px}.lvhz{font-size:clamp(56px,20vh,84px)}.lvmain{padding:4px 0 10px;gap:20px}.lvword{gap:3px}.lvsay{min-height:40px;padding:6px 16px}.lvsrc,.lvword .pic{display:none}}
 body.lesson-on .toast{bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+
+/* bài khóa dạng đoạn văn: một khối liền mạch, pinyin và nghĩa ở dưới, câu đang nghe được tô ở cả ba khối */
+.ktag{display:inline-block;vertical-align:middle;font-family:var(--f-body);font-size:12px;font-weight:700;letter-spacing:0;border-radius:999px;padding:3px 10px;background:var(--mint-soft);color:#2f6a5d} .ktag.p{background:var(--gold-soft);color:#7a5210}
+.rtext.kpara{padding:18px 20px} .lvbody .rtext.kpara{column-count:1;display:block;max-width:1000px;margin-inline:auto} .kp{margin:0} .kp.hz{font-size:clamp(23px,2.2vw,30px);font-weight:600;line-height:1.95;text-indent:2em} .kp.rpy{font-size:15.5px;line-height:1.75;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)} .kp.rvi{font-size:15.5px;line-height:1.7;margin-top:10px}
+.ks{border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone} .ks.on{background:var(--jade-soft)} .ks.ev{background:var(--gold-soft)} .kp .dwk{text-indent:0}
+.kone{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px} .kn{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:50%;background:var(--paper);font-weight:700;color:var(--deep)} .kn:hover{border-color:var(--jade)} .kn.playing{background:var(--jade-soft);border-color:var(--jade)}
