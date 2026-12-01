@@ -55,13 +55,13 @@ function unitSteps(n){
   const steps=[
     /* màn học từng từ (js/lesson-vocab.js); xong khi đã đi hết các từ, hoặc mọi từ đã có trong SRS như trước */
     {k:'vocab',t:`Học từ mới bài ${n}`,detail:(v=>v.seen?`Đã xem ${v.seen}/${v.total} từ`:`${v.total} từ`)(A.lesson.vocabStat(n)),done:A.lesson.vocabStat(n).done,
-      route:'baihoc',prep:()=>{S.unit=n;S.prev=false}},
+      route:'baihoc',prep:()=>{S.unit=n;S.prev=false;A.lesson.put(n,{st:'vocab'})}},
     /* xong khi đã trả lời hết câu hỏi bài khóa của bài (S.done['khoa-n'], js/khoa.js) */
     ...(A.khoa&&A.khoa.has(n)?[{k:'khoa',t:`Đọc bài khóa bài ${n}`,detail:`${window.KHOA[n].texts.length} bài khóa và ${window.KHOA[n].qs.length} câu hỏi`,done:d('khoa'),
-      route:'hoc',prep:()=>{S.unit=n;S.tab='khoa';S.prev=false}}]:[]),
+      route:'baihoc',prep:()=>{S.unit=n;S.prev=false;A.lesson.put(n,{st:'khoa'})}}]:[]),
     /* chỉ bài có điểm ngữ pháp (js/grammar.js); xong khi đã làm bài tập ngữ pháp của bài (S.done['gram-n']) */
     ...(A.gram&&A.gram.forUnit(n).length?[{k:'gram',t:`Ngữ pháp bài ${n}`,detail:A.gram.forUnit(n).map(x=>x.g.t).join(' · '),done:d('gram'),
-      route:'hoc',prep:()=>{S.unit=n;S.tab='gram';S.prev=false}}]:[]),
+      route:'baihoc',prep:()=>{S.unit=n;S.prev=false;A.lesson.put(n,{st:'gram'})}}]:[]),
     {k:'lword',t:`Nghe từ bài ${n}`,detail:'Nghe rồi chọn chữ Hán đúng',done:d('lword'),route:'hoc',prep:()=>{S.unit=n;S.tab='listen';S.prev=false},auto:['listen','lword']},
     {k:'lsent',t:`Nghe hiểu câu mẫu bài ${n}`,detail:`${u.sents.length} câu mẫu`,done:d('lsent'),route:'hoc',prep:()=>{S.unit=n;S.tab='listen';S.prev=false},auto:['listen','lsent']},
     {k:'lorder',t:`Ghép từ thành câu bài ${n}`,detail:'Nghe và xếp câu đúng thứ tự',done:d('lorder'),route:'hoc',prep:()=>{S.unit=n;S.tab='listen';S.prev=false},auto:['listen','lorder']},

@@ -63,6 +63,7 @@ function openSheet(h){
   document.body.appendChild(sheet);
   $('.say',sheet).onclick=e=>speak(h,false,e.currentTarget); $('.xsx',sheet).onclick=closeSheet;
 }
+A.openSheet=openSheet;
 document.addEventListener('click',e=>{
   const t=e.target.closest&&e.target.closest('[data-xw]');
   if(t){e.stopPropagation();e.preventDefault();openSheet(t.dataset.xw);return}

@@ -1,0 +1,92 @@
+/* ================= Giai đoạn bài khóa và ngữ pháp trong luồng học theo bài =================
+   Dùng lại js/khoa.js (đọc, nghe, câu hỏi), A.orderGame (xếp câu), A.gram + A.runMC (bài tập ngữ pháp). Không có bộ dữ liệu riêng.
+   Vị trí: S.lesson[n].ti bài khóa đang đọc, .ks bước (0 đọc, 1 câu hỏi, 2 xếp câu), .gi điểm ngữ pháp, .gq {tên thẻ:1} điểm đã làm bài tập.
+   Hoàn thành: S.done['khoa-n'], S.done['gram-n'] như trước. Bỏ qua: S.skipSteps['un-khoa'|'un-gram'] như Dashboard. */
+(function(){
+const A=window.App, {UNITS,S,save,$,$$,esc,shuffle,ICON,speak}=A, L=A.lesson;
+/* khung chung: tiêu đề, thanh tiến độ, vùng nội dung, hàng nút */
+function frame(root,{n,label,pct,foot}){
+  root.innerHTML=`<div class="lv"><header class="lvtop"><button class="btn sm" id="lvx" type="button" aria-label="Thoát, lưu vị trí đang học">✕ Thoát</button><div class="lvpg"><span>Bài ${n} · ${label}</span>${pct!=null?`<div class="lvbar" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>`:''}</div></header>
+    <div class="lvbody" id="lvbody"></div>${foot?`<footer class="lvnav"><div class="lvgo">${foot}</div></footer>`:''}</div>`;
+  window.scrollTo(0,0); L.shell(true);
+  $('#lvx').onclick=()=>{A.cleanup();L.goto('#bai')};
+  const b=$('#lvbody'); A.setMain(b); return b;
+}
+const bump=k=>{if(!S.done||typeof S.done!=='object')S.done={};S.done[k]=(S.done[k]||0)+1;save()};
+const skip=(n,k)=>{S.skipSteps=Object.assign({},S.skipSteps,{[`u${n}-${k}`]:1});save()};
+
+/* ---------- bài khóa ---------- */
+function khoa(root,n){
+  A.cleanup(); const l=L.get(n), K=A.khoa.data[n], T=K.texts.length, ks=l.ks||0;
+  if(ks===1)return khoaQuiz(root,n); if(ks===2)return khoaOrder(root,n);
+  const ti=Math.min(l.ti||0,T-1);
+  L.put(n,{st:'khoa',ti,ks:0});
+  const M=frame(root,{n,label:`Bài khóa ${ti+1}/${T}`,pct:(ti+1)/(T+1)*100,
+    foot:`<button class="btn" id="kpv" type="button">← <span>${ti?'Bài khóa trước':'Từ vựng'}</span></button>${ti<T-1?'':'<button class="btn" id="kskip" type="button">Bỏ qua kiểm tra</button>'}<button class="btn primary" id="knx" type="button">${ti<T-1?'Bài khóa tiếp theo':'Làm kiểm tra ngắn'} →</button>`});
+  A.khoa.render(M,n,{flow:'text',t:ti});
+  $('#kpv').onclick=()=>{if(ti){L.put(n,{ti:ti-1});khoa(root,n)}else{A.cleanup();L.openStage(n,'vocab')}};
+  $('#knx').onclick=()=>{L.put(n,ti<T-1?{ti:ti+1}:{ks:1});khoa(root,n)};
+  const sk=$('#kskip'); if(sk)sk.onclick=()=>{skip(n,'khoa');after(root,n,'khoa')};
+}
+/* câu hỏi hiểu bài (3–4 câu có sẵn) */
+function khoaQuiz(root,n){
+  A.cleanup(); const T=A.khoa.data[n].texts.length;
+  const M=frame(root,{n,label:'Kiểm tra bài khóa',pct:T/(T+1)*100,foot:'<button class="btn" id="kpv" type="button">← <span>Đọc lại</span></button><button class="btn" id="kskip" type="button">Bỏ qua</button><button class="btn primary" id="knx" type="button" disabled>Tiếp: xếp câu →</button>'});
+  A.khoa.render(M,n,{flow:'quiz',onDone:()=>{const b=$('#knx');if(b){b.disabled=false;b.focus({preventScroll:true})}}});
+  $('#kpv').onclick=()=>{L.put(n,{ks:0});khoa(root,n)};
+  $('#kskip').onclick=()=>{skip(n,'khoa');L.put(n,{ks:0,ti:0});after(root,n,'khoa')};
+  $('#knx').onclick=()=>{L.put(n,{ks:2});khoaOrder(root,n)};
+}
+/* xếp 2 câu lấy từ chính bài khóa */
+function khoaOrder(root,n){
+  A.cleanup(); const seen=new Set(), P=A.khoa.data[n].texts.flatMap(t=>t.lines).map(x=>({...A.mkSent(x.raw,x.p,x.m,n)}))
+    .filter(s=>s.tokens.length>=3&&s.tokens.length<=8&&(s.raw.match(/[。？！]/g)||[]).length===1&&!seen.has(s.h)&&seen.add(s.h));
+  const end=()=>{L.put(n,{ks:0,ti:0});after(root,n,'khoa')};
+  if(!P.length)return end();
+  frame(root,{n,label:'Xếp câu trong bài khóa',pct:96,foot:'<button class="btn" id="kskip" type="button">Bỏ qua xếp câu</button>'});
+  $('#kskip').onclick=end;
+  A.orderGame(shuffle(P).slice(0,2),'Xếp câu',{back:()=>{L.put(n,{ks:1});khoaQuiz(root,n)},replay:()=>khoaOrder(root,n),listenMode:false,onFinish:end});
+}
+
+/* ---------- ngữ pháp: mỗi màn một điểm ---------- */
+function gram(root,n){
+  A.cleanup(); const G=A.gram.forUnit(n); if(!G.length)return after(root,n,'gram');
+  const l=L.get(n), gi=Math.min(l.gi||0,G.length-1), x=G[gi], g=x.g, d=g.det||{}, did=(l.gq||{})[g.t];
+  L.put(n,{st:'gram',gi});
+  const E=A.explain, sec=(t,h)=>h?`<div class="lvblock"><h3>${t}</h3>${h}</div>`:'';
+  const M=frame(root,{n,label:`Ngữ pháp ${gi+1}/${G.length}`,pct:(gi+(did?1:.4))/G.length*100,
+    foot:`<button class="btn" id="gpv" type="button">← <span>${gi?'Điểm trước':'Bài khóa'}</span></button><button class="btn" id="gskip" type="button">${gi<G.length-1?'Bỏ qua điểm này':'Bỏ qua'}</button><button class="btn primary" id="gq" type="button">${did?'Làm lại':'Luyện'} ${g.q.length} câu →</button>`});
+  M.innerHTML=`<article class="lvgram"><h2 class="sect">${esc(g.t)}${g.mo?' <span class="xtag k-mo">Mở rộng</span>':''}</h2><div class="lvform">${esc(g.f)}</div><p class="lvexp">${esc(g.d)}</p>
+    ${sec('Ví dụ',g.ex.map(([h,m])=>E.line(h,'',m)).join(''))}
+    ${d.l&&d.l.length?sec('Lỗi người Việt hay mắc',`<ul class="gerr">${d.l.map(([a,b,w])=>`<li><span class="no hz">${esc(a)}</span> → <span class="yes hz">${A.tap(b)}</span><br><span class="xp">${esc(E.pyOf(b))}</span><br>${esc(w)}</li>`).join('')}</ul>`):''}
+    ${d.k?`<details class="lvblock"><summary><b>Cách dùng chi tiết</b></summary><dl class="lvdl"><dt>Vị trí trong câu</dt><dd>${esc(d.v)}</dd><dt>Khi nào dùng</dt><dd>${esc(d.k)}</dd><dt>Khi nào không dùng</dt><dd>${esc(d.x)}</dd><dt>Dễ nhầm với</dt><dd>${esc(d.s)}</dd></dl></details>`:''}</article>`;
+  const step=()=>{if(gi<G.length-1){L.put(n,{gi:gi+1});gram(root,n)}else finishGram()};
+  function finishGram(){const q=L.get(n).gq||{};if(G.every(y=>q[y.g.t]))bump('gram-'+n);else skip(n,'gram');L.put(n,{gi:0});after(root,n,'gram')}
+  $('#gpv').onclick=()=>{if(gi){L.put(n,{gi:gi-1});gram(root,n)}else{A.cleanup();L.openStage(n,'khoa')}};
+  $('#gskip').onclick=step;
+  $('#gq').onclick=()=>{
+    const B=frame(root,{n,label:`Ngữ pháp ${gi+1}/${G.length} · Luyện tập`,pct:(gi+.7)/G.length*100});
+    A.runMC({key:'gram',noBest:true,title:g.t,rounds:A.gram.rounds(g.q.map(q=>({g,q}))),replay:()=>gram(root,n),back:()=>gram(root,n),
+      done:r=>{L.put(n,{gq:{...(L.get(n).gq||{}),[g.t]:1}});A.addXP(r.correct*2+1,'Ngữ pháp',`${g.t} · đúng ${r.correct}/${r.total}`);
+        A.cleanup();frame(root,{n,label:`Ngữ pháp ${gi+1}/${G.length}`,pct:(gi+1)/G.length*100,foot:`<button class="btn" id="gre" type="button">Xem lại điểm này</button><button class="btn primary" id="gn" type="button">${gi<G.length-1?'Điểm tiếp theo':'Hoàn thành ngữ pháp'} →</button>`})
+          .innerHTML=`<section class="lvword"><div class="lvhz hz" style="font-size:72px">${r.correct===r.total?'好':'加油'}</div><h2 class="sect">${esc(g.t)}</h2><p>Đúng <b>${r.correct}/${r.total}</b> câu.${r.correct<r.total?' Xem lại phần lỗi hay mắc rồi làm lại nếu muốn.':''}</p></section>`;
+        $('#gre').onclick=()=>gram(root,n); $('#gn').onclick=step}});
+  };
+}
+
+/* ---------- sang giai đoạn kế tiếp ---------- */
+function after(root,n,k){A.cleanup();if(k==='khoa'&&A.gram.forUnit(n).length)return L.openStage(n,'gram');L.put(n,{st:'end'});end(root,n)}
+/* kết thúc phần bắt buộc */
+function end(root,n){
+  A.cleanup(); const u=UNITS[n-1], v=L.vocabStat(n), sg=L.stages(n), due=A.srs.counts(u.words).dueTotal;
+  const M=frame(root,{n,label:'Kết thúc bài',pct:100,foot:`<button class="btn" id="epath" type="button">Xem lộ trình bài</button>${n<UNITS.length?`<button class="btn primary" id="enx" type="button">Sang bài ${n+1} →</button>`:''}`});
+  M.innerHTML=`<section class="lvword"><div class="lvhz hz" style="font-size:80px">${L.finished(n)?'优':'好'}</div><h2 class="sect">Bài ${n}: ${esc(u.t)}</h2>
+    <ul class="lvend">${sg.filter(s=>!s.opt).map(s=>`<li class="st-${s.st}"><b>${s.t}</b> <span>${esc(L.STX[s.st])}</span></li>`).join('')}</ul>
+    <p class="meta">Đã nhớ ${v.known}, cần ôn ${v.need} trên ${v.total} từ.${due?` Có ${due} từ của bài đang đến hạn ôn.`:''}</p>
+    <div class="row">${due?'<button class="btn" id="esrs" type="button">Ôn từ đến hạn</button>':''}<button class="btn" id="egame" type="button">Trò chơi (tùy chọn)</button><button class="btn" id="elis" type="button">Luyện nghe (tùy chọn)</button></div></section>`;
+  $('#epath').onclick=()=>L.goto('#bai'); const nx=$('#enx'); if(nx)nx.onclick=()=>{S.unit=n+1;save();L.resume(n+1)};
+  const sr=$('#esrs'); if(sr)sr.onclick=()=>{S.unit=n;S.tab='flash';S.fscope='unit';S.prev=false;save();L.goto('#hoc')};
+  $('#egame').onclick=()=>L.openStage(n,'game'); $('#elis').onclick=()=>L.openStage(n,'listen');
+}
+L.study={khoa,gram,end};
+})();

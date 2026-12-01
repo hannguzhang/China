@@ -304,7 +304,7 @@ function orderAlts(s){
   vs.forEach(v=>out.add(v.join(' '))); return out;
 }
 A.orderAlts=orderAlts;
-function orderGame(R,title,{back,replay,bestKey,listenMode=true}){
+function orderGame(R,title,{back,replay,bestKey,listenMode=true,onFinish}){
   A.cleanup(); let i=0,correct=0,score=0; const M=A.main();
   function show(){
     A.cleanup(); const s=R[i]; let picked=[];
@@ -324,7 +324,7 @@ function orderGame(R,title,{back,replay,bestKey,listenMode=true}){
       $$('.tok',ans).forEach(b=>b.onclick=()=>{if(checked)return;picked.splice(+b.dataset.n,1);draw()})};
     $$('#bank .tok',M).forEach(b=>b.onclick=()=>{if(checked||picked.includes(+b.dataset.j))return;picked.push(+b.dataset.j);draw()});
     const check=()=>{
-      if(checked){i++; if(i>=R.length)return A.showResult({title,score,correct,total:R.length,xp:score/4+3,replay,back,backLabel:'Chọn bài khác',bestKey}); return show()}
+      if(checked){i++; if(i>=R.length&&onFinish)return onFinish({correct,total:R.length}); if(i>=R.length)return A.showResult({title,score,correct,total:R.length,xp:score/4+3,replay,back,backLabel:'Chọn bài khác',bestKey}); return show()}
       if(picked.length!==bank.length)return;
       checked=true; const mine=picked.map(j=>bank[j].t), same=mine.join('')===s.tokens.join(''), alt=!same&&orderAlts(s).has(mine.join(' ')), ok=same||(alt&&!listenMode);
       if(A.track)try{A.track({key:'order'},{sent:s},-1,ok)}catch(e){}

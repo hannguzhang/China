@@ -325,6 +325,7 @@ function runMC(cfg){
     i++;
     if(i>=R.length||(cfg.lives&&lives<=0)){
       if(cfg.onFinish)try{cfg.onFinish({correct,total:answered,count:R.length})}catch(e){}
+      if(cfg.done){cleanup();return cfg.done({correct,total:answered,score})}       // luồng học theo bài tự vẽ màn kết quả
       showResult({title:cfg.title,score,correct,total:answered,xp:score/4+3,replay:cfg.replay,back:cfg.back,backLabel:cfg.backLabel||'Chọn bài khác',bestKey:cfg.key&&!cfg.noBest?cfg.key+'-'+S.unit:null});
     } else show();
   }
