@@ -899,3 +899,13 @@ select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid 
 .flashx{width:100%;margin-top:12px}
 @media (max-width:600px){.xrow{grid-template-columns:minmax(0,1fr)}.xsheet{bottom:84px}}
 .xslips{width:100%;text-align:left;margin:0 0 14px;display:flex;flex-direction:column;gap:10px}
+
+/* ===== So cao độ ===== */
+.tslot{grid-column:2/-1;margin-top:6px;min-width:0} .prow .tslot{flex:1 1 100%;width:100%}
+.tone{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px;background:var(--paper);display:flex;flex-direction:column;gap:8px;min-width:0;font-size:14px}
+.tonehd{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap} .tonehd .hz{font-size:24px;font-weight:700} .tonehd .py{display:inline-flex;gap:5px}
+.tonech{display:flex;gap:10px;flex-wrap:wrap} .tcf{margin:0;width:150px;border:2px solid var(--line);border-radius:12px;background:var(--surface);padding:4px} .tcf svg{display:block;width:100%;height:auto} .tcf figcaption{text-align:center;font-size:13px}
+.tcg{stroke:var(--line);stroke-width:1} .tcr{fill:none;stroke:var(--muted);stroke-width:2.5;stroke-dasharray:5 4} .tcu{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.tcf.tc-ok{border-color:#2f7d4f} .tcf.tc-mid{border-color:#9a6a00} .tcf.tc-off{border-color:#b3372f} .tc-ok .tcl{color:#2f7d4f} .tc-mid .tcl{color:#9a6a00} .tc-off .tcl{color:#b3372f} .tcl{font-weight:600}
+.tcm{color:var(--ink);padding:3px 0} .calp{border:2px solid var(--line);border-radius:12px;padding:6px 14px;font-size:18px} .calp.on{border-color:var(--jade)} .calp.done{border-color:#2f7d4f}
+@media (max-width:600px){.srow .tslot{grid-column:1/-1}.tcf{width:calc(50% - 5px);max-width:160px}}

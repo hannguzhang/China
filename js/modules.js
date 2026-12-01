@@ -341,11 +341,11 @@ const SANDHI=[
 const SP_MODES=[['sent','Câu mẫu'],['word','Từ vựng'],['tone','Thanh 1–4'],['pair','Cặp âm dễ nhầm'],['sandhi','Biến điệu']];
 A.register('noi',root=>{A.setMain(root);speakView(root)});
 function speakView(root){
-  A.cleanup(); A.onCleanup(()=>{A.stopListen();A.speech.cleanupRec()});
+  A.cleanup(); A.onCleanup(()=>{A.stopListen();A.speech.cleanupRec();A.tone.freeUrls()});
   const mode=SP_MODES.some(m=>m[0]===S.spMode)?S.spMode:'sent';
   const pron=['tone','pair','sandhi'].includes(mode);
   root.innerHTML=`<h2 class="sect">Luyện nói</h2>
-  <p class="lead">${pron?'Nghe mẫu, bấm <b>Ghi âm</b> và đọc theo, rồi bấm <b>So sánh</b> để nghe mẫu và giọng bạn liền nhau. Phần này không chấm điểm: tai bạn là người so sánh tốt nhất.':'Nghe mẫu, bấm nút micro và đọc to. Web hiện câu trình duyệt nhận diện được và những từ chưa nhận diện được để bạn biết cần nghe lại từ nào.'}</p>
+  <p class="lead">${pron?'Nghe mẫu, bấm <b>Ghi âm</b> và đọc theo, rồi bấm <b>So sánh</b> để nghe mẫu và giọng bạn liền nhau. Muốn xem thanh điệu đúng hay lệch, bấm vào một âm ở dòng <b>So cao độ</b>.':'Nghe mẫu, bấm nút micro và đọc to. Web hiện câu trình duyệt nhận diện được và những từ chưa nhận diện được để bạn biết cần nghe lại từ nào.'}</p>
   <div class="ctrl"><div class="seg" id="spm">${SP_MODES.map(([k,l])=>`<button data-m="${k}" class="${mode===k?'on':''}">${l}</button>`).join('')}</div></div>
   <div id="spbody"></div>`;
   $$('#spm button').forEach(b=>b.onclick=()=>{S.spMode=b.dataset.m;save();speakView(root)});
@@ -357,7 +357,7 @@ function speakView(root){
 /* ---------- đọc câu / từ: độ khớp nhận diện ---------- */
 function readView(body,mode,root){
   const us=A.unitSelect(()=>speakView(root));
-  const items=mode==='sent'?A.unitSents().map(s=>({h:s.h,p:s.p,m:s.m,tokens:s.tokens})):A.unitWords().map(w=>({h:w.h,p:pyPlain(w.p),m:w.m,tokens:[w.h]}));
+  const items=mode==='sent'?A.unitSents().map(s=>({h:s.h,p:s.p,m:s.m,tokens:s.tokens})):A.unitWords().map(w=>({h:w.h,p:pyPlain(w.p),m:w.m,tokens:[w.h],syl:w.p.split(' ')}));
   const done=items.filter(it=>S.speak[it.h]!=null).length;
   body.innerHTML=`${A.SR?'':`<div class="note warn">${A.speech.errorHelp('unsupported')}</div>`}
   ${us.html}
@@ -368,9 +368,10 @@ function readView(body,mode,root){
     <span class="hz target">${esc(it.h)}</span>
     <button class="mic big" data-i="${i}" aria-label="Bấm để nói" ${A.SR?'':'disabled'}>${ICON.mic}<span>Nói</span></button>
     <span class="sp">${esc(it.p)} · ${esc(it.m)}</span>
-    <div class="sres" id="rs${i}" aria-live="polite">${S.speak[it.h]!=null?`<span class="meta">Đã luyện · độ khớp nhận diện cao nhất ${S.speak[it.h]}% (tham khảo)</span>`:''}</div></div>`).join('')}</div>`;
+    <div class="sres" id="rs${i}" aria-live="polite">${S.speak[it.h]!=null?`<span class="meta">Đã luyện · độ khớp nhận diện cao nhất ${S.speak[it.h]}% (tham khảo)</span>`:''}</div>${it.syl&&A.tone.CAN&&A.tone.okFor(it.syl)?`<div class="tslot"><button class="btn sm" data-tone="${i}" type="button">So cao độ (thanh điệu)</button><div id="tb${i}"></div></div>`:''}</div>`).join('')}</div>`;
   us.bind();
   $$('.say',body).forEach(b=>b.onclick=()=>speak(items[b.dataset.i].h,false,b));
+  $$('[data-tone]',body).forEach(b=>b.onclick=()=>{const it=items[+b.dataset.tone];A.tone.open($('#tb'+b.dataset.tone),{h:it.h,syl:it.syl,key:it.h})});
   $$('.mic',body).forEach(b=>b.onclick=()=>recordItem(items[+b.dataset.i],+b.dataset.i,b));
 }
 async function recordItem(it,i,btn){
@@ -402,7 +403,7 @@ A.recordItem=recordItem;
 function pronItems(mode){
   if(mode==='tone')return P.sets.map((set,i)=>({key:'t'+i,title:`Bộ ${i+1}`,parts:set.map(([h,p])=>({h,show:p})),say:set.map(x=>x[0]).join('，')}));
   if(mode==='pair')return P.contrasts.map((pair,i)=>({key:'p'+i,title:pair.map(x=>x[1]).join(' / '),parts:pair.map(([h,p])=>({h,show:p})),say:pair.map(x=>x[0]).join('，')}));
-  return SANDHI.flatMap((g,gi)=>g.items.map(([h,w,r,m],j)=>({key:`s${gi}-${j}`,group:gi,title:h,parts:[{h,show:w===r?w:`${w} → đọc ${r}`}],m,say:h})));
+  return SANDHI.flatMap((g,gi)=>g.items.map(([h,w,r,m],j)=>({key:`s${gi}-${j}`,group:gi,title:h,parts:[{h,r,show:w===r?w:`${w} → đọc ${r}`}],m,say:h})));
 }
 function pronView(body,mode){
   const items=pronItems(mode);
@@ -416,14 +417,16 @@ function pronView(body,mode){
     <div class="practs"><button class="btn sm" data-act="model" type="button">${ICON.spk} Nghe mẫu</button>
       <button class="btn sm recb" data-act="rec" type="button" ${A.speech.CAN_REC?'':'disabled'}>${ICON.mic} Ghi âm</button>
       <button class="btn sm" data-act="cmp" type="button" disabled>So sánh</button></div>
-    <div class="prst meta" aria-live="polite"></div></div>`}
+    <div class="prst meta" aria-live="polite"></div>
+    ${A.tone.CAN?`<div class="tslot"><span class="meta">So cao độ:</span> ${it.parts.map((p,j)=>`<button class="btn sm" data-tp="${j}" type="button">${esc(p.r||p.show)}</button>`).join(' ')}<div class="tbox"></div></div>`:''}</div>`}
   body.innerHTML=`<p class="meta">${intro}</p>
     ${A.speech.CAN_REC?'':`<div class="note warn">Trình duyệt này không ghi âm được. Bạn vẫn có thể nghe mẫu và đọc theo.</div>`}
-    <p class="meta sdisc">Bản ghi chỉ nằm trong trang này để bạn tự nghe lại, không được lưu hay gửi đi. Web không có công nghệ phân tích cao độ nên không chấm thanh điệu ở phần này.</p>
+    <p class="meta sdisc">Bản ghi chỉ nằm trong trang này để bạn tự nghe lại, không được lưu hay gửi đi. Dòng “So cao độ” đo dáng thanh điệu ngay trên máy bạn, chỉ để tham khảo.</p>
     ${groups}`;
   const recs={};
   $$('.prpart',body).forEach(b=>b.onclick=()=>speak(b.dataset.h,true,b));
   $$('.prow',body).forEach(r=>{
+    $$('[data-tp]',r).forEach(b=>b.onclick=()=>{const it=items.find(x=>x.key===r.dataset.k),p=it.parts[+b.dataset.tp];A.tone.open(r.querySelector('.tbox'),{h:p.h,syl:(p.r||p.show).split(' '),key:it.key+'-'+b.dataset.tp})});
     const it=items.find(x=>x.key===r.dataset.k), st=r.querySelector('.prst'), rb=r.querySelector('[data-act="rec"]'), cb=r.querySelector('[data-act="cmp"]');
     r.querySelector('[data-act="model"]').onclick=e=>speak(it.say,true,e.currentTarget);
     rb.onclick=async()=>{

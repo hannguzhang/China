@@ -11,7 +11,7 @@ function consentNeeded(){return !S.micOk}
 function consentHTML(){
   return `<div class="note micnote" id="micconsent"><b>Trước khi dùng micro</b><br>
     Phần nhận diện giọng nói do <b>trình duyệt</b> xử lý: ${IS_CHROME?'Chrome/Edge gửi âm thanh tới máy chủ nhận dạng của Google/Microsoft':'Safari dùng dịch vụ nhận dạng của Apple (có thể xử lý trên máy hoặc gửi tới máy chủ của Apple)'} để chuyển thành chữ.
-    Web này không lưu bản ghi và không gửi giọng nói của bạn đi nơi nào khác. Chức năng "Ghi âm để tự nghe lại" chỉ giữ âm thanh trong trang, rời trang là mất.
+    Web này không lưu bản ghi và không gửi giọng nói của bạn đi nơi nào khác. Chức năng "Ghi âm để tự nghe lại" và "So cao độ" chỉ xử lý âm thanh trong trang, rời trang là mất.
     <div class="row l" style="margin-top:8px"><button class="btn primary sm" id="micyes" type="button">Đồng ý, dùng micro</button></div></div>`;
 }
 function bindConsent(onOk){const b=$('#micyes');if(b)b.onclick=()=>{S.micOk=1;save();const n=$('#micconsent');if(n)n.remove();if(onOk)onOk()}}
