@@ -320,7 +320,7 @@ window.GRAMMAR = [
   {t:'了 cuối câu: tình huống thay đổi', f:'Câu + 了', d:'Đặt 了 ở cuối câu để báo: bây giờ đã khác trước ("rồi"). 了 không có nghĩa là "quá khứ".', ex:[['我十岁了。','Tôi mười tuổi rồi.'],['我有两个了。','Tôi có hai cái rồi.']],
    q:[['我十岁___。',['了','的','吗'],'Tôi mười tuổi rồi.']]},
   {t:'会 và 能', f:'会 / 能 + Động từ', d:'会: biết làm (do học mà biết), hoặc "sẽ". 能: có thể, làm được (có khả năng, có điều kiện).', ex:[['我会说汉语。','Tôi biết nói tiếng Hán.'],['你能来吗？','Bạn đến được không?'],['我不能说。','Tôi không thể nói.']],
-   q:[['我___写汉字。(biết viết)',['会','想','在'],'Tôi biết viết chữ Hán.'],['明天你___来吗？',['能','是','很'],'Ngày mai bạn đến được không?']]},
+   q:[['我___写汉字。',['会','想','在'],'Tôi biết viết chữ Hán.'],['明天你___来吗？',['能','是','很'],'Ngày mai bạn đến được không?']]},
   {t:'Hỏi số lượng: 几 và 多少', f:'几 + lượng từ (dưới 10) · 多少 (số lớn)', d:'几 dùng khi số dự đoán nhỏ, bắt buộc có lượng từ. 多少 dùng cho số lớn, có thể bỏ lượng từ.', ex:[['你有几个？','Bạn có mấy cái?'],['这个多少块？','Cái này bao nhiêu đồng?']],
    q:[['他___岁？',['几','多','什么'],'Em ấy mấy tuổi?']]},
   {t:'Câu hỏi chính phản', f:'Động từ + 不 + Động từ', d:'Lặp lại động từ/tính từ ở dạng khẳng định và phủ định để hỏi, không dùng 吗. Với 有 thì dùng 有没有.', ex:[['你好不好？','Bạn có khỏe không?'],['你明天来不来？','Ngày mai bạn có đến không?']],

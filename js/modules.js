@@ -296,7 +296,9 @@ function pinyinView(root,tab){
   }
   function pPair(){
     const rounds=sample(P.contrasts,10).map(pair=>{const k=rand(2),[h,p]=pair[k];
-      return {pair:pair.map(x=>x[1]).join(' / '),prompt:`<div class="q">Bạn nghe thấy âm nào?</div>${A.listenBtns()}`,
+      /* cách phát âm của thanh mẫu / vận mẫu khác nhau trong cặp, lấy từ phần Pinyin */
+      const all=[...P.initials,...P.finals].flatMap(g=>g.items), how=y=>{const b=A.baseSyl(y),it=[...all].filter(([l])=>b.startsWith(l)&&P.initials.some(g=>g.items.some(z=>z[0]===l))).sort((a,b)=>b[0].length-a[0].length)[0];return it?`<b>${esc(y)}</b>: thanh mẫu ${it[0]}. ${esc(it[3]||'')}`:`<b>${esc(y)}</b>`};
+      return {explain:(j,ok)=>A.explain.frame(ok,`<div class="xline"><div><b>${esc(p)}</b></div></div>`,A.explain.row('Âm đúng',how(p))+A.explain.row(j>=0&&!ok?'Bạn chọn':'Âm dễ nhầm',how(pair[1-k][1]))),pair:pair.map(x=>x[1]).join(' / '),prompt:`<div class="q">Bạn nghe thấy âm nào?</div>${A.listenBtns()}`,
         options:pair.map(([hh,pp],j)=>({ok:j===k,html:`<b class="py" style="font-size:24px">${pp}</b>`})),
         onShow:()=>A.bindListenPy(h,p), reveal:`<span class="hz" style="font-weight:700">${h}</span> ${p} · cặp: ${pair.map(x=>x[1]).join(' / ')}`}});
     A.runMC({key:'ppair',title:'Phân biệt âm dễ nhầm',rounds,replay:pPair,back,onFinish:done('pair')});

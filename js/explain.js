@@ -164,7 +164,18 @@ function wordNote(h){
 /* ---------- các khối HTML ---------- */
 const say=h=>`<button class="say xsay" data-say="${esc(h)}" aria-label="Nghe">${ICON.spk}</button>`;
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.xsay');if(b){e.stopPropagation();speak(b.dataset.say,false,b)}},true);
-const line=(h,p,m)=>`<div class="xline">${say(h.replace(/\s+/g,''))}<div><span class="hz">${A.tap(h)}</span>${p?` <span class="xp">${esc(p)}</span>`:''}${m?`<div class="xm">${esc(m)}</div>`:''}</div></div>`;
+/* pinyin cho câu chưa ghi sẵn: ghép từ pinyin từng từ, áp dụng biến điệu 一 / 不 và khinh thanh thường gặp */
+function pyOf(src){
+  const t=parts(src), out=[]; const tn=w=>{const x=w&&info(w);return x?toneOf(x.p.split(' ')[0]):0};
+  t.forEach((w,i)=>{if(!isHan(w)){if(out.length)out[out.length-1]+=({'，':',','。':'.','？':'?','！':'!','、':',','：':':'})[w]||'';return}
+    const x=info(w); if(!x)return; let p=x.p.split(' ').reduce((r,y)=>r+(r&&/^[aāáǎàeēéěèoōóǒò]/.test(y)?"'":'')+y,''); const a=t[i-1],b=t[i+1];
+    if(w==='一'&&b&&isHan(b)&&a!=='第'&&a!=='星期'&&!['月','号','点','楼'].includes(b))p=tn(b)===4||b==='个'?'yí':'yì';
+    if(w==='不'&&b&&isHan(b))p=a===b?'bu':tn(b)===4?'bú':'bù';
+    if(w==='个')p='ge'; if(w==='过'&&VERB.has(a))p='guo'; if(w==='上'&&['桌子','床','山'].includes(a))p='shang';
+    out.push(p)});
+  return out.join(' ');
+}
+const line=(h,p,m)=>(p=p||pyOf(h),0)||`<div class="xline">${say(h.replace(/\s+/g,''))}<div><span class="hz">${A.tap(h)}</span>${p?` <span class="xp">${esc(p)}</span>`:''}${m?`<div class="xm">${esc(m)}</div>`:''}</div></div>`;
 const wline=w=>line(w.h,pyPlain(w.p),w.m);
 const row=(t,html,cls='')=>html?`<div class="xrow ${cls}"><b>${t}</b><div>${html}</div></div>`:'';
 const gloss=src=>parts(src).filter(isHan).map(w=>{const x=info(w);return x?`<span class="xg ${x.kind==='core'||x.kind==='num'?'':'xo'}"><span class="hz">${w}</span> ${esc(x.m.replace(/\s*\(.*?\)/g,'').split(/[;]/)[0])}</span>`:''}).join('');
@@ -202,7 +213,7 @@ E.sent=(s,o={})=>{
 /* câu bài tập ngữ pháp: q = [câu, lựa chọn, nghĩa] của thẻ g; pick = lựa chọn đã chọn */
 E.gram=(g,q,pick,ok)=>{
   const [s,opts,m]=q, fill=s.includes('___'), full=fill?s.replace('___',opts[0]):opts[0], i=g.q.indexOf(q), why=(g.det&&g.det.q&&g.det.q[i])||[];
-  const no=opts.slice(1).map((x,k)=>why[k]?`<div class="${x===pick?'xbad':''}"><span class="hz">${esc(x)}</span>: ${esc(why[k])}${x===pick?' (bạn chọn)':''}</div>`:'').join('');
+  const no=opts.slice(1).map((x,k)=>why[k]?`<div class="${x===pick?'xbad':''}">${why[k].startsWith(x+' ')?'':`<span class="hz">${esc(x)}</span>: `}${esc(why[k])}${x===pick?' (bạn chọn)':''}</div>`:'').join('');
   const ex=g.ex.find(([h])=>h!==full)||g.ex[0], x=A.gram.list.find(y=>y.g===g);
   const sm=ALLSENTS.find(y=>y.h!==full&&y.U<=Math.max(S.unit||1,x?x.unit:1)&&clean(y)&&ptOf(y)[0]===g.t);
   return frame(ok,line(full,'',m),
@@ -253,6 +264,6 @@ E.read=(q,right,pick,ev,ok)=>frame(ok,line(ev.raw||ev.h,ev.p,ev.m),
   row('Đáp án đúng',`<span class="hz">${A.tap(right.raw||right.h)}</span> <span class="xp">${esc(right.p)}</span><div class="xgl">${gloss(right.raw||right.h)}</div>`)
   +(ok?'':row('Bạn chọn',`<span class="hz">${A.tap(pick.raw||pick.h)}</span><div class="xgl">${gloss(pick.raw||pick.h)}</div>Câu chứa thông tin (ở trên) không nói như vậy.`))
   +row('Cấu trúc',pointRow(ev.raw||ev.h))+(()=>{const s=similar(ev.raw||ev.h);return s?row('Ví dụ tương tự',line(s.s.raw,s.s.p,s.s.m)):''})());
-E.row=row; E.frame=frame; E.wline=wline; E.pointRow=pointRow;
+E.pyOf=pyOf; E.row=row; E.frame=frame; E.wline=wline; E.pointRow=pointRow;
 A.explain=E;
 })();

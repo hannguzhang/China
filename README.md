@@ -16,7 +16,7 @@ Web tự học tiếng Trung cho người mới bắt đầu, theo danh sách t�
 | Pinyin | Thanh điệu, 23 thanh mẫu, 36 vận mẫu có âm thanh; luyện nghe thanh điệu và cặp âm dễ nhầm |
 | Luyện nói | Đọc to câu/từ: hiện câu trình duyệt nhận diện được, từ nào chưa nhận diện và *độ khớp nhận diện văn bản (tham khảo)*, không phải điểm phát âm. Luyện phát âm thanh 1–4, cặp âm dễ nhầm, biến điệu (thanh 3, 不, 一) bằng ghi âm tự nghe lại (không lưu, không gửi đi) |
 | Hội thoại | 10 tình huống, nghe cả bài, đóng vai A/B có chấm điểm, luyện xếp câu |
-| Ngữ pháp | 42 thẻ ngữ pháp phủ 48 điểm cấp 1 của GF0025-2021 (đối chiếu qua bản chép phụ lục của AllSet Learning), lọc theo bài, 20 lượng từ, bài tập điền từ và sắp xếp câu |
+| Ngữ pháp | 47 thẻ ngữ pháp: 42 thẻ phủ 48 điểm cấp 1 của GF0025-2021, 5 thẻ tách hoặc bổ sung (了 sau động từ, 想/要, 没有 + động từ, 过, 可以 ghi nhãn mở rộng); mỗi thẻ có vị trí, khi nào dùng / không dùng, dễ nhầm, lỗi hay gặp (đối chiếu qua bản chép phụ lục của AllSet Learning), lọc theo bài, 20 lượng từ, bài tập điền từ và sắp xếp câu |
 | Kho từ | Tra 506 từ theo chữ Hán, pinyin hoặc nghĩa; trang từng từ có câu ví dụ, bộ thủ, thứ tự nét, từ cùng chữ, lượng từ |
 | Mini quiz | 6 dạng bài và chế độ tổng hợp, chọn phạm vi và số câu; chỉ để luyện, không đổi mức nhớ SRS |
 | Đọc hiểu | 15 đoạn văn tự soạn chỉ dùng từ cấp 1, kèm câu hỏi; nghe từng câu, chạm từ xem nghĩa |
@@ -28,6 +28,10 @@ Web tự học tiếng Trung cho người mới bắt đầu, theo danh sách t�
 | Lịch sử | Lịch học, phút học, nhật ký, sao lưu/khôi phục, đồng bộ giữa máy tính và điện thoại (Firebase) |
 
 ## Ghi chú
+
+- **Giải thích sau khi trả lời** (`js/explain.js`): mọi bài có đáp án hiện câu đúng, pinyin, nghĩa, vì sao đúng, vì sao đáp án kia không hợp, điều cần nhớ và một ví dụ tương tự. Trả lời đúng thì phần này thu gọn. Chỉ hiển thị, không ghi vào tiến độ hay SRS.
+- **Từ ngoài 506** (`js/data-mo-rong.js`): hội thoại, Shadowing, lượng từ và thẻ 可以 có một số từ ngoài danh sách, gạch chấm, chạm để xem nghĩa và nhãn (mở rộng · bổ sung để hiểu câu · kiến thức ngữ pháp). Các từ này không thành thẻ, không vào SRS, không tính vào 506.
+- Câu tiếng Trung, giải thích và ví dụ do web biên soạn, **chưa có giáo viên bản ngữ duyệt**. Thang điểm, mốc tự đánh giá của bài kiểm tra do web đặt, không phải tiêu chuẩn chính thức.
 
 - Âm thanh: phần Pinyin và 3 bài luyện nghe thanh điệu dùng ghi âm người thật (xem dưới). Các phần khác dùng giọng đọc có sẵn của thiết bị (Web Speech API), nên giọng và tốc độ có thể khác nhau giữa máy, hệ điều hành và trình duyệt; Safari trên iPhone/iPad không phải lúc nào cũng cho web dùng các giọng tải thêm trong Cài đặt. Web không bảo đảm có một giọng cụ thể. Luyện nói cần Chrome/Edge (máy tính, Android) hoặc Safari (iPhone) và quyền dùng micro.
 - **Ghi âm pinyin (phần Pinyin, bảng ghép âm và các bài luyện nghe pinyin):** 408 âm tiết × 4 thanh (1.632 file) ghi âm người thật trong `audio/pinyin/` (tên file là pinyin có số thanh, ü viết là v: `ma3.mp3`, `nv3.mp3`). Nguồn: [audio-cmn](https://github.com/hugolpz/audio-cmn) (`64k/syllabs/`), giọng đọc **Chen Wang**, dự án do Hugo Lopez (PLIDAM, INALCO) quản lý, giấy phép **CC-BY-SA**. File chỉ đổi tên, không chỉnh sửa nội dung, và vẫn theo giấy phép CC-BY-SA. Âm tiết không có file (thanh nhẹ ma, de, le) dùng giọng trình duyệt.
@@ -44,6 +48,7 @@ index.html
 css/style.css
 js/data-hsk1.js    506 từ + 480 câu mẫu theo bài
 tools/kiem-tra-cau-mau.py  kiểm tra câu mẫu: chỉ dùng từ đã học, mọi từ có câu ví dụ (python3 tools/kiem-tra-cau-mau.py)
+tools/kiem-tra-tu-mo-rong.py  kiểm tra mọi từ ngoài 506 từ đều đã phân loại, không lẫn vào 506 từ
 tools/kiem-tra-bai-khoa.py  kiểm tra bài khóa và câu hỏi: chỉ dùng từ đã học, từ mới nào của bài cũng có trong bài khóa, đúng định dạng
 js/data-extra.js   pinyin, 214 bộ thủ, lượng từ, ngữ pháp, hội thoại
 js/data-gram2.js   26 thẻ ngữ pháp bổ sung

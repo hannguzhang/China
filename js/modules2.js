@@ -425,9 +425,9 @@ function radDetail(r){
 }
 function radGame(root){
   const common=RADS.filter(r=>radExamples(r).length||r.st<=4);
-  const rounds=sample(common,10).map(r=>{const ds=shuffle(RADS.filter(x=>x.mean!==r.mean)).slice(0,3);const ex=radExamples(r).slice(0,3);
-    return {prompt:`<div class="q">Bộ thủ này có nghĩa là gì?</div><div class="big">${r.vars.join(' ')}</div>`,
-      options:shuffle([r,...ds]).map(x=>({ok:x===r,html:`${esc(x.mean)} <span class="meta">(${esc(x.name)})</span>`})),
+  const rounds=sample(common,10).map(r=>{const ds=shuffle(RADS.filter(x=>x.mean!==r.mean)).slice(0,3);const ex=radExamples(r).slice(0,3), os=shuffle([r,...ds]);
+    return {explain:(k,ok)=>A.explain.frame(ok,`<div class="xline"><div><span class="hz">${r.vars.join(' ')}</span> Bộ ${esc(r.name)} · ${esc(r.mean)}</div></div>`,A.explain.row('Bạn chọn',k>=0&&!ok?`<span class="hz">${os[k].vars.join(' ')}</span> bộ ${esc(os[k].name)} · ${esc(os[k].mean)}`:'')+A.explain.row('Ghi nhớ','Bộ thủ gợi nhóm nghĩa của chữ, không phải nghĩa chính xác.')+(ex.length?A.explain.row('Chữ có bộ này',ex.map(w=>A.explain.wline(w)).join('')):'')),prompt:`<div class="q">Bộ thủ này có nghĩa là gì?</div><div class="big">${r.vars.join(' ')}</div>`,
+      options:os.map(x=>({ok:x===r,html:`${esc(x.mean)} <span class="meta">(${esc(x.name)})</span>`})),
       reveal:`Bộ ${esc(r.name)} · ${esc(r.mean)}${ex.length?' · ví dụ: '+ex.map(w=>w.h).join(' '):''}`}});
   A.runMC({key:'rad',title:'Đoán nghĩa bộ thủ',rounds,replay:()=>radGame(root),back:()=>radView(root,0,'')});
 }
