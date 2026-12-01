@@ -69,10 +69,11 @@ function unitSteps(n){
     {k:'quiz',t:`Kiểm tra ngắn bài ${n}`,detail:'Thử thách tốc độ 10 câu',done:d('speed'),route:'hoc',prep:()=>{S.unit=n;S.tab='game';S.prev=false},auto:['game','speed']},
   ];
   const skip=S.skipSteps||{};
-  steps.forEach(s=>{s.id=`u${n}-${s.k}`;if(skip[s.id])s.done=true,s.skipped=true});
+  /* bắt buộc: từ vựng, bài khóa, ngữ pháp; nghe, nói, game là tùy chọn, không chặn sang bài sau */
+  steps.forEach(s=>{s.id=`u${n}-${s.k}`;s.opt=!['vocab','khoa','gram'].includes(s.k);if(skip[s.id])s.done=true,s.skipped=true});
   return steps;
 }
-const unitDone=n=>unitSteps(n).every(s=>s.done);
+const unitDone=n=>unitSteps(n).every(s=>s.done||s.opt);
 /* ---------- trạng thái từng phần Pinyin ----------
    Mỗi phần có một bài kiểm tra; chỉ HOÀN THÀNH khi một lần làm đủ số câu đạt từ 80% (PY_PASS).
    Trạng thái: 'new' chưa học · 'seen' đã xem nội dung · 'practice' đang luyện (đã làm bài, chưa đạt)
@@ -150,8 +151,8 @@ function nextStep(){
   const cur=Math.min(Math.max(1,S.unit||1),UNITS.length);
   let n=cur; if(unitDone(cur)){const nx=UNITS.find(u=>u.n>cur&&!unitDone(u.n))||UNITS.find(u=>!unitDone(u.n)); n=nx?nx.n:0}
   if(!n)return {id:'exam',k:'exam',t:'Làm bài kiểm tra tổng hợp cấp 1',detail:'Bạn đã đi hết các bài, hãy kiểm tra lại toàn bộ',phase:'Ôn tập và kiểm tra',route:'thi',noskip:true};
-  const s=unitSteps(n).find(x=>!x.done);
-  if(s.k==='vocab'&&R().newLeft()===0)return {id:'newdone',k:'newdone',t:'Đã học đủ từ mới hôm nay',detail:`Bạn đặt ${R().newPerDay()} từ mới/ngày. Có thể luyện nghe bài ${n} hoặc học thêm từ mới.`,phase:`Bài ${n}`,route:'hoc',prep:()=>{S.unit=n;S.tab='listen'},noskip:true,alt:true};
+  const s=unitSteps(n).find(x=>!x.done&&!x.opt);
+  if(s.k==='vocab'&&R().newLeft()===0)return {id:'newdone',k:'newdone',t:'Đã học đủ từ mới hôm nay',detail:`Bạn đặt ${R().newPerDay()} từ mới/ngày. Nên nghỉ hoặc luyện tập; muốn học tiếp thì mở bài ${n}.`,phase:`Bài ${n}`,route:'bai',prep:()=>{S.unit=n},noskip:true,alt:true};
   return {...s,phase:`Bài ${n}: ${UNITS[n-1].t}`};
 }
 
@@ -204,7 +205,7 @@ function ctaBlock(){
   const s=nextStep();
   if(!s)return '';
   return `<div class="cta nextcta"><p class="eyebrow">${esc(s.phase||'Bước tiếp theo')}</p>
-    <button class="btn primary bigbtn" id="dgo" type="button">Bắt đầu bài học tiếp theo</button>
+    <button class="btn primary bigbtn" id="dgo" type="button">${s.k==='review'?'Ôn tập ngay':s.alt?'Mở lộ trình bài':A.lesson.started(Math.min(UNITS.length,Math.max(1,+(String(s.id).match(/^u(\d+)-/)||[])[1]||S.unit||1)))?'Học tiếp':'Bắt đầu bài học tiếp theo'}</button>
     <p class="nexttitle"><b>${esc(s.t)}</b><span>${esc(s.detail||'')}</span></p>
     ${s.noskip?'':`<button class="linkbtn" id="dskip" type="button">Bỏ qua bước này, tôi đã biết</button>`}</div>`;
 }
@@ -229,7 +230,7 @@ function pinyinTodayBlock(){
 }
 /* đã có dữ liệu học chưa (để không hiện một loạt ô số 0 cho người mới) */
 function hasData(){
-  return Object.keys(S.review||{}).length>0||Object.keys(S.stats||{}).length>0||(S.exams||[]).length>0||Object.keys(S.speak||{}).length>0||Object.keys(S.wrote||{}).length>0;
+  return Object.keys(S.review||{}).length>0||Object.keys(S.stats||{}).length>0||(S.exams||[]).length>0||Object.keys(S.speak||{}).length>0||Object.keys(S.wrote||{}).length>0||Object.keys(S.lesson||{}).length>0;
 }
 function sessionPlan(t){
   const len=S.sessionMin||15, k=len/15;
@@ -301,7 +302,7 @@ function bind(root){
   const t=today();
   const goMap={
     due:{route:'hoc',prep:()=>{S.tab='flash';S.fscope='all'}},
-    new:{route:'hoc',prep:()=>{S.unit=t.cur;S.tab='flash';S.fscope='unit';S.prev=false}},
+    new:{route:'baihoc',prep:()=>{S.unit=t.cur;S.prev=false;if(A.lesson.vocabStat(t.cur).done)A.lessonView='sum';A.lesson.put(t.cur,{st:'vocab'})}},
     listen:{route:'hoc',prep:()=>{if(!t.ws)S.unit=t.cur;S.tab='listen';S.prev=false},auto:['listen','lsent']},
     act:t.act,
   };

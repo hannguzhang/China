@@ -9,7 +9,8 @@ Web tự học tiếng Trung cho người mới bắt đầu, theo danh sách t�
 | Mục | Nội dung |
 |---|---|
 | Trang chủ | Bảng điều khiển học tập: chọn điểm bắt đầu (chưa biết gì / đã biết pinyin), nút “Bắt đầu bài học tiếp theo”, việc cần làm hôm nay, tổng quan tiến độ, lộ trình 7 chặng nối các mô-đun sẵn có, điểm cần cải thiện (từ hay quên, thanh điệu, cặp âm, câu nghe sai, bài sai nhiều) |
-| Học từ vựng | 506 từ chia 22 bài (hư từ cơ bản ở bài 1–3, động từ và từ chức năng hay dùng như 去 来 想 喜欢 会 能 được dạy sớm ở bài 4–12), 480 câu mẫu chỉ dùng từ đã học, từ nào cũng có câu ví dụ; thẻ từ có pinyin tô màu thanh điệu, flashcard ôn tập cách quãng (SRS: 4 mức Quên/Khó/Tốt/Rất dễ, hàng đợi từ quá hạn → đến hạn → từ mới, mặc định 10 từ mới/ngày), 3 game (Ghép cặp, Thử thách tốc độ, Bắt thanh điệu) và 3 bài luyện nghe |
+| Học theo bài | 22 bài, mỗi bài là một hành trình: học từng từ (nghe, ví dụ, ghi âm, kiểm tra thanh điệu) → bài khóa và kiểm tra ngắn → ngữ pháp từng điểm → luyện tập tùy chọn (6 trò chơi, nghe 4 cấp, nói, kiểm tra cuối bài) → tổng kết. Lưu vị trí đang dở, bắt buộc: từ vựng, bài khóa, ngữ pháp (bỏ qua được) |
+| Học tự do | 506 từ chia 22 bài (hư từ cơ bản ở bài 1–3, động từ và từ chức năng hay dùng như 去 来 想 喜欢 会 能 được dạy sớm ở bài 4–12), 480 câu mẫu chỉ dùng từ đã học, từ nào cũng có câu ví dụ; thẻ từ có pinyin tô màu thanh điệu, flashcard ôn tập cách quãng (SRS: 4 mức Quên/Khó/Tốt/Rất dễ, hàng đợi từ quá hạn → đến hạn → từ mới, mặc định 10 từ mới/ngày), 3 game (Ghép cặp, Thử thách tốc độ, Bắt thanh điệu) và 3 bài luyện nghe |
 | Bài khóa | 78 bài khóa tự soạn (mỗi bài 2–5 hội thoại, đoạn văn), 84 câu hỏi, chỉ dùng từ đã học, mọi từ mới của bài đều có trong bài khóa, kèm từ mới, ngữ pháp, đóng vai và câu hỏi; nằm trong tab Bài khóa của Học từ vựng |
 | Mưa từ vựng | Nghĩa tiếng Việt hoặc âm thanh rơi xuống, gõ pinyin để bắn hạ; gõ số thanh điệu để nhân đôi điểm, có trùm cuối mỗi cấp và bám đuổi từ yếu |
 | Luyện viết | Xem thứ tự nét và tự viết trên ô Mễ tự cách, báo nét sai (dùng thư viện Hanzi Writer) |
@@ -28,6 +29,8 @@ Web tự học tiếng Trung cho người mới bắt đầu, theo danh sách t�
 | Lịch sử | Lịch học, phút học, nhật ký, sao lưu/khôi phục, đồng bộ giữa máy tính và điện thoại (Firebase) |
 
 ## Ghi chú
+
+- **Luồng học theo bài** (`js/lesson*.js`): `S.lesson[n]` chỉ giữ vị trí và từ đã xem / đã đánh dấu; hoàn thành đọc từ `S.done`, mức nhớ chỉ ở `S.review`. "Đã nhớ" với từ mới là một lần ôn mức Khó (hỏi lại ngày mai), ở chế độ Tự kiểm tra là mức Tốt (3 ngày); từ đang ôn chưa đến hạn giữ lịch. "Cần ôn lại": từ mới vào học lại sau 10 phút, từ đang ôn vào hàng ôn. Chỉ xem thẻ thì không đổi gì. Không đổi `schemaVersion`; máy cũ thiếu `S.lesson` vẫn chạy.
 
 - **So cao độ** (`js/pitch.js`): ở Luyện nói (từ 1–2 âm tiết, Thanh 1–4, Cặp âm, Biến điệu), web đo cao độ giọng đọc ngay trên máy, vẽ chồng lên đường của ghi âm người thật và báo giống thanh nào. Không cần tài khoản hay khóa, âm thanh không lưu và không gửi đi. Cần hiệu chỉnh giọng một lần trên mỗi máy (đọc mā má mǎ mà; hai con số ở localStorage `hanngu30-giong`). Chỉ chấm thanh điệu, không chấm phụ âm, nguyên âm, thanh nhẹ hay cả câu. Kiểm chứng khi làm (12/2026): mô hình học từ giọng máy nhận đúng thanh 359/408 (88%) ghi âm người thật, báo lệch nhầm 5,6%; thử chéo trên giọng chưa học: báo nhầm 2,5% và bắt được 91% thanh sai với âm đơn, khoảng 5–6% và 89% với từ hai chữ. Chưa thử với giọng người học thật.
 
@@ -48,6 +51,7 @@ Web tự học tiếng Trung cho người mới bắt đầu, theo danh sách t�
 ```
 index.html
 css/style.css
+js/lesson.js, lesson-vocab.js, lesson-study.js, lesson-practice.js  luồng học theo bài
 js/data-hsk1.js    506 từ + 480 câu mẫu theo bài
 tools/kiem-tra-cau-mau.py  kiểm tra câu mẫu: chỉ dùng từ đã học, mọi từ có câu ví dụ (python3 tools/kiem-tra-cau-mau.py)
 tools/kiem-tra-tu-mo-rong.py  kiểm tra mọi từ ngoài 506 từ đều đã phân loại, không lẫn vào 506 từ

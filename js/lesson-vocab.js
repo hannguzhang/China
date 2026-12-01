@@ -11,6 +11,8 @@ A.register('baihoc',root=>{
   if(v==='sum')return summary(root,n);
   const st=L.get(n).st; if(['khoa','gram','prac','end'].includes(st))return L.study[st](root,n);
   const l=L.get(n), ws=UNITS[n-1].words; let i=Math.min(l.vi||0,ws.length-1);
+  /* chưa từng mở luồng này nhưng đã học một phần bằng flashcard: bắt đầu từ từ mới đầu tiên */
+  if(!(S.lesson||{})[n]||(!l.vi&&!Object.keys(l.seen).length)){const j=ws.findIndex(w=>R().status(w.h)==='new');if(j>0)i=j}
   /* thoát khi từ đang mở đã đánh dấu thì mở từ kế tiếp */
   if(!l.vdone&&l.mark[ws[i].h]&&i<ws.length-1)i++;
   play(root,n,ws,i,false);

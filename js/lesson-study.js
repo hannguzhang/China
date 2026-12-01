@@ -78,13 +78,15 @@ function gram(root,n){
 function after(root,n,k){A.cleanup();if(k==='khoa'&&A.gram.forUnit(n).length)return L.openStage(n,'gram');L.openStage(n,'prac')}
 /* kết thúc phần bắt buộc */
 function end(root,n){
-  A.cleanup(); const u=UNITS[n-1], v=L.vocabStat(n), sg=L.stages(n), due=A.srs.counts(u.words).dueTotal;
+  A.cleanup(); if(L.finished(n)&&!L.get(n).fin){L.put(n,{fin:Date.now()});A.addXP(10,'Hoàn thành bài học',`Bài ${n}`)}
+  const u=UNITS[n-1], v=L.vocabStat(n), sg=L.stages(n).filter(s=>!s.last), due=A.srs.counts(u.words).dueTotal;
   const M=frame(root,{n,label:'Kết thúc bài',pct:100,foot:`<button class="btn" id="epath" type="button">Xem lộ trình bài</button>${n<UNITS.length?`<button class="btn primary" id="enx" type="button">Sang bài ${n+1} →</button>`:''}`});
-  M.innerHTML=`<section class="lvword"><div class="lvhz hz" style="font-size:80px">${L.finished(n)?'优':'好'}</div><h2 class="sect">Bài ${n}: ${esc(u.t)}</h2>
+  M.innerHTML=`<section class="lvword"><div class="lvhz hz" style="font-size:80px">${L.finished(n)?'优':'好'}</div><h2 class="sect">Bài ${n}: ${esc(u.t)}</h2><p>${L.finished(n)?'Bạn đã xong phần chính của bài.':`Còn phần chưa xong: ${L.required(n).filter(s=>s.st!=='done'&&s.st!=='skip').map(s=>s.t).join(', ')}.`}</p>
     <ul class="lvend">${sg.map(s=>`<li class="st-${s.st}"><b>${s.t}</b> <span>${s.opt&&s.st==='none'?'Tùy chọn':esc(L.STX[s.st])}</span></li>`).join('')}</ul>
-    <p class="meta">Đã nhớ ${v.known}, cần ôn ${v.need} trên ${v.total} từ.${due?` Có ${due} từ của bài đang đến hạn ôn.`:''}</p>
-    <div class="row">${due?'<button class="btn" id="esrs" type="button">Ôn từ đến hạn</button>':''}<button class="btn" id="egame" type="button">Luyện tập thêm (tùy chọn)</button></div></section>`;
+    <p class="meta">Đã nhớ ${v.known}, cần ôn ${v.need} trên ${v.total} từ.${due?` Có ${due} từ của bài đang đến hạn ôn, nên ôn trước khi sang bài mới.`:v.none?` Còn ${v.none} từ chưa đánh dấu, mở Tổng kết từ vựng để đưa vào ôn tập.`:' Web sẽ nhắc ôn khi đến hạn.'}</p>
+    <div class="row">${due?'<button class="btn" id="esrs" type="button">Ôn từ đến hạn</button>':''}<button class="btn" id="evoc" type="button">Tổng kết từ vựng</button><button class="btn" id="egame" type="button">Luyện tập thêm (tùy chọn)</button></div></section>`;
   $('#epath').onclick=()=>L.goto('#bai'); const nx=$('#enx'); if(nx)nx.onclick=()=>{S.unit=n+1;save();L.resume(n+1)};
+  $('#evoc').onclick=()=>{A.lessonView='sum';A.route()};
   const sr=$('#esrs'); if(sr)sr.onclick=()=>{S.unit=n;S.tab='flash';S.fscope='unit';S.prev=false;save();L.goto('#hoc')};
   $('#egame').onclick=()=>L.openStage(n,'prac');
 }
