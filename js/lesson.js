@@ -37,49 +37,73 @@ function stages(n){
     {k:'speak',t:'Luyện nói',d:'Từ, câu, đoạn bài khóa',st:spk||UNITS[n-1].sents.some(s=>(S.speak||{})[s.h]!=null)?'done':'none',opt:true},
     {k:'final',t:'Kiểm tra cuối bài',d:fb!=null?`Tốt nhất ${fb}%`:'Từ vựng, ngữ pháp, nghe, đọc',st:doneN('final-'+n)?'done':'none',opt:true},
     {k:'end',t:'Tổng kết bài',d:get(n).fin?'Đã xem tổng kết':'Sau khi xong phần bắt buộc',st:get(n).fin?'done':'none',last:true});
-  /* chưa đến lượt: phần bắt buộc đứng trước chưa xong và cũng chưa bỏ qua */
-  let ok=true; out.forEach(s=>{if(!ok&&s.st==='none')s.st='lock'; if(!s.opt&&!s.last&&s.st!=='done'&&s.st!=='skip')ok=false});
+  /* chưa đến lượt: phần bắt buộc đứng trước chưa xong và cũng chưa bỏ qua (kể cả phần này đang học dở) */
+  let ok=true; out.forEach(s=>{s.prog=s.st!=='none'; if(!ok&&(s.st==='none'||s.st==='doing'))s.st='lock'; if(!s.opt&&!s.last&&s.st!=='done'&&s.st!=='skip')ok=false});
+  /* tổng kết bài không mở được khi phần bắt buộc chưa xong, kể cả từng xem rồi */
+  if(!ok)out[out.length-1].st='lock';
   return out;
 }
 const required=n=>stages(n).filter(s=>!s.opt&&!s.last);
 const over=s=>s.st==='done'||s.st==='skip';
-const finished=n=>required(n).every(over);
-const started=n=>stages(n).some(s=>s.st!=='none'&&s.st!=='lock'&&s.k!=='speak');
+const finished=n=>required(n).every(over);                 // được đi tiếp: xong hoặc đã bỏ qua có xác nhận
+const completed=n=>required(n).every(s=>s.st==='done');    // thật sự hoàn thành, không bỏ qua phần nào
+const started=n=>stages(n).some(s=>s.prog&&s.k!=='speak');
 const nextStage=n=>required(n).find(s=>!over(s));
 function goto(hash){if(location.hash===hash)A.route();else location.hash=hash}
-/* mở một giai đoạn trong màn học (#baihoc); các phần luyện tập dùng chung màn 'prac' */
-function openStage(n,k){
-  S.unit=n;S.prev=false;
-  put(n,{st:['vocab','khoa','gram','end'].includes(k)?k:'prac'}); goto('#baihoc');
+const MAIN4=['vocab','khoa','gram','end'];
+/* ---------- khóa thứ tự (nguồn duy nhất; mọi lối vào đều hỏi ở đây) ----------
+   Được mở khi: đã hoàn thành (mở lại), hoặc mọi phần bắt buộc đứng trước đã xong / đã bỏ qua có xác nhận.
+   Phần tùy chọn (màn 'prac' hoặc game, listen, speak, final): sau phần bắt buộc, hoặc đã từng làm. 'end': chỉ khi xong hết phần bắt buộc. */
+function missing(n,k){const rq=required(n), i=rq.findIndex(s=>s.k===k);return (i<0?rq:rq.slice(0,i)).filter(s=>!over(s))}
+function allowed(n,k){
+  const sg=stages(n);
+  if(k==='prac')return finished(n)||sg.some(s=>s.opt&&s.st==='done');
+  const s=sg.find(x=>x.k===k); if(!s)return false;
+  return k!=='end'&&s.st==='done'||!missing(n,k).length;
 }
+/* giai đoạn thật sự được hiện khi muốn mở k: k nếu được phép, không thì phần bắt buộc đầu tiên còn dở */
+function guard(n,k){
+  if(k==='gram'&&!required(n).some(s=>s.k==='gram'))k='prac';
+  if(allowed(n,k))return k; const s=nextStage(n); return s?s.k:'prac';
+}
+/* mở một giai đoạn trong màn học (#baihoc); các phần luyện tập dùng chung màn 'prac'. Trả về giai đoạn đã mở. */
+function openStage(n,k){
+  const want=MAIN4.includes(k)?k:'prac', ok=allowed(n,k), st=ok?want:guard(n,want);
+  if(!ok&&st!==want)A.toast(`Cần học ${(stages(n).find(s=>s.k===st)||{t:'phần trước'}).t} trước`);
+  S.unit=n;S.prev=false; put(n,{st}); goto('#baihoc'); return st;
+}
+/* chỉ đặt giai đoạn sẽ mở (trang chủ tự chuyển trang sau đó) */
+function aim(n,k){S.unit=n;S.prev=false;put(n,{st:guard(n,k)})}
 /* bỏ qua có xác nhận: ghi 'Đã bỏ qua' (S.skipSteps, dùng chung với Dashboard), không tính là hoàn thành, học lại lúc nào cũng được */
 function skipStages(n,ks){S.skipSteps=Object.assign({},S.skipSteps,...ks.map(k=>({[`u${n}-${k}`]:1})));save()}
-function confirmBox(title,html,okText,onOk,noText){
+function confirmBox(title,html,okText,onOk,noText,onNo){
   const old=document.activeElement, d=document.createElement('div'); d.className='lcf'; d.innerHTML=`<div class="lcfb" role="dialog" aria-modal="true" aria-labelledby="lcft"><h3 id="lcft">${esc(title)}</h3><div>${html}</div><div class="row"><button class="btn primary" type="button" data-c="no">${esc(noText||'Học tiếp phần này')}</button><button class="btn" type="button" data-c="ok">${esc(okText)}</button></div></div>`;
   document.body.appendChild(d); const close=()=>{document.removeEventListener('keydown',key,true);window.removeEventListener('hashchange',close);d.remove();if(old&&old.focus)old.focus({preventScroll:true})};
   const key=e=>{e.stopPropagation();if(e.key==='Escape'){close()}else if(e.key==='Tab'){const b=$$('button',d),i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?b.length-1:1))%b.length].focus()}};
   document.addEventListener('keydown',key,true); window.addEventListener('hashchange',close);
-  d.onclick=e=>{if(e.target===d)close()}; $('[data-c="no"]',d).onclick=close; $('[data-c="ok"]',d).onclick=()=>{close();onOk()}; $('[data-c="no"]',d).focus();
+  d.onclick=e=>{if(e.target===d)close()}; $('[data-c="no"]',d).onclick=()=>{close();if(onNo)onNo()}; $('[data-c="ok"]',d).onclick=()=>{close();onOk()}; $('[data-c="no"]',d).focus();
 }
 /* mở một phần từ lộ trình: phần trước còn dở thì hỏi trước khi bỏ qua */
 function goStage(n,k){
-  const rq=required(n), i=rq.findIndex(s=>s.k===k), miss=(i<0?rq:rq.slice(0,i)).filter(s=>!over(s));
-  if(!miss.length)return openStage(n,k);
-  const t=(stages(n).find(s=>s.k===k)||{t:'phần này'}).t;
-  confirmBox(`Mở ${t} khi chưa học phần trước?`,`<p>Còn chưa học xong: <b>${miss.map(s=>`${esc(s.t)} (${esc(s.d)})`).join(', ')}</b>.</p><p class="meta">Nếu bạn đã biết, có thể bỏ qua. Phần bỏ qua ghi “Đã bỏ qua”, không tính hoàn thành, và học lại được bất cứ lúc nào. Mức nhớ từ không đổi.</p>`,`Bỏ qua và mở ${t}`,()=>{skipStages(n,miss.map(s=>s.k));openStage(n,k)},`Học ${miss[0].t} trước`);
+  if(allowed(n,k))return openStage(n,k);
+  const miss=missing(n,k), t=(stages(n).find(s=>s.k===k)||{t:'Luyện tập'}).t, first=()=>openStage(n,miss[0].k), list=`<b>${miss.map(s=>`${esc(s.t)} (${esc(s.d)})`).join(', ')}</b>`;
+  /* tổng kết: không có đường tắt, phải học hoặc bỏ qua từng phần */
+  if(k==='end')return confirmBox('Chưa mở được Tổng kết bài',`<p>Còn chưa học xong: ${list}.</p><p class="meta">Tổng kết mở khi mọi phần bắt buộc đã hoàn thành hoặc bạn đã bỏ qua từng phần.</p>`,'Đóng',()=>{},`Học ${miss[0].t}`,first);
+  confirmBox(`Mở ${t} khi chưa học phần trước?`,`<p>Còn chưa học xong: ${list}.</p><p class="meta">Nếu bạn đã biết, có thể bỏ qua. Phần bỏ qua ghi “Đã bỏ qua”, không tính hoàn thành, và học lại được bất cứ lúc nào. Mức nhớ từ không đổi.</p>`,`Bỏ qua và mở ${t}`,()=>{skipStages(n,miss.map(s=>s.k));openStage(n,k)},`Học ${miss[0].t} trước`,first);
 }
-function resume(n){const s=nextStage(n);openStage(n,s?s.k:get(n).st==='prac'?'prac':'end')}
+function resume(n){const s=nextStage(n);return openStage(n,s?s.k:get(n).st==='prac'?'prac':'end')}
 
 /* ---------- trang lộ trình các bài ---------- */
-const ST={none:'Chưa bắt đầu',doing:'Đang học',done:'Đã hoàn thành',skip:'Đã bỏ qua',lock:'Chưa đến lượt'};
+const LOCK='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const ST={none:'Chưa bắt đầu',doing:'Đang học',done:'Đã hoàn thành',skip:'Đã bỏ qua',lock:'Chưa mở'};
 A.register('bai',root=>{
   A.setMain(root); const cur=Math.min(UNITS.length,Math.max(1,S.unit||1)), u=UNITS[cur-1], nx=nextStage(cur), sg=stages(cur);
   root.innerHTML=`<h2 class="sect">Học theo bài</h2><p class="lead">Mỗi bài đi theo thứ tự: từ vựng, bài khóa, ngữ pháp, rồi luyện tập. Phần tùy chọn không bắt buộc để sang bài sau.</p>
   <section class="lpcard"><p class="eyebrow">Bài ${cur} / ${UNITS.length}</p><h3 class="lpt"><span class="hz">${u.hz}</span> ${esc(u.t)}</h3>
-    <ol class="lpst">${sg.map((s,i)=>`<li class="st-${s.st}"><button type="button" data-st="${s.k}"><span class="lpn" aria-hidden="true">${s.st==='done'?'✓':s.st==='skip'?'↷':i+1}</span><span class="lptx"><b>${s.t}</b><small>${esc(s.d)}</small></span><span class="lpb">${s.st==='none'&&s.opt?'Tùy chọn':ST[s.st]}${s.st==='lock'&&s.opt?' · tùy chọn':''}</span></button></li>`).join('')}</ol>
+    <ol class="lpst">${sg.map((s,i)=>`<li class="st-${s.st}"><button type="button" data-st="${s.k}"${s.st==='lock'?' aria-disabled="true"':''}><span class="lpn" aria-hidden="true">${s.st==='done'?'✓':s.st==='skip'?'↷':s.st==='lock'?LOCK:i+1}</span><span class="lptx"><b>${s.t}</b><small>${esc(s.d)}</small></span><span class="lpb">${s.st==='none'&&s.opt?'Tùy chọn':ST[s.st]}${s.st==='lock'&&s.opt?' · tùy chọn':''}</span></button></li>`).join('')}</ol>
     <div class="row l"><button class="btn primary" id="lpgo">${finished(cur)?'Luyện tập và tổng kết':started(cur)?`Tiếp tục: ${nx.t}`:'Bắt đầu bài học'}</button>${vocabStat(cur).seen?'<button class="btn" id="lpsum">Tổng kết từ vựng</button>':''}${vocabStat(cur).srs?'<button class="btn" id="lpsrs">Ôn riêng từ vựng</button>':''}${finished(cur)&&cur<UNITS.length?`<button class="btn" id="lpnext">Sang bài ${cur+1}</button>`:''}</div></section>
   <h3 class="eyebrow" style="margin-top:26px">Tất cả bài học</h3>
-  <div class="lplist">${UNITS.map(x=>{const v=vocabStat(x.n),rq=required(x.n),d=rq.filter(over).length;return `<button type="button" class="lpu ${x.n===cur?'on':''} ${d===rq.length?'ok':''}" data-u="${x.n}"><span class="hz">${x.hz}</span><span class="lptx"><b>${x.n}. ${esc(x.t)}</b><small>${d===rq.length?'Đã học xong':started(x.n)?`${v.done?'Đã học từ':`Từ ${Math.max(v.seen,v.srs)}/${v.total}`} · ${d}/${rq.length} phần`:`${v.total} từ · chưa bắt đầu`}</small></span></button>`}).join('')}</div>`;
+  <div class="lplist">${UNITS.map(x=>{const v=vocabStat(x.n),rq=required(x.n),d=rq.filter(over).length;return `<button type="button" class="lpu ${x.n===cur?'on':''} ${rq.every(s=>s.st==='done')?'ok':''}" data-u="${x.n}"><span class="hz">${x.hz}</span><span class="lptx"><b>${x.n}. ${esc(x.t)}</b><small>${d===rq.length?(k=>k?`Đã qua, bỏ qua ${k} phần`:'Đã học xong')(rq.filter(s=>s.st==='skip').length):started(x.n)?`${v.done?'Đã học từ':`Từ ${Math.max(v.seen,v.srs)}/${v.total}`} · ${d}/${rq.length} phần`:`${v.total} từ · chưa bắt đầu`}</small></span></button>`}).join('')}</div>`;
   $$('[data-st]',root).forEach(b=>b.onclick=()=>goStage(cur,b.dataset.st));
   $('#lpgo').onclick=()=>resume(cur);
   const sm=$('#lpsum'); if(sm)sm.onclick=()=>{A.lessonView='sum';S.unit=cur;save();goto('#baihoc')};
@@ -88,5 +112,5 @@ A.register('bai',root=>{
   /* bấm một bài: vào học ngay ở chỗ đang dở; bài đã xong thì mở lộ trình của bài đó */
   $$('[data-u]',root).forEach(b=>b.onclick=()=>{const n=+b.dataset.u;S.unit=n;save();if(finished(n)){A.route()}else resume(n)});
 });
-A.lesson={shell,STX:ST,get,put,stages,required,finished,started,nextStage,vocabStat,openStage,goStage,skipStages,confirmBox,resume,goto};
+A.lesson={shell,STX:ST,get,put,stages,required,finished,completed,started,nextStage,vocabStat,allowed,guard,aim,openStage,goStage,skipStages,confirmBox,resume,goto};
 })();

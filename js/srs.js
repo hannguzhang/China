@@ -98,7 +98,7 @@ function rate(h,rating){
 function flag(h){
   const c=S.review&&S.review[h]; if(!c||c.state==='new')return false;
   const t=Date.now();
-  if(c.dueAt==null||c.dueAt>t){c.dueAt=t;c.flagged=(c.flagged||0)+1;return true}
+  if(c.dueAt==null||c.dueAt>t){c.dueAt=t;c.flagged=(c.flagged||0)+1;c.flaggedAt=t;return true}
   return false;
 }
 

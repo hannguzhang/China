@@ -2,10 +2,35 @@
 (function(){
 const A=window.App, {S,save,$,esc,toast,ago,KEY}=A;
 const SY={mode:'off',user:null,status:'',last:0,err:''};
-let dirty=false, db=null, auth=null, pushT=null, applying=false, lastPull=0;
+let dirty=0, ver=0, db=null, auth=null, pushT=null, applying=false, lastPull=0;
 
 /* ---------- gộp tiến độ: không làm mất dữ liệu của máy nào ---------- */
 const maxMap=(a,b)=>{const o={...(b||{})};for(const [k,v] of Object.entries(a||{}))o[k]=Math.max(+v||0,+o[k]||0);return o};
+/* ---------- số phút học ----------
+   days[ngày] = {xp, min, k0, k, b?, dv?}. min = b + tổng dv; dv[máy] = phút của từng máy, chỉ tăng; b = phút ghi trước khi có dv.
+   min vẫn là tổng nên bản cũ và các trang khác đọc như trước; thiếu dv (dữ liệu cũ) thì coi cả min là b. Không cần chuyển đổi dữ liệu. */
+const DEV=(()=>{const K='hanngu30-may';let d='';try{d=localStorage.getItem(K)||''}catch(e){} if(!/^[a-z0-9]{4,12}$/.test(d)){d=Math.random().toString(36).slice(2,10).padEnd(4,'0');try{localStorage.setItem(K,d)}catch(e){}}return d})();
+const sum=o=>Object.values(o||{}).reduce((a,v)=>a+(+v||0),0);
+function addMin(r,dev=DEV){
+  const dv=r.dv&&typeof r.dv==='object'?{...r.dv}:{}; const b=Math.max(+r.b||0,(+r.min||0)-sum(dv));
+  dv[dev]=(+dv[dev]||0)+1; r.b=b; r.dv=dv; r.min=b+sum(dv); return r;
+}
+function mergeMin(a,b){
+  if(!a.dv&&!b.dv)return {min:Math.max(a.min||0,b.min||0)};
+  const dv=maxMap(a.dv,b.dv), s=sum(dv);
+  /* máy có dv: phần ngoài dv của chính nó là b; máy chưa có dv (bản cũ): tổng của nó đã gồm phút các máy từng gộp, nên so với tổng mới, không cộng thêm */
+  const base=x=>x.dv?Math.max(+x.b||0,(+x.min||0)-sum(x.dv)):(+x.min||0)-s, B=Math.max(0,base(a),base(b));
+  return {min:B+s,b:B,dv};
+}
+A.addMin=addMin;
+/* SRS của một từ ở hai máy: lần đánh giá mới hơn thắng; lần "đưa vào hàng ôn" (flaggedAt) xảy ra sau lần đánh giá đó thì vẫn giữ */
+function mergeCard(c,r){
+  const ca=c.lastReviewedAt||0,ra=r.lastReviewedAt||0,cn=c.totalReviews||0,rn=r.totalReviews||0;
+  const w=ca>ra||(ca===ra&&(cn>rn||(cn===rn&&(c.flagged||0)>=(r.flagged||0))))?c:r, o=w===c?r:c;
+  if((o.flaggedAt||0)>(w.lastReviewedAt||0)&&(o.flaggedAt||0)>(w.flaggedAt||0)&&w.state!=='new')
+    return {...w,dueAt:w.dueAt==null?o.flaggedAt:Math.min(w.dueAt,o.flaggedAt),flagged:Math.max(w.flagged||0,o.flagged||0),flaggedAt:o.flaggedAt};
+  return w;
+}
 function mergeState(L,R){
   L=L||{}; R=R||{};
   const o={...R,...L};                                   // tùy chọn (giọng, tốc độ, bài đang học) theo máy hiện tại
@@ -20,10 +45,7 @@ function mergeState(L,R){
   if(L.review||R.review){
     const rv={...(R.review||{})};
     for(const [h,c] of Object.entries(L.review||{})){
-      const r=rv[h];
-      const ca=c.lastReviewedAt||0,ra=r?r.lastReviewedAt||0:0,cn=c.totalReviews||0,rn=r?r.totalReviews||0:0;
-      /* cùng lần ôn: giữ bản được đưa vào hàng ôn nhiều hơn (flag), để "cần ôn lại" ở máy kia không bị mất */
-      if(!r||ca>ra||(ca===ra&&(cn>rn||(cn===rn&&(c.flagged||0)>=(r.flagged||0)))))rv[h]=c;
+      rv[h]=rv[h]?mergeCard(c,rv[h]):c;
     }
     o.review=rv;
     /* mức nhớ cũ (S.box) của từ đã được đánh giá SRS đi theo lịch ôn, không lấy mức cao nhất */
@@ -33,9 +55,9 @@ function mergeState(L,R){
   if(L.done||R.done)o.done=maxMap(L.done,R.done);
   if(L.stats||R.stats)o.stats=maxMap(L.stats,R.stats);
   /* luồng học theo bài: vị trí và giai đoạn theo máy có thay đổi gần nhất; từ đã xem hợp lại;
-     từ được đánh dấu ở cả hai máy thì theo lần đánh dấu mới hơn của chính từ đó (mt; bản cũ chưa có mt thì lấy t của bài) */
+     từ được đánh dấu ở cả hai máy thì theo lần đánh dấu mới hơn của chính từ đó (mt; chỉ một bên có mt thì bên đó mới hơn, cả hai đều là dữ liệu cũ thì lấy t của bài) */
   if(L.lesson||R.lesson){o.lesson={...(R.lesson||{})};for(const [n,x] of Object.entries(L.lesson||{})){const y=o.lesson[n];
-    if(!y){o.lesson[n]=x;continue} const [a,b]=(x.t||0)>=(y.t||0)?[x,y]:[y,x], mark={...(b.mark||{})}, mt={...(b.mt||{})}, when=(z,h)=>(z.mt||{})[h]||z.t||0;
+    if(!y){o.lesson[n]=x;continue} const [a,b]=(x.t||0)>=(y.t||0)?[x,y]:[y,x], mark={...(b.mark||{})}, mt={...(b.mt||{})}, two=h=>(a.mt||{})[h]||(b.mt||{})[h], when=(z,h)=>(z.mt||{})[h]||(two(h)?0:z.t||0);
     for(const [h,k] of Object.entries(a.mark||{}))if(mark[h]==null||when(a,h)>=when(b,h)){mark[h]=k;if((a.mt||{})[h])mt[h]=a.mt[h];else delete mt[h]}
     o.lesson[n]={...b,...a,seen:{...(b.seen||{}),...(a.seen||{})},mark,mt,vdone:Math.max(a.vdone||0,b.vdone||0),fin:Math.max(a.fin||0,b.fin||0),gq:{...(b.gq||{}),...(a.gq||{})}}}}
   if(L.pyDone||R.pyDone)o.pyDone={...(R.pyDone||{}),...(L.pyDone||{})};
@@ -46,7 +68,7 @@ function mergeState(L,R){
   if(L.sh||R.sh)o.sh={...(R.sh||{}),...(L.sh||{}),best:maxMap((L.sh||{}).best,(R.sh||{}).best)};
   const days={...(R.days||{})};
   for(const [d,v] of Object.entries(L.days||{})){
-    const r=days[d]; days[d]=r?{xp:Math.max(v.xp||0,r.xp||0),min:Math.max(v.min||0,r.min||0),k0:Math.min(v.k0??Infinity,r.k0??Infinity),k:Math.max(v.k||0,r.k||0)}:{...v};
+    const r=days[d]; days[d]=r?{xp:Math.max(v.xp||0,r.xp||0),...mergeMin(v,r),k0:Math.min(v.k0??Infinity,r.k0??Infinity),k:Math.max(v.k||0,r.k||0)}:{...v};
     if(!isFinite(days[d].k0))days[d].k0=days[d].k||0;
   }
   o.days=days;
@@ -117,12 +139,13 @@ async function push(now){
     setStatus('syncing');
     try{
       /* đọc bản trên mây, gộp rồi mới ghi, trong một giao dịch: hai máy cùng mở không ghi đè nhau */
-      const ref=docRef(), merged=await db.runTransaction(async tx=>{
-        const snap=await tx.get(ref), remote=snap.exists?snap.data().state:null, m=mergeState(S,remote||{});
+      let at=0; const ref=docRef(), merged=await db.runTransaction(async tx=>{
+        const snap=await tx.get(ref), remote=snap.exists?snap.data().state:null, m=mergeState(S,remote||{}); at=ver;
         tx.set(ref,{state:JSON.parse(JSON.stringify(m)),updatedAt:firebase.firestore.FieldValue.serverTimestamp(),device:(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||''});
         return m});
-      dirty=false; apply(merged); SY.last=Date.now(); setStatus('ok');
-    }catch(e){setStatus('error',friendly(e))}
+      /* chỉ xóa cờ khi trong lúc chờ mạng không có thay đổi mới */
+      if(at===ver)dirty=0; apply(merged); SY.last=Date.now(); setStatus('ok');
+    }catch(e){dirty=1;setStatus('error',friendly(e))}
   };
   if(now)return run(); pushT=setTimeout(run,4000);
 }
@@ -130,8 +153,8 @@ window.onAppSave=()=>{if(!applying&&SY.user)push(false)};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SY.user&&Date.now()-lastPull>30000)pull(false)});
 window.addEventListener('online',()=>{if(SY.user)pull(false)});
 /* ẩn hoặc đóng trang khi còn thay đổi chờ gửi: gửi ngay */
-const os=window.onAppSave; window.onAppSave=()=>{if(!applying)dirty=true;os()};
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&SY.user&&dirty){dirty=false;push(true)}});
+const os=window.onAppSave; window.onAppSave=()=>{if(!applying){dirty=1;ver++}os()};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&SY.user&&dirty)push(true)});
 
 /* ---------- giao diện ---------- */
 const CLOUD='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 .5-8.97A6 6 0 0 0 6.34 9.02 4 4 0 0 0 7 19z"/></svg>';

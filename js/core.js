@@ -56,7 +56,7 @@ function addXP(n,label,detail){
 /* đếm phút học: mỗi phút trang đang mở và có thao tác trong 2 phút gần nhất thì cộng 1 phút */
 let lastInput=Date.now();
 ['pointerdown','keydown','touchstart','scroll'].forEach(ev=>W.addEventListener(ev,()=>{lastInput=Date.now()},{passive:true}));
-setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-lastInput<120000){const r=touchDay();r.min++;save()}},60000);
+setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-lastInput<120000){const r=touchDay();W.App.addMin?W.App.addMin(r):r.min++;save()}},60000);
 function renderStats(){
   $('#sXp').textContent=S.xp; $('#sStreak').textContent=S.streak;
   $('#sKnown').textContent=knownCount();

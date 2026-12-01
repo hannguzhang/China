@@ -22,7 +22,7 @@ function prac(root,n){
     <h3 class="eyebrow">Luyện nghe</h3><div class="gmenu">${LIS.map(([k,a,b,c])=>card('l',k,`<span class="lvl">${a}</span>`,b,c,did(k,n))).join('')}</div>
     <h3 class="eyebrow">Luyện nói</h3><div class="gmenu">${SPK.map(([k,b])=>card('s',k,'说',b,'Nghe mẫu, ghi âm, nghe lại'+(k==='word'?', kiểm tra thanh điệu':''),did('spk'+k,n))).join('')}</div>
     <h3 class="eyebrow">Kiểm tra cuối bài</h3><div class="gmenu"><button type="button" class="gcard" data-f="1"><span class="ghz">考</span><b>Kiểm tra ngắn</b><small>Từ vựng, ngữ pháp, nghe, đọc của bài ${n}.</small>${best!=null?`<em>Tốt nhất ${best}%</em>`:''}</button></div>`;
-  $('#ppath').onclick=()=>{A.cleanup();L.goto('#bai')}; $('#pend').onclick=()=>{L.put(n,{st:'end'});L.study.end(root,n)};
+  $('#ppath').onclick=()=>{A.cleanup();L.goto('#bai')}; $('#pend').onclick=()=>{L.goStage(n,'end')};
   const open=(label,f)=>{A.cleanup();f(L.frame(root,{n,label}),()=>prac(root,n))};
   $$('[data-g]',M).forEach(b=>b.onclick=()=>{const k=b.dataset.g;open('Trò chơi',(el,back)=>k==='vc'?vc(n,back):k==='mem'?mem(el,n,back):A.hocx.run(keyOf(k),el,back))});
   $$('[data-l]',M).forEach(b=>b.onclick=()=>{const k=b.dataset.l;open('Luyện nghe',(el,back)=>k==='lfill'?lfill(n,back):k==='lcomp'?lcomp(n,back):A.hocx.run(k,el,back))});
@@ -103,7 +103,7 @@ function final(root,n){
     const weak=Object.entries(by).filter(([,[a,b]])=>b&&a/b<.67).map(([c])=>c);
     M.innerHTML=`<section class="lvword"><div class="lvhz hz" style="font-size:72px">${pct>=80?'优':pct>=60?'良':'加油'}</div><h2 class="sect">Đúng ${r.correct}/${r.total} câu</h2><div class="rstats">${Object.entries(by).map(([c,[a,b]])=>`<div><b>${a}/${b}</b><small>${c}</small></div>`).join('')}</div>
       <p class="meta">${weak.length?`Nên ôn thêm: ${weak.join(', ')}.`:'Bạn nắm khá đều các phần.'} Bài kiểm tra do web soạn để tự đánh giá, không đổi mức nhớ từ.</p></section>`;
-    $('#fre').onclick=()=>final(root,n); $('#fend').onclick=()=>{L.put(n,{st:'end'});L.study.end(root,n)}}});
+    $('#fre').onclick=()=>final(root,n); $('#fend').onclick=()=>{L.goStage(n,'end')}}});
 }
 L.study.prac=prac;
 })();

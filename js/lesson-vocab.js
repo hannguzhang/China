@@ -9,7 +9,7 @@ let fresh=0, asked=0;                                     // số từ mới xem
 A.register('baihoc',root=>{
   A.setMain(root); const n=Math.min(UNITS.length,Math.max(1,S.unit||1)), v=A.lessonView; A.lessonView='';
   if(v==='sum')return summary(root,n);
-  const st=L.get(n).st; if(['khoa','gram','prac','end'].includes(st))return L.study[st](root,n);
+  const st=L.guard(n,L.get(n).st); if(['khoa','gram','prac','end'].includes(st))return L.study[st](root,n);
   const l=L.get(n), ws=UNITS[n-1].words; let i=Math.min(l.vi||0,ws.length-1);
   /* chưa từng mở luồng này nhưng đã học một phần bằng flashcard: bắt đầu từ từ mới đầu tiên */
   if(!(S.lesson||{})[n]||(!l.vi&&!Object.keys(l.seen).length)){const j=ws.findIndex(w=>R().status(w.h)==='new');if(j>0)i=j}
@@ -34,11 +34,25 @@ function sayWord(w,b){hush();return human(w)?A.playSyllable(w.p,b,{h:w.h}):speak
 const srcText=w=>human(w)?'Ghi âm người thật':'speechSynthesis' in window?'Giọng máy':'Máy này không có giọng đọc';
 L.sayWord=sayWord; L.srcText=srcText;
 
+/* từ đang ở hàng ôn chỉ vì người học tự đưa vào (lịch gốc chưa tới): bấm Đã nhớ ngay không được tính là một lần ôn đúng hạn */
+const pulled=h=>{const c=R().card(h);return (c.state==='review'||c.state==='mastered')&&c.lastReviewedAt!=null&&!!c.flagged&&R().dueInDays(c.lastReviewedAt,c.interval)>Date.now()};
+/* ---------- đưa từ vào ôn tập theo yêu cầu ----------
+   mới → học lại (một lần 'again') · đang học: đã có hẹn trong vài phút, giữ nguyên · đã có lịch, chưa đến hạn → vào hàng ôn ngay (flag: không đổi khoảng ôn, độ dễ, số lần quên)
+   · đã đến hạn: đang ở hàng ôn. Mỗi chữ chỉ có một mục trong S.review nên không có lịch trùng. */
+function addReview(n,ws){
+  const r={learn:0,learning:0,queued:0,due:0}, g=L.get(n), mk={...g.mark}, mt={...g.mt};
+  ws.forEach(w=>{const st=R().status(w.h);
+    if(st==='new'){if(!R().rate(w.h,'again'))return;r.learn++} else if(st==='learning')r.learning++; else if(R().isDue(st))r.due++; else if(R().flag(w.h))r.queued++;
+    if(mk[w.h]!==2){mk[w.h]=2;mt[w.h]=Date.now()}});
+  L.put(n,{mark:mk,mt}); save(); return r;
+}
+const addText=r=>[r.learn&&`${r.learn} từ mới vào học lại`,r.queued&&`${r.queued} từ vào hàng ôn`,r.due&&`${r.due} từ đã chờ ôn sẵn`,r.learning&&`${r.learning} từ đang học, giữ hẹn cũ`].filter(Boolean).join(', ');
+L.addReview=addReview;
 /* ---------- đánh dấu ---------- */
 function mark(n,w,k,cb){
   const l=L.get(n); if(l.mark[w.h]===k)return cb(true);
   const st=R().status(w.h), due=R().isDue(st); let want='';
-  if(k===1){if(st==='new'||st==='learning'||due)want=S.lvTest?'good':'hard'}
+  if(k===1){if(st==='new'||st==='learning'||due&&!pulled(w.h))want=S.lvTest?'good':'hard'}
   else if(st==='new')want='again'; else if(st!=='learning'&&!due){R().flag(w.h);save()}
   const finish=()=>{const x=L.get(n);L.put(n,{mark:{...x.mark,[w.h]:k},mt:{...x.mt,[w.h]:Date.now()},seen:{...x.seen,[w.h]:1}});cb(true)};
   if(!want)return finish();
@@ -95,27 +109,36 @@ function play(root,n,deck,i,sub){
       <div class="row"><button class="btn primary" id="lvcont" type="button">Học tiếp</button><button class="btn" id="lvrest" type="button">Nghỉ ở đây</button></div></section></main></div>`;
     $('#lvcont').onclick=()=>show('nx'); $('#lvrest').onclick=leave;
   }
-  function finish(){if(!sub){const l=L.get(n);L.put(n,{vdone:l.vdone||Date.now(),vi:0});if(!l.vdone)A.addXP(5,'Học từ vựng',`Bài ${n} · xem hết ${deck.length} từ`)} summary(root,n)}
+  function finish(){
+    const l=L.get(n), ws=u.words, left=ws.filter(w=>!l.seen[w.h]&&R().status(w.h)==='new').length;
+    /* hoàn thành khi từ nào cũng đã xem (hoặc đã có trong SRS), không chỉ vì tới từ cuối */
+    if(!left&&!l.vdone){L.put(n,{vdone:Date.now(),vi:0});A.addXP(5,'Học từ vựng',`Bài ${n} · xem hết ${ws.length} từ`)}
+    else if(!left){if(!sub)L.put(n,{vi:0})}
+    else A.toast(`Còn ${left} từ chưa xem`);
+    summary(root,n)}
   show();
 }
 
 /* ---------- tổng kết từ vựng ---------- */
 function summary(root,n){
-  enter(); const u=UNITS[n-1], v=L.vocabStat(n), l=L.get(n), by=k=>u.words.filter(w=>l.mark[w.h]===k), none=u.words.filter(w=>l.seen[w.h]&&!l.mark[w.h]), un=u.words.filter(w=>!l.seen[w.h]);
+  enter(); const u=UNITS[n-1], v=L.vocabStat(n), l=L.get(n), by=k=>u.words.filter(w=>l.mark[w.h]===k), none=u.words.filter(w=>l.seen[w.h]&&!l.mark[w.h]), un=u.words.filter(w=>!l.seen[w.h]), c=R().counts(u.words), wait=by(2).filter(w=>['review','mastered'].includes(R().status(w.h)));
   const chips=(ws,cls)=>`<div class="lvchips">${ws.map(w=>`<button type="button" class="lvchip ${cls}" data-w="${w.h}"><span class="hz">${w.h}</span> ${esc(pyPlain(w.p))}</button>`).join('')}</div>`;
   const box=(t,ws,cls,extra='')=>ws.length?`<div class="lvblock"><h3>${t} (${ws.length})</h3>${chips(ws,cls)}${extra}</div>`:'';
   root.innerHTML=`<div class="lv"><header class="lvtop"><button class="btn sm" id="lvx" type="button">✕ Thoát</button><div class="lvpg"><span>Bài ${n} · Tổng kết từ vựng</span></div></header>
     <main class="lvmain one"><section class="lvword"><h2 class="sect"><span class="hz">${u.hz}</span> ${esc(u.t)}</h2>
       <div class="rstats"><div><b>${v.seen}/${v.total}</b><small>đã xem</small></div><div><b>${v.known}</b><small>đã nhớ</small></div><div><b>${v.need}</b><small>cần ôn lại</small></div><div><b>${v.none}</b><small>chưa đánh giá</small></div></div>
-      <p class="meta">“Đã xem” chưa phải là đã nhớ. Web chỉ hẹn ôn những từ bạn đánh dấu, và mức nhớ chỉ tăng khi bạn ôn đúng hạn. Học lại ở đây không đổi lịch ôn trừ khi bạn bấm đánh giá.</p></section>
-      ${box('Cần ôn lại',by(2),'need')}
+      <p class="meta">“Đã xem” chưa phải là đã nhớ. Web chỉ hẹn ôn những từ bạn đánh dấu, và mức nhớ chỉ tăng khi bạn ôn đúng hạn. Học lại ở đây không đổi lịch ôn trừ khi bạn bấm đánh giá.</p>
+      <p class="meta" id="lvsrs">Theo lịch ôn lúc này: <b>${c.dueTotal}</b> từ đang chờ ôn, <b>${c.learning}</b> từ đang học, <b>${c.review+c.mastered}</b> từ đã hẹn ngày ôn, <b>${c.new}</b> từ chưa vào lịch.</p></section>
+      ${box('Cần ôn lại',by(2),'need',wait.length?`<div class="row l"><button class="btn sm" id="lvwait" type="button">Đưa ${wait.length} từ chưa đến hạn vào hàng ôn</button></div>`:'')}
       ${box('Chưa đánh giá',none,'',`<div class="row l"><button class="btn sm" id="lvnone" type="button">Học và đánh giá ${none.length} từ này</button><button class="btn sm" id="lvadd" type="button">Đưa ${none.length} từ này vào ôn tập</button></div>`)}
-      ${box('Đã nhớ',by(1),'ok')}${box('Chưa xem',un,'')}</main>
+      ${box('Đã nhớ',by(1),'ok')}${box('Chưa xem',un,'',un.length?`<div class="row l"><button class="btn sm" id="lvun" type="button">Học ${un.length} từ chưa xem</button></div>`:'')}</main>
     <footer class="lvnav"><div class="lvgo">${by(2).length?`<button class="btn" id="lvre" type="button">Học lại ${by(2).length} từ cần ôn</button>`:''}<button class="btn" id="lvall" type="button">Học lại toàn bộ</button><button class="btn primary" id="lvkhoa" type="button">Tiếp tục học bài khóa →</button></div></footer></div>`;
   window.scrollTo(0,0);
   $('#lvx').onclick=()=>{A.cleanup();L.goto('#bai')};
   $$('[data-w]',root).forEach(b=>b.onclick=()=>{const w=u.words.find(x=>x.h===b.dataset.w);sayWord(w,b)});
-  const ad=$('#lvadd'); if(ad)ad.onclick=()=>{const g=L.get(n),m={...g.mark},mt={...g.mt};none.forEach(w=>{if(R().status(w.h)==='new')R().rate(w.h,'again');m[w.h]=2;mt[w.h]=Date.now()});L.put(n,{mark:m,mt});A.renderStats();A.toast(`Đã đưa ${none.length} từ vào ôn tập`);summary(root,n)};
+  const add=ws=>{const r=addReview(n,ws);A.renderStats();A.toast(addText(r)||'Không có thay đổi');summary(root,n)};
+  const ad=$('#lvadd'); if(ad)ad.onclick=()=>add(none); const wt=$('#lvwait'); if(wt)wt.onclick=()=>add(wait);
+  const ub=$('#lvun'); if(ub)ub.onclick=()=>play(root,n,un,0,true);
   const re=$('#lvre'); if(re)re.onclick=()=>play(root,n,by(2),0,true);
   const nn=$('#lvnone'); if(nn)nn.onclick=()=>play(root,n,none,0,true);
   const al=$('#lvall'); if(al)al.onclick=()=>play(root,n,u.words,0,true);

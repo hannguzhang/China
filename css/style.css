@@ -918,7 +918,7 @@ select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid 
 .lplist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px} .lpu{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 14px;min-height:60px} .lpu .hz{font-size:22px;font-weight:700;color:var(--jade);min-width:48px} .lpu.on{border-color:var(--jade)} .lpu.ok .hz{color:var(--ok)}
 /* màn học từng từ */
 body.lesson-on .top,body.lesson-on .foot,body.lesson-on .nav{display:none!important}
-html.lesson-on{padding-bottom:0;background:var(--paper)} body.lesson-on{background:var(--paper)} body.lesson-on::before{background:var(--paper)}
+html.lesson-on{padding-bottom:0;background:var(--paper)} body.lesson-on{background:var(--paper);padding-bottom:0} body.lesson-on::before{background:var(--paper)}
 body.lesson-on .frame{margin:0;border:0;border-radius:0;max-width:none;box-shadow:none;overflow:visible;min-height:100vh;min-height:calc(100dvh - env(safe-area-inset-top,0px))}
 body.lesson-on .page{padding-block:0;max-width:none;min-height:0;padding-left:max(clamp(14px,3vw,56px),env(safe-area-inset-left,0px));padding-right:max(clamp(14px,3vw,56px),env(safe-area-inset-right,0px))}
 .lv{display:flex;flex-direction:column;min-height:100vh;min-height:calc(100dvh - env(safe-area-inset-top,0px));margin:0}
@@ -962,4 +962,8 @@ body.lesson-on .page{padding-block:0;max-width:none;min-height:0;padding-left:ma
 @media (max-width:760px){.lvsrc{display:none}}
 @media (max-width:760px) and (max-height:700px){.lvhz{font-size:56px}.lvpy .py{font-size:18px}.lvmean{font-size:16px}.lvtop{padding:4px 0}.lvword{gap:1px}.lvsay{min-height:40px;padding:6px 16px}.lvblock{padding:7px 10px}.tonemb .btn{min-height:40px}.lvmk button{min-height:42px}}
 .lcf{position:fixed;inset:0;z-index:95;background:rgba(46,36,34,.42);display:grid;place-items:center;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))} .lcfb{background:var(--surface);border-radius:20px;padding:20px;width:min(460px,100%);max-height:86vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)} .lcfb h3{margin:0 0 8px} .lcfb .btn{min-height:46px;flex:1 1 160px}
-.st-lock button{opacity:.62} .st-skip .lpn{background:var(--gold-soft);color:#7a5210} .st-skip .lpb{color:#7a5210}
+.st-lock button{opacity:.75} .st-skip .lpn{background:var(--gold-soft);color:#7a5210} .st-skip .lpb{color:#7a5210}
+/* vòng 3: màn rất hẹp không tràn ngang; điện thoại nằm ngang thu gọn thanh trên, thanh dưới; thông báo không đè nút */
+@media (max-width:359.98px){.tonemb .row{flex-wrap:wrap}.lvgo .btn,.lvmk button{min-width:0}}
+@media (max-height:480px) and (min-width:560px){.lvtop{padding:4px 0}.lvnav{padding:5px 0 calc(5px + env(safe-area-inset-bottom,0px))}.lvgo .btn,.lvmk button{min-height:42px;padding-block:6px}.lvhz{font-size:clamp(56px,20vh,84px)}.lvmain{padding:4px 0 10px;gap:20px}.lvword{gap:3px}.lvsay{min-height:40px;padding:6px 16px}.lvsrc,.lvword .pic{display:none}}
+body.lesson-on .toast{bottom:calc(132px + env(safe-area-inset-bottom,0px))}

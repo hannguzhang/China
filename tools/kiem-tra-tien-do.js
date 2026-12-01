@@ -14,26 +14,27 @@ function FakeDate(){var a=Array.prototype.slice.call(arguments);return a.length?
 FakeDate.now=function(){return clock}; FakeDate.prototype=RealDate.prototype;
 var tick=function(ms){clock+=ms};
 /* một "máy": nạp code thật với trang giả */
-function device(cloud,state){
-  var W={addEventListener:function(){},GRAMMAR:[],KHOA:{}}, S=JSON.parse(JSON.stringify(state||{})), net={on:true};
+function device(cloud,state,dev){
+  var W={addEventListener:function(){},GRAMMAR:[],localStorage:{getItem:function(){return dev||null},setItem:function(){}},KHOA:{}}, S=JSON.parse(JSON.stringify(state||{})), net={on:true};
   S=Object.assign({box:{},best:{},speak:{},wrote:{},days:{},log:[],exams:[],unit:1},S);
   var el={innerHTML:'',classList:{toggle:function(){}}};
   var firebase=cloud?{initializeApp:function(){},auth:Object.assign(function(){return {onAuthStateChanged:function(f){W._auth=f},getRedirectResult:function(){return Promise.resolve()}}},{}),
     firestore:Object.assign(function(){return {collection:function(){return {doc:function(){return REF}}},runTransaction:function(fn){
       if(!net.on)return Promise.reject({code:'unavailable network'});
-      return fn({get:function(){return Promise.resolve({exists:!!cloud.doc,data:function(){return JSON.parse(JSON.stringify(cloud.doc))}})},set:function(r,v){cloud.doc=JSON.parse(JSON.stringify({state:v.state}));cloud.writes++}})}}},{FieldValue:{serverTimestamp:function(){return 0}}})}:null;
+      return fn({get:function(){return Promise.resolve({exists:!!cloud.doc,data:function(){return JSON.parse(JSON.stringify(cloud.doc))}})},set:function(r,v){cloud.doc=JSON.parse(JSON.stringify({state:v.state}));cloud.writes++;if(hook){var h=hook;hook=null;h()}}})}}},{FieldValue:{serverTimestamp:function(){return 0}}})}:null;
+  var hook=null;
   var REF={get:function(){return net.on?Promise.resolve({exists:!!cloud.doc,data:function(){return JSON.parse(JSON.stringify(cloud.doc))}}):Promise.reject({code:'network'})}};
   W.FIREBASE_CONFIG=cloud?{}:null; W.firebase=firebase;
   new Function('window','Date',SRC['data-hsk1'])(W,FakeDate);
   var UNITS=W.HSK1_RAW.map(function(r,i){return {n:i+1,t:r[0],hz:r[1],words:r[2].trim().split('\n').map(function(l){var c=l.split('|');return {h:c[0],p:c[1],m:c[2],U:i+1}}),sents:[]}});
   UNITS.forEach(function(u){W.KHOA[u.n]={texts:[1],qs:[1]}});
   var A=W.App={S:S,UNITS:UNITS,ALLWORDS:[].concat.apply([],UNITS.map(function(u){return u.words})),ALLSENTS:[],save:function(){W.App.saved=JSON.parse(JSON.stringify(S));if(W.onAppSave)W.onAppSave()},
-    $:function(){return null},$$:function(){return []},esc:String,ICON:{},toast:function(){},ago:String,KEY:'k',dayStr:function(d){return d.toISOString().slice(0,10)},renderStats:function(){},route:function(){},register:function(){},addTimer:function(t){return t},
+    $:function(){return null},$$:function(){return []},esc:String,ICON:{},toast:function(m){W.toasted=m},gram:{forUnit:function(n){return n===2?[]:[{g:{t:'g1',q:[1]}},{g:{t:'g2',q:[1]}}]}},ago:String,KEY:'k',dayStr:function(d){return d.toISOString().slice(0,10)},renderStats:function(){},route:function(){},register:function(k,f){W.routes=W.routes||{};W.routes[k]=f},setMain:function(){},addTimer:function(t){return t},
     toneOf:function(){return 1},cleanup:function(){},onCleanup:function(){},srs:null};
-  var doc={createElement:function(){return {classList:{toggle:function(){}},remove:function(){}}},addEventListener:function(){},body:{classList:el.classList},documentElement:{classList:el.classList},visibilityState:'visible'}, nav={platform:'test',onLine:true}, loc={hash:'#bai'}, timers=[];
-  var run=function(k){new Function('window','document','navigator','location','firebase','Date','setTimeout','clearTimeout',SRC[k])(W,doc,nav,loc,firebase,FakeDate,function(f,ms){timers.push(f);return timers.length},function(i){if(i)timers[i-1]=null})};
+  var onvis=[]; var doc={createElement:function(){return {classList:{toggle:function(){}},remove:function(){}}},addEventListener:function(k,f){if(k==='visibilitychange')onvis.push(f)},body:{classList:el.classList},documentElement:{classList:el.classList},visibilityState:'visible'}, nav={platform:'test',onLine:true}, loc={hash:'#bai'}, timers=[];
+  var run=function(k){new Function('window','document','navigator','location','firebase','Date','localStorage','setTimeout','clearTimeout',SRC[k])(W,doc,nav,loc,firebase,FakeDate,W.localStorage,function(f,ms){timers.push(f);return timers.length},function(i){if(i)timers[i-1]=null})};
   ['srs','lesson','lesson-vocab','sync'].forEach(run);
-  return {A:A,S:S,net:net,login:function(){W._auth({uid:'u',email:''});return settle()},flush:function(){var t=timers.splice(0);t.forEach(function(f){if(f)f()});return settle()},w:function(h){return A.ALLWORDS.filter(function(x){return x.h===h})[0]},
+  return {A:A,S:S,net:net,W:W,hide:function(){doc.visibilityState='hidden';onvis.forEach(function(f){f()});doc.visibilityState='visible';return settle()},loc:loc,cloudHook:function(f){hook=f},login:function(){W._auth({uid:'u',email:''});return settle()},flush:function(){var t=timers.splice(0);t.forEach(function(f){if(f)f()});return settle()},w:function(h){return A.ALLWORDS.filter(function(x){return x.h===h})[0]},
     mark:function(n,h,k){tick(5000);var ok=null;A.lesson.mark(n,this.w(h),k,function(r){ok=r});return ok}};
 }
 function settle(){var p=Promise.resolve();for(var i=0;i<30;i++)p=p.then(function(){});return p}
@@ -61,6 +62,59 @@ function tests(){
   ok('Bài mới: từ vựng mở, phần sau chưa đến lượt',/vocab:none khoa:lock/.test(st())&&/end:lock/.test(st()),st());
   L.skipStages(1,['vocab']); ok('Bỏ qua từ vựng: ghi bỏ qua (không phải hoàn thành), bài khóa đến lượt',/vocab:skip khoa:none/.test(st()),st());
   L.put(1,{vdone:5}); ok('Học lại phần đã bỏ qua: thành hoàn thành',/vocab:done/.test(st()),st());
+  /* --- vòng 3: khóa thứ tự (lớp điều khiển thật; màn hình thật ở tools/kiem-tra-trinh-duyet.js) --- */
+  function G(n){d=device();L=d.A.lesson;return n||1}
+  var sof=function(n,k){return L.stages(n).filter(function(s){return s.k===k})[0].st};
+  G(); ok('V3-1 Chưa học từ vựng: openStage bài khóa bị đưa về từ vựng',L.openStage(1,'khoa')==='vocab'&&L.get(1).st==='vocab'&&sof(1,'khoa')==='lock');
+  ['gram','prac','game','listen','speak','final','end'].forEach(function(k){ok('V3-1 Bài mới: openStage '+k+' bị đưa về từ vựng',L.openStage(1,k)==='vocab',k)});
+  ok('V3-1 Trạng thái lưu sẵn st=gram / end (máy cũ, máy khác) cũng bị chặn',L.guard(1,'gram')==='vocab'&&L.guard(1,'end')==='vocab'&&L.guard(1,'prac')==='vocab');
+  L.aim(1,'gram'); ok('V3-1 Nút trang chủ không đi tắt được',L.get(1).st==='vocab');
+  L.put(1,{vdone:1}); ok('V3-2 Học xong từ vựng: mở được bài khóa',L.allowed(1,'khoa')&&L.openStage(1,'khoa')==='khoa'&&sof(1,'khoa')==='none');
+  ok('V3-3 Chưa xong bài khóa: không mở được ngữ pháp',!L.allowed(1,'gram')&&L.openStage(1,'gram')==='khoa'&&sof(1,'gram')==='lock');
+  L.put(1,{gi:1}); ok('V3-3 Ngữ pháp học dở nhưng bài khóa chưa xong: hiện khóa, không phải Đang học',sof(1,'gram')==='lock');
+  d.S.done={'khoa-1':1}; ok('V3-5 Chưa xong ngữ pháp: không tổng kết, không vào luyện tập',!L.allowed(1,'end')&&L.openStage(1,'end')==='gram'&&L.openStage(1,'prac')==='gram'&&sof(1,'end')==='lock');
+  L.put(1,{fin:9}); ok('V3-5 Từng xem tổng kết mà phần bắt buộc chưa xong: vẫn khóa',sof(1,'end')==='lock'&&!L.allowed(1,'end')); L.put(1,{fin:0});
+  d.S.done['gram-1']=1; ok('V3-6 Xong phần bắt buộc: mở được tổng kết, không cần làm game và nghe',L.allowed(1,'end')&&L.openStage(1,'end')==='end'&&L.completed(1)&&sof(1,'game')==='none');
+  ok('V3-6 Phần đã hoàn thành mở lại được',L.openStage(1,'vocab')==='vocab'&&L.openStage(1,'khoa')==='khoa'&&L.openStage(1,'gram')==='gram');
+  G(); L.put(1,{vdone:1}); L.skipStages(1,['khoa']);
+  ok('V3-4 Bỏ qua bài khóa: trạng thái skip, khác done; ngữ pháp đến lượt',sof(1,'khoa')==='skip'&&sof(1,'gram')==='none'&&!d.S.done);
+  L.skipStages(1,['gram']); ok('V3-4 Bỏ qua từng phần: tổng kết mở nhưng bài không tính hoàn thành',L.allowed(1,'end')&&L.finished(1)&&!L.completed(1));
+  G(); d.S.done={'khoa-1':1}; ok('Bài khóa đã xong (học tự do) mở lại được dù từ vựng chưa xong',L.allowed(1,'khoa')&&!L.allowed(1,'gram'));
+  d.S.done={'match-1':1,'speed-1':1}; ok('Trò chơi đã xong (2 trò) mở lại được, tổng kết thì không',L.allowed(1,'game')&&!L.allowed(1,'end'));
+  G(); ok('Bài không có ngữ pháp: st=gram còn sót không làm kẹt',L.guard(2,'gram')==='vocab'&&(L.put(2,{vdone:1}),d.S.done={'khoa-2':1},L.guard(2,'gram')==='prac'));
+  /* --- vòng 3: đưa từ vào ôn tập --- */
+  var now=clock, keep=['state','interval','ease','lapses','repetitions','lastReviewedAt','totalReviews'], pick=function(c){return JSON.stringify(keep.map(function(k){return c[k]}))};
+  d=device(null,{schemaVersion:2,review:{'再见':rv('review',8,5),'谢谢':rv('mastered',30,20),'请':rv('review',3,-1),'老师':{state:'learning',interval:0,ease:2.5,repetitions:0,lapses:0,lastReviewedAt:clock-60000,dueAt:clock+540000,lastRating:'again',totalReviews:1}},lesson:{}}); L=d.A.lesson;
+  var w=function(h){return d.w(h)}, R=d.A.srs, b4={}; ['再见','谢谢','请','老师'].forEach(function(h){b4[h]=pick(d.S.review[h])});
+  var due0=R.counts().dueTotal, res=L.addReview(1,['你们','再见','谢谢','请','老师'].map(w));
+  ok('Ôn-1 Từ mới: vào học lại',d.S.review['你们'].state==='learning'&&d.S.review['你们'].totalReviews===1&&res.learn===1,res);
+  ok('Ôn-2 Từ đang học: giữ nguyên hẹn, không ghi thêm lần ôn',pick(d.S.review['老师'])===b4['老师']&&d.S.review['老师'].dueAt===now+540000&&res.learning===1);
+  ok('Ôn-3 Từ có lịch, chưa đến hạn: vào hàng ôn ngay',R.isDue(R.status('再见'))&&R.isDue(R.status('谢谢'))&&res.queued===2,res);
+  ok('V3-9 Từ đã có SRS vào ôn: khoảng ôn, độ dễ, số lần quên, mức nhớ không đổi',pick(d.S.review['再见'])===b4['再见']&&pick(d.S.review['谢谢'])===b4['谢谢']);
+  ok('Ôn-4 Từ đã đến hạn: không đổi gì',pick(d.S.review['请'])===b4['请']&&res.due===1&&!d.S.review['请'].flagged);
+  ok('Ôn-5 Thống kê theo lịch tăng đúng 2 từ, hàng đợi có đủ và không trùng',R.counts().dueTotal===due0+2&&(function(q){return q.filter(function(h){return h==='再见'}).length===1})(R.queue('all').items.map(function(x){return x.w.h})),R.counts());
+  var snap=JSON.stringify(d.S.review); tick(5000); var r2=L.addReview(1,['再见','谢谢','请'].map(w));
+  ok('Ôn-6 Bấm lại lần nữa: không đổi lịch, không tạo mục trùng',JSON.stringify(d.S.review)===snap&&r2.queued===0&&r2.due===3,r2);
+  ok('Ôn-7 Đánh dấu hiện đúng: cả 5 từ là cần ôn',['你们','再见','谢谢','请','老师'].every(function(h){return d.S.lesson[1].mark[h]===2}));
+  d.mark(1,'谢谢',1); ok('Ôn-8 Vừa tự đưa vào rồi bấm Đã nhớ: không được tăng khoảng ôn sớm',pick(d.S.review['谢谢'])===b4['谢谢']&&d.S.lesson[1].mark['谢谢']===1);
+  /* --- vòng 3: số phút --- */
+  var M=d.A.mergeState, day=function(x){return {days:{'2027-01-15':x}}}, get=function(x){return x.days['2027-01-15']}, add=function(r,dev,n){for(var i=0;i<n;i++)d.A.addMin(r,dev);return r};
+  var a1=add({xp:0,min:0,k0:0,k:0},'mayaa',10), b1=add({xp:0,min:0,k0:0,k:0},'maybb',15), ab=get(M(day(a1),day(b1)));
+  ok('Phút: hai máy học 10 và 15 phút cùng ngày → 25',ab.min===25&&get(M(day(b1),day(a1))).min===25,ab);
+  ok('Phút: gộp lại nhiều lần vẫn 25',get(M(day(ab),day(M(day(a1),day(ab)).days['2027-01-15']))).min===25);
+  var a2=add(JSON.parse(JSON.stringify(ab)),'mayaa',5); ok('Phút: học tiếp 5 phút rồi gộp với bản cũ → 30',get(M(day(ab),day(a2))).min===30&&get(M(day(a2),day(b1))).min===30);
+  ok('Phút: hai bản dữ liệu cũ giữ như trước (lớn hơn)',get(M(day({min:20}),day({min:12}))).min===20&&!get(M(day({min:20}),day({min:12}))).dv);
+  var o1=add({min:20,xp:0},'mayaa',3), o2=add({min:20,xp:0},'maybb',4); ok('Phút: đang có 20 phút cũ, mỗi máy học thêm 3 và 4 → 27',get(M(day(o1),day(o2))).min===27,get(M(day(o1),day(o2))));
+  ok('Phút: máy còn bản cũ làm mất dv → không cộng trùng',get(M(day(ab),day({min:25,xp:0,k:0,k0:0}))).min===25);
+  ok('Phút: máy còn bản cũ học thêm 5 phút → 30',get(M(day(ab),day({min:30,xp:0,k:0,k0:0}))).min===30);
+  ok('Phút: bản cũ đọc được (min là tổng)',ab.min===Object.keys(ab.dv).reduce(function(s,k){return s+ab.dv[k]},0)+(ab.b||0));
+  /* --- vòng 3: xung đột SRS / dấu --- */
+  var base=rv('review',8,5,100), fl=Object.assign({},base,{dueAt:500,flagged:1,flaggedAt:500}), rated=Object.assign({},base,{lastReviewedAt:300,interval:16,dueAt:9e12,totalReviews:5});
+  var mc=function(x,y){return M({review:{w:x}},{review:{w:y}}).review.w};
+  ok('SRS: ôn lúc 300 ở máy A, đưa vào hàng ôn lúc 500 ở máy B → giữ khoảng ôn mới và vẫn ở hàng ôn',[mc(fl,rated),mc(rated,fl)].every(function(x){return x.interval===16&&x.dueAt===500&&x.flagged===1}));
+  var later=Object.assign({},rated,{lastReviewedAt:700}); ok('SRS: ôn lúc 700, sau khi đưa vào hàng ôn lúc 500 → lần ôn mới hơn thắng',mc(fl,later).dueAt===9e12&&mc(later,fl).dueAt===9e12);
+  var xo={lesson:{1:{mark:{a:1},t:90}}}, yo={lesson:{1:{mark:{a:2},mt:{a:60},t:60}}};
+  ok('Dấu: một bên là dữ liệu cũ không ghi giờ → bên có giờ thắng',M(xo,yo).lesson[1].mark.a===2&&M(yo,xo).lesson[1].mark.a===2);
   /* --- gộp hai máy --- */
   var m=d.A.mergeState;
   var r=m({lesson:{1:{st:'vocab',vi:9,seen:{a:1},mark:{a:1},mt:{a:50},t:50}}},{lesson:{1:{st:'vocab',vi:4,seen:{b:1},mark:{b:2},mt:{b:40},t:40}}}).lesson[1];
@@ -88,7 +142,19 @@ function tests(){
     var s=c.doc.state; ok('Có mạng lại: gộp, dấu mới hơn thắng, không mất dấu khác',s.lesson[1].mark['我们']===2&&s.lesson[1].mark['她']===1&&s.lesson[1].vi===7,s.lesson[1]);
     ok('Máy từng ngoại tuyến nhận dấu mới hơn',d.S.lesson[1].mark['我们']===2); return d2.flush()}).then(function(){
     ok('SRS cũ không mất sau mọi lượt đồng bộ',c.doc.state.review['谢谢'].interval===30&&d.S.review['谢谢'].interval===30&&d2.S.review['谢谢'].interval===30);
+    ok('V3-8 hai máy (đồng bộ xong): từ đã xem và dấu giống nhau',JSON.stringify(Object.keys(d.S.lesson[1].seen).sort())===JSON.stringify(Object.keys(d2.S.lesson[1].seen).sort()));
     ok('Từ có trong SRS không trùng, không thừa',Object.keys(c.doc.state.review).sort().join()===['我们','他','她','你','谢谢'].sort().join(),Object.keys(c.doc.state.review));
+    /* thay đổi xảy ra đúng lúc đang ghi lên mây */
+    d.mark(1,'老师',1); d.cloudHook(function(){d.mark(1,'学生',2)}); return d.flush()}).then(function(){
+    ok('V3-8 Học thêm trong lúc đang gửi: bản vừa gộp không đè lên dấu mới ở máy',d.S.lesson[1].mark['学生']===2&&d.S.lesson[1].mark['老师']===1); return d.hide()}).then(function(){
+    ok('V3-8 Ẩn trang ngay sau đó: dấu mới vẫn được gửi',c.doc.state.lesson[1].mark['学生']===2);
+    /* máy giữ ảnh chụp cũ, mở lại sau */
+    var stale=device(c,{schemaVersion:2,lesson:{1:{st:'vocab',vi:1,seen:{'你':1},mark:{'你':2},mt:{'你':10},t:10}}}); d.x=stale; return stale.login()}).then(function(){
+    var s=c.doc.state.lesson[1]; ok('V3-8 Máy có ảnh chụp cũ đăng nhập: không đè thao tác mới, không mất từ',s.mark['你']===1&&s.vi===7&&s.mark['学生']===2&&d.x.S.lesson[1].vi===7&&d.x.S.lesson[1].mark['你']===1,s);
+    d.net.on=false; d.mark(1,'同学',1); return d.flush()}).then(function(){ d.net.on=true; return d.hide()}).then(function(){
+    ok('Gửi lỗi vì mất mạng rồi ẩn trang: tự gửi lại',c.doc.state.lesson[1].mark['同学']===1);
+    /* V3-10 tải lại trang = máy mới đọc đúng dữ liệu đã lưu */
+    var re=device(null,d.A.saved), n=re.A.lesson.get(1); ok('V3-10 Tải lại: đúng giai đoạn và đúng từ',n.st==='vocab'&&n.vi===7&&re.A.lesson.guard(1,n.st)==='vocab');
   });
 }
 var fin='';

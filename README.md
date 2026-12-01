@@ -57,6 +57,7 @@ js/lesson.js, lesson-vocab.js, lesson-study.js, lesson-practice.js  luồng họ
 js/data-hsk1.js    506 từ + 480 câu mẫu theo bài
 tools/kiem-tra-cau-mau.py  kiểm tra câu mẫu: chỉ dùng từ đã học, mọi từ có câu ví dụ (python3 tools/kiem-tra-cau-mau.py)
 tools/kiem-tra-tien-do.js  kiểm tra tiến độ, ánh xạ SRS, gộp và đồng bộ hai máy (osascript -l JavaScript tools/kiem-tra-tien-do.js, hoặc node)
+tools/kiem-tra-trinh-duyet.js  kiểm tra luồng học bằng cách bấm nút trên trang thật; chỉ chạy ở 127.0.0.1:8768 vì xóa dữ liệu học của địa chỉ đó
 tools/kiem-tra-tu-mo-rong.py  kiểm tra mọi từ ngoài 506 từ đều đã phân loại, không lẫn vào 506 từ
 tools/kiem-tra-bai-khoa.py  kiểm tra bài khóa và câu hỏi: chỉ dùng từ đã học, từ mới nào của bài cũng có trong bài khóa, đúng định dạng
 js/data-extra.js   pinyin, 214 bộ thủ, lượng từ, ngữ pháp, hội thoại

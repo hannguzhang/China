@@ -55,13 +55,13 @@ function unitSteps(n){
   const steps=[
     /* màn học từng từ (js/lesson-vocab.js); xong khi đã đi hết các từ, hoặc mọi từ đã có trong SRS như trước */
     {k:'vocab',t:`Học từ mới bài ${n}`,detail:(v=>v.seen?`Đã xem ${v.seen}/${v.total} từ`:`${v.total} từ`)(A.lesson.vocabStat(n)),done:A.lesson.vocabStat(n).done,
-      route:'baihoc',prep:()=>{S.unit=n;S.prev=false;A.lesson.put(n,{st:'vocab'})}},
+      route:'baihoc',prep:()=>{A.lesson.aim(n,'vocab')}},
     /* xong khi đã trả lời hết câu hỏi bài khóa của bài (S.done['khoa-n'], js/khoa.js) */
     ...(A.khoa&&A.khoa.has(n)?[{k:'khoa',t:`Đọc bài khóa bài ${n}`,detail:`${window.KHOA[n].texts.length} bài khóa và ${window.KHOA[n].qs.length} câu hỏi`,done:d('khoa'),
-      route:'baihoc',prep:()=>{S.unit=n;S.prev=false;A.lesson.put(n,{st:'khoa'})}}]:[]),
+      route:'baihoc',prep:()=>{A.lesson.aim(n,'khoa')}}]:[]),
     /* chỉ bài có điểm ngữ pháp (js/grammar.js); xong khi đã làm bài tập ngữ pháp của bài (S.done['gram-n']) */
     ...(A.gram&&A.gram.forUnit(n).length?[{k:'gram',t:`Ngữ pháp bài ${n}`,detail:A.gram.forUnit(n).map(x=>x.g.t).join(' · '),done:d('gram'),
-      route:'baihoc',prep:()=>{S.unit=n;S.prev=false;A.lesson.put(n,{st:'gram'})}}]:[]),
+      route:'baihoc',prep:()=>{A.lesson.aim(n,'gram')}}]:[]),
     {k:'lword',t:`Nghe từ bài ${n}`,detail:'Nghe rồi chọn chữ Hán đúng',done:d('lword'),route:'hoc',prep:()=>{S.unit=n;S.tab='listen';S.prev=false},auto:['listen','lword']},
     {k:'lsent',t:`Nghe hiểu câu mẫu bài ${n}`,detail:`${u.sents.length} câu mẫu`,done:d('lsent'),route:'hoc',prep:()=>{S.unit=n;S.tab='listen';S.prev=false},auto:['listen','lsent']},
     {k:'lorder',t:`Ghép từ thành câu bài ${n}`,detail:'Nghe và xếp câu đúng thứ tự',done:d('lorder'),route:'hoc',prep:()=>{S.unit=n;S.tab='listen';S.prev=false},auto:['listen','lorder']},
@@ -297,12 +297,12 @@ function weakBlock(){
 function bind(root){
   $$('[data-track]',root).forEach(b=>b.onclick=()=>{S.track=b.dataset.track;save();A.route()});
   const g=$('#dgo'); if(g)g.onclick=()=>{const s=nextStep();if(s)go(s)};
-  const sk=$('#dskip'); if(sk)sk.onclick=()=>{const s=nextStep();if(!s||!s.id)return;S.skipSteps=Object.assign({},S.skipSteps,{[s.id]:1});save();A.toast('Đã bỏ qua bước này');A.route()};
+  const sk=$('#dskip'); if(sk)sk.onclick=()=>{const s=nextStep();if(!s||!s.id)return;A.lesson.confirmBox(`Bỏ qua: ${s.t}?`,'<p class="meta">Bước này sẽ ghi “Đã bỏ qua”, không tính hoàn thành. Bạn quay lại học bất cứ lúc nào.</p>','Bỏ qua',()=>{S.skipSteps=Object.assign({},S.skipSteps,{[s.id]:1});save();A.toast('Đã bỏ qua bước này');A.route()})};
   const tr=$('#dtrack'); if(tr)tr.onclick=()=>{S.track='';save();A.route();window.scrollTo(0,0)};
   const t=today();
   const goMap={
     due:{route:'hoc',prep:()=>{S.tab='flash';S.fscope='all'}},
-    new:{route:'baihoc',prep:()=>{S.unit=t.cur;S.prev=false;if(A.lesson.vocabStat(t.cur).done)A.lessonView='sum';A.lesson.put(t.cur,{st:'vocab'})}},
+    new:{route:'baihoc',prep:()=>{if(A.lesson.vocabStat(t.cur).done)A.lessonView='sum';A.lesson.aim(t.cur,'vocab')}},
     listen:{route:'hoc',prep:()=>{if(!t.ws)S.unit=t.cur;S.tab='listen';S.prev=false},auto:['listen','lsent']},
     act:t.act,
   };
