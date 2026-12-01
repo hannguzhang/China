@@ -11,7 +11,7 @@ const DATA={}; for(const [n,k] of Object.entries(window.KHOA||{}))DATA[n]={
 A.khoa={data:DATA,has:n=>!!DATA[n]};
 const V={py:true,vi:false,t:0,hide:'',n:0};
 const toks=l=>l.raw.split(/\s+/).map(t=>{const m=t.match(/^(.*?)([，。？！、：]*)$/);return {w:m[1],e:m[2]}});
-const words=(l,n)=>toks(l).map(({w,e})=>`<span class="dwk">${WMAP.has(w)?`<button class="dw ${WMAP.get(w).U===n?'nw':''}" data-w="${w}">${w}</button>`:esc(w)}${e}</span>`).join('<wbr>');
+const words=(l,n)=>toks(l).map(({w,e})=>`<span class="dwk">${WMAP.has(w)?`<button class="dw ${WMAP.get(w).U===n?'nw':''}" data-w="${w}">${w}</button>`:A.tap(w)}${e}</span>`).join('<wbr>');
 A.khoa.render=(M,n)=>{
   A.cleanup(); const K=DATA[n]; if(V.n!==n){V.n=n;V.t=0;V.hide=''}
   const T=K.texts[V.t], dlg=T.lines.some(l=>l.who); let run=0,stop=false;
@@ -55,7 +55,7 @@ A.khoa.render=(M,n)=>{
     $$('.opt',$('#kqs')).forEach(b=>b.onclick=()=>{const i=+b.dataset.q,k=+b.dataset.k;if(ans[i]>=0)return;ans[i]=k;const q=Q[i],ok=q.opts[k].ok,l=K.texts[q.e[0]].lines[q.e[1]];
       $$(`.opt[data-q="${i}"]`,$('#kqs')).forEach((x,j)=>{x.disabled=true;if(q.opts[j].ok)x.classList.add('ok');else if(j===k)x.classList.add('bad')});
       $('#kq'+i).classList.add(ok?'right':'wrong'); if(q.e[0]===V.t)$('#kl'+q.e[1]).classList.add('ev');
-      $('#kx'+i).innerHTML=`${ok?'<b style="color:var(--ok)">Đúng</b>':'<b style="color:var(--cinnabar)">Chưa đúng</b>'}${q.q.h?` · ${esc(q.q.m)}`:''}<br>Bài khóa ${q.e[0]+1}: <span class="hz">${esc(l.h)}</span> ${esc(l.m)}`;
+      $('#kx'+i).innerHTML=`${ok?'<b style="color:var(--ok)">Đúng</b>':'<b style="color:var(--cinnabar)">Chưa đúng</b>'}${q.q.h?` · ${esc(q.q.m)}`:''} · Bài khóa ${q.e[0]+1}${A.explain.read(q.q,q.opts.find(o=>o.ok),q.opts[k],l,ok)}`;
       if(ans.every(x=>x>=0)){const c=Q.filter((q,j)=>q.opts[ans[j]].ok).length,pct=Math.round(c/Q.length*100),key='khoa-'+n;
         if(!S.done||typeof S.done!=='object')S.done={}; S.done[key]=(S.done[key]||0)+1; S.best[key]=Math.max(S.best[key]||0,pct);
         A.addXP(2+c*2,'Bài khóa',`Bài ${n} · đúng ${c}/${Q.length}`);

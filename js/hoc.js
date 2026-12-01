@@ -68,7 +68,7 @@ function renderVocab(){
   <div class="wgrid">${u.words.map((w,i)=>`<button class="wcard" data-i="${i}">${pic(w.h,40)}<span class="hz">${w.h}</span>${pyHTML(w.p)}<span class="mn">${esc(w.m)}</span>
     <span class="dots" title="Mức ghi nhớ">${[1,2,3,4].map(k=>`<i class="${box(w)>=k?'f':''}"></i>`).join('')}</span></button>`).join('')}</div>
   <div class="sec"><h3>Câu mẫu</h3><div class="slist">${u.sents.map((s,i)=>`<div class="srow"><button class="say" data-s="${i}" aria-label="Nghe câu">${ICON.spk}</button>
-    <span class="hz">${s.h}</span><span class="sp">${esc(s.p)}</span><span class="sm">${esc(s.m)}</span></div>`).join('')}</div>
+    <span class="hz">${A.tap(s.raw)}</span><span class="sp">${esc(s.p)}</span><span class="sm">${esc(s.m)}</span></div>`).join('')}</div>
     ${unitGram().length?`<p class="glink">Ngữ pháp trong bài này: ${unitGram().map(x=>`<button class="linkbtn" data-gt="1">${esc(x.g.t)}</button>`).join(', ')}</p>`:''}</div>
   <div class="row" style="margin-top:24px"><button class="btn primary" id="gof">Học bằng flashcard</button><button class="btn" id="gok">Đọc bài khóa</button><button class="btn" id="gog">Chơi game ôn từ</button><a class="btn" href="#viet">Luyện viết bài này</a></div>`;
   $$('.wcard',HM).forEach(b=>b.onclick=()=>speak(u.words[b.dataset.i].h));
@@ -118,7 +118,7 @@ function startFlash(extraNew){
     const front=(imgF?pic(w.h,76):'')+(hv?`<div class="big">${w.h}</div>`:`<div class="vbig">${esc(w.m)}</div>`);
     const ex=exampleFor(w);
     const back=`${pic(w.h,56)}<div class="big" style="font-size:56px">${w.h}</div>${pyHTML(w.p)}<div class="vbig" style="font-size:20px;font-weight:500">${esc(w.m)}</div>
-      ${ex?`<div class="fex"><button class="say sm" id="fexsay" aria-label="Nghe câu ví dụ">${ICON.spk}</button><div><span class="hz">${ex.h}</span><span class="sp">${esc(ex.p)}</span><span class="sm">${esc(ex.m)}</span></div></div>`:''}`;
+      ${ex?`<div class="fex"><button class="say sm" id="fexsay" aria-label="Nghe câu ví dụ">${ICON.spk}</button><div><span class="hz">${A.tap(ex.raw)}</span><span class="sp">${esc(ex.p)}</span><span class="sm">${esc(ex.m)}</span></div></div>`:''}`;
     const pv=R.preview(w.h);
     HM.innerHTML=`<div class="flash">
       ${flashHead(scope)}
@@ -134,12 +134,13 @@ function startFlash(extraNew){
         ${R.RATINGS.map((r,k)=>`<button class="rbtn r-${r}" data-r="${r}" type="button"><b>${RLABEL[r][0]}</b><small>${RLABEL[r][1]} · ${pv[r]}</small><kbd>${k+1}</kbd></button>`).join('')}
       </div>
       <p class="meta fhelp">Chỉ khi bạn tự đánh giá sau khi lật thẻ, lịch ôn mới thay đổi. <b>Quên</b>: ôn lại sau ít phút · <b>Khó</b>: nhớ nhưng phải cố · <b>Tốt</b>: nhớ được · <b>Rất dễ</b>: nhớ ngay.</p>
+      <div class="flashx" id="flashx" hidden></div>
     </div>`;
     bindFlashHead();
     const card=$('#fcard');
     /* điện thoại: cuộn để thẻ nằm trên hàng nút đánh giá ghim ở cuối màn hình (chạy sau khi trang cuộn về đầu) */
     const keep=()=>A.addTimer(setTimeout(()=>{if(window.innerWidth>600||!card.isConnected)return;const r=card.getBoundingClientRect();if(r.top<8||r.bottom>window.innerHeight-170)window.scrollBy({top:r.top-12,behavior:'auto'})},60));
-    const flip=()=>{if(flipped)return;flipped=true;card.classList.add('flip');$('#fact').hidden=true;$('#frate').hidden=false;speak(w.h);keep()};
+    const flip=()=>{if(flipped)return;flipped=true;card.classList.add('flip');$('#fact').hidden=true;$('#frate').hidden=false;const fx=$('#flashx');fx.innerHTML=A.explain.more(w,ex);fx.hidden=false;speak(w.h);keep()};
     card.onclick=e=>{if(e.target.closest('.say'))return; if(!flipped)flip(); else card.classList.toggle('flip')};
     $('#fsay').onclick=$('#fsay2').onclick=e=>{e.stopPropagation();speak(w.h)};
     const exs=$('#fexsay'); if(exs)exs.onclick=e=>{e.stopPropagation();speak(ex.h,false,exs)};
@@ -201,12 +202,12 @@ const backGames=toTab('game'), backListen=toTab('listen');
 
 function gMatch(){
   A.cleanup();
-  const words=sample(A.unitWords(),6);
+  const words=A.sampleDistinct(A.unitWords(),6), slips=new Map();
   const tiles=shuffle(words.flatMap((w,i)=>[{id:i,kind:'h',text:w.h},{id:i,kind:'m',text:w.m}]));
   let sel=null,done=0,wrong=0; const t0=Date.now();
   HM.innerHTML=`<div class="play" style="max-width:720px">
     <div class="phead"><button class="back" id="pback">← Thoát</button><div class="ptitle">Ghép cặp</div><div class="pstats"><span>Thời gian <b id="mt">0</b>s</span><span>Sai <b id="mw">0</b></span><span>Còn <b id="ml">${words.length}</b> cặp</span></div></div>
-    <div class="mgrid">${tiles.map((t,k)=>`<button class="tile ${t.kind}" data-k="${k}">${t.kind==='m'?pic(words[t.id].h,28)+'<span>'+esc(t.text)+'</span>':esc(t.text)}</button>`).join('')}</div></div>`;
+    <p class="meta" id="mfb" aria-live="polite" style="min-height:22px;margin:0"></p><div class="mgrid">${tiles.map((t,k)=>`<button class="tile ${t.kind}" data-k="${k}">${t.kind==='m'?pic(words[t.id].h,28)+'<span>'+esc(t.text)+'</span>':esc(t.text)}</button>`).join('')}</div></div>`;
   $('#pback').onclick=backGames;
   A.addTimer(setInterval(()=>{const el=$('#mt');if(el)el.textContent=Math.floor((Date.now()-t0)/1000)},250));
   $$('.tile',HM).forEach(b=>b.onclick=()=>{
@@ -216,13 +217,14 @@ function gMatch(){
     if(!sel){sel=b;b.classList.add('sel');return}
     const s=tiles[sel.dataset.k];
     if(s.kind!==t.kind&&s.id===t.id){
-      [sel,b].forEach(x=>{x.classList.remove('sel');x.classList.add('done')});
+      [sel,b].forEach(x=>{x.classList.remove('sel');x.classList.add('done')}); $('#mfb').innerHTML=`<span class="hz">${words[t.id].h}</span> ${esc(pyPlain(words[t.id].p))} · ${esc(words[t.id].m)}`;
       speak(words[t.id].h); sel=null; done++; $('#ml').textContent=words.length-done;
       if(done===words.length){const secs=Math.round((Date.now()-t0)/1000);
         A.addTimer(setTimeout(()=>A.showResult({title:'Ghép cặp',score:Math.max(20,120-secs*2-wrong*6),correct:words.length,total:words.length+wrong,
-          xp:15+Math.max(0,10-wrong*2),replay:gMatch,back:backGames,backLabel:'Chọn trò khác',bestKey:'match-'+S.unit}),450))}
+          xp:15+Math.max(0,10-wrong*2),replay:gMatch,back:backGames,backLabel:'Chọn trò khác',bestKey:'match-'+S.unit,extra:slips.size?`<div class="xslips"><b>Những từ bạn ghép nhầm</b>${[...slips.values()].slice(0,6).map(w=>A.explain.word(w,{ok:true})).join('')}</div>`:''}),450))}
     }else if(s.kind===t.kind){sel.classList.remove('sel');sel=b;b.classList.add('sel')}
-    else{wrong++;$('#mw').textContent=wrong;const a=sel;[a,b].forEach(x=>x.classList.add('bad','shake'));
+    else{wrong++;$('#mw').textContent=wrong;const a=sel;const hw=words[t.kind==='h'?t.id:s.id],mw=words[t.kind==='m'?t.id:s.id];slips.set(hw.h,hw);
+      $('#mfb').innerHTML=`<b style="color:var(--cinnabar)">Chưa khớp.</b> <span class="hz">${hw.h}</span> ${esc(pyPlain(hw.p))} nghĩa là “${esc(hw.m)}”; “${esc(mw.m)}” là <span class="hz">${mw.h}</span> ${esc(pyPlain(mw.p))}.`;[a,b].forEach(x=>x.classList.add('bad','shake'));
       A.addTimer(setTimeout(()=>[a,b].forEach(x=>x.classList.remove('bad','shake','sel')),450));sel=null}
   });
 }
@@ -233,7 +235,7 @@ function gSpeed(){
     const opts=shuffle([{w,ok:true},...ds.map(d=>({w:d,ok:false}))]);
     return {word:w,
       prompt:hv?`<div class="q">Nghĩa của từ này là gì?</div><div class="big">${w.h}</div>`:`<div class="q">Chữ Hán nào mang nghĩa</div><div class="vbig">${esc(w.m)}</div>`,
-      options:opts.map(o=>({ok:o.ok,html:hv?esc(o.w.m):`<span class="hz">${o.w.h}</span>`})),
+      options:opts.map(o=>({ok:o.ok,w:o.w,html:hv?esc(o.w.m):`<span class="hz">${o.w.h}</span>`})),
       reveal:`<span class="hz" style="font-weight:700">${w.h}</span> ${pyPlain(w.p)} · ${esc(w.m)}`, after:()=>speak(w.h)};
   });
   A.runMC({key:'speed',title:'Thử thách tốc độ',rounds,timed:8,lives:3,replay:gSpeed,back:backGames,backLabel:'Chọn trò khác'});
@@ -249,10 +251,10 @@ function toneOptions(w){
 }
 A.toneOptions=toneOptions;
 function gTone(){
-  const pool=A.unitWords().filter(w=>w.p.split(' ').some(toneOf));
+  const pool=A.unitWords().filter(w=>w.p.split(' ').some(toneOf)), rds={};
   const rounds=sample(pool,Math.min(8,pool.length)).map(w=>({word:w,
     prompt:`<div class="q">Pinyin đúng của</div><div class="big">${w.h}</div><div class="q">${esc(w.m)}</div>`,
-    options:toneOptions(w).map(o=>({ok:o.ok,p:o.p,html:pyHTML(o.p)})), reveal:`Nghe lại: <b>${pyPlain(w.p)}</b>`, after:()=>speak(w.h)}));
+    explain:(k,ok)=>A.explain.tone(w,k>=0&&rds[w.h]?rds[w.h][k].p:'',ok), options:(rds[w.h]=toneOptions(w).map(o=>({ok:o.ok,p:o.p,html:pyHTML(o.p)}))), reveal:`Nghe lại: <b>${pyPlain(w.p)}</b>`, after:()=>speak(w.h)}));
   A.runMC({key:'tone',title:'Bắt thanh điệu',rounds,replay:gTone,back:backGames,backLabel:'Chọn trò khác'});
 }
 
@@ -274,7 +276,7 @@ function lWord(){
   const rounds=sample(pool,Math.min(10,pool.length)).map(w=>{
     const ds=distract(w,3,'h',pool);
     return {word:w,prompt:`<div class="q">Nghe và chọn chữ đúng</div>${A.listenBtns()}`,
-      options:shuffle([{w,ok:true},...ds.map(d=>({w:d,ok:false}))]).map(o=>({ok:o.ok,html:`<span class="hz">${o.w.h}</span>`})),
+      options:shuffle([{w,ok:true},...ds.map(d=>({w:d,ok:false}))]).map(o=>({ok:o.ok,w:o.w,html:`<span class="hz">${o.w.h}</span>`})),
       onShow:()=>A.bindListen(w.h), reveal:`<span class="hz" style="font-weight:700">${w.h}</span> ${pyPlain(w.p)} · ${esc(w.m)}`};
   });
   A.runMC({key:'lword',title:'Nghe chọn chữ',rounds,replay:lWord,back:backListen});
@@ -283,13 +285,25 @@ function lSent(){
   const own=A.unitSents(), all=ALLSENTS;
   const base=[...shuffle([...unit().sents]),...shuffle(own.filter(s=>s.U!==S.unit))].slice(0,6);
   const rounds=base.map(s=>{
-    const ds=shuffle(all.filter(x=>x.m!==s.m)).slice(0,3);
+    const ds=shuffle(all.filter(x=>x.m!==s.m&&A.pyKey(x)!==A.pyKey(s))).slice(0,3);
     return {sent:s,prompt:`<div class="q">Câu bạn vừa nghe có nghĩa là gì?</div>${A.listenBtns()}`, cols:'one',
-      options:shuffle([{s,ok:true},...ds.map(d=>({s:d,ok:false}))]).map(o=>({ok:o.ok,html:esc(o.s.m)})),
+      options:shuffle([{s,ok:true},...ds.map(d=>({s:d,ok:false}))]).map(o=>({ok:o.ok,s:o.s,html:esc(o.s.m)})),
       onShow:()=>A.bindListen(s.h), reveal:`<span class="hz" style="font-weight:700">${s.h}</span> <span style="color:var(--muted)">${esc(s.p)}</span>`};
   });
   A.runMC({key:'lsent',title:'Nghe hiểu câu',rounds,replay:lSent,back:backListen});
 }
+/* các trật tự khác cũng đúng: đổi chỗ từ chỉ thời gian với chủ ngữ đứng đầu vế (我今天… / 今天我…), đổi hai bên của 和 */
+const TIMEW=new Set('今天 明天 昨天 后天 前天 今年 明年 去年 早上 上午 中午 下午 晚上 现在 白天 星期天 星期日'.split(' ')), SUBJ=new Set('我 你 您 他 她 我们 你们 他们 她们 爸爸 妈妈 哥哥 姐姐 弟弟 妹妹 爷爷 奶奶 老师 孩子'.split(' '));
+function orderAlts(s){
+  const out=new Set(), T=s.tokens, starts=[0]; let n=0;
+  (s.raw||'').trim().split(/\s+/).forEach(t=>{n++;if(/[，。？！]$/.test(t)&&n<T.length)starts.push(n)});
+  const sw=(a,i,j)=>{const b=[...a];[b[i],b[j]]=[b[j],b[i]];return b};
+  let vs=[T];
+  starts.forEach(i=>{const a=T[i],b=T[i+1];if((TIMEW.has(a)&&SUBJ.has(b))||(SUBJ.has(a)&&TIMEW.has(b)))vs=vs.concat(vs.map(v=>sw(v,i,i+1)))});
+  T.forEach((t,i)=>{if(t==='和'&&SUBJ.has(T[i-1])&&SUBJ.has(T[i+1]))vs=vs.concat(vs.map(v=>sw(v,i-1,i+1)))});
+  vs.forEach(v=>out.add(v.join(' '))); return out;
+}
+A.orderAlts=orderAlts;
 function orderGame(R,title,{back,replay,bestKey,listenMode=true}){
   A.cleanup(); let i=0,correct=0,score=0; const M=A.main();
   function show(){
@@ -312,15 +326,15 @@ function orderGame(R,title,{back,replay,bestKey,listenMode=true}){
     const check=()=>{
       if(checked){i++; if(i>=R.length)return A.showResult({title,score,correct,total:R.length,xp:score/4+3,replay,back,backLabel:'Chọn bài khác',bestKey}); return show()}
       if(picked.length!==bank.length)return;
-      checked=true; const ok=picked.map(j=>bank[j].t).join('')===s.tokens.join('');
+      checked=true; const mine=picked.map(j=>bank[j].t), same=mine.join('')===s.tokens.join(''), alt=!same&&orderAlts(s).has(mine.join(' ')), ok=same||(alt&&!listenMode);
       if(A.track)try{A.track({key:'order'},{sent:s},-1,ok)}catch(e){}
       if(ok){correct++;score+=20}
       ans.classList.add(ok?'ok':'bad'); if(!ok)ans.classList.add('shake');
-      $('#fb').innerHTML=`<div class="msg">${ok?'<b class="ok">Chính xác!</b>':'<b class="bad">Chưa đúng.</b> Đáp án:'} <span class="hz" style="font-weight:700">${s.h}</span><br><span style="color:var(--muted)">${esc(s.p)} · ${esc(s.m)}</span></div>
-        <button class="btn primary" id="check">${i===R.length-1?'Xem kết quả':'Tiếp tục'} <kbd>↵</kbd></button>`;
-      $('#check').onclick=check; speak(s.h);
+      $('#fb').innerHTML=`<div class="msg">${same?'<b class="ok">Chính xác!</b>':ok?'<b class="ok">Đúng.</b> Cách xếp này cũng đúng; câu mẫu của web:':alt?'<b class="bad">Chưa khớp câu vừa nghe.</b> Trật tự của bạn vẫn đúng ngữ pháp, nhưng câu nghe là câu dưới đây.':'<b class="bad">Chưa đúng.</b>'}</div>
+        <button class="btn primary" id="check">${i===R.length-1?'Xem kết quả':'Tiếp tục'} <kbd>↵</kbd></button>${A.explain.order(s,mine,ok||alt)}`;
+      $('#check').onclick=check; $('#check').focus({preventScroll:true}); speak(s.h);
     };
-    chk.onclick=check; A.setKey(e=>{if(e.key==='Enter')check()});
+    chk.onclick=check; A.setKey(e=>{if(e.key==='Enter'&&!(e.target.closest&&e.target.closest('summary,button,[role=button]')))check()});
   }
   show();
 }

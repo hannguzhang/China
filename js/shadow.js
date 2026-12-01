@@ -94,9 +94,9 @@ function player(root,id){
   ${o.mode==='cham'?(A.SR?(A.speech.consentNeeded()?A.speech.consentHTML():A.speech.DISCLAIMER):`<div class="note warn">${A.speech.errorHelp('unsupported')}</div>`):''}
   <ol class="shlines ${o.py?'':'hidepy'} ${o.vi?'':'hidevi'} ${o.blind?'blind':''}" id="shl">${L.map((l,i)=>`<li class="shl" id="sl${i}" data-i="${i}">
     <span class="shn">${l.who?esc(l.who):i+1}</span>
-    <div class="shtx"><span class="hz">${l.h}</span><span class="p">${esc(l.p)}</span><span class="m">${esc(l.m)}</span><span class="shsc" id="ss${i}"></span></div>
+    <div class="shtx"><span class="hz">${A.tap(l.raw,true)}</span><span class="p">${esc(l.p)}</span><span class="m">${esc(l.m)}</span><span class="shsc" id="ss${i}"></span></div>
     <span class="shact"><button class="iconbtn" data-say="${i}" aria-label="Nghe câu ${i+1}" type="button">${ICON.spk}</button>${A.SR?`<button class="iconbtn" data-rec="${i}" aria-label="Đọc câu ${i+1} để chấm" type="button">${ICON.mic}</button>`:''}</span>
-    <i class="shbar"><b id="sb${i}"></b></i></li>`).join('')}</ol>
+    <i class="shbar"><b id="sb${i}"></b></i></li>`).join('')}</ol>${A.extNote(L.map(l=>l.raw))}
   <div class="shdock"><button class="btn sm" id="shprev" type="button" aria-label="Câu trước">⏮</button>
     <button class="btn primary" id="shgo" type="button">${ICON.play} Bắt đầu</button>
     <button class="btn sm" id="shnext" type="button" aria-label="Câu sau">⏭</button>

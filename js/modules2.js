@@ -11,19 +11,24 @@ function examHome(root){
   const hist=(S.exams||[]).slice(-8).reverse();
   root.innerHTML=`<h2 class="sect">Kiểm tra tổng hợp cấp 1 – GF0025-2021</h2>
   <p class="lead">Đề luyện tập nội bộ, mỗi lần làm sẽ ra đề mới từ ${A.ALLWORDS.length} từ của danh sách cấp 1 (GF0025-2021). <b>Đây không phải đề thi HSK chính thức.</b> Có hai chế độ: đề mô phỏng theo dạng câu của đề HSK 1 mới, và kiểm tra nhanh từ vựng.</p>
+  <details class="curmore"><summary>Phân biệt bốn thứ dễ nhầm</summary><ul>
+    <li><b>Danh sách 506 từ GF0025-2021 cấp 1:</b> nền tảng từ vựng của web, đối chiếu qua bộ dữ liệu cộng đồng.</li>
+    <li><b>Nội dung bài học:</b> câu mẫu, bài khóa, hội thoại, ngữ pháp do web biên soạn, chưa có giáo viên bản ngữ duyệt.</li>
+    <li><b>Bài luyện ở trang này:</b> web tự sinh. Dạng câu dựa theo tài liệu cấu trúc đề và câu mẫu HSK mới của 汉考国际; số câu, thời gian, thang điểm là của bài luyện.</li>
+    <li><b>Đề thi HSK chính thức:</b> do 汉考国际 tổ chức. Đề cương thi mới có thể có danh sách từ khác 506 từ ở đây. Xem thông tin chính thức tại <a href="https://www.chinesetest.cn" target="_blank" rel="noopener">chinesetest.cn</a>.</li></ul></details>
   ${A.voicePicker()}
   <div class="exmodes">
     <div class="tcard exmode"><span class="pill">Mô phỏng dạng HSK</span><b>Đề mô phỏng dạng HSK 1 (mới)</b>
       <p>40 câu, ${HSK_MIN} phút, theo 8 dạng câu của đề HSK 1 mới do 汉考国际 công bố. Kỳ thi HSK 1–6 theo dạng mới dự kiến bắt đầu từ cuối năm 2026; xem lịch và dạng đề chính thức tại <a href="https://www.chinesetest.cn" target="_blank" rel="noopener">chinesetest.cn</a> trước khi đăng ký thi.</p>
       <p><b>Nghe (20 câu):</b> chọn 1 trong 3 hình · nghe câu hỏi, chọn câu trả lời · nghe hội thoại, chọn hình · nghe một đoạn và câu hỏi, chọn đáp án. Mỗi câu nghe tối đa 2 lần.</p>
       <p><b>Đọc (20 câu):</b> nối câu với hình · nối câu hỏi với câu trả lời · chọn từ điền vào chỗ trống · đọc câu và trả lời câu hỏi ★.</p>
-      <p><b>Chấm điểm:</b> mỗi câu 5 điểm, Nghe 100 + Đọc 100 = 200, đạt từ 120. Đề mới chưa công bố thang điểm nên tạm dùng thang của đề HSK 1 cũ.</p>
+      <p><b>Chấm điểm (do web đặt, chỉ để tham khảo):</b> mỗi câu 5 điểm, tổng 200, mốc tự đánh giá 120. Web chưa đối chiếu được thang điểm và điều kiện đạt chính thức của đề mới.</p>
       <div class="row l"><button class="btn primary" id="hstart">Làm đề mô phỏng</button></div></div>
     <div class="tcard exmode"><span class="pill">Từ vựng</span><b>Kiểm tra nhanh từ vựng</b>
       <p>40 câu trắc nghiệm, 30 phút.</p>
       <p><b>Nghe (20 câu):</b> câu 1–10 nghe từ, chọn chữ Hán đúng · câu 11–20 nghe câu, chọn nghĩa đúng.</p>
       <p><b>Đọc (20 câu):</b> câu 21–30 chọn nghĩa của từ · câu 31–35 chọn pinyin đúng · câu 36–40 chọn từ điền vào chỗ trống.</p>
-      <p><b>Chấm điểm:</b> mỗi câu 2,5 điểm, tổng 100. Đạt từ 60 điểm.</p>
+      <p><b>Chấm điểm (do web đặt):</b> mỗi câu 2,5 điểm, tổng 100, mốc tự đánh giá 60.</p>
       <div class="row l"><button class="btn" id="estart">Kiểm tra nhanh</button></div></div>
   </div>
   ${hist.length?`<div class="sec"><h3>Lịch sử làm bài</h3><div class="hist">${hist.map(h=>{const hk=h.mode==='hsk',max=h.max||100,pass=h.pass||(hk?HSK_PASS:60);
@@ -34,13 +39,13 @@ function buildExam(){
   const Q=[], words=ALLWORDS, used=new Set();
   const pickW=f=>{const c=shuffle(words.filter(w=>!used.has(w.h)&&(!f||f(w))));const w=c[0];used.add(w.h);return w};
   for(let i=0;i<10;i++){const w=pickW();Q.push({part:'l',type:'Nghe từ, chọn chữ Hán đúng',word:w.h,audio:w.h,
-    opts:shuffle([w,...distract(w,3,'h',words)]).map(x=>({html:`<span class="hz">${x.h}</span>`,ok:x.h===w.h})),exp:`${w.h} · ${pyPlain(w.p)} · ${w.m}`})}
+    xw:w,opts:shuffle([w,...distract(w,3,'h',words)]).map(x=>({w:x,html:`<span class="hz">${x.h}</span>`,ok:x.h===w.h})),exp:`${w.h} · ${pyPlain(w.p)} · ${w.m}`})}
   sample(ALLSENTS,10).forEach(s=>{Q.push({part:'l',type:'Nghe câu, chọn nghĩa đúng',audio:s.h,one:true,
-    opts:shuffle([s,...shuffle(ALLSENTS.filter(x=>x.m!==s.m)).slice(0,3)]).map(x=>({html:esc(x.m),ok:x===s})),exp:`${s.h} · ${s.p}`})});
+    xs:s,opts:shuffle([s,...shuffle(ALLSENTS.filter(x=>x.m!==s.m&&A.pyKey(x)!==A.pyKey(s))).slice(0,3)]).map(x=>({s:x,html:esc(x.m),ok:x===s})),exp:`${s.h} · ${s.p}`})});
   for(let i=0;i<10;i++){const w=pickW();Q.push({part:'r',type:'Chọn nghĩa của từ',word:w.h,q:`<span class="hz">${w.h}</span>`,
-    opts:shuffle([w,...distract(w,3,'m',words)]).map(x=>({html:esc(x.m),ok:x.h===w.h})),exp:`${w.h} · ${pyPlain(w.p)} · ${w.m}`})}
+    xw:w,opts:shuffle([w,...distract(w,3,'m',words)]).map(x=>({w:x,html:esc(x.m),ok:x.h===w.h})),exp:`${w.h} · ${pyPlain(w.p)} · ${w.m}`})}
   for(let i=0;i<5;i++){const w=pickW(x=>x.p.split(' ').some(toneOf));Q.push({part:'r',type:'Chọn pinyin đúng',word:w.h,q:`<span class="hz">${w.h}</span> <span class="meta">(${esc(w.m)})</span>`,
-    opts:A.toneOptions(w).map(o=>({html:pyHTML(o.p),ok:o.ok})),exp:`${w.h} · ${pyPlain(w.p)}`})}
+    xw:w,tone:true,opts:A.toneOptions(w).map(o=>({p:o.p,html:pyHTML(o.p),ok:o.ok})),exp:`${w.h} · ${pyPlain(w.p)}`})}
   const lookup=new Map(words.map(w=>[w.h,w]));
   const blanks=shuffle(ALLSENTS.filter(s=>s.tokens.some(t=>lookup.has(t)&&t.length>=1))).slice(0,5);
   blanks.forEach(s=>{
@@ -54,9 +59,18 @@ function buildExam(){
     const same=shuffle(pool).slice(0,3);
     let k=-1; const shown=(s.raw||s.tokens.join(' ')).split(/\s+/).map(part=>{const m=part.match(/^(.*?)([，。？！、：]*)$/);if(!m[1])return part;k++;return (k===idx?'＿＿':m[1])+m[2]}).join('');
     Q.push({part:'r',type:'Chọn từ điền vào chỗ trống',q:`<span class="hz">${shown}</span><br><span class="meta">${esc(s.m)}</span>`,
-      opts:shuffle([w,...same]).map(x=>({html:`<span class="hz">${x.h}</span>`,ok:x.h===t})),exp:`${s.h} · ${s.p}`});
+      xw:w,xs:s,fill:true,opts:shuffle([w,...same]).map(x=>({w:x,html:`<span class="hz">${x.h}</span>`,ok:x.h===t})),exp:`${s.h} · ${s.p}`});
   });
   return Q;
+}
+function quickExp(q,k,ok){
+  const E=A.explain, pick=k>=0?q.opts[k]:null;
+  try{
+    if(q.tone)return E.tone(q.xw,pick&&pick.p,ok);
+    if(q.fill)return E.word(q.xw,{ok,sent:q.xs,pick:pick&&pick.w,opts:q.opts.map(o=>o.w)});
+    if(q.xs)return E.sent(q.xs,{ok,pick:pick&&pick.s,opts:q.opts.map(o=>o.s)});
+    return E.word(q.xw,{ok,pick:pick&&pick.w,opts:q.opts.map(o=>o.w)});
+  }catch(e){return ' · '+esc(q.exp)}
 }
 function examRun(root){
   A.cleanup();
@@ -88,14 +102,14 @@ function examRun(root){
     Q.forEach((q,i)=>{const ok=ans[i]>=0&&q.opts[ans[i]].ok; if(ok){q.part==='l'?l++:r++} else if(q.word&&ans[i]>=0&&A.srs)A.srs.flag(q.word);
       const it=$('#q'+i); it.classList.add(ok?'right':'wrong');
       $$(`.opt[data-q="${i}"]`,root).forEach((b,k)=>{b.disabled=true;if(q.opts[k].ok)b.classList.add('ok');else if(k===ans[i])b.classList.add('bad')});
-      $('#x'+i).innerHTML=`${ok?'<b style="color:var(--ok)">Đúng</b>':ans[i]<0?'<b style="color:var(--cinnabar)">Bỏ trống</b>':'<b style="color:var(--cinnabar)">Sai</b>'} · ${esc(q.exp)}`;
+      $('#x'+i).innerHTML=`${ok?'<b style="color:var(--ok)">Đúng</b>':ans[i]<0?'<b style="color:var(--cinnabar)">Bỏ trống</b>':'<b style="color:var(--cinnabar)">Sai</b>'}${quickExp(q,ans[i],ok)}`;
     });
     const s=Math.round((l+r)*2.5);
     S.exams=(S.exams||[]).concat({d:new Date().toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'}),l,r,s,mode:'quick',max:100,pass:60}).slice(-30); save();
     A.addXP(10+(l+r),"Kiểm tra nhanh từ vựng",`${s} điểm · Nghe ${l}/20 · Đọc ${r}/20`);
     const pass=s>=60;
-    $('#eres').innerHTML=`<div class="result" style="margin-top:24px"><div class="seal ${pass?'':'long'}">${pass?'合格':'加油'}</div>
-      <h2>${s} / 100 điểm</h2><p class="gloss">${timeout?'Hết giờ, bài đã được nộp. ':''}${pass?'Đạt yêu cầu':'Chưa đạt, cố lên nhé'}</p>
+    $('#eres').innerHTML=`<div class="result" style="margin-top:24px"><div class="seal ${pass?'':'long'}">${pass?'良':'加油'}</div>
+      <h2>${s} / 100 điểm</h2><p class="gloss">${timeout?'Hết giờ, bài đã được nộp. ':''}${pass?'Qua mốc tự đánh giá 60 điểm':'Chưa tới mốc tự đánh giá 60 điểm, cố lên nhé'}</p>
       <div class="rstats"><div><b>${l}/20</b><small>Nghe</small></div><div><b>${r}/20</b><small>Đọc</small></div></div>
       <div class="row"><button class="btn primary" id="eagain">Làm đề mới</button><button class="btn" id="ehome">Xem lịch sử</button></div></div>`;
     $('#esub').disabled=true; $('#esub2').hidden=true;
@@ -210,17 +224,17 @@ function buildHsk(){
   const push=(sec,part,type,o)=>Q.push({sec,part,type,...o});
   /* Nghe P1: nghe một từ, chọn 1 trong 3 hình */
   shuffle([...PICT]).slice(0,5).forEach(w=>{usedW.add(w.h);
-    push('l',1,'Nghe, chọn hình đúng',{audio:w.h,word:w.h,kind:'pic3',opts:shuffle([w,...pickDis(w,PICT,2)]).map(x=>({pic:x.h,ok:x.h===w.h})),
+    push('l',1,'Nghe, chọn hình đúng',{audio:w.h,word:w.h,xw:w,kind:'pic3',opts:shuffle([w,...pickDis(w,PICT,2)]).map(x=>({pic:x.h,ok:x.h===w.h})),
       exp:`${w.h} · ${pyPlain(w.p)} · ${w.m}`})});
   /* Nghe P2: nghe câu hỏi, chọn câu trả lời (3 lựa chọn, câu trả lời nhiễu thuộc loại câu hỏi khác) */
   shuffle(QA).slice(0,5).forEach(x=>{used.add(x.q.h);
     const ds=[];for(const y of shuffle(QA)){if(ds.length>=2)break;if(!clash(x,y)&&!ds.some(d=>d.fam===y.fam||d.a.h===y.a.h))ds.push(y)}
-    push('l',2,'Nghe câu hỏi, chọn câu trả lời',{audio:x.q.h,kind:'txt',opts:shuffle([{...hopt(x.a),ok:true},...ds.map(d=>({...hopt(d.a),ok:false}))]),
+    push('l',2,'Nghe câu hỏi, chọn câu trả lời',{audio:x.q.h,qa:x,kind:'txt',opts:shuffle([{...hopt(x.a),ok:true},...ds.map(d=>({...hopt(d.a),ok:false}))]),
       exp:`${x.q.h} ${x.q.p} → ${x.a.h} ${x.a.p}`})});
   /* Nghe P3: nghe hội thoại, chọn hình A–F */
   const p3=bankPart(DPAIRS,used,usedW);
   if(p3){p3.items.forEach(x=>{used.add(x.a.h);used.add(x.b.h);usedW.add(x.key);
-    push('l',3,'Nghe hội thoại, chọn hình',{audio:x.a.h+' '+x.b.h,word:x.key,kind:'bank',bank:p3.bank,txt:x.h,opts:p3.bank.map(w=>({pic:w.h,ok:w.h===x.key})),
+    push('l',3,'Nghe hội thoại, chọn hình',{xw:WMAP.get(x.key),dlg:x,audio:x.a.h+' '+x.b.h,word:x.key,kind:'bank',bank:p3.bank,txt:x.h,opts:p3.bank.map(w=>({pic:w.h,ok:w.h===x.key})),
       exp:`${x.a.who}: ${x.a.h} ${x.a.p} (${x.a.m}) · ${x.b.who}: ${x.b.h} ${x.b.p} (${x.b.m})`})})}
   /* Nghe P4: nghe một đoạn + câu hỏi, chọn 1 trong 3 */
   const state=shuffle(STATE), p4=[];
@@ -231,14 +245,14 @@ function buildHsk(){
   /* Đọc P1: câu nối với hình A–F */
   const r1=bankPart(SPIC,used,new Set());
   if(r1){r1.items.forEach(x=>{used.add(x.h);
-    push('r',1,'Đọc câu, chọn hình',{q:x,word:x.key,kind:'bank',bank:r1.bank,txt:x.h,opts:r1.bank.map(w=>({pic:w.h,ok:w.h===x.key})),exp:`${x.h} · ${x.m}`})})}
+    push('r',1,'Đọc câu, chọn hình',{xw:WMAP.get(x.key),xs:x,q:x,word:x.key,kind:'bank',bank:r1.bank,txt:x.h,opts:r1.bank.map(w=>({pic:w.h,ok:w.h===x.key})),exp:`${x.h} · ${x.m}`})})}
   /* Đọc P2: nối câu hỏi với câu trả lời A–F (6 cặp thuộc 6 loại câu hỏi khác nhau) */
   for(let t=0;t<200;t++){const pick=[];
     for(const x of shuffle(QA.filter(x=>!used.has(x.q.h)))){if(pick.length>=6)break;if(!pick.some(o=>clash(o,x)))pick.push(x)}
     if(pick.length<6)continue;
     const bank=shuffle(pick.map(x=>x.a));
     pick.slice(0,5).forEach(x=>{used.add(x.q.h);
-      push('r',2,'Nối câu hỏi với câu trả lời',{q:x.q,kind:'bankt',bank,opts:bank.map(a=>({h:a.h,p:a.p,ok:a===x.a})),exp:`${x.q.h} → ${x.a.h} · ${x.m}`})});
+      push('r',2,'Nối câu hỏi với câu trả lời',{qa:x,q:x.q,kind:'bankt',bank,opts:bank.map(a=>({h:a.h,p:a.p,ok:a===x.a})),exp:`${x.q.h} → ${x.a.h} · ${x.m}`})});
     break}
   /* Đọc P3: chọn từ điền vào chỗ trống, 6 từ A–F thuộc 6 nhóm khác nhau */
   for(let t=0;t<300;t++){
@@ -297,6 +311,17 @@ A.hskBuild=buildHsk; A.hskCheck=checkHsk; A.hskPools={QA,DPAIRS,SPIC,STATE,PICT,
 const PNAME={l1:'Nghe · Phần 1',l2:'Nghe · Phần 2',l3:'Nghe · Phần 3',l4:'Nghe · Phần 4',r1:'Đọc · Phần 1',r2:'Đọc · Phần 2',r3:'Đọc · Phần 3',r4:'Đọc · Phần 4'};
 const PDESC={l1:'Nghe, chọn hình đúng (A, B hoặc C).',l2:'Nghe câu hỏi, chọn câu trả lời đúng.',l3:'Nghe hội thoại, chọn hình phù hợp trong các hình A–F.',l4:'Nghe một đoạn và câu hỏi, chọn đáp án đúng.',
   r1:'Đọc câu, chọn hình phù hợp trong các hình A–F.',r2:'Chọn câu trả lời phù hợp (A–F) cho mỗi câu hỏi.',r3:'Chọn từ (A–F) điền vào chỗ trống.',r4:'Đọc câu, trả lời câu hỏi ★.'};
+function hskExp(q,k,ok){
+  const E=A.explain, pick=k>=0?q.opts[k]:null, pw=pick&&WMAP.get(pick.pic||pick.h);
+  try{
+    if(q.qa)return E.qa(q.qa,{ok,pick});
+    if(q.stem)return E.word(q.stem.key,{ok,sent:q.stem.s,brief:true,why:`${esc(q.stem.c.qv)} Trong câu có <span class="hz">${q.stem.key.h}</span> (${esc(q.stem.key.m)}).${pw&&!ok?` <span class="hz">${pw.h}</span> không có trong câu.`:''}`});
+    if(q.blank)return E.word(WMAP.get(q.word),{ok,sent:q.blank.s,pick:pw,brief:true});
+    if(q.dlg)return E.frame(ok,E.line(q.dlg.a.h,q.dlg.a.p,q.dlg.a.m)+E.line(q.dlg.b.h,q.dlg.b.p,q.dlg.b.m),E.row('Vì sao đúng',`Hội thoại nhắc đến <span class="hz">${q.xw.h}</span> ${esc(pyPlain(q.xw.p))} (${esc(q.xw.m)}).`)+(pw&&!ok?E.row('Bạn chọn',`<span class="hz">${pw.h}</span> ${esc(pyPlain(pw.p))} (${esc(pw.m)}), không có trong hội thoại.`):'')+E.row('Ghi nhớ',E.wordNote(q.xw.h))+E.row('Cấu trúc',E.pointRow(q.dlg.a.raw||q.dlg.a.h)));
+    if(q.xs)return E.word(q.xw,{ok,sent:q.xs,brief:true,why:`Câu nhắc đến <span class="hz">${q.xw.h}</span> (${esc(q.xw.m)}).${pw&&!ok?` Hình bạn chọn là <span class="hz">${pw.h}</span> (${esc(pw.m)}), không có trong câu.`:''}`});
+    return E.word(q.xw,{ok,pick:pw,opts:q.opts.map(o=>WMAP.get(o.pic||o.h)).filter(Boolean)});
+  }catch(e){return ' · '+esc(q.exp)}
+}
 function hskRun(root){
   A.cleanup();
   let Q=buildHsk(),tries=0; while(checkHsk(Q).length&&tries++<20)Q=buildHsk();
@@ -340,16 +365,16 @@ function hskRun(root){
       $('#q'+i).classList.add(ok?'right':'wrong');
       $$(`.opt[data-q="${i}"]`,root).forEach((b,k)=>{b.disabled=true;if(q.opts[k].ok)b.classList.add('ok');else if(k===ans[i])b.classList.add('bad')});
       $$(`[data-play="${i}"]`,root).forEach(b=>{b.disabled=false;b.querySelector('span').textContent='(nghe lại)';b.onclick=()=>speak(q.audio,false,b)});
-      $('#x'+i).innerHTML=`${ok?'<b style="color:var(--ok)">Đúng</b>':ans[i]<0?'<b style="color:var(--cinnabar)">Bỏ trống</b>':'<b style="color:var(--cinnabar)">Sai</b>'} · Đáp án ${LET[q.opts.findIndex(o=>o.ok)]} · ${esc(q.exp)}`;
+      $('#x'+i).innerHTML=`${ok?'<b style="color:var(--ok)">Đúng</b>':ans[i]<0?'<b style="color:var(--cinnabar)">Bỏ trống</b>':'<b style="color:var(--cinnabar)">Sai</b>'} · Đáp án ${LET[q.opts.findIndex(o=>o.ok)]}${hskExp(q,ans[i],ok)}`;
     });
     const s=(l+r)*5,pass=s>=HSK_PASS;
     S.exams=(S.exams||[]).concat({d:new Date().toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'}),l,r,s,mode:'hsk',max:HSK_MAX,pass:HSK_PASS,parts:parts.map(k=>pc[k]||0)}).slice(-30); save();
     A.addXP(10+(l+r),'Đề mô phỏng dạng HSK 1',`${s}/${HSK_MAX} điểm · Nghe ${l*5}/100 · Đọc ${r*5}/100`);
-    $('#eres').innerHTML=`<div class="result" style="margin-top:24px"><div class="seal ${pass?'':'long'}">${pass?'合格':'加油'}</div>
-      <h2>${s} / ${HSK_MAX} điểm</h2><p class="gloss">${timeout?'Hết giờ, bài đã được nộp. ':''}${pass?'Đạt (từ 120 điểm)':'Chưa đạt (cần 120 điểm), cố lên nhé'}</p>
+    $('#eres').innerHTML=`<div class="result" style="margin-top:24px"><div class="seal ${pass?'':'long'}">${pass?'良':'加油'}</div>
+      <h2>${s} / ${HSK_MAX} điểm</h2><p class="gloss">${timeout?'Hết giờ, bài đã được nộp. ':''}${pass?'Qua mốc tham khảo 120 điểm':'Chưa tới mốc tham khảo 120 điểm, cố lên nhé'}</p>
       <div class="rstats"><div><b>${l*5}/100</b><small>Nghe</small></div><div><b>${r*5}/100</b><small>Đọc</small></div></div>
       <div class="hsk-parts">${parts.map(k=>`<div><span>${PNAME[k]}</span><b>${(pc[k]||0)*5}/25</b></div>`).join('')}</div>
-      <p class="meta">Thang điểm tạm theo đề HSK 1 cũ (đề mới chưa công bố thang điểm). Đây là đề luyện tập, không phải đề thi chính thức.</p>
+      <p class="meta">Thang điểm và mốc 120 do web đặt để bạn tự so sánh giữa các lần làm, không phải tiêu chuẩn chính thức. Đây là bài luyện tập tham khảo, không phải đề thi chính thức.</p>
       <div class="row"><button class="btn primary" id="eagain">Làm đề mới</button><button class="btn" id="ehome">Xem lịch sử</button></div></div>`;
     $('#esub').disabled=true; $('#esub2').hidden=true;
     $('#eagain').onclick=()=>hskRun(root); $('#ehome').onclick=()=>examHome(root);
@@ -422,7 +447,7 @@ function dlgView(root,idx){
   <div class="ctrl"><button class="btn primary sm" id="dplay">${ICON.play} Nghe cả bài</button><button class="btn sm" id="droleA">Đóng vai A</button><button class="btn sm" id="droleB">Đóng vai B</button><button class="btn sm" id="dorder">Luyện xếp câu</button>
     <label><input type="checkbox" id="dpy"> Ẩn pinyin</label><label><input type="checkbox" id="dvi"> Ẩn nghĩa</label></div>
   <div class="note" id="dmsg">Chạm vào từng câu để nghe riêng câu đó.</div>
-  <div class="bubbles" id="bubs">${d.lines.map((l,i)=>`<div class="bub ${l.who}" id="b${i}"><span class="who">${l.who}</span><div class="body" data-i="${i}"><span class="hz">${l.h}</span><span class="p">${esc(l.p)}</span><span class="m">${esc(l.m)}</span><span class="sc" id="sc${i}"></span></div></div>`).join('')}</div>`;
+  <div class="bubbles" id="bubs">${d.lines.map((l,i)=>`<div class="bub ${l.who}" id="b${i}"><span class="who">${l.who}</span><div class="body" data-i="${i}"><span class="hz">${A.tap(l.raw,true)}</span><span class="p">${esc(l.p)}</span><span class="m">${esc(l.m)}</span><span class="sc" id="sc${i}"></span></div></div>`).join('')}</div>${A.extNote(d.lines.map(l=>l.raw))}`;
   $$('[data-d]',root).forEach(b=>b.onclick=()=>dlgView(root,+b.dataset.d)); A.bindPicker();
   const bubs=$('#bubs');
   $('#dpy').onchange=e=>bubs.classList.toggle('hidepy',e.target.checked);
@@ -466,7 +491,7 @@ A.register('nguphap',root=>{gramView(root,S.gTab||'g')});
 function gramView(root,tab){
   A.cleanup(); S.gTab=tab; save();
   root.innerHTML=`<h2 class="sect">Lượng từ & ngữ pháp</h2>
-  <p class="lead">Các điểm ngữ pháp cơ bản của HSK 1 và những lượng từ hay gặp nhất. Mỗi phần đều có bài tập ngắn.</p>
+  <p class="lead">Các điểm ngữ pháp cấp 1 (GF0025-2021), vài thẻ bổ sung và những lượng từ hay gặp. Giải thích do web biên soạn, chưa có giáo viên bản ngữ duyệt. Mỗi phần đều có bài tập ngắn.</p>
   <nav class="tabs" id="gtabs">${[['g','Ngữ pháp'],['m','Lượng từ'],['q','Bài tập']].map(([k,l])=>`<button class="tab ${k===tab?'on':''}" data-t="${k}">${l}</button>`).join('')}</nav><div id="gmain"></div>`;
   $('#gtabs').onclick=e=>{const b=e.target.closest('.tab');if(b)gramView(root,b.dataset.t)};
   const M=$('#gmain'); A.setMain(M);
@@ -478,12 +503,12 @@ function gramView(root,tab){
     $('#gfu').onchange=e=>{gramView.u=+e.target.value;gramView(root,'g')};
   } else if(tab==='m'){
     M.innerHTML=`<div class="tscroll"><table class="mtable"><thead><tr><th>Lượng từ</th><th>Dùng cho</th><th>Ví dụ</th></tr></thead><tbody>
-      ${window.MEASURE.map(([h,p,u,ex])=>`<tr><td><button class="btn sm" data-h="${h}"><span class="hz" style="font-size:20px">${h}</span> ${p}</button></td><td>${esc(u)}</td><td><span class="hz" style="font-size:17px;font-weight:700;cursor:pointer" data-h="${esc(ex.replace(/ · /g,'，'))}">${esc(ex)}</span></td></tr>`).join('')}
+      ${window.MEASURE.map(([h,p,u,ex])=>`<tr><td><button class="btn sm" data-h="${h}"><span class="hz" style="font-size:20px">${h}</span> ${p}</button></td><td>${esc(u)}</td><td>${ex.split(' · ').map(e=>`<span class="hz" style="font-size:17px;font-weight:700">${A.tap(e)}</span> <button class="say xsay" style="display:inline-grid;width:28px;height:28px;vertical-align:middle" data-say="${esc(e)}" aria-label="Nghe ${esc(e)}">${ICON.spk}</button><br><span class="meta">${esc((window.MEASURE_X[e]||[''])[0])}</span>`).join('<br>')}</td></tr>`).join('')}
     </tbody></table></div>
-    <div class="gp" style="margin-top:14px"><p><b>Công thức:</b> Số từ + Lượng từ + Danh từ, ví dụ <span class="hz">三本书</span> (ba quyển sách). Với số 2 dùng <span class="hz">两</span>: <span class="hz">两个人</span>, không nói 二个人. Với <span class="hz">这 / 那 / 哪</span> cũng cần lượng từ: <span class="hz">这个</span>, <span class="hz">那本书</span>.</p></div>`;
+    <div class="gp" style="margin-top:14px"><p><b>Công thức:</b> Số từ + Lượng từ + Danh từ, ví dụ <span class="hz">三本书</span> (ba quyển sách). Với số 2 dùng <span class="hz">两</span>: <span class="hz">两个人</span>, không nói 二个人. Lượng từ được chọn theo loại danh từ (cột “Dùng cho”), nên hãy học lượng từ kèm danh từ. Từ có gạch chấm nằm ngoài 506 từ. Với <span class="hz">这 / 那 / 哪</span> cũng cần lượng từ: <span class="hz">这个</span>, <span class="hz">那本书</span>.</p></div>`;
   } else {
     A.menu(M,[
-      {k:'gq',hz:'语法',name:'Bài tập ngữ pháp',d:'Chọn từ đúng điền vào chỗ trống, 12 câu từ các điểm ngữ pháp HSK 1.',run:gQuiz},
+      {k:'gq',hz:'语法',name:'Bài tập ngữ pháp',d:'Chọn từ đúng điền vào chỗ trống, 12 câu từ các điểm ngữ pháp cấp 1.',run:gQuiz},
       {k:'mq',hz:'量词',name:'Chọn lượng từ',d:'Điền lượng từ phù hợp cho cụm danh từ, 10 câu.',run:mQuiz},
       {k:'oq',hz:'造句',name:'Sắp xếp câu',d:'Xếp các từ thành câu đúng trật tự, nhìn nghĩa tiếng Việt.',run:oQuiz}
     ]);
@@ -492,18 +517,21 @@ function gramView(root,tab){
   const back=()=>gramView(root,'q');
   function gQuiz(){
     const all=window.GRAMMAR.flatMap(g=>g.q.map(q=>({g,q})));
-    const rounds=sample(all,12).map(({g,q})=>{const [s,opts,m]=q;const full=s.includes('___');
-      return {prompt:`<div class="q">${esc(g.t)}</div><div class="mid">${esc(s.replace('___','＿＿'))}</div><div class="q">${esc(m)}</div>`, cols:full?'':'one',
-        options:shuffle(opts.map((o,k)=>({ok:k===0,html:`<span class="hz" style="font-size:${full?26:20}px">${esc(o)}</span>`}))),
-        reveal:`Công thức: ${esc(g.f)}`, after:ok=>{if(full)speak(s.replace('___',opts[0]))}}});
+    const rounds=A.gram.rounds(sample(all,12));
     A.runMC({key:'gq',title:'Bài tập ngữ pháp',rounds,replay:gQuiz,back});
   }
   function mQuiz(){
     const M2=window.MEASURE, items=[];
     M2.forEach(([h,p,u,ex])=>ex.split(' · ').forEach(e=>{if(e.includes(h))items.push({h,e})}));
-    const rounds=sample(items,10).map(it=>{const ds=shuffle(M2.filter(x=>x[0]!==it.h&&!it.e.includes(x[0]))).slice(0,3).map(x=>x[0]);
-      return {prompt:`<div class="q">Chọn lượng từ phù hợp</div><div class="mid">${esc(it.e.replace(it.h,'＿'))}</div>`,
-        options:shuffle([it.h,...ds]).map(x=>({ok:x===it.h,html:`<span class="hz">${x}</span>`})),
+    const rounds=sample(items,10).map(it=>{/* bỏ các lượng từ cũng hợp (个, 些 và danh sách riêng của từng cụm trong MEASURE_X) */
+      const [vi,bad]=window.MEASURE_X[it.e]||['',''], ds=shuffle(M2.filter(x=>x[0]!==it.h&&!it.e.includes(x[0])&&!'个些'.includes(x[0])&&!bad.includes(x[0]))).slice(0,3).map(x=>x[0]);
+      const os=shuffle([it.h,...ds]), mu=h=>M2.find(x=>x[0]===h);
+      return {prompt:`<div class="q">Chọn lượng từ phù hợp</div><div class="mid">${esc(it.e.replace(it.h,'＿'))}</div><div class="q">${esc(vi)}</div>`,
+        explain:(k,ok)=>{const E=A.explain,m=mu(it.h),o=m[3].split(' · ').find(e=>e!==it.e);
+          return E.frame(ok,E.line(it.e,'',vi),E.row('Vì sao đúng',`<span class="hz">${it.h}</span> ${esc(m[1])}: ${esc(m[2])}.`)
+            +E.row('Các đáp án khác',os.filter(x=>x!==it.h).map(x=>`<div class="${k>=0&&os[k]===x?'xbad':''}"><span class="hz">${x}</span> ${esc(mu(x)[1])}: ${esc(mu(x)[2])}${k>=0&&os[k]===x?' (bạn chọn)':''}</div>`).join(''))
+            +E.row('Ghi nhớ','Số + lượng từ + danh từ. Lượng từ đi theo loại danh từ, nên học cả cụm.')+(o?E.row('Ví dụ tương tự',E.line(o,'',(window.MEASURE_X[o]||[''])[0])):''))},
+        options:os.map(x=>({ok:x===it.h,html:`<span class="hz">${x}</span>`})),
         reveal:`<span class="hz" style="font-weight:700">${esc(it.e)}</span>`, after:()=>speak(it.e)}});
     A.runMC({key:'mq',title:'Chọn lượng từ',rounds,replay:mQuiz,back});
   }

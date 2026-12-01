@@ -83,7 +83,7 @@ function rainPlay(root){
     if(!typed)return;
     const hasNum=/[1-5]/.test(typed), base=typed.replace(/[0-9]/g,''), numT=typed.replace(/[05]/g,'');
     const cands=drops.filter(d=>d.w.base===base).sort((a,b)=>b.y-a.y);
-    if(!cands.length){wrong();return}
+    if(!cands.length){const o=ALLWORDS.find(w=>pyKeys(w.p).base===base);wrong(o?`“${base}” là ${o.h} (${o.m}), không có trên màn hình`:`Không có từ nào đọc là “${base}”`);return}
     const d=cands[0];
     if(hasNum&&numT!==d.w.num){wrong(`Sai thanh điệu: ${pyPlain(d.w.p)}`);return}
     if(d.boss&&!hasNum){wrong('Trùm cần gõ kèm số thanh điệu');return}
@@ -114,7 +114,7 @@ function rainPlay(root){
   function end(){
     over=true; save();
     const uniqMiss=[...new Map(missed.map(w=>[w.h,w])).values()];
-    const extra=uniqMiss.length?`<div class="slist" style="width:100%;text-align:left;margin-bottom:14px">${uniqMiss.slice(0,8).map(w=>`<div class="srow" style="grid-template-columns:auto 1fr"><span class="hz">${w.h}</span><span>${pyHTML(w.p)} · ${esc(w.m)}</span></div>`).join('')}</div><p class="gloss" style="margin-bottom:8px">Những từ bạn để rơi, hãy ôn lại nhé.</p>`:'';
+    const extra=uniqMiss.length?`<div class="xslips">${uniqMiss.slice(0,8).map(w=>A.explain.word(w,{ok:true})).join('')}</div><p class="gloss" style="margin-bottom:8px">Những từ bạn để rơi, hãy ôn lại nhé.</p>`:'';
     A.showResult({title:'Mưa từ vựng',score,correct:hits,total:hits+missed.length,xp:score/8+5,replay:()=>rainPlay(root),back:()=>rainSetup(root),backLabel:'Đổi bài / chế độ',bestKey:'rain-'+S.unit,extra});
   }
   function loop(now){
@@ -280,6 +280,7 @@ function pinyinView(root,tab){
       const opts=shuffle([it,...pool.slice(0,3)]);
       return {prompt:`<div class="q">${kind==='ini'?'Âm này bắt đầu bằng thanh mẫu nào?':'Âm này có vận mẫu nào?'}</div>${A.listenBtns()}`,
         options:opts.map(x=>({ok:x.l===it.l,html:`<b class="py" style="font-size:24px">${x.l}</b>`})),
+        explain:(k,ok)=>{const E=A.explain,c=k>=0?opts[k]:null,nm=kind==='ini'?'thanh mẫu':'vận mẫu';return E.frame(ok,`<div class="xline"><div><span class="hz">${it.h}</span> <span class="xp">${it.p}</span> · ${nm} <b>${it.l}</b></div></div>`,E.row('Cách phát âm',esc(it.tip||''))+(c&&!ok?E.row('Bạn chọn',`<b>${c.l}</b> (như ${c.p}): ${esc(c.tip||'')}`):''))},
         onShow:()=>A.bindListenPy(it.h,it.p), reveal:`<span class="hz" style="font-weight:700">${it.h}</span> ${it.p} · ${kind==='ini'?'thanh mẫu':'vận mẫu'} <b>${it.l}</b>`}});
     return rounds;
   }
@@ -289,6 +290,7 @@ function pinyinView(root,tab){
     const rounds=Array.from({length:10},()=>{const set=P.sets[rand(P.sets.length)], k=rand(4), [h,p]=set[k];
       return {prompt:`<div class="q">Âm này mang thanh mấy?</div>${A.listenBtns()}`, cols:'tonebtns',
         options:set.map(([hh,pp],j)=>({ok:j===k,tone:j+1,html:`<b class="t${j+1}">${pp}</b><small>Thanh ${j+1}</small>`})),
+        explain:(j,ok)=>A.explain.frame(ok,`<div class="xline"><div><b>${p}</b> · thanh ${k+1}</div></div>`,A.explain.row('Vì sao đúng',A.explain.TD[k+1])+(j>=0&&!ok?A.explain.row('Bạn chọn',A.explain.TD[j+1]):'')+A.explain.row('Cả bộ bốn thanh',set.map(x=>x[1]).join(' · '))),
         onShow:()=>A.bindListenPy(h,p), reveal:`<span class="hz" style="font-weight:700">${h}</span> ${p}`}});
     A.runMC({key:'ptone',title:'Nghe đoán thanh điệu',rounds,replay:pTone,back,onFinish:done('tone')});
   }
@@ -307,7 +309,7 @@ function pinyinView(root,tab){
       const others=shuffle(uniq.filter(x=>x.p!==w.p)).slice(0,2).map(x=>x.p);
       const opts=shuffle([...new Set([w.p,...tones.filter(p=>p!==w.p).slice(0,1),...others])].slice(0,4));
       return {word:w,prompt:`<div class="q">Nghe và chọn pinyin đúng</div>${A.listenBtns()}`,
-        options:opts.map(p=>({ok:p===w.p,p,html:pyHTML(p)})), onShow:()=>A.bindListenPy(w.h,w.p),
+        options:opts.map(p=>({ok:p===w.p,p,html:pyHTML(p)})), onShow:()=>A.bindListenPy(w.h,w.p), explain:(k,ok)=>A.explain.tone(w,k>=0?opts[k]:'',ok),
         reveal:`<span class="hz" style="font-weight:700">${w.h}</span> ${w.p} · ${esc(w.m)}`};
     });
     A.runMC({key:'pword',title:'Nghe chọn pinyin',rounds,replay:pWord,back,onFinish:done('ghep')});

@@ -1033,7 +1033,7 @@ window.HSK1_RAW = [
 你 喝 茶 还是 喝 水？|nǐ hē chá háishi hē shuǐ?|Bạn uống trà hay uống nước?
 我 介绍 一下儿， 这 是 我 的 朋友。|wǒ jièshào yíxiàr, zhè shì wǒ de péngyou.|Tôi xin giới thiệu, đây là bạn của tôi.
 真的 吗？|zhēnde ma?|Thật không?
-不用 谢谢！|búyòng xièxie!|Không cần cảm ơn đâu!
-这 个 房间 不大。|zhè ge fángjiān búdà.|Phòng này không to lắm.
+你 不用 等 我。|nǐ búyòng děng wǒ.|Bạn không cần đợi tôi.
+我 不大 喜欢 喝 茶。|wǒ búdà xǐhuan hē chá.|Tôi không thích uống trà lắm.
 还有 时间 吗？|háiyǒu shíjiān ma?|Còn thời gian không?`]
 ];

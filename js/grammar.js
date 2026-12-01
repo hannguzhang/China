@@ -57,16 +57,22 @@ const LIST=G.map((g,i)=>{
 const forUnit=n=>LIST.filter(x=>x.unit===n);
 /* thẻ một điểm ngữ pháp (dùng chung cho tab Ngữ pháp trong bài và mục #nguphap) */
 function card(x,{num,unitLink}={}){
-  const {esc,ICON}=A, g=x.g;
-  return `<div class="gp"><h3>${num!=null?num+'. ':''}${esc(g.t)}${unitLink?` <a class="gunit" href="#hoc" data-gu="${x.unit}">học ở Bài ${x.unit}</a>`:''}</h3><span class="f">${esc(g.f)}</span><p>${esc(g.d)}</p>
-    <ul>${g.ex.map(([h,m])=>`<li><button class="btn sm" data-h="${esc(h)}" style="padding:2px 8px;margin-right:6px" aria-label="Nghe câu">${ICON.spk}</button><span class="hz">${esc(h)}</span> — ${esc(m)}</li>`).join('')}</ul></div>`;
+  const {esc,ICON}=A, g=x.g, tap=A.tap||esc, d=g.det;
+  /* ví dụ có từ học ở bài sau bài của thẻ thì ghi rõ */
+  const late=h=>{const n=sentUnit(h).unit;return n>x.unit?` <span class="xtag">có từ bài ${n}</span>`:''};
+  const det=d?`<details class="gdet"><summary>Cách dùng, so sánh và lỗi hay gặp</summary><dl>
+    <div><dt>Vị trí trong câu</dt><dd>${esc(d.v)}</dd></div><div><dt>Khi nào dùng</dt><dd>${esc(d.k)}</dd></div><div><dt>Khi nào không dùng</dt><dd>${esc(d.x)}</dd></div><div><dt>Dễ nhầm với</dt><dd>${esc(d.s)}</dd></div>
+    ${d.l&&d.l.length?`<div><dt>Lỗi người Việt hay mắc</dt><dd><ul class="gerr">${d.l.map(([a,b,w])=>`<li><span class="no hz">${esc(a)}</span> → <span class="yes hz">${tap(b)}</span>${late(b)}<br>${esc(w)}</li>`).join('')}</ul></dd></div>`:''}
+    <div><dt>Bài tập</dt><dd>${g.q.length} câu, làm ở nút bài tập ngữ pháp.</dd></div></dl></details>`:'';
+  return `<div class="gp"><h3>${num!=null?num+'. ':''}${esc(g.t)}${unitLink?` <a class="gunit" href="#hoc" data-gu="${x.unit}">học ở Bài ${x.unit}</a>`:''}${g.mo?' <span class="xtag k-mo">Mở rộng</span>':''}</h3><span class="f">${esc(g.f)}</span><p>${esc(g.d)}</p>
+    <ul>${g.ex.map(([h,m])=>`<li><button class="btn sm" data-h="${esc(h)}" style="padding:2px 8px;margin-right:6px" aria-label="Nghe câu">${ICON.spk}</button><span class="hz">${tap(h)}</span> — ${esc(m)}${late(h)}</li>`).join('')}</ul>${det}</div>`;
 }
 /* câu bài tập điền từ, cùng cách hiển thị với bài tập ở mục #nguphap */
 function rounds(items){
   const {esc,shuffle,speak}=A;
   return items.map(({g,q})=>{const [s,opts,m]=q;const full=s.includes('___');
     return {prompt:`<div class="q">${esc(g.t)}</div><div class="mid">${esc(s.replace('___','＿＿'))}</div><div class="q">${esc(m)}</div>`, cols:full?'':'one',
-      options:shuffle(opts.map((o,k)=>({ok:k===0,html:`<span class="hz" style="font-size:${full?26:20}px">${esc(o)}</span>`}))),
+      gq:{g,q},options:shuffle(opts.map((o,k)=>({ok:k===0,v:o,html:`<span class="hz" style="font-size:${full?26:20}px">${esc(o)}</span>`}))),
       reveal:`Công thức: ${esc(g.f)}`, after:()=>{if(full)speak(s.replace('___',opts[0]))}}});
 }
 /* bấm "học ở Bài N": mở tab Ngữ pháp của bài đó */

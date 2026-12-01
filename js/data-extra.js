@@ -286,11 +286,21 @@ window.MEASURE = [
   ['些','xiē','Một vài (số lượng không xác định)','一些东西']
 ];
 
+/* nghĩa của từng cụm và các lượng từ khác cũng hợp (không dùng làm đáp án nhiễu; 个 và 些 luôn bị loại) */
+window.MEASURE_X = {
+  '一个人':['một người','口位'],'三个苹果':['ba quả táo','斤'],'一本书':['một quyển sách','页'],'两本本子':['hai quyển vở',''],'我家有四口人':['Nhà tôi có bốn người','位'],
+  '一块面包':['một miếng bánh mì','口条'],'十块钱':['mười tệ','张'],'一杯茶':['một cốc trà','口碗'],'两杯水':['hai cốc nước','口碗'],'去过两次':['đã đi hai lần','家间'],
+  '一张票':['một tấm vé',''],'一张桌子':['một cái bàn',''],'一件衣服':['một cái áo',''],'一件事':['một việc',''],'一位老师':['một vị giáo viên',''],
+  '一只猫':['một con mèo',''],'一只手':['một bàn tay','双'],'一条路':['một con đường',''],'一条鱼':['một con cá','只'],'一辆汽车':['một chiếc ô tô',''],
+  '一家饭店':['một quán ăn','间'],'一家商店':['một cửa hàng','间'],'一双鞋':['một đôi giày','只'],'一碗米饭':['một bát cơm','口'],'我二十岁':['Tôi hai mươi tuổi',''],
+  '八点':['tám giờ',''],'第十页':['trang thứ mười',''],'一间房间':['một căn phòng',''],'一些东西':['một ít đồ','件块张条只次口']
+};
+
 /* ===== Ngữ pháp HSK 1 =====
    q: [câu có ___ , [đáp án đúng, sai, sai...], nghĩa] */
 window.GRAMMAR = [
   {t:'Câu chữ 是', f:'A + 是 + B', d:'Dùng để nói "A là B". Phủ định thêm 不 trước 是: A + 不是 + B.', ex:[['这是我的。','Cái này là của tôi.'],['那不是你的。','Cái kia không phải của bạn.']],
-   q:[['这___我的。',['是','有','很'],'Cái này là của tôi.'],['那不___你的。',['是','很','有'],'Cái kia không phải của bạn.']]},
+   q:[['这___我的。',['是','了','很'],'Cái này là của tôi.'],['那不___你的。',['是','很','了'],'Cái kia không phải của bạn.']]},
   {t:'Câu hỏi với 吗', f:'Câu trần thuật + 吗？', d:'Thêm 吗 vào cuối câu để thành câu hỏi có/không. Không đổi thứ tự từ.', ex:[['你好吗？','Bạn khỏe không?'],['是你吗？','Là bạn à?']],
    q:[['你好___？',['吗','呢','的'],'Bạn khỏe không?'],['是他___？',['吗','呢','也'],'Là anh ấy à?']]},
   {t:'Hỏi lại với 呢', f:'Danh từ / Đại từ + 呢？', d:'"Còn … thì sao?" Dùng để hỏi lại cùng một ý, không cần nhắc lại cả câu.', ex:[['我很好，你呢？','Tôi khỏe, còn bạn?'],['我也很好，他呢？','Tôi cũng khỏe, còn anh ấy?']],
@@ -298,19 +308,19 @@ window.GRAMMAR = [
   {t:'Tính từ làm vị ngữ với 很', f:'Chủ ngữ + 很 + Tính từ', d:'Tính từ đứng ngay sau chủ ngữ, thường có 很 đi kèm, không dùng 是. 很 ở đây nhiều khi chỉ để câu tự nhiên, không nhất thiết nghĩa là "rất".', ex:[['我很好。','Tôi khỏe.'],['他们也很好。','Họ cũng khỏe.']],
    q:[['你们___好。',['很','是','吗'],'Các bạn khỏe.'],['我也___好。',['很','是','的'],'Tôi cũng khỏe.']]},
   {t:'Phủ định 不 và 没有', f:'不 + động từ/tính từ · 没有 + danh từ/động từ', d:'不 phủ định hiện tại, tương lai, thói quen, và phủ định 是. 没(有) phủ định 有 và việc đã xảy ra (没 sẽ học sau).', ex:[['他不是我哥哥。','Anh ấy không phải anh trai tôi.'],['我没有姐姐。','Tôi không có chị gái.']],
-   q:[['我___哥哥。',['没有','不是','很'],'Tôi không có anh trai.'],['他___是我哥哥。',['不','没有','了'],'Anh ấy không phải anh trai tôi.']]},
+   q:[['我___哥哥。',['没有','不','很'],'Tôi không có anh trai.'],['他___是我哥哥。',['不','没有','了'],'Anh ấy không phải anh trai tôi.']]},
   {t:'Sở hữu với 的', f:'Người/Vật + 的 + Danh từ', d:'"của". Cái được sở hữu đứng sau, ngược với tiếng Việt. Với người thân, bạn bè có thể bỏ 的: 我妈妈.', ex:[['这是我的。','Cái này là của tôi.'],['那是谁的？','Cái kia là của ai?']],
    q:[['这是你___。',['的','了','吗'],'Cái này là của bạn.']]},
   {t:'Vị trí với 在', f:'Người/Vật + 在 + Nơi chốn', d:'"ở". Hỏi vị trí: …在哪儿？', ex:[['爸爸在哪儿？','Bố ở đâu?'],['妈妈也在。','Mẹ cũng ở đây.']],
    q:[['妈妈___哪儿？',['在','是','有'],'Mẹ ở đâu?']]},
   {t:'Câu chữ 有', f:'A + 有 + B', d:'"có" (sở hữu). Phủ định chỉ dùng 没有, không dùng 不有. Sau này học thêm: Nơi chốn + 有 + Vật ("ở đâu có gì").', ex:[['我有一个妹妹。','Tôi có một em gái.'],['你有哥哥吗？','Bạn có anh trai không?']],
-   q:[['我___一个妹妹。',['有','是','在'],'Tôi có một em gái.']]},
+   q:[['我___一个妹妹。',['有','很','在'],'Tôi có một em gái.']]},
   {t:'Thứ tự trong câu', f:'Chủ ngữ + Thời gian + Nơi chốn + Động từ', d:'Thời gian và nơi chốn đứng trước động từ, khác với tiếng Việt.', ex:[['我今天在学校学习。','Hôm nay tôi học ở trường.'],['我们下午在学校上课。','Buổi chiều chúng tôi học ở trường.']],
    q:[['Câu nào đúng?',['我明天在学校学习。','我在学校学习明天。','在学校我学习明天。'],'Ngày mai tôi học ở trường.']]},
-  {t:'Trợ từ 了', f:'Động từ + 了 / Câu + 了', d:'Báo hiệu tình huống đã thay đổi ("rồi"), hoặc việc đã hoàn thành.', ex:[['我十岁了。','Tôi mười tuổi rồi.'],['我有两个了。','Tôi có hai cái rồi.']],
+  {t:'了 cuối câu: tình huống thay đổi', f:'Câu + 了', d:'Đặt 了 ở cuối câu để báo: bây giờ đã khác trước ("rồi"). 了 không có nghĩa là "quá khứ".', ex:[['我十岁了。','Tôi mười tuổi rồi.'],['我有两个了。','Tôi có hai cái rồi.']],
    q:[['我十岁___。',['了','的','吗'],'Tôi mười tuổi rồi.']]},
-  {t:'Động từ năng nguyện', f:'想 / 要 / 会 / 能 + Động từ', d:'想: muốn · 要: cần, sẽ · 会: biết (học mà biết), sẽ · 能: có thể (có khả năng, điều kiện).', ex:[['我想喝水。','Tôi muốn uống nước.'],['我会说汉语。','Tôi biết nói tiếng Hán.']],
-   q:[['我___写汉字。(biết viết)',['会','想','在'],'Tôi biết viết chữ Hán.'],['我___吃米饭。(muốn ăn)',['想','会','是'],'Tôi muốn ăn cơm.']]},
+  {t:'会 và 能', f:'会 / 能 + Động từ', d:'会: biết làm (do học mà biết), hoặc "sẽ". 能: có thể, làm được (có khả năng, có điều kiện).', ex:[['我会说汉语。','Tôi biết nói tiếng Hán.'],['你能来吗？','Bạn đến được không?'],['我不能说。','Tôi không thể nói.']],
+   q:[['我___写汉字。(biết viết)',['会','想','在'],'Tôi biết viết chữ Hán.'],['明天你___来吗？',['能','是','很'],'Ngày mai bạn đến được không?']]},
   {t:'Hỏi số lượng: 几 và 多少', f:'几 + lượng từ (dưới 10) · 多少 (số lớn)', d:'几 dùng khi số dự đoán nhỏ, bắt buộc có lượng từ. 多少 dùng cho số lớn, có thể bỏ lượng từ.', ex:[['你有几个？','Bạn có mấy cái?'],['这个多少块？','Cái này bao nhiêu đồng?']],
    q:[['他___岁？',['几','多','什么'],'Em ấy mấy tuổi?']]},
   {t:'Câu hỏi chính phản', f:'Động từ + 不 + Động từ', d:'Lặp lại động từ/tính từ ở dạng khẳng định và phủ định để hỏi, không dùng 吗. Với 有 thì dùng 有没有.', ex:[['你好不好？','Bạn có khỏe không?'],['你明天来不来？','Ngày mai bạn có đến không?']],

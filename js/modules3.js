@@ -98,8 +98,7 @@ function kDetail(root){
    MINI QUIZ
    ================================================================= */
 /* các nghĩa riêng lẻ của một từ; hai từ "gần nghĩa" nếu trùng nghĩa hoặc nghĩa này nằm trọn trong nghĩa kia */
-const senses=w=>w.m.toLowerCase().replace(/\(.*?\)/g,'').split(/[,;]/).map(x=>x.trim()).filter(Boolean);
-const near=(a,b)=>senses(a).some(x=>senses(b).some(y=>x===y||(' '+x+' ').includes(' '+y+' ')||(' '+y+' ').includes(' '+x+' ')));
+const near=A.near;
 const shareHan=(a,b)=>[...a].some(c=>b.includes(c));
 function others(w,n,pool=ALLWORDS){
   const out=[],L=[...w.h].length, ok=x=>x.h!==w.h&&x.p!==w.p&&!near(x,w)&&!shareHan(x.h,w.h)&&!out.some(o=>near(o,x)||o.h===x.h||shareHan(o.h,x.h));
@@ -109,19 +108,19 @@ function others(w,n,pool=ALLWORDS){
 const hz=h=>`<span class="hz">${h}</span>`;
 const rev=w=>`${hz(w.h)} ${esc(pyPlain(w.p))} · ${esc(w.m)}`;
 const MAKE={
-  cv:w=>({word:w,prompt:`<div class="q">Từ này nghĩa là gì?</div><div class="big">${w.h}</div>`,options:shuffle([w,...others(w,3)]).map(x=>({ok:x===w,html:esc(x.m)})),reveal:rev(w),after:()=>speak(w.h)}),
-  vc:w=>({word:w,prompt:`<div class="q">Chọn chữ Hán đúng nghĩa</div><div class="vbig">${esc(w.m)}</div>`,options:shuffle([w,...others(w,3)]).map(x=>({ok:x===w,html:hz(x.h)})),reveal:rev(w),after:()=>speak(w.h)}),
+  cv:w=>({word:w,prompt:`<div class="q">Từ này nghĩa là gì?</div><div class="big">${w.h}</div>`,options:shuffle([w,...others(w,3)]).map(x=>({ok:x===w,w:x,html:esc(x.m)})),reveal:rev(w),after:()=>speak(w.h)}),
+  vc:w=>({word:w,prompt:`<div class="q">Chọn chữ Hán đúng nghĩa</div><div class="vbig">${esc(w.m)}</div>`,options:shuffle([w,...others(w,3)]).map(x=>({ok:x===w,w:x,html:hz(x.h)})),reveal:rev(w),after:()=>speak(w.h)}),
   tf:w=>{const yes=Math.random()<.5,x=yes?w:others(w,1)[0];
-    return {word:w,prompt:`<div class="q">Chữ và nghĩa có khớp không?</div><div class="big">${w.h}</div><div class="vbig">${esc(x.m)}</div>`,options:[{ok:yes,html:'Đúng'},{ok:!yes,html:'Sai'}],reveal:rev(w),after:()=>speak(w.h)}},
-  pic:w=>({word:w,prompt:`<div class="q">Chọn từ đúng với hình</div>${pic(w.h,110)}`,options:shuffle([w,...others(w,3,A.hskPools.PICT)]).map(x=>({ok:x===w,html:hz(x.h)})),reveal:rev(w),after:()=>speak(w.h)})
+    return {word:w,prompt:`<div class="q">Chữ và nghĩa có khớp không?</div><div class="big">${w.h}</div><div class="vbig">${esc(x.m)}</div>`,xwhy:yes?`Nghĩa đưa ra “${esc(x.m)}” khớp với ${hz(w.h)}.`:`Nghĩa đưa ra “${esc(x.m)}” là của ${hz(x.h)} ${esc(pyPlain(x.p))}, không phải của ${hz(w.h)}.`,options:[{ok:yes,html:'Đúng'},{ok:!yes,html:'Sai'}],reveal:rev(w),after:()=>speak(w.h)}},
+  pic:w=>({word:w,prompt:`<div class="q">Chọn từ đúng với hình</div>${pic(w.h,110)}`,options:shuffle([w,...others(w,3,A.hskPools.PICT)]).map(x=>({ok:x===w,w:x,html:hz(x.h)})),reveal:rev(w),after:()=>speak(w.h)})
 };
 /* điền từ: lấy từ bộ sinh câu điền của đề mô phỏng (các từ lựa chọn thuộc nhóm khác nhau nên chỉ một từ hợp) */
 function fillRounds(n,inScope){
   const out=[],seen=new Set();
   for(let t=0;t<40&&out.length<n;t++)for(const q of A.hskBuild())if(q.sec==='r'&&q.part===3&&q.blank&&!seen.has(q.q.h)&&out.length<n&&inScope(q.blank.w)){
     seen.add(q.q.h); const right=q.blank.w, s=q.blank.s, ds=shuffle(q.bank.filter(x=>x.h!==right.h)).slice(0,3);
-    out.push({word:right,prompt:`<div class="q">Chọn từ điền vào chỗ trống</div><div class="mid">${esc(q.q.h)}</div><div class="q">${esc(s.m)}</div>`,
-      options:shuffle([right,...ds]).map(x=>({ok:x.h===right.h,html:hz(x.h)})),reveal:`${hz(esc(s.h))} ${esc(s.p)}`,after:()=>speak(s.h)});
+    out.push({word:right,xs:s,prompt:`<div class="q">Chọn từ điền vào chỗ trống</div><div class="mid">${esc(q.q.h)}</div><div class="q">${esc(s.m)}</div>`,
+      options:shuffle([right,...ds]).map(x=>({ok:x.h===right.h,w:x,html:hz(x.h)})),reveal:`${hz(esc(s.h))} ${esc(s.p)}`,after:()=>speak(s.h)});
   }
   return out;
 }
@@ -129,8 +128,9 @@ function qaRounds(n){
   const {QA,clash}=A.hskPools;
   return sample(QA,Math.min(n,QA.length)).map(x=>{const ds=[];
     for(const y of shuffle([...QA])){if(ds.length>=3)break;if(!clash(x,y)&&!ds.some(d=>d.a.h===y.a.h))ds.push(y)}
-    return {prompt:`<div class="q">Chọn câu trả lời phù hợp</div><div class="mid">${esc(x.q.h)}</div>${A.listenBtns()}`,cols:'one',
-      options:shuffle([{a:x.a,ok:true},...ds.map(d=>({a:d.a,ok:false}))]).map(o=>({ok:o.ok,html:`<span class="htx">${hz(esc(o.a.h))}<small>${esc(o.a.p)}</small></span>`})),
+    let os=[];
+    return {explain:(k,ok)=>A.explain.qa(x,{ok,pick:k>=0?os[k].a:null}),prompt:`<div class="q">Chọn câu trả lời phù hợp</div><div class="mid">${esc(x.q.h)}</div>${A.listenBtns()}`,cols:'one',
+      options:(os=shuffle([{a:x.a,ok:true},...ds.map(d=>({a:d.a,ok:false}))])).map(o=>({ok:o.ok,html:`<span class="htx">${hz(esc(o.a.h))}<small>${esc(o.a.p)}</small></span>`})),
       onShow:()=>A.bindListen(x.q.h,false),reveal:`${esc(x.m)}`,after:()=>speak(x.q.h+' '+x.a.h)}});
 }
 const TYPES=[['mix','Tổng hợp','Trộn mọi dạng'],['cv','Trung → Việt','Nhìn chữ, chọn nghĩa'],['vc','Việt → Trung','Nhìn nghĩa, chọn chữ'],['tf','Đúng / Sai','Chữ và nghĩa có khớp không'],['pic','Nhìn hình','Nhìn hình, chọn chữ'],['fill','Điền từ','Chọn từ cho chỗ trống'],['qa','Đối đáp','Ghép câu hỏi với câu trả lời']];
@@ -228,8 +228,8 @@ function dictRun(root){
       save();
       $('#fb').innerHTML=`<div class="msg">${ok?'<b class="ok">Đúng trọn câu!</b>':`<b class="bad">Đúng ${d.ok}/${want.length} ${han?'chữ':'chữ cái'}${d.extra?`, gõ thừa hoặc sai ${d.extra}`:''}.</b>`}
         <div class="dline ${han?'hz':''}">${want.map((c,k)=>`<span class="${d.hit[k]?'y':'n'}">${esc(c)}</span>`).join('')}</div>
-        ${ok?'':`<div class="meta">Bạn gõ: ${esc(inp.value)}</div>`}<div><span class="hz" style="font-weight:700">${s.h}</span> <span class="meta">${esc(s.p)}</span><br>${esc(s.m)}</div></div>
-        <button class="btn primary" id="dnext">${i===R.length-1?'Xem kết quả':'Câu tiếp'} <kbd>↵</kbd></button>`;
+        ${ok?'':`<div class="meta">Bạn gõ: ${esc(inp.value)}</div>`}</div>
+        <button class="btn primary" id="dnext">${i===R.length-1?'Xem kết quả':'Câu tiếp'} <kbd>↵</kbd></button>${A.explain.sent(s,{ok})}`;
       $('#dnext').onclick=next; $('#dnext').focus({preventScroll:true}); $('#fb').scrollIntoView({block:'nearest'}); speak(s.h);
     }
   }
@@ -280,7 +280,7 @@ function hubPlay(root,h){
     $('#hok').textContent=fill.filter(x=>x!=null).length};
   $$('.hslot',root).forEach(b=>b.onclick=()=>{cur=+b.dataset.k;draw()});
   $$('#htiles .tok').forEach(b=>b.onclick=()=>{if(done)return;const j=+b.dataset.j,w=ws[cur],ok=tiles[j].t===restOf(w,h.c);
-    if(!ok){if(!miss.has(w.h)&&A.srs)A.srs.flag(w.h);miss.add(w.h);save();const s=$(`.hslot[data-k="${cur}"]`,root);s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');A.toast('Chưa đúng, thử chữ khác');return}
+    if(!ok){if(!miss.has(w.h)&&A.srs)A.srs.flag(w.h);miss.add(w.h);save();const s=$(`.hslot[data-k="${cur}"]`,root);s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');A.toast(`Chưa đúng: cần chữ ghép thành từ nghĩa là “${w.m}”`);return}
     fill[cur]=j; if(A.track)try{A.track({key:'mini'},{word:w},0,!miss.has(w.h))}catch(e){}
     speak(w.h); const n=fill.findIndex((x,k)=>x==null&&k>cur), m=fill.findIndex(x=>x==null); cur=n>=0?n:m; draw();
     if(m<0){done=true;save();A.addTimer(setTimeout(()=>A.showResult({title:`Sơ đồ từ ghép · ${h.c}`,score:null,correct:ws.length-miss.size,total:ws.length,xp:ws.length*2,replay:()=>hubPlay(root,h),back:()=>hubView(root,h),backLabel:'Về sơ đồ'}),900))}});

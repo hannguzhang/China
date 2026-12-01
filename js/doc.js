@@ -8,7 +8,7 @@ const R=(window.READINGS||[]).map(r=>({...r,lines:r.lines.map(cut),qs:r.qs.map(q
 A.readings=R;
 const V={py:true,vi:false,cur:null};
 /* mỗi từ trong câu chạm được để xem nghĩa; dấu câu giữ nguyên */
-const words=l=>l.raw.split(/\s+/).map(t=>{const m=t.match(/^(.*?)([，。？！、：]*)$/);return `<span class="dwk">${WMAP.has(m[1])?`<button class="dw" data-w="${m[1]}">${m[1]}</button>`:esc(m[1])}${m[2]}</span>`}).join('<wbr>');
+const words=l=>l.raw.split(/\s+/).map(t=>{const m=t.match(/^(.*?)([，。？！、：]*)$/);return `<span class="dwk">${WMAP.has(m[1])?`<button class="dw" data-w="${m[1]}">${m[1]}</button>`:A.tap(m[1])}${m[2]}</span>`}).join('<wbr>');
 A.register('dochieu',root=>{A.setMain(root);const r=R.find(x=>x.id===V.cur);r?read(root,r):list(root)});
 function list(root){
   A.cleanup(); V.cur=null;
@@ -37,7 +37,7 @@ function read(root,r){
   $$('.opt',root).forEach(b=>b.onclick=()=>{const i=+b.dataset.q,k=+b.dataset.k;if(ans[i]>=0)return;ans[i]=k;const q=Q[i],ok=q.opts[k].ok;
     $$(`.opt[data-q="${i}"]`,root).forEach((x,j)=>{x.disabled=true;if(q.opts[j].ok)x.classList.add('ok');else if(j===k)x.classList.add('bad')});
     $('#rq'+i).classList.add(ok?'right':'wrong'); $('#rl'+q.e).classList.add('ev');
-    const l=r.lines[q.e]; $('#rx'+i).innerHTML=`${ok?'<b style="color:var(--ok)">Đúng</b>':'<b style="color:var(--cinnabar)">Chưa đúng</b>'} · ${esc(q.q.m)}<br>Xem câu ${q.e+1}: <span class="hz">${esc(l.h)}</span> ${esc(l.m)}`;
+    const l=r.lines[q.e]; $('#rx'+i).innerHTML=`${ok?'<b style="color:var(--ok)">Đúng</b>':'<b style="color:var(--cinnabar)">Chưa đúng</b>'} · ${esc(q.q.m)} · Xem câu ${q.e+1}${A.explain.read(q.q,q.opts.find(o=>o.ok),q.opts[k],l,ok)}`;
     if(ans.every(x=>x>=0))finish()});
   function finish(){
     const c=Q.filter((q,i)=>q.opts[ans[i]].ok).length, pct=Math.round(c/Q.length*100), key='doc-'+r.id;

@@ -872,3 +872,30 @@ select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid 
 .kword{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 12px;font-size:14px}
 .kword .hz{font-size:20px;font-weight:700}.kword:hover{border-color:var(--jade)}
 #khide{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+
+/* ===== Giải thích sau khi trả lời, chạm từ ===== */
+.xpl{flex:1 1 100%;min-width:0;text-align:left;font-size:14px;line-height:1.5;border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere}
+.xpl details{min-width:0} .xpl summary{cursor:pointer;font-weight:600;padding:6px 0;color:var(--jade)}
+.xline{display:flex;gap:8px;align-items:flex-start;min-width:0} .xline>div{min-width:0}
+.xline .hz{font-weight:700;font-size:17px} .xp{color:var(--muted);font-size:13.5px} .xm{font-size:14px}
+.xline .say,.xsheet .say{position:static;flex:none;width:34px;height:34px}
+.xrow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 12px;padding:7px 0;border-top:1px dashed var(--line)}
+.xrow>b{font-size:13px;color:var(--muted);font-weight:600}
+.xgl{display:flex;flex-wrap:wrap;gap:6px} .xg{background:var(--jade-soft);border-radius:8px;padding:2px 8px;font-size:13px} .xg .hz{font-weight:700;font-size:15px}
+.xg.xo{background:transparent;border:1px dashed var(--muted)}
+.xf{font-family:var(--f-hz);font-weight:600} .xpt+.xpt{margin-top:8px} .xbad{color:var(--cinnabar)}
+.xw{cursor:pointer;border-radius:4px} .xw:hover{background:var(--jade-soft)} .xw:focus-visible{outline:2px solid var(--jade);outline-offset:1px}
+.xo.xw{border-bottom:2px dotted var(--cinnabar)}
+.xtag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--muted)}
+.xtag.k-core{color:var(--jade);border-color:var(--jade)} .xtag.k-mo,.xtag.k-bo{color:var(--cinnabar);border-color:var(--cinnabar)}
+.xtags{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.xsheet{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;width:min(420px,calc(100vw - 24px));max-height:60vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.18);z-index:90;font-size:15px}
+.xsheet p{margin:6px 0 0} .xshead{display:flex;align-items:center;gap:10px;margin-bottom:4px} .xshead .hz{font-size:28px;font-weight:700}
+.xsx{margin-left:auto;background:none;border:0;font-size:24px;line-height:1;color:var(--muted);cursor:pointer;width:40px;height:40px}
+.gdet{margin-top:8px;border-top:1px dashed var(--line);padding-top:4px} .gdet summary{cursor:pointer;font-weight:600;color:var(--jade);font-size:14px;padding:6px 0}
+.gdet dl{margin:0;display:grid;gap:8px;font-size:14px} .gdet dt{font-weight:600;font-size:13px;color:var(--muted)} .gdet dd{margin:0}
+.gerr{list-style:none;padding:0!important;margin:0;display:grid;gap:8px} .gerr .no{color:var(--cinnabar);text-decoration:line-through} .gerr .yes{color:var(--ok);font-weight:700}
+.extnote{font-size:13px;color:var(--muted);margin:10px 0 0}
+.flashx{width:100%;margin-top:12px}
+@media (max-width:600px){.xrow{grid-template-columns:minmax(0,1fr)}.xsheet{bottom:84px}}
+.xslips{width:100%;text-align:left;margin:0 0 14px;display:flex;flex-direction:column;gap:10px}

@@ -84,11 +84,18 @@ function pyKeys(p){
 }
 function unitWords(){return UNITS.filter(u=>S.prev?u.n<=S.unit:u.n===S.unit).flatMap(u=>u.words)}
 function unitSents(){return UNITS.filter(u=>S.prev?u.n<=S.unit:u.n===S.unit).flatMap(u=>u.sents)}
+/* các nghĩa riêng lẻ của một từ; hai từ "gần nghĩa" nếu trùng nghĩa hoặc nghĩa này nằm trọn trong nghĩa kia */
+const senses=w=>w.m.toLowerCase().replace(/\(.*?\)/g,'').split(/[,;]/).map(x=>x.trim()).filter(Boolean);
+const near=(a,b)=>senses(a).some(x=>senses(b).some(y=>x===y||(' '+x+' ').includes(' '+y+' ')||(' '+y+' ').includes(' '+x+' ')));
+const pyKey=w=>String(w.p).replace(/[\s']/g,'').toLowerCase();
+/* đáp án nhiễu: không gần nghĩa và không đồng âm với đáp án đúng hay với nhau (爸 / 爸爸, 他 / 她…), để mỗi câu chỉ có một đáp án */
 function distract(w,n,key,pool){
-  const seen=new Set([w[key]]),out=[];
-  for(const x of [...shuffle([...pool]),...shuffle([...ALLWORDS])]){if(!seen.has(x[key])){seen.add(x[key]);out.push(x)} if(out.length>=n)break}
+  const out=[], ok=x=>x.h!==w.h&&pyKey(x)!==pyKey(w)&&!near(x,w)&&!out.some(o=>o.h===x.h||pyKey(o)===pyKey(x)||near(o,x));
+  for(const x of [...shuffle([...pool]),...shuffle([...ALLWORDS])]){if(out.length>=n)break;if(ok(x))out.push(x)}
   return out;
 }
+/* n từ đôi một khác nghĩa (trò ghép cặp: mỗi nghĩa chỉ ứng với một chữ) */
+function sampleDistinct(pool,n){const out=[];for(const x of shuffle([...pool])){if(out.length>=n)break;if(!out.some(o=>near(o,x)))out.push(x)}return out}
 function mastery(u){return Math.round(u.words.reduce((a,w)=>a+Math.min(box(w),4),0)/(u.words.length*4)*100)}
 const ICON={
   spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
@@ -286,7 +293,7 @@ function runMC(cfg){
       <div class="fb" id="fb"></div></div>`;
     $('#pback').onclick=cfg.back;
     $$('.opt',MAIN).forEach(b=>b.onclick=()=>pick(+b.dataset.k));
-    keyHandler=e=>{const n=parseInt(e.key,10);if(!locked&&n>=1&&n<=r.options.length)pick(n-1);else if(locked&&e.key==='Enter')next()};
+    keyHandler=e=>{const n=parseInt(e.key,10);if(!locked&&n>=1&&n<=r.options.length)pick(n-1);else if(locked&&e.key==='Enter'&&!(e.target.closest&&e.target.closest('summary,button,[role=button]')))next()};
     if(r.onShow)r.onShow();
     if(cfg.timed){
       const t0=performance.now(),dur=cfg.timed*1000,bar=$('#tbar'); r._t0=t0;
@@ -308,8 +315,9 @@ function runMC(cfg){
     save();
     $('#pstats').innerHTML=stats();
     const over=cfg.lives&&lives<=0;
-    $('#fb').innerHTML=`<div class="msg">${ok?'<b class="ok">Chính xác!</b>':k<0?'<b class="bad">Hết giờ!</b>':'<b class="bad">Chưa đúng.</b>'} ${r.reveal||''}</div>
-      <button class="btn primary" id="pnext">${over||i===R.length-1?'Xem kết quả':'Tiếp tục'} <kbd>↵</kbd></button>`;
+    const xh=W.App.explain?W.App.explain.mc(r,k,ok):'';
+    $('#fb').innerHTML=`<div class="msg">${ok?'<b class="ok">Chính xác!</b>':k<0?'<b class="bad">Hết giờ!</b>':'<b class="bad">Chưa đúng.</b>'} ${xh?'':r.reveal||''}</div>
+      <button class="btn primary" id="pnext">${over||i===R.length-1?'Xem kết quả':'Tiếp tục'} <kbd>↵</kbd></button>${xh}`;
     $('#pnext').onclick=next; $('#pnext').focus({preventScroll:true});
     if(r.after)r.after(ok);
   }
@@ -406,7 +414,7 @@ const MODS=[
   ['noi','说','Luyện nói','Đọc to câu mẫu, xem chữ nào máy nhận diện được; ghi âm giọng mình để so với mẫu.'],
   ['shadow','跟','Shadowing','Nghe từng câu rồi nói đuổi theo ngay, có ngắt chờ, lặp câu, nghe chay và đối chiếu chữ nhận diện được.','Mới'],
   ['hoithoai','话','Hội thoại','10 hội thoại theo tình huống, nghe từng câu và đóng vai.'],
-  ['nguphap','语','Lượng từ & ngữ pháp',`${(W.GRAMMAR||[]).length} thẻ ngữ pháp theo 48 điểm cấp 1 của GF0025-2021, 20 lượng từ thông dụng, kèm bài tập.`],
+  ['nguphap','语','Lượng từ & ngữ pháp',`${(W.GRAMMAR||[]).length} thẻ ngữ pháp theo 48 điểm cấp 1 của GF0025-2021 (kèm thẻ bổ sung), 20 lượng từ thông dụng, kèm bài tập.`],
   ['quiz','测','Mini quiz','Chọn phạm vi, dạng bài và số câu: Trung → Việt, Việt → Trung, đúng/sai, nhìn hình, điền từ, đối đáp.','Mới'],
   ['dochieu','读','Đọc hiểu','Đoạn văn ngắn chỉ dùng từ cấp 1, nghe từng câu, chạm từ xem nghĩa và trả lời câu hỏi.','Mới'],
   ['chinhta','听','Chép chính tả','Nghe câu rồi gõ lại bằng chữ Hán hoặc pinyin, web so từng chữ.','Mới'],
@@ -507,7 +515,7 @@ function pic(h,size=64){
 }
 
 W.App={UNITS,EMOJI,pic,dayStr,knownCount,ago,logAct,KEY,route:()=>route(),ALLWORDS,ALLSENTS,S,save,$,$$,box,unit,addXP,renderStats,toast,rand,shuffle,sample,esc,toneOf,retone,baseSyl,pyHTML,pyPlain,pyKeys,
-  unitWords,unitSents,distract,mastery,ICON,speak,voiceWarn,voicePicker,bindPicker,listen,stopListen,SR,scoreSpeech,bestMatch,markHTML,recogWarn,strip,
+  unitWords,unitSents,distract,near,pyKey,sampleDistinct,mastery,ICON,speak,voiceWarn,voicePicker,bindPicker,listen,stopListen,SR,scoreSpeech,bestMatch,markHTML,recogWarn,strip,
   cleanup,setKey:f=>keyHandler=f,addTimer:t=>timers.push(t),setRaf:r=>raf=r,onCleanup:f=>cleanups.push(f),
   main,setMain,showResult,runMC,menu,listenBtns,bindListen,unitSelect,register,start,mkSent};
 })();

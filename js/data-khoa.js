@@ -1765,7 +1765,7 @@ window.KHOA = {
     "hz": "去山上玩儿",
     "lines": [
      "A|你 看， 山 上 的 树 真 多！|nǐ kàn, shān shang de shù zhēn duō!|Bạn xem, trên núi nhiều cây thật!",
-     "B|这边 的 花 也 很 好看， 我 想 拿 一 个。|zhèbian de huā yě hěn hǎokàn, wǒ xiǎng ná yí ge.|Hoa bên này cũng đẹp, mình muốn lấy một bông.",
+     "B|这边 的 花 也 很 好看， 我 想 拿 回家。|zhèbian de huā yě hěn hǎokàn, wǒ xiǎng ná huíjiā.|Hoa bên này cũng đẹp, mình muốn mang về nhà.",
      "A|别 拿！ 看 花 行， 拿 花 不 行。|bié ná! kàn huā xíng, ná huā bù xíng.|Đừng lấy! Ngắm hoa thì được, lấy hoa thì không.",
      "B|对不起， 我 记住 了。 你 的 病 好 了 吗？|duìbuqǐ, wǒ jìzhù le. nǐ de bìng hǎo le ma?|Xin lỗi, mình nhớ rồi. Bạn khỏi ốm chưa?",
      "A|好 了。 我们 去 洗 手， 准备 吃饭 吧。|hǎo le. wǒmen qù xǐ shǒu, zhǔnbèi chīfàn ba.|Khỏi rồi. Chúng ta đi rửa tay, chuẩn bị ăn cơm đi."
