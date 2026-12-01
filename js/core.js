@@ -393,6 +393,7 @@ function route(){
   cleanup(); stopListen(); if('speechSynthesis' in W)speechSynthesis.cancel();
   let name=(location.hash||'#home').slice(1); if(!ROUTES[name])name='home';
   navClose();
+  if(name!=='baihoc'&&W.App.lesson)W.App.lesson.shell(false);
   const navName=name==='baihoc'?'bai':name;
   $$('#nav a').forEach(a=>{const on=a.dataset.r===navName;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   $$('#nav .ng').forEach(li=>li.classList.toggle('on',!!$(`a[data-r="${navName}"]`,li)));

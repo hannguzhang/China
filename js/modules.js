@@ -345,7 +345,7 @@ function speakView(root){
   const mode=SP_MODES.some(m=>m[0]===S.spMode)?S.spMode:'sent';
   const pron=['tone','pair','sandhi'].includes(mode);
   root.innerHTML=`<h2 class="sect">Luyện nói</h2>
-  <p class="lead">${pron?'Nghe mẫu, bấm <b>Ghi âm</b> và đọc theo, rồi bấm <b>So sánh</b> để nghe mẫu và giọng bạn liền nhau. Muốn xem thanh điệu đúng hay lệch, bấm vào một âm ở dòng <b>So cao độ</b>.':'Nghe mẫu, bấm nút micro và đọc to. Web hiện câu trình duyệt nhận diện được và những từ chưa nhận diện được để bạn biết cần nghe lại từ nào.'}</p>
+  <p class="lead">${pron?'Nghe mẫu, bấm <b>Ghi âm</b> và đọc theo, rồi bấm <b>So sánh</b> để nghe mẫu và giọng bạn liền nhau. Muốn xem thanh điệu đúng hay lệch, bấm vào một âm ở dòng <b>So cao độ</b>.':'Có hai kiểu luyện khác nhau. <b>Nói</b> (nhận diện chữ): đọc to, web hiện chữ trình duyệt nghe ra, không phải chấm phát âm. <b>So cao độ</b> (ở Từ vựng): kiểm tra thanh điệu của từ 1–2 âm tiết. Muốn ghi âm để tự nghe lại, dùng các tab Thanh 1–4, Cặp âm, Biến điệu.'}</p>
   <div class="ctrl"><div class="seg" id="spm">${SP_MODES.map(([k,l])=>`<button data-m="${k}" class="${mode===k?'on':''}">${l}</button>`).join('')}</div></div>
   <div id="spbody"></div>`;
   $$('#spm button').forEach(b=>b.onclick=()=>{S.spMode=b.dataset.m;save();speakView(root)});

@@ -8,12 +8,13 @@ const A=window.App, {UNITS,S,save,$,$$,esc,shuffle,ICON,speak}=A, L=A.lesson;
 function frame(root,{n,label,pct,foot}){
   root.innerHTML=`<div class="lv"><header class="lvtop"><button class="btn sm" id="lvx" type="button" aria-label="Thoát, lưu vị trí đang học">✕ Thoát</button><div class="lvpg"><span>Bài ${n} · ${label}</span>${pct!=null?`<div class="lvbar" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>`:''}</div></header>
     <div class="lvbody" id="lvbody"></div>${foot?`<footer class="lvnav"><div class="lvgo">${foot}</div></footer>`:''}</div>`;
-  window.scrollTo(0,0); L.shell(true);
+  window.scrollTo(0,0); if('speechSynthesis' in window)speechSynthesis.cancel(); if(A.stopSyllable)A.stopSyllable(); L.shell(true);
   $('#lvx').onclick=()=>{A.cleanup();L.goto('#bai')};
   const b=$('#lvbody'); A.setMain(b); return b;
 }
 const bump=k=>{if(!S.done||typeof S.done!=='object')S.done={};S.done[k]=(S.done[k]||0)+1;save()};
-const skip=(n,k)=>{S.skipSteps=Object.assign({},S.skipSteps,{[`u${n}-${k}`]:1});save()};
+const skip=(n,k)=>L.skipStages(n,[k]);
+const askSkip=(t,f)=>L.confirmBox(`Bỏ qua ${t}?`,'<p class="meta">Phần này sẽ ghi “Đã bỏ qua”, không tính hoàn thành. Bạn quay lại học bất cứ lúc nào.</p>','Bỏ qua',f);
 
 /* ---------- bài khóa ---------- */
 function khoa(root,n){
@@ -26,7 +27,7 @@ function khoa(root,n){
   A.khoa.render(M,n,{flow:'text',t:ti});
   $('#kpv').onclick=()=>{if(ti){L.put(n,{ti:ti-1});khoa(root,n)}else{A.cleanup();L.openStage(n,'vocab')}};
   $('#knx').onclick=()=>{L.put(n,ti<T-1?{ti:ti+1}:{ks:1});khoa(root,n)};
-  const sk=$('#kskip'); if(sk)sk.onclick=()=>{skip(n,'khoa');after(root,n,'khoa')};
+  const sk=$('#kskip'); if(sk)sk.onclick=()=>askSkip('kiểm tra bài khóa',()=>{skip(n,'khoa');after(root,n,'khoa')});
 }
 /* câu hỏi hiểu bài (3–4 câu có sẵn) */
 function khoaQuiz(root,n){
@@ -34,7 +35,7 @@ function khoaQuiz(root,n){
   const M=frame(root,{n,label:'Kiểm tra bài khóa',pct:T/(T+1)*100,foot:'<button class="btn" id="kpv" type="button">← <span>Đọc lại</span></button><button class="btn" id="kskip" type="button">Bỏ qua</button><button class="btn primary" id="knx" type="button" disabled>Tiếp: xếp câu →</button>'});
   A.khoa.render(M,n,{flow:'quiz',onDone:()=>{const b=$('#knx');if(b){b.disabled=false;b.focus({preventScroll:true})}}});
   $('#kpv').onclick=()=>{L.put(n,{ks:0});khoa(root,n)};
-  $('#kskip').onclick=()=>{skip(n,'khoa');L.put(n,{ks:0,ti:0});after(root,n,'khoa')};
+  $('#kskip').onclick=()=>askSkip('kiểm tra bài khóa',()=>{skip(n,'khoa');L.put(n,{ks:0,ti:0});after(root,n,'khoa')});
   $('#knx').onclick=()=>{L.put(n,{ks:2});khoaOrder(root,n)};
 }
 /* xếp 2 câu lấy từ chính bài khóa */
@@ -55,12 +56,12 @@ function gram(root,n){
   L.put(n,{st:'gram',gi});
   const E=A.explain, sec=(t,h)=>h?`<div class="lvblock"><h3>${t}</h3>${h}</div>`:'';
   const M=frame(root,{n,label:`Ngữ pháp ${gi+1}/${G.length}`,pct:(gi+(did?1:.4))/G.length*100,
-    foot:`<button class="btn" id="gpv" type="button">← <span>${gi?'Điểm trước':'Bài khóa'}</span></button><button class="btn" id="gskip" type="button">${gi<G.length-1?'Bỏ qua điểm này':'Bỏ qua'}</button><button class="btn primary" id="gq" type="button">${did?'Làm lại':'Luyện'} ${g.q.length} câu →</button>`});
+    foot:`<button class="btn" id="gpv" type="button">← <span>${gi?'Điểm trước':'Bài khóa'}</span></button><button class="btn" id="gskip" type="button">${gi<G.length-1?'Để sau':did?'Xong':'Bỏ qua'}</button><button class="btn primary" id="gq" type="button">${did?'Làm lại':'Luyện'} ${g.q.length} câu →</button>`});
   M.innerHTML=`<article class="lvgram"><h2 class="sect">${esc(g.t)}${g.mo?' <span class="xtag k-mo">Mở rộng</span>':''}</h2><div class="lvform">${esc(g.f)}</div><p class="lvexp">${esc(g.d)}</p>
     ${sec('Ví dụ',g.ex.map(([h,m])=>E.line(h,'',m)).join(''))}
     ${d.l&&d.l.length?sec('Lỗi người Việt hay mắc',`<ul class="gerr">${d.l.map(([a,b,w])=>`<li><span class="no hz">${esc(a)}</span> → <span class="yes hz">${A.tap(b)}</span><br><span class="xp">${esc(E.pyOf(b))}</span><br>${esc(w)}</li>`).join('')}</ul>`):''}
     ${d.k?`<details class="lvblock"><summary><b>Cách dùng chi tiết</b></summary><dl class="lvdl"><dt>Vị trí trong câu</dt><dd>${esc(d.v)}</dd><dt>Khi nào dùng</dt><dd>${esc(d.k)}</dd><dt>Khi nào không dùng</dt><dd>${esc(d.x)}</dd><dt>Dễ nhầm với</dt><dd>${esc(d.s)}</dd></dl></details>`:''}</article>`;
-  const step=()=>{if(gi<G.length-1){L.put(n,{gi:gi+1});gram(root,n)}else finishGram()};
+  const step=()=>{if(gi<G.length-1){L.put(n,{gi:gi+1});gram(root,n)}else{const q=L.get(n).gq||{},m=G.filter(y=>!q[y.g.t]);if(m.length&&!((S.done||{})['gram-'+n]>0))askSkip(`${m.length} điểm ngữ pháp chưa luyện`,finishGram);else finishGram()}};
   function finishGram(){const q=L.get(n).gq||{};if(G.every(y=>q[y.g.t]))bump('gram-'+n);else skip(n,'gram');L.put(n,{gi:0});after(root,n,'gram')}
   $('#gpv').onclick=()=>{if(gi){L.put(n,{gi:gi-1});gram(root,n)}else{A.cleanup();L.openStage(n,'khoa')}};
   $('#gskip').onclick=step;

@@ -2,7 +2,7 @@
 (function(){
 const A=window.App, {S,save,$,esc,toast,ago,KEY}=A;
 const SY={mode:'off',user:null,status:'',last:0,err:''};
-let db=null, auth=null, pushT=null, applying=false, lastPull=0;
+let dirty=false, db=null, auth=null, pushT=null, applying=false, lastPull=0;
 
 /* ---------- gộp tiến độ: không làm mất dữ liệu của máy nào ---------- */
 const maxMap=(a,b)=>{const o={...(b||{})};for(const [k,v] of Object.entries(a||{}))o[k]=Math.max(+v||0,+o[k]||0);return o};
@@ -21,7 +21,9 @@ function mergeState(L,R){
     const rv={...(R.review||{})};
     for(const [h,c] of Object.entries(L.review||{})){
       const r=rv[h];
-      if(!r||(c.lastReviewedAt||0)>(r.lastReviewedAt||0)||((c.lastReviewedAt||0)===(r.lastReviewedAt||0)&&(c.totalReviews||0)>=(r.totalReviews||0)))rv[h]=c;
+      const ca=c.lastReviewedAt||0,ra=r?r.lastReviewedAt||0:0,cn=c.totalReviews||0,rn=r?r.totalReviews||0:0;
+      /* cùng lần ôn: giữ bản được đưa vào hàng ôn nhiều hơn (flag), để "cần ôn lại" ở máy kia không bị mất */
+      if(!r||ca>ra||(ca===ra&&(cn>rn||(cn===rn&&(c.flagged||0)>=(r.flagged||0)))))rv[h]=c;
     }
     o.review=rv;
     /* mức nhớ cũ (S.box) của từ đã được đánh giá SRS đi theo lịch ôn, không lấy mức cao nhất */
@@ -30,10 +32,12 @@ function mergeState(L,R){
   /* số liệu lộ trình và điểm yếu: bộ đếm lấy giá trị lớn nhất, đánh dấu thì hợp lại */
   if(L.done||R.done)o.done=maxMap(L.done,R.done);
   if(L.stats||R.stats)o.stats=maxMap(L.stats,R.stats);
-  /* luồng học theo bài: vị trí và giai đoạn theo máy học gần nhất; từ đã xem, đã đánh dấu thì hợp lại */
+  /* luồng học theo bài: vị trí và giai đoạn theo máy có thay đổi gần nhất; từ đã xem hợp lại;
+     từ được đánh dấu ở cả hai máy thì theo lần đánh dấu mới hơn của chính từ đó (mt; bản cũ chưa có mt thì lấy t của bài) */
   if(L.lesson||R.lesson){o.lesson={...(R.lesson||{})};for(const [n,x] of Object.entries(L.lesson||{})){const y=o.lesson[n];
-    if(!y){o.lesson[n]=x;continue} const [a,b]=(x.t||0)>=(y.t||0)?[x,y]:[y,x];
-    o.lesson[n]={...b,...a,seen:{...(b.seen||{}),...(a.seen||{})},mark:{...(b.mark||{}),...(a.mark||{})},vdone:Math.max(a.vdone||0,b.vdone||0),fin:Math.max(a.fin||0,b.fin||0),gq:{...(b.gq||{}),...(a.gq||{})}}}}
+    if(!y){o.lesson[n]=x;continue} const [a,b]=(x.t||0)>=(y.t||0)?[x,y]:[y,x], mark={...(b.mark||{})}, mt={...(b.mt||{})}, when=(z,h)=>(z.mt||{})[h]||z.t||0;
+    for(const [h,k] of Object.entries(a.mark||{}))if(mark[h]==null||when(a,h)>=when(b,h)){mark[h]=k;if((a.mt||{})[h])mt[h]=a.mt[h];else delete mt[h]}
+    o.lesson[n]={...b,...a,seen:{...(b.seen||{}),...(a.seen||{})},mark,mt,vdone:Math.max(a.vdone||0,b.vdone||0),fin:Math.max(a.fin||0,b.fin||0),gq:{...(b.gq||{}),...(a.gq||{})}}}}
   if(L.pyDone||R.pyDone)o.pyDone={...(R.pyDone||{}),...(L.pyDone||{})};
   if(L.skipSteps||R.skipSteps)o.skipSteps={...(R.skipSteps||{}),...(L.skipSteps||{})};
   o.track=L.track||R.track||'';
@@ -90,6 +94,8 @@ async function signIn(){
 }
 async function signOut(){if(auth){await auth.signOut();toast('Đã đăng xuất. Tiến độ vẫn còn trên máy này.')}}
 const docRef=()=>db.collection('users').doc(SY.user.uid);
+/* đưa kết quả gộp vào S; gộp lại với S hiện tại vì người học có thể vừa học thêm trong lúc chờ mạng */
+function apply(m){const f=mergeState(S,m);if(JSON.stringify(f)===JSON.stringify(S))return;applying=true;try{for(const k of Object.keys(S))delete S[k];Object.assign(S,f);save()}finally{applying=false}A.renderStats()}
 async function pull(first){
   if(!SY.user)return; lastPull=Date.now(); setStatus('syncing');
   try{
@@ -101,7 +107,7 @@ async function pull(first){
     applying=true; for(const k of Object.keys(S))delete S[k]; Object.assign(S,merged); save(); applying=false;
     A.renderStats();
     await push(true);
-    if(changed){const h=location.hash||'#home'; if(['#home','#lichsu',''].includes(h))A.route(); if(first&&remote)toast('Đã gộp tiến độ từ máy khác')}
+    if(changed){const h=location.hash||'#home'; if(['#home','#lichsu','#bai',''].includes(h))A.route(); if(first&&remote)toast('Đã gộp tiến độ từ máy khác')}
   }catch(e){applying=false;setStatus('error',friendly(e))}
 }
 async function push(now){
@@ -110,8 +116,12 @@ async function push(now){
   const run=async()=>{
     setStatus('syncing');
     try{
-      await docRef().set({state:JSON.parse(JSON.stringify(S)),updatedAt:firebase.firestore.FieldValue.serverTimestamp(),device:(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||''});
-      SY.last=Date.now(); setStatus('ok');
+      /* đọc bản trên mây, gộp rồi mới ghi, trong một giao dịch: hai máy cùng mở không ghi đè nhau */
+      const ref=docRef(), merged=await db.runTransaction(async tx=>{
+        const snap=await tx.get(ref), remote=snap.exists?snap.data().state:null, m=mergeState(S,remote||{});
+        tx.set(ref,{state:JSON.parse(JSON.stringify(m)),updatedAt:firebase.firestore.FieldValue.serverTimestamp(),device:(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||''});
+        return m});
+      dirty=false; apply(merged); SY.last=Date.now(); setStatus('ok');
     }catch(e){setStatus('error',friendly(e))}
   };
   if(now)return run(); pushT=setTimeout(run,4000);
@@ -119,6 +129,9 @@ async function push(now){
 window.onAppSave=()=>{if(!applying&&SY.user)push(false)};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SY.user&&Date.now()-lastPull>30000)pull(false)});
 window.addEventListener('online',()=>{if(SY.user)pull(false)});
+/* ẩn hoặc đóng trang khi còn thay đổi chờ gửi: gửi ngay */
+const os=window.onAppSave; window.onAppSave=()=>{if(!applying)dirty=true;os()};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&SY.user&&dirty){dirty=false;push(true)}});
 
 /* ---------- giao diện ---------- */
 const CLOUD='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 .5-8.97A6 6 0 0 0 6.34 9.02 4 4 0 0 0 7 19z"/></svg>';

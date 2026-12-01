@@ -178,7 +178,8 @@ function note(it,tg,r){
 function open(box,it){
   if(box.dataset.open===it.key){box.dataset.open='';box.innerHTML='';return}
   box.dataset.open=it.key; const tg=target(it.syl); let url='';
-  const model=async b=>{for(const g of tg)await A.playSyllable(g.t?A.retone(g.p.replace(/r$/,x=>bare(g.p)==='er'?x:''),g.t):g.p,b,{h:it.h})};
+  /* từ nhiều âm tiết: giọng máy đọc cả từ, không ghép từng âm (sai biến điệu, ngắt nhịp) */
+  const model=b=>tg.length===1&&A.hasSyllable(tg[0].p)?A.playSyllable(tg[0].p,b,{h:it.h}):speak(it.h,false,b);
   const draw=()=>{const cal=voice();
     box.innerHTML=`<div class="tone"><div class="tonehd"><span class="hz">${esc(it.h)}</span> <span class="py">${tg.map(g=>`<span class="t${g.t}">${esc(g.p)}</span>`).join(' ')}</span>${tg.some(g=>g.sandhi)?'<span class="meta">hai thanh 3 đi liền: âm trước đọc thanh 2</span>':''}</div>
       ${cal?`<div class="row l"><button class="btn sm" data-t="model" type="button">${ICON.spk} Nghe mẫu</button><button class="btn sm primary" data-t="rec" type="button">${ICON.mic} Ghi âm</button><button class="btn sm" data-t="mine" type="button" disabled>Giọng bạn</button></div>
@@ -210,8 +211,8 @@ function embed(box,it){
   const can=CAN&&okFor(it.syl), tg=can?target(it.syl):[]; let url='';
   const draw=()=>{const cal=voice(), q=k=>$(`[data-t="${k}"]`,box);
     box.innerHTML=`<div class="tonemb"><div class="row l"><button class="btn sm" data-t="model" type="button">${ICON.spk} Nghe mẫu</button><button class="btn sm tonrec" data-t="rec" type="button" ${CAN?'':'disabled'}>${ICON.mic} Ghi âm</button><button class="btn sm" data-t="mine" type="button" disabled>▶ Giọng bạn</button></div>
-      <div class="tonest meta" aria-live="polite">${!CAN?HELP.unsupported+' Bạn vẫn nghe mẫu và đọc theo được.':!can&&it.unsup?it.unsup:!can?'Từ này chưa kiểm tra được thanh điệu (chỉ hỗ trợ từ 1–2 âm tiết). Bạn vẫn ghi âm và nghe lại được.':cal?'Nghe mẫu, bấm Ghi âm rồi đọc. Không bắt buộc.':'Bạn ghi âm và nghe lại được ngay. Muốn kiểm tra thanh điệu thì hiệu chỉnh giọng một lần.'}</div><div class="tonech"></div>
-      ${can?`<p class="meta">${cal?NOTE:''} <button class="linkbtn" data-t="cal" type="button">${cal?'Hiệu chỉnh lại giọng':'Hiệu chỉnh giọng (4 âm, một lần)'}</button></p>`:''}</div>`;
+      <div class="tonest meta" aria-live="polite">${!CAN?HELP.unsupported+' Bạn vẫn nghe mẫu và đọc theo được.':!can&&it.unsup?it.unsup:!can?'<b>Ghi âm, nghe lại.</b> Từ này chưa kiểm tra được thanh điệu (chỉ hỗ trợ từ 1–2 âm tiết).':cal?'<b>Ghi âm, nghe lại và kiểm tra thanh điệu.</b> Không bắt buộc.':'<b>Ghi âm, nghe lại.</b> Muốn kiểm tra thanh điệu thì hiệu chỉnh giọng một lần.'}</div><div class="tonech"></div>
+      ${can?`<p class="meta"><span class="tonnote" hidden>${NOTE}</span> <button class="linkbtn" data-t="cal" type="button">${cal?'Hiệu chỉnh lại giọng':'Hiệu chỉnh giọng (4 âm, một lần)'}</button></p>`:''}</div>`;
     const st=$('.tonest',box), ch=$('.tonech',box);
     q('model').onclick=e=>it.model(e.currentTarget);
     q('mine').onclick=async e=>{const b=e.currentTarget;b.disabled=true;await A.speech.playUrl(url);b.disabled=false};
@@ -227,7 +228,8 @@ function embed(box,it){
         if(!can||!cal){st.textContent='Đã ghi. Bấm “Giọng bạn” để nghe lại rồi so với mẫu.';return}
         const r=analyse(x,tg,cal); if(!r)throw fail('none');
         const refs=await Promise.all(tg.map((g,i)=>g.name?refContour(g.name).then(c=>c&&i===0&&tg.length===2&&g.t===3?resample(c.slice(0,13),24):c):null)); if(!rb.isConnected)return;
-        ch.innerHTML=tg.map((g,i)=>chart(r[i],refs[i],g,i)).join(''); st.innerHTML=tg.map((g,i)=>`<div class="tcm tc-${r[i]?r[i].lv:'none'}"><b>${esc(g.p)}</b> ${r[i]?comment(r[i],g):comment({},{...g,t:0})}</div>`).join('');
+        const nt=$('.tonnote',box); if(nt)nt.hidden=false;
+        ch.innerHTML=tg.map((g,i)=>chart(r[i],refs[i],g,i)).join(''); st.innerHTML='<b>Kiểm tra thanh điệu</b>'+tg.map((g,i)=>`<div class="tcm tc-${r[i]?r[i].lv:'none'}"><b>${esc(g.p)}</b> ${r[i]?comment(r[i],g):comment({},{...g,t:0})}</div>`).join('');
         note(it,tg,r)}
       catch(e){if(rb.isConnected){st.textContent=helpFor(e)}}
       finally{if(rb.isConnected){rb.classList.remove('on');rb.innerHTML=`${ICON.mic} Ghi lại`}}
