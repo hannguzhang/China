@@ -286,5 +286,5 @@ function hubPlay(root,h){
     if(m<0){done=true;save();A.addTimer(setTimeout(()=>A.showResult({title:`Sơ đồ từ ghép · ${h.c}`,score:null,correct:ws.length-miss.size,total:ws.length,xp:ws.length*2,replay:()=>hubPlay(root,h),back:()=>hubView(root,h),backLabel:'Về sơ đồ'}),900))}});
   draw();
 }
-A.m3={zRounds,Z,match,kFind,K,others,TYPES};
+A.m3={make:MAKE,zRounds,Z,match,kFind,K,others,TYPES};
 })();

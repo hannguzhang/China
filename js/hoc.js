@@ -3,7 +3,7 @@
 const A=window.App, {UNITS,ALLSENTS,S,save,$,$$,box,unit,esc,pyHTML,pyPlain,toneOf,retone,shuffle,sample,rand,distract,mastery,ICON,speak,pic}=A;
 let root, HM;
 
-A.register('hoc',r=>{root=r; build();});
+A.register('hoc',r=>{root=r; outBack=null; build();});
 
 function build(){
   root.innerHTML=`<div class="layout">
@@ -198,7 +198,10 @@ const GAMES=[
 ];
 function poolNote(){return `<p class="note">Từ dùng: <b>${S.prev&&S.unit>1?`bài 1 đến bài ${S.unit}`:`bài ${S.unit}`}</b> (${A.unitWords().length} từ). Bật “Ôn cả từ của các bài trước” ở cột bên trái để trộn từ cũ. Muốn chơi kiểu gõ pinyin, thử <a href="#mua">Mưa từ vựng</a>.</p>`}
 function renderGames(){const ar=A.takeAutorun&&A.takeAutorun('game');if(ar){const g=GAMES.find(x=>x.k===ar);if(g)return g.run()}A.menu(HM,GAMES,poolNote())}
-const backGames=toTab('game'), backListen=toTab('listen');
+/* trò chơi và bài nghe dùng chung cho luồng học theo bài: chạy trong vùng el, thoát thì gọi back (js/lesson-practice.js) */
+let outBack=null;
+const backGames=()=>outBack?outBack():toTab('game')(), backListen=()=>outBack?outBack():toTab('listen')();
+A.hocx={run(k,el,back){HM=el;outBack=back;A.setMain(el);({match:gMatch,speed:gSpeed,tone:gTone,lword:lWord,lsent:lSent,lorder:lOrder})[k]()}};
 
 function gMatch(){
   A.cleanup();

@@ -24,13 +24,14 @@ function vocabStat(n){
 }
 /* các giai đoạn của một bài: st = none | doing | done; opt = tùy chọn */
 function stages(n){
-  const v=vocabStat(n), g=A.gram?A.gram.forUnit(n).length:0, games=['match','speed','tone'].filter(k=>doneN(`${k}-${n}`)).length, lis=['lword','lsent','lorder'].filter(k=>doneN(`${k}-${n}`)).length;
+  const v=vocabStat(n), g=A.gram?A.gram.forUnit(n).length:0, games=['match','speed','vc','mem','lorder','tone'].filter(k=>doneN(`${k}-${n}`)).length, lis=['lword','lsent','lfill','lcomp'].filter(k=>doneN(`${k}-${n}`)).length, spk=['word','sent','khoa'].filter(k=>doneN(`spk${k}-${n}`)).length, fb=(S.best||{})['final-'+n];
   const out=[{k:'vocab',t:'Từ vựng',d:v.seen||v.done?`Đã xem ${v.seen}/${v.total} từ · đã nhớ ${v.known} · cần ôn ${v.need}`:`${v.total} từ`,st:v.done?'done':v.seen?'doing':'none'},
     {k:'khoa',t:'Bài khóa',d:`${window.KHOA[n].texts.length} bài khóa, ${window.KHOA[n].qs.length} câu hỏi`,st:doneN('khoa-'+n)?'done':skipped(n,'khoa')?'skip':get(n).ti||get(n).ks?'doing':'none'}];
   if(g)out.push({k:'gram',t:'Ngữ pháp',d:`${Object.keys(get(n).gq||{}).length&&!doneN('gram-'+n)?`${Object.keys(get(n).gq).length}/`:''}${g} điểm`,st:doneN('gram-'+n)?'done':skipped(n,'gram')?'skip':get(n).gi||Object.keys(get(n).gq||{}).length?'doing':'none'});
-  out.push({k:'game',t:'Trò chơi từ vựng',d:`${games}/3 trò`,st:games===3?'done':games?'doing':'none',opt:true},
-    {k:'listen',t:'Luyện nghe',d:`${lis}/3 bài`,st:lis===3?'done':lis?'doing':'none',opt:true},
-    {k:'speak',t:'Luyện nói',d:'Đọc to câu mẫu',st:UNITS[n-1].sents.some(s=>(S.speak||{})[s.h]!=null)?'done':'none',opt:true});
+  out.push({k:'game',t:'Trò chơi từ vựng',d:games?`Đã chơi ${games} trò`:'Chọn 2 trò bạn thích',st:games>=2?'done':games?'doing':'none',opt:true},
+    {k:'listen',t:'Luyện nghe',d:`${lis}/4 cấp`,st:lis===4?'done':lis?'doing':'none',opt:true},
+    {k:'speak',t:'Luyện nói',d:'Từ, câu, đoạn bài khóa',st:spk||UNITS[n-1].sents.some(s=>(S.speak||{})[s.h]!=null)?'done':'none',opt:true},
+    {k:'final',t:'Kiểm tra cuối bài',d:fb!=null?`Tốt nhất ${fb}%`:'Từ vựng, ngữ pháp, nghe, đọc',st:doneN('final-'+n)?'done':'none',opt:true});
   return out;
 }
 const required=n=>stages(n).filter(s=>!s.opt);
@@ -39,14 +40,12 @@ const finished=n=>required(n).every(over);
 const started=n=>stages(n).some(s=>s.st!=='none');
 const nextStage=n=>required(n).find(s=>!over(s));
 function goto(hash){if(location.hash===hash)A.route();else location.hash=hash}
-/* mở một giai đoạn. Từ vựng: màn học từng từ; các phần khác: tab có sẵn ở trang Học tự do */
+/* mở một giai đoạn trong màn học (#baihoc); các phần luyện tập dùng chung màn 'prac' */
 function openStage(n,k){
   S.unit=n;S.prev=false;
-  if(['vocab','khoa','gram','end'].includes(k)){put(n,{st:k});return goto('#baihoc')}
-  if(k==='speak'){S.spMode='sent';save();return goto('#noi')}
-  S.tab=k; put(n,{st:k}); goto('#hoc');
+  put(n,{st:['vocab','khoa','gram','end'].includes(k)?k:'prac'}); goto('#baihoc');
 }
-function resume(n){const s=nextStage(n);openStage(n,s?s.k:'vocab')}
+function resume(n){const s=nextStage(n);openStage(n,s?s.k:get(n).st==='prac'?'prac':'end')}
 
 /* ---------- trang lộ trình các bài ---------- */
 const ST={none:'Chưa bắt đầu',doing:'Đang học',done:'Đã hoàn thành',skip:'Đã bỏ qua'};
@@ -55,7 +54,7 @@ A.register('bai',root=>{
   root.innerHTML=`<h2 class="sect">Học theo bài</h2><p class="lead">Mỗi bài đi theo thứ tự: từ vựng, bài khóa, ngữ pháp, rồi luyện tập. Phần tùy chọn không bắt buộc để sang bài sau.</p>
   <section class="lpcard"><p class="eyebrow">Bài ${cur} / ${UNITS.length}</p><h3 class="lpt"><span class="hz">${u.hz}</span> ${esc(u.t)}</h3>
     <ol class="lpst">${sg.map((s,i)=>`<li class="st-${s.st}"><button type="button" data-st="${s.k}"><span class="lpn" aria-hidden="true">${s.st==='done'?'✓':i+1}</span><span class="lptx"><b>${s.t}</b><small>${esc(s.d)}</small></span><span class="lpb">${s.st==='none'&&s.opt?'Tùy chọn':ST[s.st]}</span></button></li>`).join('')}</ol>
-    <div class="row l"><button class="btn primary" id="lpgo">${finished(cur)?'Ôn lại bài này':started(cur)?`Tiếp tục: ${nx.t}`:'Bắt đầu bài học'}</button>${vocabStat(cur).seen?'<button class="btn" id="lpsum">Tổng kết từ vựng</button>':''}${finished(cur)&&cur<UNITS.length?`<button class="btn" id="lpnext">Sang bài ${cur+1}</button>`:''}</div></section>
+    <div class="row l"><button class="btn primary" id="lpgo">${finished(cur)?'Luyện tập và tổng kết':started(cur)?`Tiếp tục: ${nx.t}`:'Bắt đầu bài học'}</button>${vocabStat(cur).seen?'<button class="btn" id="lpsum">Tổng kết từ vựng</button>':''}${finished(cur)&&cur<UNITS.length?`<button class="btn" id="lpnext">Sang bài ${cur+1}</button>`:''}</div></section>
   <h3 class="eyebrow" style="margin-top:26px">Tất cả bài học</h3>
   <div class="lplist">${UNITS.map(x=>{const v=vocabStat(x.n),rq=required(x.n),d=rq.filter(over).length;return `<button type="button" class="lpu ${x.n===cur?'on':''} ${d===rq.length?'ok':''}" data-u="${x.n}"><span class="hz">${x.hz}</span><span class="lptx"><b>${x.n}. ${esc(x.t)}</b><small>${d===rq.length?'Đã học xong':started(x.n)?`${v.done?'Đã học từ':`Từ ${v.seen}/${v.total}`} · ${d}/${rq.length} phần`:`${v.total} từ · chưa bắt đầu`}</small></span></button>`}).join('')}</div>`;
   $$('[data-st]',root).forEach(b=>b.onclick=()=>openStage(cur,b.dataset.st));

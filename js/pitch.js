@@ -210,7 +210,7 @@ function embed(box,it){
   const can=CAN&&okFor(it.syl), tg=can?target(it.syl):[]; let url='';
   const draw=()=>{const cal=voice(), q=k=>$(`[data-t="${k}"]`,box);
     box.innerHTML=`<div class="tonemb"><div class="row l"><button class="btn sm" data-t="model" type="button">${ICON.spk} Nghe mẫu</button><button class="btn sm tonrec" data-t="rec" type="button" ${CAN?'':'disabled'}>${ICON.mic} Ghi âm</button><button class="btn sm" data-t="mine" type="button" disabled>▶ Giọng bạn</button></div>
-      <div class="tonest meta" aria-live="polite">${!CAN?HELP.unsupported+' Bạn vẫn nghe mẫu và đọc theo được.':!can?'Từ này chưa kiểm tra được thanh điệu (chỉ hỗ trợ từ 1–2 âm tiết). Bạn vẫn ghi âm và nghe lại được.':cal?'Nghe mẫu, bấm Ghi âm rồi đọc. Không bắt buộc.':'Bạn ghi âm và nghe lại được ngay. Muốn kiểm tra thanh điệu thì hiệu chỉnh giọng một lần.'}</div><div class="tonech"></div>
+      <div class="tonest meta" aria-live="polite">${!CAN?HELP.unsupported+' Bạn vẫn nghe mẫu và đọc theo được.':!can&&it.unsup?it.unsup:!can?'Từ này chưa kiểm tra được thanh điệu (chỉ hỗ trợ từ 1–2 âm tiết). Bạn vẫn ghi âm và nghe lại được.':cal?'Nghe mẫu, bấm Ghi âm rồi đọc. Không bắt buộc.':'Bạn ghi âm và nghe lại được ngay. Muốn kiểm tra thanh điệu thì hiệu chỉnh giọng một lần.'}</div><div class="tonech"></div>
       ${can?`<p class="meta">${cal?NOTE:''} <button class="linkbtn" data-t="cal" type="button">${cal?'Hiệu chỉnh lại giọng':'Hiệu chỉnh giọng (4 âm, một lần)'}</button></p>`:''}</div>`;
     const st=$('.tonest',box), ch=$('.tonech',box);
     q('model').onclick=e=>it.model(e.currentTarget);

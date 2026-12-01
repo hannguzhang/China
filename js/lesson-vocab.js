@@ -9,7 +9,7 @@ let fresh=0, asked=0;                                     // số từ mới xem
 A.register('baihoc',root=>{
   A.setMain(root); const n=Math.min(UNITS.length,Math.max(1,S.unit||1)), v=A.lessonView; A.lessonView='';
   if(v==='sum')return summary(root,n);
-  const st=L.get(n).st; if(st==='khoa'||st==='gram'||st==='end')return L.study[st](root,n);
+  const st=L.get(n).st; if(['khoa','gram','prac','end'].includes(st))return L.study[st](root,n);
   const l=L.get(n), ws=UNITS[n-1].words; let i=Math.min(l.vi||0,ws.length-1);
   /* thoát khi từ đang mở đã đánh dấu thì mở từ kế tiếp */
   if(!l.vdone&&l.mark[ws[i].h]&&i<ws.length-1)i++;

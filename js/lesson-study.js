@@ -75,18 +75,18 @@ function gram(root,n){
 }
 
 /* ---------- sang giai đoạn kế tiếp ---------- */
-function after(root,n,k){A.cleanup();if(k==='khoa'&&A.gram.forUnit(n).length)return L.openStage(n,'gram');L.put(n,{st:'end'});end(root,n)}
+function after(root,n,k){A.cleanup();if(k==='khoa'&&A.gram.forUnit(n).length)return L.openStage(n,'gram');L.openStage(n,'prac')}
 /* kết thúc phần bắt buộc */
 function end(root,n){
   A.cleanup(); const u=UNITS[n-1], v=L.vocabStat(n), sg=L.stages(n), due=A.srs.counts(u.words).dueTotal;
   const M=frame(root,{n,label:'Kết thúc bài',pct:100,foot:`<button class="btn" id="epath" type="button">Xem lộ trình bài</button>${n<UNITS.length?`<button class="btn primary" id="enx" type="button">Sang bài ${n+1} →</button>`:''}`});
   M.innerHTML=`<section class="lvword"><div class="lvhz hz" style="font-size:80px">${L.finished(n)?'优':'好'}</div><h2 class="sect">Bài ${n}: ${esc(u.t)}</h2>
-    <ul class="lvend">${sg.filter(s=>!s.opt).map(s=>`<li class="st-${s.st}"><b>${s.t}</b> <span>${esc(L.STX[s.st])}</span></li>`).join('')}</ul>
+    <ul class="lvend">${sg.map(s=>`<li class="st-${s.st}"><b>${s.t}</b> <span>${s.opt&&s.st==='none'?'Tùy chọn':esc(L.STX[s.st])}</span></li>`).join('')}</ul>
     <p class="meta">Đã nhớ ${v.known}, cần ôn ${v.need} trên ${v.total} từ.${due?` Có ${due} từ của bài đang đến hạn ôn.`:''}</p>
-    <div class="row">${due?'<button class="btn" id="esrs" type="button">Ôn từ đến hạn</button>':''}<button class="btn" id="egame" type="button">Trò chơi (tùy chọn)</button><button class="btn" id="elis" type="button">Luyện nghe (tùy chọn)</button></div></section>`;
+    <div class="row">${due?'<button class="btn" id="esrs" type="button">Ôn từ đến hạn</button>':''}<button class="btn" id="egame" type="button">Luyện tập thêm (tùy chọn)</button></div></section>`;
   $('#epath').onclick=()=>L.goto('#bai'); const nx=$('#enx'); if(nx)nx.onclick=()=>{S.unit=n+1;save();L.resume(n+1)};
   const sr=$('#esrs'); if(sr)sr.onclick=()=>{S.unit=n;S.tab='flash';S.fscope='unit';S.prev=false;save();L.goto('#hoc')};
-  $('#egame').onclick=()=>L.openStage(n,'game'); $('#elis').onclick=()=>L.openStage(n,'listen');
+  $('#egame').onclick=()=>L.openStage(n,'prac');
 }
-L.study={khoa,gram,end};
+L.frame=frame; L.study={khoa,gram,end};
 })();
