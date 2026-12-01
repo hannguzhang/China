@@ -57,10 +57,10 @@ function gram(root,n){
   const E=A.explain, sec=(t,h)=>h?`<div class="lvblock"><h3>${t}</h3>${h}</div>`:'';
   const M=frame(root,{n,label:`Ngữ pháp ${gi+1}/${G.length}`,pct:(gi+(did?1:.4))/G.length*100,
     foot:`<button class="btn" id="gpv" type="button">← <span>${gi?'Điểm trước':'Bài khóa'}</span></button><button class="btn" id="gskip" type="button">${gi<G.length-1?'Để sau':did?'Xong':'Bỏ qua'}</button><button class="btn primary" id="gq" type="button">${did?'Làm lại':'Luyện'} ${g.q.length} câu →</button>`});
-  M.innerHTML=`<article class="lvgram"><h2 class="sect">${esc(g.t)}${g.mo?' <span class="xtag k-mo">Mở rộng</span>':''}</h2><div class="lvform">${esc(g.f)}</div><p class="lvexp">${esc(g.d)}</p>
-    ${sec('Ví dụ',g.ex.map(([h,m])=>E.line(h,'',m)).join(''))}
+  M.innerHTML=`<article class="lvgram"><div class="lvgl"><h2 class="sect">${esc(g.t)}${g.mo?' <span class="xtag k-mo">Mở rộng</span>':''}</h2><div class="lvform">${esc(g.f)}</div><p class="lvexp">${esc(g.d)}</p>
+    ${sec('Ví dụ',g.ex.map(([h,m])=>E.line(h,'',m)).join(''))}</div><div class="lvgl">
     ${d.l&&d.l.length?sec('Lỗi người Việt hay mắc',`<ul class="gerr">${d.l.map(([a,b,w])=>`<li><span class="no hz">${esc(a)}</span> → <span class="yes hz">${A.tap(b)}</span><br><span class="xp">${esc(E.pyOf(b))}</span><br>${esc(w)}</li>`).join('')}</ul>`):''}
-    ${d.k?`<details class="lvblock"><summary><b>Cách dùng chi tiết</b></summary><dl class="lvdl"><dt>Vị trí trong câu</dt><dd>${esc(d.v)}</dd><dt>Khi nào dùng</dt><dd>${esc(d.k)}</dd><dt>Khi nào không dùng</dt><dd>${esc(d.x)}</dd><dt>Dễ nhầm với</dt><dd>${esc(d.s)}</dd></dl></details>`:''}</article>`;
+    ${d.k?`<details class="lvblock"><summary><b>Cách dùng chi tiết</b></summary><dl class="lvdl"><dt>Vị trí trong câu</dt><dd>${esc(d.v)}</dd><dt>Khi nào dùng</dt><dd>${esc(d.k)}</dd><dt>Khi nào không dùng</dt><dd>${esc(d.x)}</dd><dt>Dễ nhầm với</dt><dd>${esc(d.s)}</dd></dl></details>`:''}</div></article>`;
   const step=()=>{if(gi<G.length-1){L.put(n,{gi:gi+1});gram(root,n)}else{const q=L.get(n).gq||{},m=G.filter(y=>!q[y.g.t]);if(m.length&&!((S.done||{})['gram-'+n]>0))askSkip(`${m.length} điểm ngữ pháp chưa luyện`,finishGram);else finishGram()}};
   function finishGram(){const q=L.get(n).gq||{};if(G.every(y=>q[y.g.t]))bump('gram-'+n);else skip(n,'gram');L.put(n,{gi:0});after(root,n,'gram')}
   $('#gpv').onclick=()=>{if(gi){L.put(n,{gi:gi-1});gram(root,n)}else{A.cleanup();L.openStage(n,'khoa')}};

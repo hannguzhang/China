@@ -30,7 +30,9 @@ Web tự học tiếng Trung cho người mới bắt đầu, theo danh sách t�
 
 ## Ghi chú
 
-- **Luồng học theo bài** (`js/lesson*.js`): `S.lesson[n]` chỉ giữ vị trí và từ đã xem / đã đánh dấu; hoàn thành đọc từ `S.done`, mức nhớ chỉ ở `S.review`. "Đã nhớ" với từ mới là một lần ôn mức Khó (hỏi lại ngày mai), ở chế độ Tự kiểm tra là mức Tốt (3 ngày); từ đang ôn chưa đến hạn giữ lịch. "Cần ôn lại": từ mới vào học lại sau 10 phút, từ đang ôn vào hàng ôn. Chỉ xem thẻ thì không đổi gì. Không đổi `schemaVersion`; máy cũ thiếu `S.lesson` vẫn chạy.
+- **Luồng học theo bài** (`js/lesson*.js`): `S.lesson[n]` chỉ giữ vị trí và từ đã xem / đã đánh dấu; hoàn thành đọc từ `S.done`, mức nhớ chỉ ở `S.review`. "Đã nhớ" với từ mới là một lần ôn mức Khó (hỏi lại ngày mai), ở chế độ Tự kiểm tra là mức Tốt (3 ngày); từ đang ôn chưa đến hạn giữ lịch. "Cần ôn lại": từ mới vào học lại sau 10 phút, từ đang ôn vào hàng ôn. Chỉ xem thẻ thì không đổi gì. Không đổi `schemaVersion`; máy cũ thiếu `S.lesson` vẫn chạy. Phần chưa đến lượt mở được sau khi xác nhận bỏ qua (`S.skipSteps`, ghi “Đã bỏ qua”). Hai máy đánh dấu cùng một từ: lấy lần đánh dấu mới hơn của chính từ đó.
+- **Đồng bộ** (`js/sync.js`): mỗi lần gửi là một giao dịch Firestore đọc bản trên mây, gộp rồi mới ghi, nên hai máy cùng mở không ghi đè nhau. Ngoại tuyến thì dữ liệu nằm ở máy, có mạng lại sẽ gộp.
+- **Âm thanh:** từ một âm tiết dùng ghi âm người thật, từ nhiều âm tiết dùng giọng máy đọc cả từ (không ghép từng âm).
 
 - **So cao độ** (`js/pitch.js`): ở Luyện nói (từ 1–2 âm tiết, Thanh 1–4, Cặp âm, Biến điệu), web đo cao độ giọng đọc ngay trên máy, vẽ chồng lên đường của ghi âm người thật và báo giống thanh nào. Không cần tài khoản hay khóa, âm thanh không lưu và không gửi đi. Cần hiệu chỉnh giọng một lần trên mỗi máy (đọc mā má mǎ mà; hai con số ở localStorage `hanngu30-giong`). Chỉ chấm thanh điệu, không chấm phụ âm, nguyên âm, thanh nhẹ hay cả câu. Kiểm chứng khi làm (12/2026): mô hình học từ giọng máy nhận đúng thanh 359/408 (88%) ghi âm người thật, báo lệch nhầm 5,6%; thử chéo trên giọng chưa học: báo nhầm 2,5% và bắt được 91% thanh sai với âm đơn, khoảng 5–6% và 89% với từ hai chữ. Chưa thử với giọng người học thật.
 
@@ -54,6 +56,7 @@ css/style.css
 js/lesson.js, lesson-vocab.js, lesson-study.js, lesson-practice.js  luồng học theo bài
 js/data-hsk1.js    506 từ + 480 câu mẫu theo bài
 tools/kiem-tra-cau-mau.py  kiểm tra câu mẫu: chỉ dùng từ đã học, mọi từ có câu ví dụ (python3 tools/kiem-tra-cau-mau.py)
+tools/kiem-tra-tien-do.js  kiểm tra tiến độ, ánh xạ SRS, gộp và đồng bộ hai máy (osascript -l JavaScript tools/kiem-tra-tien-do.js, hoặc node)
 tools/kiem-tra-tu-mo-rong.py  kiểm tra mọi từ ngoài 506 từ đều đã phân loại, không lẫn vào 506 từ
 tools/kiem-tra-bai-khoa.py  kiểm tra bài khóa và câu hỏi: chỉ dùng từ đã học, từ mới nào của bài cũng có trong bài khóa, đúng định dạng
 js/data-extra.js   pinyin, 214 bộ thủ, lượng từ, ngữ pháp, hội thoại
