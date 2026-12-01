@@ -100,7 +100,7 @@ async function record(onRec){
         const all=new Float32Array(len);let p=0;parts.forEach(x=>{all.set(x,p);p+=x.length});res(down16(all,ctx.sampleRate))};
       job.finish=()=>end(false);job.abort=()=>end(true);
       node.onaudioprocess=e=>{const b=new Float32Array(e.inputBuffer.getChannelData(0));parts.push(b);len+=b.length;let s=0;for(let i=0;i<b.length;i++)s+=b[i]*b[i];const rms=Math.sqrt(s/b.length),dt=b.length/ctx.sampleRate,t=len/ctx.sampleRate;
-        if(t<.25||rms<floor*1.4)floor=Math.max(.002,floor*.9+rms*.1); if(rms>Math.max(.007,floor*3)&&t>.12){spoke+=dt;quiet=0}else quiet+=dt;
+        if(t<.25||rms<floor*1.4)floor=Math.min(.02,Math.max(.002,floor*.9+rms*.1)); if(rms>Math.max(.007,floor*3)&&t>.12){spoke+=dt;quiet=0}else quiet+=dt;
         if(t>6||(spoke>.12&&quiet>.85)||(spoke<=.12&&t>5))end(false)};
       src.connect(node);node.connect(mute);mute.connect(ctx.destination); if(onRec)onRec();
     });
@@ -140,6 +140,8 @@ const TIP={'1>2':'Vào giọng ngay ở mức cao rồi giữ ngang, đừng b�
 /* kind: mono | p1 | p2 */
 function judge(kind,s,t,cal){
   const d=classify(kind,s,cal), best=+Object.keys(d).sort((a,b)=>d[a]-d[b])[0], gap=d[t]-d[best];
+  /* quá xa cả bốn thanh (nhiễu, đo hỏng): không ép thành một thanh */
+  if(d[best]-MODEL[kind].det[best-1]>60)return {t,best,gap,lv:'unk',c:norm(s,cal)};
   return {t,best,gap,lv:gap<=1?'ok':gap<=4?'mid':'off',c:norm(s,cal)};
 }
 function analyse(x,tg,cal){
@@ -148,9 +150,10 @@ function analyse(x,tg,cal){
   const y=two(tr); if(!y)return null; const out=tg.map((g,i)=>g.t&&y[i]?judge(i?'p2':'p1',y[i],g.t,cal):y[i]?{t:0,c:norm(y[i],cal),lv:'none'}:null);
   return out.some(o=>o&&o.t)&&out.every((o,i)=>o||!tg[i].t)?out:null;
 }
-const LVT={ok:'Đúng dáng',mid:'Gần đúng',off:'Lệch thanh',none:'Không chấm'};
+const LVT={ok:'Đúng dáng',mid:'Gần đúng',off:'Lệch thanh',none:'Không chấm',unk:'Chưa đủ dữ liệu'};
 function comment(o,g){
   if(!g.t)return 'Thanh nhẹ: đọc ngắn và nhẹ, web không chấm.';
+  if(o.lv==='unk')return 'Chưa đủ dữ liệu, hãy thử lại: đọc rõ, kéo âm dài hơn một chút, ở chỗ yên tĩnh.';
   if(o.lv==='ok')return `Thanh ${g.t} (${SHAPE[g.t]}): dáng giọng khớp.`;
   const tip=TIP[g.t+'>'+(o.best===g.t?'':o.best)]||'';
   return o.lv==='mid'?`Thanh ${g.t}: gần đúng, hơi lẫn sang thanh ${o.best}. ${tip}`:`Thanh ${g.t} (${SHAPE[g.t]}): giọng bạn giống <b>thanh ${o.best}</b> hơn (${SHAPE[o.best]}). ${tip}`;
@@ -161,10 +164,16 @@ function chart(o,ref,g,i){
     ${ref?`<path d="${path(ref)}" class="tcr"/>`:''}${o?`<path d="${path(o.c)}" class="tcu"/>`:''}</svg><figcaption><b class="py t${g.t}">${esc(g.p)}</b> <span class="tcl">${o?LVT[o.lv]:''}</span></figcaption></figure>`;
 }
 /* ---------- khung luyện một từ ---------- */
-const HELP={quiet:'Không nghe thấy tiếng nói. Hãy đọc to, rõ và gần micro hơn.',none:'Chưa đo được cao độ. Hãy đọc to, rõ, kéo âm dài hơn một chút, ở chỗ yên tĩnh.',cancel:'Đã dừng.',unsupported:'Trình duyệt này không thu được âm thanh từ micro.'};
+const HELP={quiet:'Không nghe thấy tiếng nói. Hãy đọc to, rõ và gần micro hơn.',none:'Chưa đủ dữ liệu, hãy thử lại. Hãy đọc to, rõ, kéo âm dài hơn một chút, ở chỗ yên tĩnh.',cancel:'Đã dừng.',unsupported:'Trình duyệt này không thu được âm thanh từ micro.'};
 const helpFor=e=>e.pc==='mic'?A.speech.errorHelp(e.extra||'not-allowed'):HELP[e.pc]||HELP.none;
 const NOTE='So dáng cao độ trên máy bạn, chỉ để tham khảo. Không chấm phụ âm, nguyên âm. Âm thanh không được lưu hay gửi đi.';
 function bump(k){if(!S.stats||typeof S.stats!=='object')S.stats={};S.stats[k]=(S.stats[k]||0)+1}
+/* ghi số liệu thanh và chữ đọc lệch */
+function note(it,tg,r){
+  const cs=[...it.h].filter(c=>/[\u3400-\u9fff]/.test(c)&&c!=='儿');
+  tg.forEach((g,i)=>{if(!g.t||!r[i]||r[i].lv==='unk')return;bump('va:'+g.t);if(cs.length===tg.length)bump('vd:'+cs[i]);if(r[i].lv==='off'){bump(`vw:${g.t}>${r[i].best}`);if(cs.length===tg.length)bump('vc:'+cs[i])}});
+  save();
+}
 /* it={h,syl:[pinyin có dấu],key,label} */
 function open(box,it){
   if(box.dataset.open===it.key){box.dataset.open='';box.innerHTML='';return}
@@ -188,12 +197,41 @@ function open(box,it){
         const r=analyse(x,tg,cal); if(!r)throw fail('none');
         ch.dataset.done=1; const refs=box._refs||[]; ch.innerHTML=tg.map((g,i)=>chart(r[i],refs[i],g,i)).join('');
         st.innerHTML=tg.map((g,i)=>`<div class="tcm tc-${r[i]?r[i].lv:'none'}"><b>${esc(g.p)}</b> ${r[i]?comment(r[i],g):comment({},{...g,t:0})}</div>`).join('');
-        const cs=[...it.h].filter(c=>/[\u3400-\u9fff]/.test(c)&&c!=='儿');
-        tg.forEach((g,i)=>{if(!g.t||!r[i])return;bump('va:'+g.t);if(cs.length===tg.length)bump('vd:'+cs[i]);if(r[i].lv==='off'){bump(`vw:${g.t}>${r[i].best}`);if(cs.length===tg.length)bump('vc:'+cs[i])}});
-        save(); A.speech.credit('tone',it.key,'So cao độ',`${it.h} ${tg.map(g=>g.p).join(' ')}`)}
+        note(it,tg,r); A.speech.credit('tone',it.key,'So cao độ',`${it.h} ${tg.map(g=>g.p).join(' ')}`)}
       catch(e){if(box.isConnected)st.textContent=helpFor(e)}
       finally{if(rb.isConnected){rb.classList.remove('on');rb.innerHTML=`${ICON.mic} Ghi lại`}}
     };
+  };
+  draw();
+}
+/* khung gọn nhúng trong thẻ từ: luôn ghi âm và nghe lại được; chấm thanh khi từ được hỗ trợ và đã hiệu chỉnh giọng.
+   it={h,syl,key,model(btn)} */
+function embed(box,it){
+  const can=CAN&&okFor(it.syl), tg=can?target(it.syl):[]; let url='';
+  const draw=()=>{const cal=voice(), q=k=>$(`[data-t="${k}"]`,box);
+    box.innerHTML=`<div class="tonemb"><div class="row l"><button class="btn sm" data-t="model" type="button">${ICON.spk} Nghe mẫu</button><button class="btn sm tonrec" data-t="rec" type="button" ${CAN?'':'disabled'}>${ICON.mic} Ghi âm</button><button class="btn sm" data-t="mine" type="button" disabled>▶ Giọng bạn</button></div>
+      <div class="tonest meta" aria-live="polite">${!CAN?HELP.unsupported+' Bạn vẫn nghe mẫu và đọc theo được.':!can?'Từ này chưa kiểm tra được thanh điệu (chỉ hỗ trợ từ 1–2 âm tiết). Bạn vẫn ghi âm và nghe lại được.':cal?'Nghe mẫu, bấm Ghi âm rồi đọc. Không bắt buộc.':'Bạn ghi âm và nghe lại được ngay. Muốn kiểm tra thanh điệu thì hiệu chỉnh giọng một lần.'}</div><div class="tonech"></div>
+      ${can?`<p class="meta">${cal?NOTE:''} <button class="linkbtn" data-t="cal" type="button">${cal?'Hiệu chỉnh lại giọng':'Hiệu chỉnh giọng (4 âm, một lần)'}</button></p>`:''}</div>`;
+    const st=$('.tonest',box), ch=$('.tonech',box);
+    q('model').onclick=e=>it.model(e.currentTarget);
+    q('mine').onclick=async e=>{const b=e.currentTarget;b.disabled=true;await A.speech.playUrl(url);b.disabled=false};
+    const cb=q('cal'); if(cb)cb.onclick=()=>ask(()=>{box.innerHTML='<div class="tone"><div class="tonecal"></div></div>';calUI($('.tonecal',box),draw)});
+    /* xin phép dùng micro một lần, ngay tại thẻ */
+    const ask=f=>{if(!A.speech.consentNeeded())return f();st.innerHTML=A.speech.consentHTML();A.speech.bindConsent(f)};
+    const rb=q('rec'); rb.onclick=()=>ask(go);
+    async function go(){
+      if(rb.classList.contains('on')){stop();return}
+      rb.classList.add('on');rb.innerHTML='■ Dừng';st.textContent='Đang mở micro…';
+      try{const x=await record(()=>{st.innerHTML='<span class="listening">● Đang ghi… tự dừng khi bạn ngừng.</span>'});
+        if(!box.isConnected||!rb.isConnected)return; url=wavUrl(x); q('mine').disabled=false; A.speech.credit('tone',it.key,'Đọc theo mẫu',it.h);
+        if(!can||!cal){st.textContent='Đã ghi. Bấm “Giọng bạn” để nghe lại rồi so với mẫu.';return}
+        const r=analyse(x,tg,cal); if(!r)throw fail('none');
+        const refs=await Promise.all(tg.map((g,i)=>g.name?refContour(g.name).then(c=>c&&i===0&&tg.length===2&&g.t===3?resample(c.slice(0,13),24):c):null)); if(!rb.isConnected)return;
+        ch.innerHTML=tg.map((g,i)=>chart(r[i],refs[i],g,i)).join(''); st.innerHTML=tg.map((g,i)=>`<div class="tcm tc-${r[i]?r[i].lv:'none'}"><b>${esc(g.p)}</b> ${r[i]?comment(r[i],g):comment({},{...g,t:0})}</div>`).join('');
+        note(it,tg,r)}
+      catch(e){if(rb.isConnected){st.textContent=helpFor(e)}}
+      finally{if(rb.isConnected){rb.classList.remove('on');rb.innerHTML=`${ICON.mic} Ghi lại`}}
+    }
   };
   draw();
 }
@@ -221,7 +259,7 @@ function weak(){
   return {tones:tones.sort((x,y)=>y.n-x.n).slice(0,3),chars:chars.sort((x,y)=>y.n/y.of-x.n/x.of||y.n-x.n).slice(0,5)};
 }
 /* pinyin của một từ trong danh sách → âm tiết; pinyin ghi cách bằng dấu cách */
-A.tone={CAN,open,okFor,weak,NOTE,track,syllable,two,classify,judge,analyse,calibrate,target,voice,setVoice,loud,freeUrls,cancel};
+A.tone={CAN,open,embed,okFor,weak,NOTE,track,syllable,two,classify,judge,analyse,calibrate,target,voice,setVoice,loud,freeUrls,cancel};
 /* dọn dữ liệu của bản chấm Azure đã gỡ (khóa nếu từng nhập trên máy này) */
 try{localStorage.removeItem('hanngu30-azure');localStorage.removeItem('hanngu30-azure-use')}catch(e){}
 if(S.pron){delete S.pron}

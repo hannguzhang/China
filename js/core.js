@@ -354,7 +354,7 @@ function unitSelect(onChange){
    Máy tính: một hàng trên đầu trang, danh sách thả xuống. Điện thoại (< 768px): thanh cố định cuối màn hình, bảng mục con. */
 const ROUTES={}, NAVG=[
   {g:'home',l:'Trang chủ',s:'Trang chủ',ic:'首',items:[['home','Trang chủ']]},
-  {g:'hocg',l:'Học',s:'Học',ic:'学',items:[['pinyin','Pinyin'],['hoc','Học từ vựng'],['nguphap','Ngữ pháp']]},
+  {g:'hocg',l:'Học',s:'Học',ic:'学',items:[['bai','Học theo bài'],['pinyin','Pinyin'],['hoc','Học tự do'],['nguphap','Ngữ pháp']]},
   {g:'luyen',l:'Luyện',s:'Luyện',ic:'练',items:[['mua','Mưa từ vựng'],['viet','Luyện viết'],['noi','Luyện nói'],['shadow','Shadowing'],['hoithoai','Hội thoại'],['quiz','Mini quiz'],['dochieu','Đọc hiểu'],['chinhta','Chép chính tả'],['sodo','Sơ đồ từ ghép']]},
   {g:'tra',l:'Tra cứu & kiểm tra',s:'Tra cứu',ic:'查',items:[['tukho','Kho từ'],['bothu','Bộ thủ'],['thi','Kiểm tra']]},
   {g:'tiendo',l:'Tiến độ',s:'Tiến độ',ic:'进',items:[['lichsu','Lịch sử']]}];
@@ -392,8 +392,9 @@ function route(){
   cleanup(); stopListen(); if('speechSynthesis' in W)speechSynthesis.cancel();
   let name=(location.hash||'#home').slice(1); if(!ROUTES[name])name='home';
   navClose();
-  $$('#nav a').forEach(a=>{const on=a.dataset.r===name;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
-  $$('#nav .ng').forEach(li=>li.classList.toggle('on',!!$(`a[data-r="${name}"]`,li)));
+  const navName=name==='baihoc'?'bai':name;
+  $$('#nav a').forEach(a=>{const on=a.dataset.r===navName;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  $$('#nav .ng').forEach(li=>li.classList.toggle('on',!!$(`a[data-r="${navName}"]`,li)));
   const root=$('#root'); root.innerHTML=''; MAIN=root;
   ROUTES[name](root);
   window.scrollTo(0,0);
@@ -407,7 +408,8 @@ function start(){
 
 /* ---------- trang chủ ---------- */
 const MODS=[
-  ['hoc','学','Học từ vựng cấp 1',`${ALLWORDS.length} từ chia ${UNITS.length} bài: thẻ từ, flashcard, 3 game và 3 bài luyện nghe.`],
+  ['bai','课','Học theo bài',`${UNITS.length} bài, mỗi bài đi từng bước: từ vựng, bài khóa, ngữ pháp rồi luyện tập.`,'Mới'],
+  ['hoc','学','Học tự do',`${ALLWORDS.length} từ chia ${UNITS.length} bài: vào thẳng thẻ từ, flashcard, bài khóa, 3 game và 3 bài luyện nghe.`],
   ['mua','雨','Mưa từ vựng','Nghĩa tiếng Việt hoặc âm thanh rơi xuống, gõ pinyin để bắn hạ. Có đấu trùm.','Mới'],
   ['viet','写','Luyện viết chữ Hán','Xem thứ tự nét và tự viết trên ô Mễ tự cách, báo nét sai.'],
   ['pinyin','拼','Lộ trình Pinyin','Thanh điệu, thanh mẫu, vận mẫu có âm thanh và bài luyện nghe.'],

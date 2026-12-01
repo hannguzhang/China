@@ -53,8 +53,9 @@ function unitSteps(n){
   const u=UNITS[n-1], ws=u.words, intro=introduced(ws), d=k=>(S.done||{})[`${k}-${n}`]>0;
   const spoke=u.sents.some(s=>(S.speak||{})[s.h]!=null);
   const steps=[
-    {k:'vocab',t:`Học từ mới bài ${n} bằng flashcard`,detail:`${intro}/${ws.length} từ đã học`,done:intro===ws.length,
-      route:'hoc',prep:()=>{S.unit=n;S.tab='flash';S.fscope='unit';S.prev=false}},
+    /* màn học từng từ (js/lesson-vocab.js); xong khi đã đi hết các từ, hoặc mọi từ đã có trong SRS như trước */
+    {k:'vocab',t:`Học từ mới bài ${n}`,detail:(v=>v.seen?`Đã xem ${v.seen}/${v.total} từ`:`${v.total} từ`)(A.lesson.vocabStat(n)),done:A.lesson.vocabStat(n).done,
+      route:'baihoc',prep:()=>{S.unit=n;S.prev=false}},
     /* xong khi đã trả lời hết câu hỏi bài khóa của bài (S.done['khoa-n'], js/khoa.js) */
     ...(A.khoa&&A.khoa.has(n)?[{k:'khoa',t:`Đọc bài khóa bài ${n}`,detail:`${window.KHOA[n].texts.length} bài khóa và ${window.KHOA[n].qs.length} câu hỏi`,done:d('khoa'),
       route:'hoc',prep:()=>{S.unit=n;S.tab='khoa';S.prev=false}}]:[]),

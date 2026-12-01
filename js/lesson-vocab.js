@@ -1,0 +1,115 @@
+/* ================= Học từng từ của bài (màn tập trung, mỗi lần một từ) =================
+   Đánh dấu ánh xạ vào SRS (js/srs.js), không có cách tính mức nhớ riêng:
+   - Đã nhớ, từ mới / đang học: rate 'hard' (hỏi lại ngày mai); ở chế độ Tự kiểm tra: 'good'. Từ đang ôn chưa đến hạn: giữ lịch. Đến hạn: như một lần ôn.
+   - Cần ôn lại, từ mới: rate 'again'; từ đang ôn: flag (vào hàng ôn, không hạ mức nhớ).
+   - Chỉ xem rồi sang từ khác: không đổi gì. */
+(function(){
+const A=window.App, {UNITS,ALLSENTS,S,save,$,$$,esc,pyHTML,pyPlain,ICON,speak,pic,toneOf}=A, L=A.lesson, R=()=>A.srs;
+let fresh=0, asked=0;                                     // số từ mới xem trong phiên, để nhắc nghỉ
+A.register('baihoc',root=>{
+  A.setMain(root); const n=Math.min(UNITS.length,Math.max(1,S.unit||1)), v=A.lessonView; A.lessonView='';
+  if(v==='sum')return summary(root,n);
+  const l=L.get(n), ws=UNITS[n-1].words; let i=Math.min(l.vi||0,ws.length-1);
+  /* thoát khi từ đang mở đã đánh dấu thì mở từ kế tiếp */
+  if(!l.vdone&&l.mark[ws[i].h]&&i<ws.length-1)i++;
+  play(root,n,ws,i,false);
+});
+function shell(on){document.body.classList.toggle('lesson-on',on)}
+function enter(){A.cleanup();shell(true);A.onCleanup(()=>{shell(false);A.tone.cancel();A.tone.freeUrls()})}
+window.addEventListener('hashchange',()=>{if(location.hash!=='#baihoc')shell(false)});
+
+/* ---------- câu ví dụ: cùng bài, ngắn trước ---------- */
+function examples(w){
+  const hit=ALLSENTS.filter(s=>s.tokens.includes(w.h)), part=[...w.h].length===1&&!hit.length?ALLSENTS.filter(s=>s.tokens.some(t=>t.includes(w.h))):[];
+  return [...hit,...part].sort((a,b)=>(a.U>w.U)-(b.U>w.U)||(a.tokens.length<2)-(b.tokens.length<2)||a.tokens.length-b.tokens.length||a.U-b.U).slice(0,4);
+}
+const hl=(s,h)=>s.raw.trim().split(/\s+/).map(t=>{const m=t.match(/^([^，。？！、：]*)(.*)$/);return (m[1]===h?`<mark>${esc(m[1])}</mark>`:[...h].length===1&&!s.tokens.includes(h)&&m[1].includes(h)?esc(m[1]).replace(h,`<mark>${h}</mark>`):A.tap(m[1]))+m[2]}).join('');
+const exHTML=(s,h,i)=>`<div class="vex"><button class="say" data-ex="${i}" aria-label="Nghe câu ví dụ">${ICON.spk}</button><div><div class="hz">${hl(s,h)}</div><div class="vexp">${esc(s.p)}</div><div class="vexm ${S.lvTest?'lvhid':''}">${esc(s.m)}</div></div></div>`;
+/* từ một âm tiết có ghi âm người thật thì dùng ghi âm, còn lại dùng giọng máy */
+function sayWord(w,b){const y=w.p.split(' ');return y.length===1&&toneOf(y[0])&&A.hasSyllable(y[0])?A.playSyllable(y[0],b,{h:w.h}):speak(w.h,false,b)}
+
+/* ---------- đánh dấu ---------- */
+function mark(n,w,k,cb){
+  const l=L.get(n); if(l.mark[w.h]===k)return cb(true);
+  const st=R().status(w.h), due=R().isDue(st); let want='';
+  if(k===1){if(st==='new'||st==='learning'||due)want=S.lvTest?'good':'hard'}
+  else if(st==='new')want='again'; else if(st!=='learning'&&!due){R().flag(w.h);save()}
+  const finish=()=>{const x=L.get(n);L.put(n,{mark:{...x.mark,[w.h]:k},seen:{...x.seen,[w.h]:1}});cb(true)};
+  if(!want)return finish();
+  if(R().rate(w.h,want))return finish();
+  A.addTimer(setTimeout(()=>{if(R().rate(w.h,want))finish();else cb(false)},1300));   // srs chống bấm đúp trong 1,2 giây
+}
+
+/* ---------- màn học ---------- */
+/* deck: danh sách từ; sub=true khi luyện lại từ chưa nhớ (không đổi vị trí của bài) */
+function play(root,n,deck,i,sub){
+  const u=UNITS[n-1];
+  const leave=()=>{A.cleanup();L.goto('#bai')};
+  const see=w=>{const l=L.get(n);if(!l.seen[w.h]){fresh++;L.put(n,{seen:{...l.seen,[w.h]:1}})}};
+  function show(dir){
+    enter(); const w=deck[i], l=L.get(n), ex=examples(w), m=l.mark[w.h]||0, test=!!S.lvTest;
+    if(!sub)L.put(n,{st:'vocab',vi:i});
+    root.innerHTML=`<div class="lv ${dir||''}">
+      <header class="lvtop"><button class="btn sm" id="lvx" type="button" aria-label="Thoát, lưu vị trí đang học">✕ Thoát</button>
+        <div class="lvpg"><span>${sub?'Luyện lại':`Bài ${n}`} · Từ <b>${i+1}</b>/${deck.length}</span><div class="lvbar" role="progressbar" aria-valuenow="${i+1}" aria-valuemin="1" aria-valuemax="${deck.length}"><i style="width:${(i+1)/deck.length*100}%"></i></div></div>
+        <details class="lvopt"><summary aria-label="Tùy chọn">⋯</summary><div><label><input type="checkbox" id="lvt" ${test?'checked':''}> Tự kiểm tra (ẩn nghĩa)</label><label><input type="checkbox" id="lva" ${S.lvMute?'':'checked'}> Tự phát âm khi mở từ</label></div></details></header>
+      <main class="lvmain">
+        <section class="lvword">${pic(w.h,56)}<div class="lvhz hz">${w.h}</div><div class="lvpy">${pyHTML(w.p)}</div>
+          <div class="lvmean ${test?'lvhid':''}" id="lvmean">${esc(w.m)}</div>${test?'<button class="btn sm" id="lvshow" type="button">Hiện nghĩa</button>':''}
+          <button class="lvsay" id="lvsay" type="button">${ICON.spk} Nghe <kbd>Space</kbd></button></section>
+        <section class="lvside">
+          <div class="lvblock"><h3>Ví dụ</h3>${ex.length?exHTML(ex[0],w.h,0):'<p class="meta">Từ này chưa có câu ví dụ.</p>'}${ex.length>1?`<details class="lvmore"><summary>Xem thêm ${ex.length-1} ví dụ</summary>${ex.slice(1).map((s,k)=>exHTML(s,w.h,k+1)).join('')}</details>`:''}</div>
+          <div class="lvblock"><h3>Đọc theo${A.tone.okFor(w.p.split(' '))?' · kiểm tra thanh điệu':''}</h3><div id="lvtone"></div></div>
+        </section>
+      </main>
+      <footer class="lvnav"><div class="lvmk" role="group" aria-label="Tự đánh giá"><button type="button" data-mk="2" class="${m===2?'on':''}" aria-pressed="${m===2}">Cần ôn lại</button><button type="button" data-mk="1" class="${m===1?'on':''}" aria-pressed="${m===1}">Đã nhớ</button></div>
+        <div class="lvgo"><button class="btn" id="lvprev" type="button" ${i===0?'disabled':''}>← <span>Từ trước</span></button><button class="btn primary" id="lvnext" type="button">${i===deck.length-1?'Tổng kết từ vựng':'Từ tiếp theo'} →</button></div></footer></div>`;
+    window.scrollTo(0,0);
+    $('#lvx').onclick=leave;
+    $('#lvsay').onclick=e=>sayWord(w,e.currentTarget);
+    $$('[data-ex]',root).forEach(b=>b.onclick=()=>speak(ex[+b.dataset.ex].h,false,b));
+    $('#lvt').onchange=e=>{S.lvTest=e.target.checked;save();show()}; $('#lva').onchange=e=>{S.lvMute=!e.target.checked;save()};
+    const sh=$('#lvshow'); if(sh)sh.onclick=()=>{$$('.lvhid',root).forEach(x=>x.classList.remove('lvhid'));sh.remove()};
+    A.tone.embed($('#lvtone'),{h:w.h,syl:w.p.split(' '),key:'lv-'+w.h,model:b=>sayWord(w,b)});
+    $$('[data-mk]',root).forEach(b=>b.onclick=()=>{$$('[data-mk]',root).forEach(x=>x.disabled=true);mark(n,w,+b.dataset.mk,ok=>{if(!b.isConnected)return;$$('[data-mk]',root).forEach(x=>{x.disabled=false;const on=ok&&x===b;if(ok){x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)}});A.renderStats()})});
+    const next=()=>{see(w); if(i===deck.length-1)return finish(); i++;
+      if(!sub&&fresh>0&&fresh%10===0&&asked!==fresh){asked=fresh;L.put(n,{vi:i});return rest()} show('nx')};
+    const prev=()=>{if(i>0){i--;show('pv')}};
+    $('#lvnext').onclick=next; $('#lvprev').onclick=prev;
+    A.setKey(e=>{if(e.target.closest&&e.target.closest('button,summary,[role=button]')&&(e.key===' '||e.key==='Enter'))return;
+      if(e.key==='ArrowRight')next();else if(e.key==='ArrowLeft')prev();else if(e.code==='Space'){e.preventDefault();sayWord(w,$('#lvsay'))}});
+    if(!S.lvMute)A.addTimer(setTimeout(()=>sayWord(w,$('#lvsay')),260));
+  }
+  /* nhắc nghỉ sau mỗi 10 từ mới, không chặn */
+  function rest(){
+    enter(); const left=deck.length-i;
+    root.innerHTML=`<div class="lv"><main class="lvmain one"><section class="lvword"><div class="lvhz hz" style="font-size:64px">休息</div><p>Bạn vừa học <b>${fresh}</b> từ mới. Nghỉ ở đây hay học tiếp ${left} từ còn lại của bài?</p><p class="meta">Vị trí đã lưu: lần sau mở đúng từ ${i+1}.</p>
+      <div class="row"><button class="btn primary" id="lvcont" type="button">Học tiếp</button><button class="btn" id="lvrest" type="button">Nghỉ ở đây</button></div></section></main></div>`;
+    $('#lvcont').onclick=()=>show('nx'); $('#lvrest').onclick=leave;
+  }
+  function finish(){if(!sub){const l=L.get(n);L.put(n,{vdone:l.vdone||Date.now(),vi:0});if(!l.vdone)A.addXP(5,'Học từ vựng',`Bài ${n} · xem hết ${deck.length} từ`)} summary(root,n)}
+  show();
+}
+
+/* ---------- tổng kết từ vựng ---------- */
+function summary(root,n){
+  enter(); const u=UNITS[n-1], v=L.vocabStat(n), l=L.get(n), by=k=>u.words.filter(w=>l.mark[w.h]===k), none=u.words.filter(w=>l.seen[w.h]&&!l.mark[w.h]), un=u.words.filter(w=>!l.seen[w.h]);
+  const chips=(ws,cls)=>`<div class="lvchips">${ws.map(w=>`<button type="button" class="lvchip ${cls}" data-w="${w.h}"><span class="hz">${w.h}</span> ${esc(pyPlain(w.p))}</button>`).join('')}</div>`;
+  const box=(t,ws,cls,extra='')=>ws.length?`<div class="lvblock"><h3>${t} (${ws.length})</h3>${chips(ws,cls)}${extra}</div>`:'';
+  root.innerHTML=`<div class="lv"><header class="lvtop"><button class="btn sm" id="lvx" type="button">✕ Thoát</button><div class="lvpg"><span>Bài ${n} · Tổng kết từ vựng</span></div></header>
+    <main class="lvmain one"><section class="lvword"><h2 class="sect"><span class="hz">${u.hz}</span> ${esc(u.t)}</h2>
+      <div class="rstats"><div><b>${v.seen}/${v.total}</b><small>đã xem</small></div><div><b>${v.known}</b><small>đã nhớ</small></div><div><b>${v.need}</b><small>cần ôn lại</small></div></div>
+      <p class="meta">“Đã xem” chưa phải là đã nhớ. Web chỉ hẹn ôn những từ bạn đánh dấu, và mức nhớ chỉ tăng khi bạn ôn đúng hạn.</p></section>
+      ${box('Cần ôn lại',by(2),'need')}
+      ${box('Chưa đánh dấu',none,'',`<div class="row l"><button class="btn sm" id="lvadd" type="button">Đưa ${none.length} từ này vào ôn tập</button></div>`)}
+      ${box('Đã nhớ',by(1),'ok')}${box('Chưa xem',un,'')}</main>
+    <footer class="lvnav"><div class="lvgo">${by(2).length||none.length?`<button class="btn" id="lvre" type="button">Luyện lại ${by(2).length+none.length} từ chưa nhớ</button>`:`<button class="btn" id="lvall" type="button">Xem lại từ đầu</button>`}<button class="btn primary" id="lvkhoa" type="button">Tiếp tục học bài khóa →</button></div></footer></div>`;
+  window.scrollTo(0,0);
+  $('#lvx').onclick=()=>{A.cleanup();L.goto('#bai')};
+  $$('[data-w]',root).forEach(b=>b.onclick=()=>{const w=u.words.find(x=>x.h===b.dataset.w);sayWord(w,b)});
+  const ad=$('#lvadd'); if(ad)ad.onclick=()=>{const m={...L.get(n).mark};none.forEach(w=>{if(R().status(w.h)==='new')R().rate(w.h,'again');m[w.h]=2});L.put(n,{mark:m});A.renderStats();A.toast(`Đã đưa ${none.length} từ vào ôn tập`);summary(root,n)};
+  const re=$('#lvre'); if(re)re.onclick=()=>play(root,n,[...by(2),...none],0,true);
+  const al=$('#lvall'); if(al)al.onclick=()=>{L.put(n,{vi:0});play(root,n,u.words,0,false)};
+  $('#lvkhoa').onclick=()=>{A.cleanup();L.openStage(n,'khoa')};
+}
+})();
