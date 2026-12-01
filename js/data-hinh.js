@@ -1,0 +1,2 @@
+/* Hình minh họa từ vựng (img/tu/). Tạo bằng tools/them-hinh.py, không sửa tay. */
+window.WORD_IMG={"我":"webp","我们":"webp","你":"webp","你们":"webp","您":"webp","他":"webp","他们":"webp","她":"webp","她们":"webp","谁":"avif","谢谢":"webp","不客气":"webp","对不起":"avif","没关系":"webp","再见":"webp","请":"avif","请问":"avif","请进":"avif","请坐":"webp","没什么":"avif","没事儿":"avif","是":"avif","不":"avif","吗":"avif","呢":"avif","很":"avif","也":"avif","好":"avif","的":"avif"};
