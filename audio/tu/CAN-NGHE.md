@@ -1,0 +1,473 @@
+# Ghi âm cần người nghe kiểm tra
+
+Mức 1: file mới, hoặc có dấu hiệu cần xem. Mức 2: biến điệu, thanh nhẹ, âm cuốn lưỡi, âm tiết dùng cho từ. Mức 3: còn lại. Nghe bằng trang `tools/nghe-duyet.html`.
+
+## Mức 1 (72)
+
+- 你 nǐ (Wei Gao): file mới, người đọc khác
+- 他 tā (Yue Tan): đo cao độ chưa khớp thanh 1
+- 不客气 bú kè qi (Congcong): file mới, người đọc khác; biến điệu 不 / 一; có thanh nhẹ
+- 的 de (Wei Gao): file mới, người đọc khác; có thanh nhẹ
+- 多 duō (Wei Gao): file mới, người đọc khác
+- 那 nà (Wei Gao): file mới, người đọc khác
+- 哪儿 nǎr (Wei Gao): file mới, người đọc khác; âm cuốn lưỡi
+- 了 le (Wei Gao): file mới, người đọc khác; có thanh nhẹ
+- 哪 nǎ (Wei Gao): file mới, người đọc khác
+- 子 zǐ (Yue Tan): đo cao độ chưa khớp thanh 3
+- 家人 jiā rén (Luilui6666): file mới, người đọc khác
+- 都 dōu (Wei Gao): file mới, người đọc khác
+- 小姐 xiǎo jie (Yue Tan): đo cao độ lệch (có biến điệu); có thanh nhẹ
+- 来 lái (Wei Gao): file mới, người đọc khác
+- 是不是 shì bu shì (Luilui6666): file mới, người đọc khác; biến điệu 不 / 一; có thanh nhẹ
+- 早上 zǎo shang (Congcong): file mới, người đọc khác; có thanh nhẹ
+- 分 fēn (Yue Tan): đo cao độ chưa khớp thanh 1
+- 星期天 xīng qī tiān (Congcong): file mới, người đọc khác
+- 生日 shēng rì (Yue Tan): nguồn ghi 'shēngri' (thanh nhẹ), web ghi shēng rì
+- 下次 xià cì (Luilui6666): file mới, người đọc khác
+- 吃饭 chī fàn (Luilui6666): file mới, người đọc khác
+- 水果 shuǐ guǒ (Yue Tan): đo cao độ lệch ở âm 2; hai thanh 3 liền nhau
+- 课本 kè běn (Yue Tan): đo cao độ lệch ở âm 2
+- 说话 shuō huà (CanonNi): file mới, người đọc khác
+- 家 jiā (Yue Tan): đo cao độ chưa khớp thanh 1
+- 在家 zài jiā (Luilui6666): file mới, người đọc khác
+- 手机 shǒu jī (Luilui6666): file mới, người đọc khác
+- 打电话 dǎ diàn huà (Congcong): file mới, người đọc khác
+- 电视机 diàn shì jī (Congcong): file mới, người đọc khác
+- 哪里 nǎ lǐ (Yue Tan): đo cao độ lệch nhiều (có biến điệu); hai thanh 3 liền nhau
+- 这里 zhè lǐ (Yue Tan): nguồn ghi zhèli (thanh nhẹ)
+- 那里 nà lǐ (Yue Tan): nguồn ghi nàli (thanh nhẹ)
+- 上边 shàng bian (Yue Tan): nguồn ghi biān, web ghi thanh nhẹ; có thanh nhẹ
+- 下边 xià bian (Yue Tan): nguồn ghi biān, web ghi thanh nhẹ; có thanh nhẹ
+- 前边 qián bian (Yue Tan): nguồn ghi biān, web ghi thanh nhẹ; có thanh nhẹ
+- 后边 hòu bian (Yue Tan): nguồn ghi biān, web ghi thanh nhẹ; có thanh nhẹ
+- 里边 lǐ bian (Yue Tan): nguồn ghi biān, web ghi thanh nhẹ; có thanh nhẹ
+- 外边 wài bian (Yue Tan): nguồn ghi biān, web ghi thanh nhẹ; có thanh nhẹ
+- 东边 dōng bian (Yue Tan): nguồn ghi biān, web ghi thanh nhẹ; có thanh nhẹ
+- 西边 xī bian (Yue Tan): nguồn ghi biān, web ghi thanh nhẹ; có thanh nhẹ
+- 南边 nán bian (Yue Tan): nguồn ghi biān, web ghi thanh nhẹ; có thanh nhẹ
+- 北边 běi bian (Yue Tan): nguồn ghi biān, web ghi thanh nhẹ; có thanh nhẹ
+- 这边 zhè bian (Yue Tan): nguồn ghi biān, web ghi thanh nhẹ; có thanh nhẹ
+- 那边 nà bian (Yue Tan): nguồn ghi biān, web ghi thanh nhẹ; có thanh nhẹ
+- 回家 huí jiā (Luilui6666): file mới, người đọc khác
+- 回来 huí lai (Yue Tan): nguồn ghi lái, web ghi thanh nhẹ; có thanh nhẹ
+- 回去 huí qu (Yue Tan): nguồn ghi qù, web ghi thanh nhẹ; có thanh nhẹ
+- 进来 jìn lai (Yue Tan): nguồn ghi lái, web ghi thanh nhẹ; có thanh nhẹ
+- 进去 jìn qu (Yue Tan): nguồn ghi qù, web ghi thanh nhẹ; có thanh nhẹ
+- 出来 chū lai (Yue Tan): nguồn ghi lái, web ghi thanh nhẹ; có thanh nhẹ
+- 出去 chū qu (Yue Tan): nguồn ghi qù, web ghi thanh nhẹ; có thanh nhẹ
+- 起来 qǐ lai (Yue Tan): nguồn ghi lái, web ghi thanh nhẹ; có thanh nhẹ
+- 跟 gēn (Wei Gao): file mới, người đọc khác
+- 开车 kāi chē (Congcong): file mới, người đọc khác
+- 北京 Běi jīng (Luilui6666): file mới, người đọc khác
+- 中国 Zhōng guó (Luilui6666): file mới, người đọc khác
+- 包 bāo (Yue Tan): đo cao độ chưa khớp thanh 1
+- 打球 dǎ qiú (Luilui6666): file mới, người đọc khác
+- 唱歌 chàng gē (Luilui6666): file mới, người đọc khác
+- 歌 gē (Yue Tan): nguồn ghi pinyin 'gēge' cho file này; đo thấy dài bằng một âm
+- 上网 shàng wǎng (Luilui6666): file mới, người đọc khác
+- 着 zhe (Wei Gao): file mới, người đọc khác; có thanh nhẹ
+- 认识 rèn shi (Yue Tan): đo cao độ lệch nhiều; có thanh nhẹ
+- 高 gāo (Wei Gao): file mới, người đọc khác
+- 行 xíng (Wei Gao): file mới, người đọc khác
+- 下雨 xià yǔ (CanonNi): file mới, người đọc khác
+- 地 de (Wei Gao): file mới, người đọc khác; có thanh nhẹ
+- 还 hái (Wei Gao): file mới, người đọc khác
+- 非常 fēi cháng (Yue Tan): đo cao độ lệch nhiều
+- 有的 yǒu de (Yue Tan): đo cao độ lệch nhiều; có thanh nhẹ
+- 还是 hái shi (Yue Tan): nguồn ghi háishì, web ghi thanh nhẹ; có thanh nhẹ
+- 真的 zhēn de (Congcong): file mới, người đọc khác; có thanh nhẹ
+
+## Mức 2 (78)
+
+- 我们 wǒ men (Yue Tan): có thanh nhẹ
+- 你们 nǐ men (Yue Tan): có thanh nhẹ
+- 他们 tā men (Yue Tan): có thanh nhẹ
+- 她们 tā men (Yue Tan): có thanh nhẹ
+- 们 men (Yue Tan): có thanh nhẹ
+- 谢谢 xiè xie (Yue Tan): có thanh nhẹ
+- 对不起 duì bu qǐ (Yue Tan): biến điệu 不 / 一; có thanh nhẹ
+- 没关系 méi guān xi (Yue Tan): có thanh nhẹ
+- 没什么 méi shén me (Yue Tan): có thanh nhẹ
+- 没事儿 méi shìr (Yue Tan): âm cuốn lưỡi
+- 吗 ma (Yue Tan): có thanh nhẹ
+- 呢 ne (Yue Tan): có thanh nhẹ
+- 一半 yí bàn (Yue Tan): biến điệu 不 / 一
+- 多少 duō shao (Yue Tan): có thanh nhẹ
+- 什么 shén me (Yue Tan): có thanh nhẹ
+- 爸 bà (Chen Wang): từ một âm tiết, dùng ghi âm âm tiết
+- 爸爸 bà ba (Yue Tan): có thanh nhẹ
+- 妈 mā (Chen Wang): từ một âm tiết, dùng ghi âm âm tiết
+- 妈妈 mā ma (Yue Tan): có thanh nhẹ
+- 哥 gē (Chen Wang): từ một âm tiết, dùng ghi âm âm tiết
+- 哥哥 gē ge (Yue Tan): có thanh nhẹ
+- 姐 jiě (Chen Wang): từ một âm tiết, dùng ghi âm âm tiết
+- 姐姐 jiě jie (Yue Tan): có thanh nhẹ
+- 弟 dì (Chen Wang): từ một âm tiết, dùng ghi âm âm tiết
+- 弟弟 dì di (Yue Tan): có thanh nhẹ
+- 妹 mèi (Chen Wang): từ một âm tiết, dùng ghi âm âm tiết
+- 妹妹 mèi mei (Yue Tan): có thanh nhẹ
+- 爷爷 yé ye (Yue Tan): có thanh nhẹ
+- 奶奶 nǎi nai (Yue Tan): có thanh nhẹ
+- 儿子 ér zi (Yue Tan): có thanh nhẹ
+- 女儿 nǚ ér (Yue Tan): âm cuốn lưỡi
+- 孩子 hái zi (Yue Tan): có thanh nhẹ
+- 小孩儿 xiǎo háir (Yue Tan): âm cuốn lưỡi
+- 小朋友 xiǎo péng you (Yue Tan): có thanh nhẹ
+- 吧 ba (Yue Tan): có thanh nhẹ
+- 怎么 zěn me (Yue Tan): có thanh nhẹ
+- 朋友 péng you (Yue Tan): có thanh nhẹ
+- 学生 xué sheng (Yue Tan): có thanh nhẹ
+- 先生 xiān sheng (Yue Tan): có thanh nhẹ
+- 别人 bié ren (Yue Tan): có thanh nhẹ
+- 晚上 wǎn shang (Yue Tan): có thanh nhẹ
+- 时候 shí hou (Yue Tan): có thanh nhẹ
+- 一会儿 yí huìr (Yue Tan): biến điệu 不 / 一; âm cuốn lưỡi
+- 有时候 yǒu shí hou (Yue Tan): có thanh nhẹ
+- 面条儿 miàn tiáor (Yue Tan): âm cuốn lưỡi
+- 包子 bāo zi (Yue Tan): có thanh nhẹ
+- 杯子 bēi zi (Yue Tan): có thanh nhẹ
+- 喜欢 xǐ huan (Yue Tan): có thanh nhẹ
+- 本子 běn zi (Yue Tan): có thanh nhẹ
+- 知识 zhī shi (Yue Tan): có thanh nhẹ
+- 明白 míng bai (Yue Tan): có thanh nhẹ
+- 记得 jì de (Yue Tan): có thanh nhẹ
+- 房子 fáng zi (Yue Tan): có thanh nhẹ
+- 桌子 zhuō zi (Yue Tan): có thanh nhẹ
+- 东西 dōng xi (Yue Tan): có thanh nhẹ
+- 衣服 yī fu (Yue Tan): có thanh nhẹ
+- 左边 zuǒ bian (Yue Tan): có thanh nhẹ
+- 右边 yòu bian (Yue Tan): có thanh nhẹ
+- 一边 yì biān (Yue Tan): biến điệu 不 / 一
+- 路上 lù shang (Yue Tan): có thanh nhẹ
+- 地方 dì fang (Yue Tan): có thanh nhẹ
+- 别的 bié de (Yue Tan): có thanh nhẹ
+- 玩儿 wánr (Yue Tan): âm cuốn lưỡi
+- 好玩儿 hǎo wánr (Yue Tan): âm cuốn lưỡi
+- 休息 xiū xi (Yue Tan): có thanh nhẹ
+- 觉得 jué de (Yue Tan): có thanh nhẹ
+- 名字 míng zi (Yue Tan): có thanh nhẹ
+- 告诉 gào su (Yue Tan): có thanh nhẹ
+- 一样 yí yàng (Yue Tan): biến điệu 不 / 一
+- 不对 bú duì (Yue Tan): biến điệu 不 / 一
+- 一点儿 yì diǎnr (Yue Tan): biến điệu 不 / 一; âm cuốn lưỡi
+- 一些 yì xiē (Yue Tan): biến điệu 不 / 一
+- 有一些 yǒu yì xiē (Yue Tan): biến điệu 不 / 一
+- 一起 yì qǐ (Yue Tan): biến điệu 不 / 一
+- 一块儿 yí kuàir (Yue Tan): biến điệu 不 / 一; âm cuốn lưỡi
+- 一下儿 yí xiàr (Yue Tan): biến điệu 不 / 一; âm cuốn lưỡi
+- 不用 bú yòng (Yue Tan): biến điệu 不 / 一
+- 不大 bú dà (Yue Tan): biến điệu 不 / 一
+
+## Mức 3 (311)
+
+- 我 wǒ (Yue Tan)
+- 您 nín (Yue Tan)
+- 她 tā (Yue Tan)
+- 谁 shéi (Yue Tan)
+- 再见 zài jiàn (Yue Tan)
+- 请 qǐng (Yue Tan)
+- 请问 qǐng wèn (Yue Tan)
+- 是 shì (Yue Tan)
+- 不 bù (Yue Tan)
+- 很 hěn (Yue Tan)
+- 也 yě (Yue Tan)
+- 好 hǎo (Yue Tan)
+- 一 yī (Yue Tan)
+- 二 èr (Yue Tan)
+- 三 sān (Yue Tan)
+- 四 sì (Yue Tan)
+- 五 wǔ (Yue Tan)
+- 六 liù (Yue Tan)
+- 七 qī (Yue Tan)
+- 八 bā (Yue Tan)
+- 九 jiǔ (Yue Tan)
+- 十 shí (Yue Tan)
+- 零 líng (Yue Tan)
+- 百 bǎi (Yue Tan)
+- 两 liǎng (Yue Tan)
+- 半 bàn (Yue Tan)
+- 几 jǐ (Yue Tan)
+- 少 shǎo (Yue Tan)
+- 第 dì (Yue Tan)
+- 个 gè (Yue Tan)
+- 口 kǒu (Yue Tan)
+- 块 kuài (Yue Tan)
+- 次 cì (Yue Tan)
+- 岁 suì (Yue Tan)
+- 这 zhè (Yue Tan)
+- 有 yǒu (Yue Tan)
+- 没有 méi yǒu (Yue Tan)
+- 奶 nǎi (Yue Tan)
+- 在 zài (Yue Tan)
+- 和 hé (Yue Tan)
+- 太 tài (Yue Tan)
+- 这些 zhè xiē (Yue Tan)
+- 那些 nà xiē (Yue Tan)
+- 哪些 nǎ xiē (Yue Tan)
+- 人 rén (Yue Tan)
+- 男 nán (Yue Tan)
+- 女 nǚ (Yue Tan)
+- 男人 nán rén (Yue Tan)
+- 女人 nǚ rén (Yue Tan)
+- 老人 lǎo rén (Yue Tan)
+- 老师 lǎo shī (Yue Tan)
+- 同学 tóng xué (Yue Tan)
+- 医生 yī shēng (Yue Tan)
+- 工人 gōng rén (Yue Tan)
+- 病人 bìng rén (Yue Tan)
+- 去 qù (Yue Tan)
+- 做 zuò (Yue Tan)
+- 今天 jīn tiān (Yue Tan)
+- 明天 míng tiān (Yue Tan)
+- 昨天 zuó tiān (Yue Tan)
+- 后天 hòu tiān (Yue Tan)
+- 前天 qián tiān (Yue Tan)
+- 天 tiān (Yue Tan)
+- 白天 bái tiān (Yue Tan)
+- 上午 shàng wǔ (Yue Tan)
+- 中午 zhōng wǔ (Yue Tan)
+- 下午 xià wǔ (Yue Tan)
+- 早 zǎo (Yue Tan)
+- 晚 wǎn (Yue Tan)
+- 现在 xiàn zài (Yue Tan)
+- 时间 shí jiān (Yue Tan)
+- 小时 xiǎo shí (Yue Tan)
+- 点 diǎn (Yue Tan)
+- 半天 bàn tiān (Yue Tan)
+- 年 nián (Yue Tan)
+- 今年 jīn nián (Yue Tan)
+- 明年 míng nián (Yue Tan)
+- 去年 qù nián (Yue Tan)
+- 新年 xīn nián (Yue Tan)
+- 月 yuè (Yue Tan)
+- 日 rì (Yue Tan)
+- 号 hào (Yue Tan)
+- 日期 rì qī (Yue Tan)
+- 星期 xīng qī (Yue Tan)
+- 星期日 xīng qī rì (Yue Tan)
+- 有时 yǒu shí (Yue Tan)
+- 先 xiān (Yue Tan)
+- 最后 zuì hòu (Yue Tan)
+- 马上 mǎ shàng (Yue Tan)
+- 吃 chī (Yue Tan)
+- 饭 fàn (Yue Tan)
+- 米饭 mǐ fàn (Yue Tan)
+- 早饭 zǎo fàn (Yue Tan)
+- 午饭 wǔ fàn (Yue Tan)
+- 晚饭 wǎn fàn (Yue Tan)
+- 菜 cài (Yue Tan)
+- 肉 ròu (Yue Tan)
+- 鸡蛋 jī dàn (Yue Tan)
+- 面包 miàn bāo (Yue Tan)
+- 喝 hē (Yue Tan)
+- 水 shuǐ (Yue Tan)
+- 茶 chá (Yue Tan)
+- 牛奶 niú nǎi (Yue Tan)
+- 杯 bēi (Yue Tan)
+- 好吃 hǎo chī (Yue Tan)
+- 饿 è (Yue Tan)
+- 渴 kě (Yue Tan)
+- 要 yào (Yue Tan)
+- 想 xiǎng (Yue Tan)
+- 看 kàn (Yue Tan)
+- 买 mǎi (Yue Tan)
+- 学 xué (Yue Tan)
+- 学习 xué xí (Yue Tan)
+- 学校 xué xiào (Yue Tan)
+- 学院 xué yuàn (Yue Tan)
+- 小学 xiǎo xué (Yue Tan)
+- 中学 zhōng xué (Yue Tan)
+- 大学 dà xué (Yue Tan)
+- 小学生 xiǎo xué shēng (Yue Tan)
+- 上学 shàng xué (Yue Tan)
+- 放学 fàng xué (Yue Tan)
+- 上课 shàng kè (Yue Tan)
+- 下课 xià kè (Yue Tan)
+- 课 kè (Yue Tan)
+- 课文 kè wén (Yue Tan)
+- 考 kǎo (Yue Tan)
+- 考试 kǎo shì (Yue Tan)
+- 教 jiāo (Yue Tan)
+- 班 bān (Yue Tan)
+- 书 shū (Yue Tan)
+- 书包 shū bāo (Yue Tan)
+- 本 běn (Yue Tan)
+- 读书 dú shū (Yue Tan)
+- 听写 tīng xiě (Yue Tan)
+- 页 yè (Yue Tan)
+- 汉语 Hàn yǔ (Yue Tan)
+- 汉字 hàn zì (Yue Tan)
+- 中文 Zhōng wén (Yue Tan)
+- 外语 wài yǔ (Yue Tan)
+- 字 zì (Yue Tan)
+- 写 xiě (Yue Tan)
+- 读 dú (Yue Tan)
+- 话 huà (Yue Tan)
+- 说 shuō (Yue Tan)
+- 问 wèn (Yue Tan)
+- 回答 huí dá (Yue Tan)
+- 记 jì (Yue Tan)
+- 忘 wàng (Yue Tan)
+- 忘记 wàng jì (Yue Tan)
+- 认真 rèn zhēn (Yue Tan)
+- 试 shì (Yue Tan)
+- 会 huì (Yue Tan)
+- 能 néng (Yue Tan)
+- 住 zhù (Yue Tan)
+- 房间 fáng jiān (Yue Tan)
+- 门 mén (Yue Tan)
+- 门口 mén kǒu (Yue Tan)
+- 床 chuáng (Yue Tan)
+- 穿 chuān (Yue Tan)
+- 洗 xǐ (Yue Tan)
+- 楼 lóu (Yue Tan)
+- 间 jiān (Yue Tan)
+- 钱 qián (Yue Tan)
+- 电话 diàn huà (Yue Tan)
+- 电 diàn (Yue Tan)
+- 电脑 diàn nǎo (Yue Tan)
+- 电视 diàn shì (Yue Tan)
+- 上 shàng (Yue Tan)
+- 下 xià (Yue Tan)
+- 前 qián (Yue Tan)
+- 后 hòu (Yue Tan)
+- 里 lǐ (Yue Tan)
+- 外 wài (Yue Tan)
+- 中 zhōng (Yue Tan)
+- 中间 zhōng jiān (Yue Tan)
+- 旁边 páng biān (Yue Tan)
+- 左 zuǒ (Yue Tan)
+- 右 yòu (Yue Tan)
+- 东 dōng (Yue Tan)
+- 西 xī (Yue Tan)
+- 南 nán (Yue Tan)
+- 北 běi (Yue Tan)
+- 到 dào (Yue Tan)
+- 回 huí (Yue Tan)
+- 走 zǒu (Yue Tan)
+- 跑 pǎo (Yue Tan)
+- 进 jìn (Yue Tan)
+- 出 chū (Yue Tan)
+- 坐 zuò (Yue Tan)
+- 站 zhàn (Yue Tan)
+- 从 cóng (Yue Tan)
+- 过 guò (Yue Tan)
+- 车 chē (Yue Tan)
+- 汽车 qì chē (Yue Tan)
+- 火车 huǒ chē (Yue Tan)
+- 飞机 fēi jī (Yue Tan)
+- 飞 fēi (Yue Tan)
+- 车站 chē zhàn (Yue Tan)
+- 机场 jī chǎng (Yue Tan)
+- 票 piào (Yue Tan)
+- 路 lù (Yue Tan)
+- 马路 mǎ lù (Yue Tan)
+- 路口 lù kǒu (Yue Tan)
+- 远 yuǎn (Yue Tan)
+- 地点 dì diǎn (Yue Tan)
+- 地图 dì tú (Yue Tan)
+- 国 guó (Yue Tan)
+- 国家 guó jiā (Yue Tan)
+- 外国 wài guó (Yue Tan)
+- 贵 guì (Yue Tan)
+- 元 yuán (Yue Tan)
+- 毛 máo (Yue Tan)
+- 商场 shāng chǎng (Yue Tan)
+- 商店 shāng diàn (Yue Tan)
+- 书店 shū diàn (Yue Tan)
+- 饭店 fàn diàn (Yue Tan)
+- 医院 yī yuàn (Yue Tan)
+- 图书馆 tú shū guǎn (Yue Tan)
+- 电影院 diàn yǐng yuàn (Yue Tan)
+- 花 huā (Yue Tan)
+- 拿 ná (Yue Tan)
+- 送 sòng (Yue Tan)
+- 给 gěi (Yue Tan)
+- 用 yòng (Yue Tan)
+- 有用 yǒu yòng (Yue Tan)
+- 找 zhǎo (Yue Tan)
+- 爱 ài (Yue Tan)
+- 爱好 ài hào (Yue Tan)
+- 电影 diàn yǐng (Yue Tan)
+- 球 qiú (Yue Tan)
+- 打 dǎ (Yue Tan)
+- 唱 chàng (Yue Tan)
+- 开玩笑 kāi wán xiào (Yue Tan)
+- 好看 hǎo kàn (Yue Tan)
+- 好听 hǎo tīng (Yue Tan)
+- 笑 xiào (Yue Tan)
+- 放假 fàng jià (Yue Tan)
+- 睡 shuì (Yue Tan)
+- 睡觉 shuì jiào (Yue Tan)
+- 起 qǐ (Yue Tan)
+- 起床 qǐ chuáng (Yue Tan)
+- 上班 shàng bān (Yue Tan)
+- 下班 xià bān (Yue Tan)
+- 工作 gōng zuò (Yue Tan)
+- 开会 kāi huì (Yue Tan)
+- 请假 qǐng jià (Yue Tan)
+- 干 gàn (Yue Tan)
+- 事 shì (Yue Tan)
+- 开 kāi (Yue Tan)
+- 关 guān (Yue Tan)
+- 放 fàng (Yue Tan)
+- 帮 bāng (Yue Tan)
+- 帮忙 bāng máng (Yue Tan)
+- 准备 zhǔn bèi (Yue Tan)
+- 等 děng (Yue Tan)
+- 动 dòng (Yue Tan)
+- 动作 dòng zuò (Yue Tan)
+- 看见 kàn jiàn (Yue Tan)
+- 看病 kàn bìng (Yue Tan)
+- 听 tīng (Yue Tan)
+- 听见 tīng jiàn (Yue Tan)
+- 知道 zhī dào (Yue Tan)
+- 见 jiàn (Yue Tan)
+- 见面 jiàn miàn (Yue Tan)
+- 叫 jiào (Yue Tan)
+- 介绍 jiè shào (Yue Tan)
+- 得到 dé dào (Yue Tan)
+- 大 dà (Yue Tan)
+- 小 xiǎo (Yue Tan)
+- 坏 huài (Yue Tan)
+- 新 xīn (Yue Tan)
+- 老 lǎo (Yue Tan)
+- 快 kuài (Yue Tan)
+- 慢 màn (Yue Tan)
+- 冷 lěng (Yue Tan)
+- 热 rè (Yue Tan)
+- 忙 máng (Yue Tan)
+- 累 lèi (Yue Tan)
+- 难 nán (Yue Tan)
+- 干净 gān jìng (Yue Tan)
+- 白 bái (Yue Tan)
+- 真 zhēn (Yue Tan)
+- 有名 yǒu míng (Yue Tan)
+- 重要 zhòng yào (Yue Tan)
+- 对 duì (Yue Tan)
+- 错 cuò (Yue Tan)
+- 差 chà (Yue Tan)
+- 重 zhòng (Yue Tan)
+- 比 bǐ (Yue Tan)
+- 病 bìng (Yue Tan)
+- 生病 shēng bìng (Yue Tan)
+- 身体 shēn tǐ (Yue Tan)
+- 手 shǒu (Yue Tan)
+- 高兴 gāo xìng (Yue Tan)
+- 生气 shēng qì (Yue Tan)
+- 天气 tiān qì (Yue Tan)
+- 风 fēng (Yue Tan)
+- 雨 yǔ (Yue Tan)
+- 树 shù (Yue Tan)
+- 山 shān (Yue Tan)
+- 别 bié (Yue Tan)
+- 没 méi (Yue Tan)
+- 再 zài (Yue Tan)
+- 就 jiù (Yue Tan)
+- 常 cháng (Yue Tan)
+- 常常 cháng cháng (Yue Tan)
+- 正 zhèng (Yue Tan)
+- 正在 zhèng zài (Yue Tan)
+- 最 zuì (Yue Tan)
+- 最好 zuì hǎo (Yue Tan)
+- 有些 yǒu xiē (Yue Tan)

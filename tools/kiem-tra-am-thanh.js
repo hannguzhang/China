@@ -15,8 +15,10 @@ window.kiemTraAm=async()=>{
     const b=document.createElement('button'); const p=A.speak('今天',false,b); ok('Bấm nghe: hiện đang tải ngay',b.classList.contains('loading')); await p; ok('Từ nhiều âm tiết: phát ghi âm, không dùng giọng máy',el()===1&&!said.length,[el(),said]); ok('Trạng thái: tải → phát → xong',st.join()==='loading:w:今天,playing:w:今天,end:w:今天',st); ok('Xong thì nút trở lại bình thường',!b.className);
     const t0=performance.now(); await A.speak('今天'); ok('Nghe lại: lấy từ bộ nhớ, tổng thời gian dưới 2 giây',performance.now()-t0<2000,performance.now()-t0);
     plays.length=0; await A.wordAudio.play('今天',null,{slow:true}); ok('Nghe chậm: tốc độ 0,75',plays[0].r===.75,plays); plays.length=0; await A.speak('今天'); ok('Nghe thường sau nghe chậm: tốc độ 1',plays[0].r===1,plays);
-    plays.length=0; await A.speak('还'); ok('Chữ nhiều âm đọc 还: dùng âm tiết hái, không dùng file từ',el()===1&&A.wordAudio.kind('还')==='syl'&&!said.length);
-    await A.speak('手机'); ok('Từ chưa có ghi âm: giọng máy đọc cả từ một lần',said.join()==='手机',said); said.length=0;
+    plays.length=0; await A.speak('北京'); ok('File AAC (.m4a) của người đọc khác: phát được, không dùng giọng máy',el()===1&&/blob:/.test(plays[0].src)&&!said.length,[plays,said]);
+    for(const h of ['你','的','不客气','电视机']){plays.length=0;await A.speak(h);ok(`${h}: ghi âm cả từ (m4a)`,A.wordAudio.kind(h)==='word'&&el()===1&&!said.length)}
+    plays.length=0; await A.speak('还'); ok('Chữ nhiều âm đọc 还: dùng bản ghi đọc đúng hái',el()===1&&A.wordAudio.kind('还')==='word'&&!said.length);
+    await A.speak('请坐'); ok('Từ chưa có ghi âm: giọng máy đọc cả từ một lần',said.join()==='请坐',said); said.length=0;
     await A.speak('我今天很忙。'); ok('Câu: giọng máy',said.length===1); said.length=0;
     /* phát liên tiếp */
     plays.length=0; const a1=A.speak('今天'),a2=A.speak('明天'),a3=A.speak('昨天'); await Promise.race([a1,wait(50)]); let done1=false; a1.then(()=>done1=true); await wait(20); ok('Bấm liên tiếp: lần trước kết thúc ngay',done1); await a3; ok('Bấm liên tiếp 3 từ: chỉ từ cuối được phát',el()===1,el());

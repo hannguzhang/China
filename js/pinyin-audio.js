@@ -53,7 +53,8 @@ async function source(key,url,cache){
   try{if('caches' in W){const c=await caches.open(cache);res=await c.match(url);if(!res){const r=await fetch(url);if(!r.ok)throw new Error(r.status);await c.put(url,r.clone());res=r}}}catch(e){res=null}
   if(!res){try{const r=await fetch(url);if(r.ok)res=r}catch(e){}}
   if(!res)return null;
-  const u=URL.createObjectURL(await res.blob()); blobs.set(key,u); return u;
+  /* ghi rõ kiểu theo đuôi file: máy chủ có thể trả kiểu lạ cho .m4a (audio/mp4a-latm) mà Safari iOS không chắc nhận */
+  const u=URL.createObjectURL(new Blob([await res.arrayBuffer()],{type:url.endsWith('.m4a')?'audio/mp4':'audio/mpeg'})); blobs.set(key,u); return u;
 }
 function stop(){if(el&&!el.paused)try{el.pause()}catch(e){}; if(cur){const c=cur;cur=null;c()}}
 
@@ -83,11 +84,11 @@ function playSyllable(p,btn,{h,slow,noTTS}={}){
 }
 
 /* ---------- ghi âm người thật cho từ vựng ----------
-   audio/tu/<mã Unicode từng chữ, nối bằng gạch>.mp3. Nguồn: audio-cmn 64k/hsk, giọng Yue Tan, CC-BY-SA; đã cắt lặng và cân âm lượng (tools/chuan-hoa-ghi-am.py).
+   audio/tu/<mã Unicode từng chữ, nối bằng gạch>.mp3 (hoặc .m4a với từ trong WORD_AUDIO_M4A). Người đọc, nguồn, giấy phép từng file: audio/tu/KIEM-KE.csv.
    Không có trong danh sách (window.WORD_AUDIO, js/data-am.js) thì: từ một âm tiết dùng ghi âm Pinyin, còn lại dùng giọng máy. Không ghép từng âm. */
-const WORDS=new Set((W.WORD_AUDIO||'').trim().split(/\s+/)), WDIR='audio/tu/', WCACHE='hanngu-tu-audio-v1';
+const WORDS=new Set((W.WORD_AUDIO||'').trim().split(/\s+/)), M4A=new Set((W.WORD_AUDIO_M4A||'').trim().split(/\s+/)), WDIR='audio/tu/', WCACHE='hanngu-tu-audio-v1';
 const WP=new Map(A.ALLWORDS.map(w=>[w.h,w.p.trim()]));
-const wfile=h=>[...h].map(c=>c.codePointAt(0).toString(16)).join('-')+'.mp3';
+const wfile=h=>[...h].map(c=>c.codePointAt(0).toString(16)).join('-')+(M4A.has(h)?'.m4a':'.mp3');
 /* nguồn phát của một từ: 'word' ghi âm cả từ · 'syl' ghi âm âm tiết · 'tts' giọng máy */
 function kind(h){if(WORDS.has(h))return 'word';const p=WP.get(h);return p&&!p.includes(' ')&&A.toneOf(p)>0&&has(p)?'syl':'tts'}
 function playWord(h,btn,{slow}={}){

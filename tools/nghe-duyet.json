@@ -1,0 +1,4612 @@
+[
+{
+"bai": 1,
+"tu": "你",
+"pinyin": "nǐ",
+"nghia": "bạn, anh, chị",
+"file": "audio/tu/4f60.m4a",
+"nguoi_doc": "Wei Gao",
+"ghi_chu": "file mới, người đọc khác",
+"muc": 1
+},
+{
+"bai": 1,
+"tu": "他",
+"pinyin": "tā",
+"nghia": "anh ấy, ông ấy",
+"file": "audio/tu/4ed6.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "đo cao độ chưa khớp thanh 1",
+"muc": 1
+},
+{
+"bai": 1,
+"tu": "不客气",
+"pinyin": "bú kè qi",
+"nghia": "đừng khách sáo",
+"file": "audio/tu/4e0d-5ba2-6c14.m4a",
+"nguoi_doc": "Congcong",
+"ghi_chu": "file mới, người đọc khác; biến điệu 不 / 一; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 1,
+"tu": "的",
+"pinyin": "de",
+"nghia": "của (trợ từ)",
+"file": "audio/tu/7684.m4a",
+"nguoi_doc": "Wei Gao",
+"ghi_chu": "file mới, người đọc khác; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 2,
+"tu": "多",
+"pinyin": "duō",
+"nghia": "nhiều",
+"file": "audio/tu/591a.m4a",
+"nguoi_doc": "Wei Gao",
+"ghi_chu": "file mới, người đọc khác",
+"muc": 1
+},
+{
+"bai": 2,
+"tu": "那",
+"pinyin": "nà",
+"nghia": "kia, đó",
+"file": "audio/tu/90a3.m4a",
+"nguoi_doc": "Wei Gao",
+"ghi_chu": "file mới, người đọc khác",
+"muc": 1
+},
+{
+"bai": 2,
+"tu": "哪儿",
+"pinyin": "nǎr",
+"nghia": "ở đâu",
+"file": "audio/tu/54ea-513f.m4a",
+"nguoi_doc": "Wei Gao",
+"ghi_chu": "file mới, người đọc khác; âm cuốn lưỡi",
+"muc": 1
+},
+{
+"bai": 2,
+"tu": "了",
+"pinyin": "le",
+"nghia": "rồi (trợ từ)",
+"file": "audio/tu/4e86.m4a",
+"nguoi_doc": "Wei Gao",
+"ghi_chu": "file mới, người đọc khác; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 2,
+"tu": "哪",
+"pinyin": "nǎ",
+"nghia": "nào",
+"file": "audio/tu/54ea.m4a",
+"nguoi_doc": "Wei Gao",
+"ghi_chu": "file mới, người đọc khác",
+"muc": 1
+},
+{
+"bai": 3,
+"tu": "子",
+"pinyin": "zǐ",
+"nghia": "con",
+"file": "audio/tu/5b50.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "đo cao độ chưa khớp thanh 3",
+"muc": 1
+},
+{
+"bai": 3,
+"tu": "家人",
+"pinyin": "jiā rén",
+"nghia": "người nhà",
+"file": "audio/tu/5bb6-4eba.m4a",
+"nguoi_doc": "Luilui6666",
+"ghi_chu": "file mới, người đọc khác",
+"muc": 1
+},
+{
+"bai": 3,
+"tu": "都",
+"pinyin": "dōu",
+"nghia": "đều",
+"file": "audio/tu/90fd.m4a",
+"nguoi_doc": "Wei Gao",
+"ghi_chu": "file mới, người đọc khác",
+"muc": 1
+},
+{
+"bai": 4,
+"tu": "小姐",
+"pinyin": "xiǎo jie",
+"nghia": "cô (nên dùng cẩn thận khi gọi người lạ)",
+"file": "audio/tu/5c0f-59d0.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "đo cao độ lệch (có biến điệu); có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 4,
+"tu": "来",
+"pinyin": "lái",
+"nghia": "đến",
+"file": "audio/tu/6765.m4a",
+"nguoi_doc": "Wei Gao",
+"ghi_chu": "file mới, người đọc khác",
+"muc": 1
+},
+{
+"bai": 4,
+"tu": "是不是",
+"pinyin": "shì bu shì",
+"nghia": "có phải không",
+"file": "audio/tu/662f-4e0d-662f.m4a",
+"nguoi_doc": "Luilui6666",
+"ghi_chu": "file mới, người đọc khác; biến điệu 不 / 一; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 5,
+"tu": "早上",
+"pinyin": "zǎo shang",
+"nghia": "buổi sáng sớm",
+"file": "audio/tu/65e9-4e0a.m4a",
+"nguoi_doc": "Congcong",
+"ghi_chu": "file mới, người đọc khác; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 5,
+"tu": "分",
+"pinyin": "fēn",
+"nghia": "phút; chia",
+"file": "audio/tu/5206.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "đo cao độ chưa khớp thanh 1",
+"muc": 1
+},
+{
+"bai": 6,
+"tu": "星期天",
+"pinyin": "xīng qī tiān",
+"nghia": "chủ nhật",
+"file": "audio/tu/661f-671f-5929.m4a",
+"nguoi_doc": "Congcong",
+"ghi_chu": "file mới, người đọc khác",
+"muc": 1
+},
+{
+"bai": 6,
+"tu": "生日",
+"pinyin": "shēng rì",
+"nghia": "sinh nhật",
+"file": "audio/tu/751f-65e5.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "nguồn ghi 'shēngri' (thanh nhẹ), web ghi shēng rì",
+"muc": 1
+},
+{
+"bai": 6,
+"tu": "下次",
+"pinyin": "xià cì",
+"nghia": "lần sau",
+"file": "audio/tu/4e0b-6b21.m4a",
+"nguoi_doc": "Luilui6666",
+"ghi_chu": "file mới, người đọc khác",
+"muc": 1
+},
+{
+"bai": 7,
+"tu": "吃饭",
+"pinyin": "chī fàn",
+"nghia": "ăn cơm",
+"file": "audio/tu/5403-996d.m4a",
+"nguoi_doc": "Luilui6666",
+"ghi_chu": "file mới, người đọc khác",
+"muc": 1
+},
+{
+"bai": 7,
+"tu": "水果",
+"pinyin": "shuǐ guǒ",
+"nghia": "hoa quả",
+"file": "audio/tu/6c34-679c.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "đo cao độ lệch ở âm 2; hai thanh 3 liền nhau",
+"muc": 1
+},
+{
+"bai": 8,
+"tu": "课本",
+"pinyin": "kè běn",
+"nghia": "sách giáo khoa",
+"file": "audio/tu/8bfe-672c.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "đo cao độ lệch ở âm 2",
+"muc": 1
+},
+{
+"bai": 9,
+"tu": "说话",
+"pinyin": "shuō huà",
+"nghia": "nói chuyện",
+"file": "audio/tu/8bf4-8bdd.m4a",
+"nguoi_doc": "CanonNi",
+"ghi_chu": "file mới, người đọc khác",
+"muc": 1
+},
+{
+"bai": 10,
+"tu": "家",
+"pinyin": "jiā",
+"nghia": "nhà, gia đình",
+"file": "audio/tu/5bb6.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "đo cao độ chưa khớp thanh 1",
+"muc": 1
+},
+{
+"bai": 10,
+"tu": "在家",
+"pinyin": "zài jiā",
+"nghia": "ở nhà",
+"file": "audio/tu/5728-5bb6.m4a",
+"nguoi_doc": "Luilui6666",
+"ghi_chu": "file mới, người đọc khác",
+"muc": 1
+},
+{
+"bai": 10,
+"tu": "手机",
+"pinyin": "shǒu jī",
+"nghia": "điện thoại di động",
+"file": "audio/tu/624b-673a.m4a",
+"nguoi_doc": "Luilui6666",
+"ghi_chu": "file mới, người đọc khác",
+"muc": 1
+},
+{
+"bai": 10,
+"tu": "打电话",
+"pinyin": "dǎ diàn huà",
+"nghia": "gọi điện thoại",
+"file": "audio/tu/6253-7535-8bdd.m4a",
+"nguoi_doc": "Congcong",
+"ghi_chu": "file mới, người đọc khác",
+"muc": 1
+},
+{
+"bai": 10,
+"tu": "电视机",
+"pinyin": "diàn shì jī",
+"nghia": "máy ti vi",
+"file": "audio/tu/7535-89c6-673a.m4a",
+"nguoi_doc": "Congcong",
+"ghi_chu": "file mới, người đọc khác",
+"muc": 1
+},
+{
+"bai": 10,
+"tu": "哪里",
+"pinyin": "nǎ lǐ",
+"nghia": "ở đâu",
+"file": "audio/tu/54ea-91cc.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "đo cao độ lệch nhiều (có biến điệu); hai thanh 3 liền nhau",
+"muc": 1
+},
+{
+"bai": 10,
+"tu": "这里",
+"pinyin": "zhè lǐ",
+"nghia": "ở đây",
+"file": "audio/tu/8fd9-91cc.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "nguồn ghi zhèli (thanh nhẹ)",
+"muc": 1
+},
+{
+"bai": 10,
+"tu": "那里",
+"pinyin": "nà lǐ",
+"nghia": "ở đó",
+"file": "audio/tu/90a3-91cc.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "nguồn ghi nàli (thanh nhẹ)",
+"muc": 1
+},
+{
+"bai": 11,
+"tu": "上边",
+"pinyin": "shàng bian",
+"nghia": "phía trên",
+"file": "audio/tu/4e0a-8fb9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "nguồn ghi biān, web ghi thanh nhẹ; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 11,
+"tu": "下边",
+"pinyin": "xià bian",
+"nghia": "phía dưới",
+"file": "audio/tu/4e0b-8fb9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "nguồn ghi biān, web ghi thanh nhẹ; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 11,
+"tu": "前边",
+"pinyin": "qián bian",
+"nghia": "phía trước",
+"file": "audio/tu/524d-8fb9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "nguồn ghi biān, web ghi thanh nhẹ; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 11,
+"tu": "后边",
+"pinyin": "hòu bian",
+"nghia": "phía sau",
+"file": "audio/tu/540e-8fb9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "nguồn ghi biān, web ghi thanh nhẹ; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 11,
+"tu": "里边",
+"pinyin": "lǐ bian",
+"nghia": "bên trong",
+"file": "audio/tu/91cc-8fb9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "nguồn ghi biān, web ghi thanh nhẹ; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 11,
+"tu": "外边",
+"pinyin": "wài bian",
+"nghia": "bên ngoài",
+"file": "audio/tu/5916-8fb9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "nguồn ghi biān, web ghi thanh nhẹ; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 11,
+"tu": "东边",
+"pinyin": "dōng bian",
+"nghia": "phía đông",
+"file": "audio/tu/4e1c-8fb9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "nguồn ghi biān, web ghi thanh nhẹ; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 11,
+"tu": "西边",
+"pinyin": "xī bian",
+"nghia": "phía tây",
+"file": "audio/tu/897f-8fb9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "nguồn ghi biān, web ghi thanh nhẹ; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 11,
+"tu": "南边",
+"pinyin": "nán bian",
+"nghia": "phía nam",
+"file": "audio/tu/5357-8fb9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "nguồn ghi biān, web ghi thanh nhẹ; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 11,
+"tu": "北边",
+"pinyin": "běi bian",
+"nghia": "phía bắc",
+"file": "audio/tu/5317-8fb9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "nguồn ghi biān, web ghi thanh nhẹ; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 11,
+"tu": "这边",
+"pinyin": "zhè bian",
+"nghia": "bên này",
+"file": "audio/tu/8fd9-8fb9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "nguồn ghi biān, web ghi thanh nhẹ; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 11,
+"tu": "那边",
+"pinyin": "nà bian",
+"nghia": "bên kia",
+"file": "audio/tu/90a3-8fb9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "nguồn ghi biān, web ghi thanh nhẹ; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 12,
+"tu": "回家",
+"pinyin": "huí jiā",
+"nghia": "về nhà",
+"file": "audio/tu/56de-5bb6.m4a",
+"nguoi_doc": "Luilui6666",
+"ghi_chu": "file mới, người đọc khác",
+"muc": 1
+},
+{
+"bai": 12,
+"tu": "回来",
+"pinyin": "huí lai",
+"nghia": "quay về",
+"file": "audio/tu/56de-6765.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "nguồn ghi lái, web ghi thanh nhẹ; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 12,
+"tu": "回去",
+"pinyin": "huí qu",
+"nghia": "về, quay về (nơi khác)",
+"file": "audio/tu/56de-53bb.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "nguồn ghi qù, web ghi thanh nhẹ; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 12,
+"tu": "进来",
+"pinyin": "jìn lai",
+"nghia": "đi vào (về phía người nói)",
+"file": "audio/tu/8fdb-6765.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "nguồn ghi lái, web ghi thanh nhẹ; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 12,
+"tu": "进去",
+"pinyin": "jìn qu",
+"nghia": "đi vào (xa người nói)",
+"file": "audio/tu/8fdb-53bb.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "nguồn ghi qù, web ghi thanh nhẹ; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 12,
+"tu": "出来",
+"pinyin": "chū lai",
+"nghia": "đi ra",
+"file": "audio/tu/51fa-6765.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "nguồn ghi lái, web ghi thanh nhẹ; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 12,
+"tu": "出去",
+"pinyin": "chū qu",
+"nghia": "ra ngoài",
+"file": "audio/tu/51fa-53bb.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "nguồn ghi qù, web ghi thanh nhẹ; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 12,
+"tu": "起来",
+"pinyin": "qǐ lai",
+"nghia": "đứng dậy",
+"file": "audio/tu/8d77-6765.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "nguồn ghi lái, web ghi thanh nhẹ; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 12,
+"tu": "跟",
+"pinyin": "gēn",
+"nghia": "với, cùng",
+"file": "audio/tu/8ddf.m4a",
+"nguoi_doc": "Wei Gao",
+"ghi_chu": "file mới, người đọc khác",
+"muc": 1
+},
+{
+"bai": 13,
+"tu": "开车",
+"pinyin": "kāi chē",
+"nghia": "lái xe",
+"file": "audio/tu/5f00-8f66.m4a",
+"nguoi_doc": "Congcong",
+"ghi_chu": "file mới, người đọc khác",
+"muc": 1
+},
+{
+"bai": 13,
+"tu": "北京",
+"pinyin": "Běi jīng",
+"nghia": "Bắc Kinh",
+"file": "audio/tu/5317-4eac.m4a",
+"nguoi_doc": "Luilui6666",
+"ghi_chu": "file mới, người đọc khác",
+"muc": 1
+},
+{
+"bai": 13,
+"tu": "中国",
+"pinyin": "Zhōng guó",
+"nghia": "Trung Quốc",
+"file": "audio/tu/4e2d-56fd.m4a",
+"nguoi_doc": "Luilui6666",
+"ghi_chu": "file mới, người đọc khác",
+"muc": 1
+},
+{
+"bai": 14,
+"tu": "包",
+"pinyin": "bāo",
+"nghia": "túi, gói",
+"file": "audio/tu/5305.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "đo cao độ chưa khớp thanh 1",
+"muc": 1
+},
+{
+"bai": 15,
+"tu": "打球",
+"pinyin": "dǎ qiú",
+"nghia": "chơi bóng",
+"file": "audio/tu/6253-7403.m4a",
+"nguoi_doc": "Luilui6666",
+"ghi_chu": "file mới, người đọc khác",
+"muc": 1
+},
+{
+"bai": 15,
+"tu": "唱歌",
+"pinyin": "chàng gē",
+"nghia": "hát",
+"file": "audio/tu/5531-6b4c.m4a",
+"nguoi_doc": "Luilui6666",
+"ghi_chu": "file mới, người đọc khác",
+"muc": 1
+},
+{
+"bai": 15,
+"tu": "歌",
+"pinyin": "gē",
+"nghia": "bài hát",
+"file": "audio/tu/6b4c.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "nguồn ghi pinyin 'gēge' cho file này; đo thấy dài bằng một âm",
+"muc": 1
+},
+{
+"bai": 15,
+"tu": "上网",
+"pinyin": "shàng wǎng",
+"nghia": "lên mạng",
+"file": "audio/tu/4e0a-7f51.m4a",
+"nguoi_doc": "Luilui6666",
+"ghi_chu": "file mới, người đọc khác",
+"muc": 1
+},
+{
+"bai": 16,
+"tu": "着",
+"pinyin": "zhe",
+"nghia": "đang (trợ từ tiếp diễn)",
+"file": "audio/tu/7740.m4a",
+"nguoi_doc": "Wei Gao",
+"ghi_chu": "file mới, người đọc khác; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 17,
+"tu": "认识",
+"pinyin": "rèn shi",
+"nghia": "quen biết",
+"file": "audio/tu/8ba4-8bc6.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "đo cao độ lệch nhiều; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 18,
+"tu": "高",
+"pinyin": "gāo",
+"nghia": "cao",
+"file": "audio/tu/9ad8.m4a",
+"nguoi_doc": "Wei Gao",
+"ghi_chu": "file mới, người đọc khác",
+"muc": 1
+},
+{
+"bai": 18,
+"tu": "行",
+"pinyin": "xíng",
+"nghia": "được, ổn",
+"file": "audio/tu/884c.m4a",
+"nguoi_doc": "Wei Gao",
+"ghi_chu": "file mới, người đọc khác",
+"muc": 1
+},
+{
+"bai": 19,
+"tu": "下雨",
+"pinyin": "xià yǔ",
+"nghia": "trời mưa",
+"file": "audio/tu/4e0b-96e8.m4a",
+"nguoi_doc": "CanonNi",
+"ghi_chu": "file mới, người đọc khác",
+"muc": 1
+},
+{
+"bai": 19,
+"tu": "地",
+"pinyin": "de",
+"nghia": "một cách (trợ từ)",
+"file": "audio/tu/5730.m4a",
+"nguoi_doc": "Wei Gao",
+"ghi_chu": "file mới, người đọc khác; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 20,
+"tu": "还",
+"pinyin": "hái",
+"nghia": "còn, vẫn",
+"file": "audio/tu/8fd8.m4a",
+"nguoi_doc": "Wei Gao",
+"ghi_chu": "file mới, người đọc khác",
+"muc": 1
+},
+{
+"bai": 21,
+"tu": "非常",
+"pinyin": "fēi cháng",
+"nghia": "vô cùng",
+"file": "audio/tu/975e-5e38.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "đo cao độ lệch nhiều",
+"muc": 1
+},
+{
+"bai": 21,
+"tu": "有的",
+"pinyin": "yǒu de",
+"nghia": "có cái, có người",
+"file": "audio/tu/6709-7684.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "đo cao độ lệch nhiều; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 22,
+"tu": "还是",
+"pinyin": "hái shi",
+"nghia": "hay là; vẫn",
+"file": "audio/tu/8fd8-662f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "nguồn ghi háishì, web ghi thanh nhẹ; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 22,
+"tu": "真的",
+"pinyin": "zhēn de",
+"nghia": "thật sự",
+"file": "audio/tu/771f-7684.m4a",
+"nguoi_doc": "Congcong",
+"ghi_chu": "file mới, người đọc khác; có thanh nhẹ",
+"muc": 1
+},
+{
+"bai": 1,
+"tu": "我们",
+"pinyin": "wǒ men",
+"nghia": "chúng tôi, chúng ta",
+"file": "audio/tu/6211-4eec.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 1,
+"tu": "你们",
+"pinyin": "nǐ men",
+"nghia": "các bạn",
+"file": "audio/tu/4f60-4eec.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 1,
+"tu": "他们",
+"pinyin": "tā men",
+"nghia": "họ, bọn họ",
+"file": "audio/tu/4ed6-4eec.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 1,
+"tu": "她们",
+"pinyin": "tā men",
+"nghia": "các cô ấy",
+"file": "audio/tu/5979-4eec.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 1,
+"tu": "们",
+"pinyin": "men",
+"nghia": "(hậu tố số nhiều)",
+"file": "audio/tu/4eec.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 1,
+"tu": "谢谢",
+"pinyin": "xiè xie",
+"nghia": "cảm ơn",
+"file": "audio/tu/8c22-8c22.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 1,
+"tu": "对不起",
+"pinyin": "duì bu qǐ",
+"nghia": "xin lỗi",
+"file": "audio/tu/5bf9-4e0d-8d77.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "biến điệu 不 / 一; có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 1,
+"tu": "没关系",
+"pinyin": "méi guān xi",
+"nghia": "không sao",
+"file": "audio/tu/6ca1-5173-7cfb.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 1,
+"tu": "没什么",
+"pinyin": "méi shén me",
+"nghia": "không có gì",
+"file": "audio/tu/6ca1-4ec0-4e48.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 1,
+"tu": "没事儿",
+"pinyin": "méi shìr",
+"nghia": "không sao đâu",
+"file": "audio/tu/6ca1-4e8b-513f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "âm cuốn lưỡi",
+"muc": 2
+},
+{
+"bai": 1,
+"tu": "吗",
+"pinyin": "ma",
+"nghia": "không? (trợ từ hỏi)",
+"file": "audio/tu/5417.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 1,
+"tu": "呢",
+"pinyin": "ne",
+"nghia": "còn…thì sao? (trợ từ)",
+"file": "audio/tu/5462.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 2,
+"tu": "一半",
+"pinyin": "yí bàn",
+"nghia": "một nửa",
+"file": "audio/tu/4e00-534a.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "biến điệu 不 / 一",
+"muc": 2
+},
+{
+"bai": 2,
+"tu": "多少",
+"pinyin": "duō shao",
+"nghia": "bao nhiêu",
+"file": "audio/tu/591a-5c11.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 2,
+"tu": "什么",
+"pinyin": "shén me",
+"nghia": "cái gì",
+"file": "audio/tu/4ec0-4e48.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 3,
+"tu": "爸",
+"pinyin": "bà",
+"nghia": "bố",
+"file": "audio/pinyin/ba4.mp3",
+"nguoi_doc": "Chen Wang",
+"ghi_chu": "từ một âm tiết, dùng ghi âm âm tiết",
+"muc": 2
+},
+{
+"bai": 3,
+"tu": "爸爸",
+"pinyin": "bà ba",
+"nghia": "bố, ba",
+"file": "audio/tu/7238-7238.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 3,
+"tu": "妈",
+"pinyin": "mā",
+"nghia": "mẹ",
+"file": "audio/pinyin/ma1.mp3",
+"nguoi_doc": "Chen Wang",
+"ghi_chu": "từ một âm tiết, dùng ghi âm âm tiết",
+"muc": 2
+},
+{
+"bai": 3,
+"tu": "妈妈",
+"pinyin": "mā ma",
+"nghia": "mẹ, má",
+"file": "audio/tu/5988-5988.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 3,
+"tu": "哥",
+"pinyin": "gē",
+"nghia": "anh trai",
+"file": "audio/pinyin/ge1.mp3",
+"nguoi_doc": "Chen Wang",
+"ghi_chu": "từ một âm tiết, dùng ghi âm âm tiết",
+"muc": 2
+},
+{
+"bai": 3,
+"tu": "哥哥",
+"pinyin": "gē ge",
+"nghia": "anh trai",
+"file": "audio/tu/54e5-54e5.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 3,
+"tu": "姐",
+"pinyin": "jiě",
+"nghia": "chị gái",
+"file": "audio/pinyin/jie3.mp3",
+"nguoi_doc": "Chen Wang",
+"ghi_chu": "từ một âm tiết, dùng ghi âm âm tiết",
+"muc": 2
+},
+{
+"bai": 3,
+"tu": "姐姐",
+"pinyin": "jiě jie",
+"nghia": "chị gái",
+"file": "audio/tu/59d0-59d0.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 3,
+"tu": "弟",
+"pinyin": "dì",
+"nghia": "em trai",
+"file": "audio/pinyin/di4.mp3",
+"nguoi_doc": "Chen Wang",
+"ghi_chu": "từ một âm tiết, dùng ghi âm âm tiết",
+"muc": 2
+},
+{
+"bai": 3,
+"tu": "弟弟",
+"pinyin": "dì di",
+"nghia": "em trai",
+"file": "audio/tu/5f1f-5f1f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 3,
+"tu": "妹",
+"pinyin": "mèi",
+"nghia": "em gái",
+"file": "audio/pinyin/mei4.mp3",
+"nguoi_doc": "Chen Wang",
+"ghi_chu": "từ một âm tiết, dùng ghi âm âm tiết",
+"muc": 2
+},
+{
+"bai": 3,
+"tu": "妹妹",
+"pinyin": "mèi mei",
+"nghia": "em gái",
+"file": "audio/tu/59b9-59b9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 3,
+"tu": "爷爷",
+"pinyin": "yé ye",
+"nghia": "ông nội",
+"file": "audio/tu/7237-7237.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 3,
+"tu": "奶奶",
+"pinyin": "nǎi nai",
+"nghia": "bà nội",
+"file": "audio/tu/5976-5976.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 3,
+"tu": "儿子",
+"pinyin": "ér zi",
+"nghia": "con trai",
+"file": "audio/tu/513f-5b50.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 3,
+"tu": "女儿",
+"pinyin": "nǚ ér",
+"nghia": "con gái",
+"file": "audio/tu/5973-513f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "âm cuốn lưỡi",
+"muc": 2
+},
+{
+"bai": 3,
+"tu": "孩子",
+"pinyin": "hái zi",
+"nghia": "con, đứa trẻ",
+"file": "audio/tu/5b69-5b50.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 3,
+"tu": "小孩儿",
+"pinyin": "xiǎo háir",
+"nghia": "trẻ con",
+"file": "audio/tu/5c0f-5b69-513f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "âm cuốn lưỡi",
+"muc": 2
+},
+{
+"bai": 3,
+"tu": "小朋友",
+"pinyin": "xiǎo péng you",
+"nghia": "bạn nhỏ, em bé",
+"file": "audio/tu/5c0f-670b-53cb.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 3,
+"tu": "吧",
+"pinyin": "ba",
+"nghia": "nhé, chứ (trợ từ)",
+"file": "audio/tu/5427.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 3,
+"tu": "怎么",
+"pinyin": "zěn me",
+"nghia": "thế nào, sao",
+"file": "audio/tu/600e-4e48.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 4,
+"tu": "朋友",
+"pinyin": "péng you",
+"nghia": "bạn bè",
+"file": "audio/tu/670b-53cb.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 4,
+"tu": "学生",
+"pinyin": "xué sheng",
+"nghia": "học sinh",
+"file": "audio/tu/5b66-751f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 4,
+"tu": "先生",
+"pinyin": "xiān sheng",
+"nghia": "ông, ngài; chồng",
+"file": "audio/tu/5148-751f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 4,
+"tu": "别人",
+"pinyin": "bié ren",
+"nghia": "người khác",
+"file": "audio/tu/522b-4eba.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 5,
+"tu": "晚上",
+"pinyin": "wǎn shang",
+"nghia": "buổi tối",
+"file": "audio/tu/665a-4e0a.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 5,
+"tu": "时候",
+"pinyin": "shí hou",
+"nghia": "lúc, khi",
+"file": "audio/tu/65f6-5019.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 5,
+"tu": "一会儿",
+"pinyin": "yí huìr",
+"nghia": "một lát",
+"file": "audio/tu/4e00-4f1a-513f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "biến điệu 不 / 一; âm cuốn lưỡi",
+"muc": 2
+},
+{
+"bai": 6,
+"tu": "有时候",
+"pinyin": "yǒu shí hou",
+"nghia": "có khi, đôi khi",
+"file": "audio/tu/6709-65f6-5019.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 7,
+"tu": "面条儿",
+"pinyin": "miàn tiáor",
+"nghia": "mì sợi",
+"file": "audio/tu/9762-6761-513f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "âm cuốn lưỡi",
+"muc": 2
+},
+{
+"bai": 7,
+"tu": "包子",
+"pinyin": "bāo zi",
+"nghia": "bánh bao",
+"file": "audio/tu/5305-5b50.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 7,
+"tu": "杯子",
+"pinyin": "bēi zi",
+"nghia": "cái cốc",
+"file": "audio/tu/676f-5b50.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 7,
+"tu": "喜欢",
+"pinyin": "xǐ huan",
+"nghia": "thích",
+"file": "audio/tu/559c-6b22.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 8,
+"tu": "本子",
+"pinyin": "běn zi",
+"nghia": "quyển vở",
+"file": "audio/tu/672c-5b50.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 9,
+"tu": "知识",
+"pinyin": "zhī shi",
+"nghia": "kiến thức",
+"file": "audio/tu/77e5-8bc6.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 9,
+"tu": "明白",
+"pinyin": "míng bai",
+"nghia": "hiểu, rõ ràng",
+"file": "audio/tu/660e-767d.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 9,
+"tu": "记得",
+"pinyin": "jì de",
+"nghia": "nhớ",
+"file": "audio/tu/8bb0-5f97.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 10,
+"tu": "房子",
+"pinyin": "fáng zi",
+"nghia": "ngôi nhà",
+"file": "audio/tu/623f-5b50.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 10,
+"tu": "桌子",
+"pinyin": "zhuō zi",
+"nghia": "cái bàn",
+"file": "audio/tu/684c-5b50.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 10,
+"tu": "东西",
+"pinyin": "dōng xi",
+"nghia": "đồ vật",
+"file": "audio/tu/4e1c-897f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 10,
+"tu": "衣服",
+"pinyin": "yī fu",
+"nghia": "quần áo",
+"file": "audio/tu/8863-670d.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 11,
+"tu": "左边",
+"pinyin": "zuǒ bian",
+"nghia": "bên trái",
+"file": "audio/tu/5de6-8fb9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 11,
+"tu": "右边",
+"pinyin": "yòu bian",
+"nghia": "bên phải",
+"file": "audio/tu/53f3-8fb9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 11,
+"tu": "一边",
+"pinyin": "yì biān",
+"nghia": "một bên; vừa…vừa",
+"file": "audio/tu/4e00-8fb9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "biến điệu 不 / 一",
+"muc": 2
+},
+{
+"bai": 13,
+"tu": "路上",
+"pinyin": "lù shang",
+"nghia": "trên đường",
+"file": "audio/tu/8def-4e0a.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 13,
+"tu": "地方",
+"pinyin": "dì fang",
+"nghia": "nơi, chỗ",
+"file": "audio/tu/5730-65b9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 14,
+"tu": "别的",
+"pinyin": "bié de",
+"nghia": "cái khác",
+"file": "audio/tu/522b-7684.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 15,
+"tu": "玩儿",
+"pinyin": "wánr",
+"nghia": "chơi",
+"file": "audio/tu/73a9-513f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "âm cuốn lưỡi",
+"muc": 2
+},
+{
+"bai": 15,
+"tu": "好玩儿",
+"pinyin": "hǎo wánr",
+"nghia": "vui, thú vị",
+"file": "audio/tu/597d-73a9-513f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "âm cuốn lưỡi",
+"muc": 2
+},
+{
+"bai": 15,
+"tu": "休息",
+"pinyin": "xiū xi",
+"nghia": "nghỉ ngơi",
+"file": "audio/tu/4f11-606f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 17,
+"tu": "觉得",
+"pinyin": "jué de",
+"nghia": "cảm thấy",
+"file": "audio/tu/89c9-5f97.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 17,
+"tu": "名字",
+"pinyin": "míng zi",
+"nghia": "tên",
+"file": "audio/tu/540d-5b57.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 17,
+"tu": "告诉",
+"pinyin": "gào su",
+"nghia": "nói cho biết",
+"file": "audio/tu/544a-8bc9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "có thanh nhẹ",
+"muc": 2
+},
+{
+"bai": 18,
+"tu": "一样",
+"pinyin": "yí yàng",
+"nghia": "giống nhau",
+"file": "audio/tu/4e00-6837.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "biến điệu 不 / 一",
+"muc": 2
+},
+{
+"bai": 18,
+"tu": "不对",
+"pinyin": "bú duì",
+"nghia": "không đúng",
+"file": "audio/tu/4e0d-5bf9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "biến điệu 不 / 一",
+"muc": 2
+},
+{
+"bai": 21,
+"tu": "一点儿",
+"pinyin": "yì diǎnr",
+"nghia": "một chút",
+"file": "audio/tu/4e00-70b9-513f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "biến điệu 不 / 一; âm cuốn lưỡi",
+"muc": 2
+},
+{
+"bai": 21,
+"tu": "一些",
+"pinyin": "yì xiē",
+"nghia": "một số",
+"file": "audio/tu/4e00-4e9b.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "biến điệu 不 / 一",
+"muc": 2
+},
+{
+"bai": 21,
+"tu": "有一些",
+"pinyin": "yǒu yì xiē",
+"nghia": "có một vài",
+"file": "audio/tu/6709-4e00-4e9b.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "biến điệu 不 / 一",
+"muc": 2
+},
+{
+"bai": 22,
+"tu": "一起",
+"pinyin": "yì qǐ",
+"nghia": "cùng nhau",
+"file": "audio/tu/4e00-8d77.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "biến điệu 不 / 一",
+"muc": 2
+},
+{
+"bai": 22,
+"tu": "一块儿",
+"pinyin": "yí kuàir",
+"nghia": "cùng nhau",
+"file": "audio/tu/4e00-5757-513f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "biến điệu 不 / 一; âm cuốn lưỡi",
+"muc": 2
+},
+{
+"bai": 22,
+"tu": "一下儿",
+"pinyin": "yí xiàr",
+"nghia": "một chút, thử",
+"file": "audio/tu/4e00-4e0b-513f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "biến điệu 不 / 一; âm cuốn lưỡi",
+"muc": 2
+},
+{
+"bai": 22,
+"tu": "不用",
+"pinyin": "bú yòng",
+"nghia": "không cần",
+"file": "audio/tu/4e0d-7528.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "biến điệu 不 / 一",
+"muc": 2
+},
+{
+"bai": 22,
+"tu": "不大",
+"pinyin": "bú dà",
+"nghia": "không lắm",
+"file": "audio/tu/4e0d-5927.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "biến điệu 不 / 一",
+"muc": 2
+},
+{
+"bai": 1,
+"tu": "我",
+"pinyin": "wǒ",
+"nghia": "tôi",
+"file": "audio/tu/6211.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 1,
+"tu": "您",
+"pinyin": "nín",
+"nghia": "ngài, ông, bà (kính trọng)",
+"file": "audio/tu/60a8.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 1,
+"tu": "她",
+"pinyin": "tā",
+"nghia": "cô ấy, bà ấy",
+"file": "audio/tu/5979.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 1,
+"tu": "谁",
+"pinyin": "shéi",
+"nghia": "ai",
+"file": "audio/tu/8c01.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 1,
+"tu": "再见",
+"pinyin": "zài jiàn",
+"nghia": "tạm biệt",
+"file": "audio/tu/518d-89c1.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 1,
+"tu": "请",
+"pinyin": "qǐng",
+"nghia": "mời, xin",
+"file": "audio/tu/8bf7.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 1,
+"tu": "请问",
+"pinyin": "qǐng wèn",
+"nghia": "xin hỏi",
+"file": "audio/tu/8bf7-95ee.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 1,
+"tu": "是",
+"pinyin": "shì",
+"nghia": "là",
+"file": "audio/tu/662f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 1,
+"tu": "不",
+"pinyin": "bù",
+"nghia": "không",
+"file": "audio/tu/4e0d.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 1,
+"tu": "很",
+"pinyin": "hěn",
+"nghia": "rất",
+"file": "audio/tu/5f88.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 1,
+"tu": "也",
+"pinyin": "yě",
+"nghia": "cũng",
+"file": "audio/tu/4e5f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 1,
+"tu": "好",
+"pinyin": "hǎo",
+"nghia": "tốt, hay",
+"file": "audio/tu/597d.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 2,
+"tu": "一",
+"pinyin": "yī",
+"nghia": "một",
+"file": "audio/tu/4e00.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 2,
+"tu": "二",
+"pinyin": "èr",
+"nghia": "hai",
+"file": "audio/tu/4e8c.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 2,
+"tu": "三",
+"pinyin": "sān",
+"nghia": "ba",
+"file": "audio/tu/4e09.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 2,
+"tu": "四",
+"pinyin": "sì",
+"nghia": "bốn",
+"file": "audio/tu/56db.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 2,
+"tu": "五",
+"pinyin": "wǔ",
+"nghia": "năm",
+"file": "audio/tu/4e94.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 2,
+"tu": "六",
+"pinyin": "liù",
+"nghia": "sáu",
+"file": "audio/tu/516d.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 2,
+"tu": "七",
+"pinyin": "qī",
+"nghia": "bảy",
+"file": "audio/tu/4e03.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 2,
+"tu": "八",
+"pinyin": "bā",
+"nghia": "tám",
+"file": "audio/tu/516b.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 2,
+"tu": "九",
+"pinyin": "jiǔ",
+"nghia": "chín",
+"file": "audio/tu/4e5d.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 2,
+"tu": "十",
+"pinyin": "shí",
+"nghia": "mười",
+"file": "audio/tu/5341.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 2,
+"tu": "零",
+"pinyin": "líng",
+"nghia": "số không",
+"file": "audio/tu/96f6.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 2,
+"tu": "百",
+"pinyin": "bǎi",
+"nghia": "trăm",
+"file": "audio/tu/767e.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 2,
+"tu": "两",
+"pinyin": "liǎng",
+"nghia": "hai (dùng khi đếm)",
+"file": "audio/tu/4e24.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 2,
+"tu": "半",
+"pinyin": "bàn",
+"nghia": "một nửa, rưỡi",
+"file": "audio/tu/534a.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 2,
+"tu": "几",
+"pinyin": "jǐ",
+"nghia": "mấy",
+"file": "audio/tu/51e0.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 2,
+"tu": "少",
+"pinyin": "shǎo",
+"nghia": "ít",
+"file": "audio/tu/5c11.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 2,
+"tu": "第",
+"pinyin": "dì",
+"nghia": "thứ (số thứ tự)",
+"file": "audio/tu/7b2c.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 2,
+"tu": "个",
+"pinyin": "gè",
+"nghia": "cái, chiếc (lượng từ chung)",
+"file": "audio/tu/4e2a.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 2,
+"tu": "口",
+"pinyin": "kǒu",
+"nghia": "miệng; (lượng từ người trong nhà)",
+"file": "audio/tu/53e3.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 2,
+"tu": "块",
+"pinyin": "kuài",
+"nghia": "miếng; đồng (tệ)",
+"file": "audio/tu/5757.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 2,
+"tu": "次",
+"pinyin": "cì",
+"nghia": "lần",
+"file": "audio/tu/6b21.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 2,
+"tu": "岁",
+"pinyin": "suì",
+"nghia": "tuổi",
+"file": "audio/tu/5c81.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 2,
+"tu": "这",
+"pinyin": "zhè",
+"nghia": "này, đây",
+"file": "audio/tu/8fd9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 2,
+"tu": "有",
+"pinyin": "yǒu",
+"nghia": "có",
+"file": "audio/tu/6709.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 2,
+"tu": "没有",
+"pinyin": "méi yǒu",
+"nghia": "không có; chưa",
+"file": "audio/tu/6ca1-6709.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 3,
+"tu": "奶",
+"pinyin": "nǎi",
+"nghia": "sữa; bà",
+"file": "audio/tu/5976.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 3,
+"tu": "在",
+"pinyin": "zài",
+"nghia": "ở; đang",
+"file": "audio/tu/5728.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 3,
+"tu": "和",
+"pinyin": "hé",
+"nghia": "và",
+"file": "audio/tu/548c.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 3,
+"tu": "太",
+"pinyin": "tài",
+"nghia": "quá",
+"file": "audio/tu/592a.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 3,
+"tu": "这些",
+"pinyin": "zhè xiē",
+"nghia": "những cái này",
+"file": "audio/tu/8fd9-4e9b.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 3,
+"tu": "那些",
+"pinyin": "nà xiē",
+"nghia": "những cái kia",
+"file": "audio/tu/90a3-4e9b.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 3,
+"tu": "哪些",
+"pinyin": "nǎ xiē",
+"nghia": "những cái nào",
+"file": "audio/tu/54ea-4e9b.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 4,
+"tu": "人",
+"pinyin": "rén",
+"nghia": "người",
+"file": "audio/tu/4eba.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 4,
+"tu": "男",
+"pinyin": "nán",
+"nghia": "nam",
+"file": "audio/tu/7537.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 4,
+"tu": "女",
+"pinyin": "nǚ",
+"nghia": "nữ",
+"file": "audio/tu/5973.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 4,
+"tu": "男人",
+"pinyin": "nán rén",
+"nghia": "đàn ông",
+"file": "audio/tu/7537-4eba.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 4,
+"tu": "女人",
+"pinyin": "nǚ rén",
+"nghia": "phụ nữ",
+"file": "audio/tu/5973-4eba.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 4,
+"tu": "老人",
+"pinyin": "lǎo rén",
+"nghia": "người già",
+"file": "audio/tu/8001-4eba.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 4,
+"tu": "老师",
+"pinyin": "lǎo shī",
+"nghia": "giáo viên",
+"file": "audio/tu/8001-5e08.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 4,
+"tu": "同学",
+"pinyin": "tóng xué",
+"nghia": "bạn học",
+"file": "audio/tu/540c-5b66.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 4,
+"tu": "医生",
+"pinyin": "yī shēng",
+"nghia": "bác sĩ",
+"file": "audio/tu/533b-751f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 4,
+"tu": "工人",
+"pinyin": "gōng rén",
+"nghia": "công nhân",
+"file": "audio/tu/5de5-4eba.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 4,
+"tu": "病人",
+"pinyin": "bìng rén",
+"nghia": "bệnh nhân",
+"file": "audio/tu/75c5-4eba.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 4,
+"tu": "去",
+"pinyin": "qù",
+"nghia": "đi",
+"file": "audio/tu/53bb.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 4,
+"tu": "做",
+"pinyin": "zuò",
+"nghia": "làm",
+"file": "audio/tu/505a.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 5,
+"tu": "今天",
+"pinyin": "jīn tiān",
+"nghia": "hôm nay",
+"file": "audio/tu/4eca-5929.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 5,
+"tu": "明天",
+"pinyin": "míng tiān",
+"nghia": "ngày mai",
+"file": "audio/tu/660e-5929.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 5,
+"tu": "昨天",
+"pinyin": "zuó tiān",
+"nghia": "hôm qua",
+"file": "audio/tu/6628-5929.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 5,
+"tu": "后天",
+"pinyin": "hòu tiān",
+"nghia": "ngày kia",
+"file": "audio/tu/540e-5929.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 5,
+"tu": "前天",
+"pinyin": "qián tiān",
+"nghia": "hôm kia",
+"file": "audio/tu/524d-5929.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 5,
+"tu": "天",
+"pinyin": "tiān",
+"nghia": "ngày; trời",
+"file": "audio/tu/5929.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 5,
+"tu": "白天",
+"pinyin": "bái tiān",
+"nghia": "ban ngày",
+"file": "audio/tu/767d-5929.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 5,
+"tu": "上午",
+"pinyin": "shàng wǔ",
+"nghia": "buổi sáng",
+"file": "audio/tu/4e0a-5348.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 5,
+"tu": "中午",
+"pinyin": "zhōng wǔ",
+"nghia": "buổi trưa",
+"file": "audio/tu/4e2d-5348.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 5,
+"tu": "下午",
+"pinyin": "xià wǔ",
+"nghia": "buổi chiều",
+"file": "audio/tu/4e0b-5348.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 5,
+"tu": "早",
+"pinyin": "zǎo",
+"nghia": "sớm",
+"file": "audio/tu/65e9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 5,
+"tu": "晚",
+"pinyin": "wǎn",
+"nghia": "muộn; tối",
+"file": "audio/tu/665a.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 5,
+"tu": "现在",
+"pinyin": "xiàn zài",
+"nghia": "bây giờ",
+"file": "audio/tu/73b0-5728.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 5,
+"tu": "时间",
+"pinyin": "shí jiān",
+"nghia": "thời gian",
+"file": "audio/tu/65f6-95f4.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 5,
+"tu": "小时",
+"pinyin": "xiǎo shí",
+"nghia": "giờ, tiếng đồng hồ",
+"file": "audio/tu/5c0f-65f6.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 5,
+"tu": "点",
+"pinyin": "diǎn",
+"nghia": "giờ; chấm",
+"file": "audio/tu/70b9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 5,
+"tu": "半天",
+"pinyin": "bàn tiān",
+"nghia": "nửa ngày; mãi",
+"file": "audio/tu/534a-5929.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 6,
+"tu": "年",
+"pinyin": "nián",
+"nghia": "năm",
+"file": "audio/tu/5e74.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 6,
+"tu": "今年",
+"pinyin": "jīn nián",
+"nghia": "năm nay",
+"file": "audio/tu/4eca-5e74.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 6,
+"tu": "明年",
+"pinyin": "míng nián",
+"nghia": "năm sau",
+"file": "audio/tu/660e-5e74.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 6,
+"tu": "去年",
+"pinyin": "qù nián",
+"nghia": "năm ngoái",
+"file": "audio/tu/53bb-5e74.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 6,
+"tu": "新年",
+"pinyin": "xīn nián",
+"nghia": "năm mới",
+"file": "audio/tu/65b0-5e74.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 6,
+"tu": "月",
+"pinyin": "yuè",
+"nghia": "tháng; mặt trăng",
+"file": "audio/tu/6708.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 6,
+"tu": "日",
+"pinyin": "rì",
+"nghia": "ngày",
+"file": "audio/tu/65e5.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 6,
+"tu": "号",
+"pinyin": "hào",
+"nghia": "ngày (trong tháng); số",
+"file": "audio/tu/53f7.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 6,
+"tu": "日期",
+"pinyin": "rì qī",
+"nghia": "ngày tháng",
+"file": "audio/tu/65e5-671f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 6,
+"tu": "星期",
+"pinyin": "xīng qī",
+"nghia": "tuần; thứ",
+"file": "audio/tu/661f-671f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 6,
+"tu": "星期日",
+"pinyin": "xīng qī rì",
+"nghia": "chủ nhật",
+"file": "audio/tu/661f-671f-65e5.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 6,
+"tu": "有时",
+"pinyin": "yǒu shí",
+"nghia": "có lúc",
+"file": "audio/tu/6709-65f6.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 6,
+"tu": "先",
+"pinyin": "xiān",
+"nghia": "trước",
+"file": "audio/tu/5148.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 6,
+"tu": "最后",
+"pinyin": "zuì hòu",
+"nghia": "cuối cùng",
+"file": "audio/tu/6700-540e.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 6,
+"tu": "马上",
+"pinyin": "mǎ shàng",
+"nghia": "ngay lập tức",
+"file": "audio/tu/9a6c-4e0a.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 7,
+"tu": "吃",
+"pinyin": "chī",
+"nghia": "ăn",
+"file": "audio/tu/5403.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 7,
+"tu": "饭",
+"pinyin": "fàn",
+"nghia": "cơm, bữa ăn",
+"file": "audio/tu/996d.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 7,
+"tu": "米饭",
+"pinyin": "mǐ fàn",
+"nghia": "cơm",
+"file": "audio/tu/7c73-996d.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 7,
+"tu": "早饭",
+"pinyin": "zǎo fàn",
+"nghia": "bữa sáng",
+"file": "audio/tu/65e9-996d.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 7,
+"tu": "午饭",
+"pinyin": "wǔ fàn",
+"nghia": "bữa trưa",
+"file": "audio/tu/5348-996d.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 7,
+"tu": "晚饭",
+"pinyin": "wǎn fàn",
+"nghia": "bữa tối",
+"file": "audio/tu/665a-996d.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 7,
+"tu": "菜",
+"pinyin": "cài",
+"nghia": "món ăn; rau",
+"file": "audio/tu/83dc.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 7,
+"tu": "肉",
+"pinyin": "ròu",
+"nghia": "thịt",
+"file": "audio/tu/8089.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 7,
+"tu": "鸡蛋",
+"pinyin": "jī dàn",
+"nghia": "trứng gà",
+"file": "audio/tu/9e21-86cb.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 7,
+"tu": "面包",
+"pinyin": "miàn bāo",
+"nghia": "bánh mì",
+"file": "audio/tu/9762-5305.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 7,
+"tu": "喝",
+"pinyin": "hē",
+"nghia": "uống",
+"file": "audio/tu/559d.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 7,
+"tu": "水",
+"pinyin": "shuǐ",
+"nghia": "nước",
+"file": "audio/tu/6c34.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 7,
+"tu": "茶",
+"pinyin": "chá",
+"nghia": "trà",
+"file": "audio/tu/8336.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 7,
+"tu": "牛奶",
+"pinyin": "niú nǎi",
+"nghia": "sữa bò",
+"file": "audio/tu/725b-5976.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 7,
+"tu": "杯",
+"pinyin": "bēi",
+"nghia": "cốc, ly",
+"file": "audio/tu/676f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 7,
+"tu": "好吃",
+"pinyin": "hǎo chī",
+"nghia": "ngon",
+"file": "audio/tu/597d-5403.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 7,
+"tu": "饿",
+"pinyin": "è",
+"nghia": "đói",
+"file": "audio/tu/997f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 7,
+"tu": "渴",
+"pinyin": "kě",
+"nghia": "khát",
+"file": "audio/tu/6e34.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 7,
+"tu": "要",
+"pinyin": "yào",
+"nghia": "muốn; cần; sẽ",
+"file": "audio/tu/8981.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 7,
+"tu": "想",
+"pinyin": "xiǎng",
+"nghia": "muốn; nghĩ; nhớ",
+"file": "audio/tu/60f3.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 7,
+"tu": "看",
+"pinyin": "kàn",
+"nghia": "xem, nhìn",
+"file": "audio/tu/770b.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 7,
+"tu": "买",
+"pinyin": "mǎi",
+"nghia": "mua",
+"file": "audio/tu/4e70.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 8,
+"tu": "学",
+"pinyin": "xué",
+"nghia": "học",
+"file": "audio/tu/5b66.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 8,
+"tu": "学习",
+"pinyin": "xué xí",
+"nghia": "học tập",
+"file": "audio/tu/5b66-4e60.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 8,
+"tu": "学校",
+"pinyin": "xué xiào",
+"nghia": "trường học",
+"file": "audio/tu/5b66-6821.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 8,
+"tu": "学院",
+"pinyin": "xué yuàn",
+"nghia": "học viện",
+"file": "audio/tu/5b66-9662.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 8,
+"tu": "小学",
+"pinyin": "xiǎo xué",
+"nghia": "tiểu học",
+"file": "audio/tu/5c0f-5b66.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 8,
+"tu": "中学",
+"pinyin": "zhōng xué",
+"nghia": "trung học",
+"file": "audio/tu/4e2d-5b66.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 8,
+"tu": "大学",
+"pinyin": "dà xué",
+"nghia": "đại học",
+"file": "audio/tu/5927-5b66.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 8,
+"tu": "小学生",
+"pinyin": "xiǎo xué shēng",
+"nghia": "học sinh tiểu học",
+"file": "audio/tu/5c0f-5b66-751f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 8,
+"tu": "上学",
+"pinyin": "shàng xué",
+"nghia": "đi học",
+"file": "audio/tu/4e0a-5b66.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 8,
+"tu": "放学",
+"pinyin": "fàng xué",
+"nghia": "tan học",
+"file": "audio/tu/653e-5b66.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 8,
+"tu": "上课",
+"pinyin": "shàng kè",
+"nghia": "vào học",
+"file": "audio/tu/4e0a-8bfe.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 8,
+"tu": "下课",
+"pinyin": "xià kè",
+"nghia": "tan lớp",
+"file": "audio/tu/4e0b-8bfe.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 8,
+"tu": "课",
+"pinyin": "kè",
+"nghia": "bài học, tiết học",
+"file": "audio/tu/8bfe.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 8,
+"tu": "课文",
+"pinyin": "kè wén",
+"nghia": "bài khóa",
+"file": "audio/tu/8bfe-6587.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 8,
+"tu": "考",
+"pinyin": "kǎo",
+"nghia": "thi",
+"file": "audio/tu/8003.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 8,
+"tu": "考试",
+"pinyin": "kǎo shì",
+"nghia": "kỳ thi; thi",
+"file": "audio/tu/8003-8bd5.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 8,
+"tu": "教",
+"pinyin": "jiāo",
+"nghia": "dạy",
+"file": "audio/tu/6559.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 8,
+"tu": "班",
+"pinyin": "bān",
+"nghia": "lớp",
+"file": "audio/tu/73ed.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 8,
+"tu": "书",
+"pinyin": "shū",
+"nghia": "sách",
+"file": "audio/tu/4e66.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 8,
+"tu": "书包",
+"pinyin": "shū bāo",
+"nghia": "cặp sách",
+"file": "audio/tu/4e66-5305.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 8,
+"tu": "本",
+"pinyin": "běn",
+"nghia": "quyển (lượng từ)",
+"file": "audio/tu/672c.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 8,
+"tu": "读书",
+"pinyin": "dú shū",
+"nghia": "đọc sách, đi học",
+"file": "audio/tu/8bfb-4e66.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 8,
+"tu": "听写",
+"pinyin": "tīng xiě",
+"nghia": "chính tả, nghe viết",
+"file": "audio/tu/542c-5199.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 8,
+"tu": "页",
+"pinyin": "yè",
+"nghia": "trang",
+"file": "audio/tu/9875.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 9,
+"tu": "汉语",
+"pinyin": "Hàn yǔ",
+"nghia": "tiếng Hán",
+"file": "audio/tu/6c49-8bed.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 9,
+"tu": "汉字",
+"pinyin": "hàn zì",
+"nghia": "chữ Hán",
+"file": "audio/tu/6c49-5b57.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 9,
+"tu": "中文",
+"pinyin": "Zhōng wén",
+"nghia": "tiếng Trung",
+"file": "audio/tu/4e2d-6587.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 9,
+"tu": "外语",
+"pinyin": "wài yǔ",
+"nghia": "ngoại ngữ",
+"file": "audio/tu/5916-8bed.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 9,
+"tu": "字",
+"pinyin": "zì",
+"nghia": "chữ",
+"file": "audio/tu/5b57.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 9,
+"tu": "写",
+"pinyin": "xiě",
+"nghia": "viết",
+"file": "audio/tu/5199.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 9,
+"tu": "读",
+"pinyin": "dú",
+"nghia": "đọc",
+"file": "audio/tu/8bfb.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 9,
+"tu": "话",
+"pinyin": "huà",
+"nghia": "lời nói",
+"file": "audio/tu/8bdd.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 9,
+"tu": "说",
+"pinyin": "shuō",
+"nghia": "nói",
+"file": "audio/tu/8bf4.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 9,
+"tu": "问",
+"pinyin": "wèn",
+"nghia": "hỏi",
+"file": "audio/tu/95ee.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 9,
+"tu": "回答",
+"pinyin": "huí dá",
+"nghia": "trả lời",
+"file": "audio/tu/56de-7b54.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 9,
+"tu": "记",
+"pinyin": "jì",
+"nghia": "ghi, nhớ",
+"file": "audio/tu/8bb0.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 9,
+"tu": "忘",
+"pinyin": "wàng",
+"nghia": "quên",
+"file": "audio/tu/5fd8.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 9,
+"tu": "忘记",
+"pinyin": "wàng jì",
+"nghia": "quên",
+"file": "audio/tu/5fd8-8bb0.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 9,
+"tu": "认真",
+"pinyin": "rèn zhēn",
+"nghia": "chăm chỉ, nghiêm túc",
+"file": "audio/tu/8ba4-771f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 9,
+"tu": "试",
+"pinyin": "shì",
+"nghia": "thử",
+"file": "audio/tu/8bd5.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 9,
+"tu": "会",
+"pinyin": "huì",
+"nghia": "biết (làm); sẽ",
+"file": "audio/tu/4f1a.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 9,
+"tu": "能",
+"pinyin": "néng",
+"nghia": "có thể",
+"file": "audio/tu/80fd.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 10,
+"tu": "住",
+"pinyin": "zhù",
+"nghia": "sống, ở",
+"file": "audio/tu/4f4f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 10,
+"tu": "房间",
+"pinyin": "fáng jiān",
+"nghia": "phòng",
+"file": "audio/tu/623f-95f4.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 10,
+"tu": "门",
+"pinyin": "mén",
+"nghia": "cửa",
+"file": "audio/tu/95e8.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 10,
+"tu": "门口",
+"pinyin": "mén kǒu",
+"nghia": "cửa ra vào",
+"file": "audio/tu/95e8-53e3.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 10,
+"tu": "床",
+"pinyin": "chuáng",
+"nghia": "giường",
+"file": "audio/tu/5e8a.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 10,
+"tu": "穿",
+"pinyin": "chuān",
+"nghia": "mặc",
+"file": "audio/tu/7a7f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 10,
+"tu": "洗",
+"pinyin": "xǐ",
+"nghia": "rửa, giặt",
+"file": "audio/tu/6d17.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 10,
+"tu": "楼",
+"pinyin": "lóu",
+"nghia": "tòa nhà, tầng",
+"file": "audio/tu/697c.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 10,
+"tu": "间",
+"pinyin": "jiān",
+"nghia": "gian (lượng từ phòng)",
+"file": "audio/tu/95f4.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 10,
+"tu": "钱",
+"pinyin": "qián",
+"nghia": "tiền",
+"file": "audio/tu/94b1.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 10,
+"tu": "电话",
+"pinyin": "diàn huà",
+"nghia": "điện thoại",
+"file": "audio/tu/7535-8bdd.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 10,
+"tu": "电",
+"pinyin": "diàn",
+"nghia": "điện",
+"file": "audio/tu/7535.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 10,
+"tu": "电脑",
+"pinyin": "diàn nǎo",
+"nghia": "máy tính",
+"file": "audio/tu/7535-8111.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 10,
+"tu": "电视",
+"pinyin": "diàn shì",
+"nghia": "ti vi",
+"file": "audio/tu/7535-89c6.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 11,
+"tu": "上",
+"pinyin": "shàng",
+"nghia": "trên; lên",
+"file": "audio/tu/4e0a.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 11,
+"tu": "下",
+"pinyin": "xià",
+"nghia": "dưới; xuống",
+"file": "audio/tu/4e0b.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 11,
+"tu": "前",
+"pinyin": "qián",
+"nghia": "trước",
+"file": "audio/tu/524d.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 11,
+"tu": "后",
+"pinyin": "hòu",
+"nghia": "sau",
+"file": "audio/tu/540e.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 11,
+"tu": "里",
+"pinyin": "lǐ",
+"nghia": "trong",
+"file": "audio/tu/91cc.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 11,
+"tu": "外",
+"pinyin": "wài",
+"nghia": "ngoài",
+"file": "audio/tu/5916.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 11,
+"tu": "中",
+"pinyin": "zhōng",
+"nghia": "giữa",
+"file": "audio/tu/4e2d.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 11,
+"tu": "中间",
+"pinyin": "zhōng jiān",
+"nghia": "ở giữa",
+"file": "audio/tu/4e2d-95f4.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 11,
+"tu": "旁边",
+"pinyin": "páng biān",
+"nghia": "bên cạnh",
+"file": "audio/tu/65c1-8fb9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 11,
+"tu": "左",
+"pinyin": "zuǒ",
+"nghia": "trái",
+"file": "audio/tu/5de6.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 11,
+"tu": "右",
+"pinyin": "yòu",
+"nghia": "phải",
+"file": "audio/tu/53f3.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 11,
+"tu": "东",
+"pinyin": "dōng",
+"nghia": "đông",
+"file": "audio/tu/4e1c.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 11,
+"tu": "西",
+"pinyin": "xī",
+"nghia": "tây",
+"file": "audio/tu/897f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 11,
+"tu": "南",
+"pinyin": "nán",
+"nghia": "nam",
+"file": "audio/tu/5357.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 11,
+"tu": "北",
+"pinyin": "běi",
+"nghia": "bắc",
+"file": "audio/tu/5317.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 12,
+"tu": "到",
+"pinyin": "dào",
+"nghia": "đến",
+"file": "audio/tu/5230.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 12,
+"tu": "回",
+"pinyin": "huí",
+"nghia": "về",
+"file": "audio/tu/56de.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 12,
+"tu": "走",
+"pinyin": "zǒu",
+"nghia": "đi bộ; rời đi",
+"file": "audio/tu/8d70.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 12,
+"tu": "跑",
+"pinyin": "pǎo",
+"nghia": "chạy",
+"file": "audio/tu/8dd1.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 12,
+"tu": "进",
+"pinyin": "jìn",
+"nghia": "vào",
+"file": "audio/tu/8fdb.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 12,
+"tu": "出",
+"pinyin": "chū",
+"nghia": "ra",
+"file": "audio/tu/51fa.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 12,
+"tu": "坐",
+"pinyin": "zuò",
+"nghia": "ngồi; đi (xe)",
+"file": "audio/tu/5750.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 12,
+"tu": "站",
+"pinyin": "zhàn",
+"nghia": "đứng; trạm",
+"file": "audio/tu/7ad9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 12,
+"tu": "从",
+"pinyin": "cóng",
+"nghia": "từ",
+"file": "audio/tu/4ece.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 12,
+"tu": "过",
+"pinyin": "guò",
+"nghia": "đã từng; đi qua",
+"file": "audio/tu/8fc7.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 13,
+"tu": "车",
+"pinyin": "chē",
+"nghia": "xe",
+"file": "audio/tu/8f66.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 13,
+"tu": "汽车",
+"pinyin": "qì chē",
+"nghia": "ô tô",
+"file": "audio/tu/6c7d-8f66.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 13,
+"tu": "火车",
+"pinyin": "huǒ chē",
+"nghia": "tàu hỏa",
+"file": "audio/tu/706b-8f66.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 13,
+"tu": "飞机",
+"pinyin": "fēi jī",
+"nghia": "máy bay",
+"file": "audio/tu/98de-673a.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 13,
+"tu": "飞",
+"pinyin": "fēi",
+"nghia": "bay",
+"file": "audio/tu/98de.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 13,
+"tu": "车站",
+"pinyin": "chē zhàn",
+"nghia": "bến xe, nhà ga",
+"file": "audio/tu/8f66-7ad9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 13,
+"tu": "机场",
+"pinyin": "jī chǎng",
+"nghia": "sân bay",
+"file": "audio/tu/673a-573a.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 13,
+"tu": "票",
+"pinyin": "piào",
+"nghia": "vé",
+"file": "audio/tu/7968.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 13,
+"tu": "路",
+"pinyin": "lù",
+"nghia": "đường",
+"file": "audio/tu/8def.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 13,
+"tu": "马路",
+"pinyin": "mǎ lù",
+"nghia": "đường phố",
+"file": "audio/tu/9a6c-8def.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 13,
+"tu": "路口",
+"pinyin": "lù kǒu",
+"nghia": "ngã tư, giao lộ",
+"file": "audio/tu/8def-53e3.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 13,
+"tu": "远",
+"pinyin": "yuǎn",
+"nghia": "xa",
+"file": "audio/tu/8fdc.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 13,
+"tu": "地点",
+"pinyin": "dì diǎn",
+"nghia": "địa điểm",
+"file": "audio/tu/5730-70b9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 13,
+"tu": "地图",
+"pinyin": "dì tú",
+"nghia": "bản đồ",
+"file": "audio/tu/5730-56fe.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 13,
+"tu": "国",
+"pinyin": "guó",
+"nghia": "nước, quốc gia",
+"file": "audio/tu/56fd.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 13,
+"tu": "国家",
+"pinyin": "guó jiā",
+"nghia": "đất nước",
+"file": "audio/tu/56fd-5bb6.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 13,
+"tu": "外国",
+"pinyin": "wài guó",
+"nghia": "nước ngoài (người, vật nước ngoài)",
+"file": "audio/tu/5916-56fd.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 14,
+"tu": "贵",
+"pinyin": "guì",
+"nghia": "đắt",
+"file": "audio/tu/8d35.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 14,
+"tu": "元",
+"pinyin": "yuán",
+"nghia": "đồng (nhân dân tệ)",
+"file": "audio/tu/5143.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 14,
+"tu": "毛",
+"pinyin": "máo",
+"nghia": "hào (0,1 tệ)",
+"file": "audio/tu/6bdb.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 14,
+"tu": "商场",
+"pinyin": "shāng chǎng",
+"nghia": "trung tâm thương mại",
+"file": "audio/tu/5546-573a.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 14,
+"tu": "商店",
+"pinyin": "shāng diàn",
+"nghia": "cửa hàng",
+"file": "audio/tu/5546-5e97.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 14,
+"tu": "书店",
+"pinyin": "shū diàn",
+"nghia": "hiệu sách",
+"file": "audio/tu/4e66-5e97.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 14,
+"tu": "饭店",
+"pinyin": "fàn diàn",
+"nghia": "nhà hàng, khách sạn",
+"file": "audio/tu/996d-5e97.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 14,
+"tu": "医院",
+"pinyin": "yī yuàn",
+"nghia": "bệnh viện",
+"file": "audio/tu/533b-9662.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 14,
+"tu": "图书馆",
+"pinyin": "tú shū guǎn",
+"nghia": "thư viện",
+"file": "audio/tu/56fe-4e66-9986.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 14,
+"tu": "电影院",
+"pinyin": "diàn yǐng yuàn",
+"nghia": "rạp chiếu phim",
+"file": "audio/tu/7535-5f71-9662.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 14,
+"tu": "花",
+"pinyin": "huā",
+"nghia": "hoa; tiêu (tiền)",
+"file": "audio/tu/82b1.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 14,
+"tu": "拿",
+"pinyin": "ná",
+"nghia": "cầm, lấy",
+"file": "audio/tu/62ff.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 14,
+"tu": "送",
+"pinyin": "sòng",
+"nghia": "tặng; tiễn",
+"file": "audio/tu/9001.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 14,
+"tu": "给",
+"pinyin": "gěi",
+"nghia": "cho, đưa",
+"file": "audio/tu/7ed9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 14,
+"tu": "用",
+"pinyin": "yòng",
+"nghia": "dùng",
+"file": "audio/tu/7528.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 14,
+"tu": "有用",
+"pinyin": "yǒu yòng",
+"nghia": "có ích",
+"file": "audio/tu/6709-7528.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 14,
+"tu": "找",
+"pinyin": "zhǎo",
+"nghia": "tìm",
+"file": "audio/tu/627e.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 15,
+"tu": "爱",
+"pinyin": "ài",
+"nghia": "yêu",
+"file": "audio/tu/7231.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 15,
+"tu": "爱好",
+"pinyin": "ài hào",
+"nghia": "sở thích",
+"file": "audio/tu/7231-597d.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 15,
+"tu": "电影",
+"pinyin": "diàn yǐng",
+"nghia": "phim",
+"file": "audio/tu/7535-5f71.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 15,
+"tu": "球",
+"pinyin": "qiú",
+"nghia": "quả bóng",
+"file": "audio/tu/7403.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 15,
+"tu": "打",
+"pinyin": "dǎ",
+"nghia": "đánh, chơi",
+"file": "audio/tu/6253.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 15,
+"tu": "唱",
+"pinyin": "chàng",
+"nghia": "hát",
+"file": "audio/tu/5531.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 15,
+"tu": "开玩笑",
+"pinyin": "kāi wán xiào",
+"nghia": "nói đùa",
+"file": "audio/tu/5f00-73a9-7b11.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 15,
+"tu": "好看",
+"pinyin": "hǎo kàn",
+"nghia": "đẹp, hay (xem)",
+"file": "audio/tu/597d-770b.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 15,
+"tu": "好听",
+"pinyin": "hǎo tīng",
+"nghia": "hay (nghe)",
+"file": "audio/tu/597d-542c.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 15,
+"tu": "笑",
+"pinyin": "xiào",
+"nghia": "cười",
+"file": "audio/tu/7b11.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 15,
+"tu": "放假",
+"pinyin": "fàng jià",
+"nghia": "nghỉ lễ",
+"file": "audio/tu/653e-5047.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 15,
+"tu": "睡",
+"pinyin": "shuì",
+"nghia": "ngủ",
+"file": "audio/tu/7761.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 15,
+"tu": "睡觉",
+"pinyin": "shuì jiào",
+"nghia": "đi ngủ",
+"file": "audio/tu/7761-89c9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 16,
+"tu": "起",
+"pinyin": "qǐ",
+"nghia": "dậy",
+"file": "audio/tu/8d77.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 16,
+"tu": "起床",
+"pinyin": "qǐ chuáng",
+"nghia": "thức dậy",
+"file": "audio/tu/8d77-5e8a.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 16,
+"tu": "上班",
+"pinyin": "shàng bān",
+"nghia": "đi làm",
+"file": "audio/tu/4e0a-73ed.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 16,
+"tu": "下班",
+"pinyin": "xià bān",
+"nghia": "tan làm",
+"file": "audio/tu/4e0b-73ed.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 16,
+"tu": "工作",
+"pinyin": "gōng zuò",
+"nghia": "làm việc; công việc",
+"file": "audio/tu/5de5-4f5c.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 16,
+"tu": "开会",
+"pinyin": "kāi huì",
+"nghia": "họp",
+"file": "audio/tu/5f00-4f1a.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 16,
+"tu": "请假",
+"pinyin": "qǐng jià",
+"nghia": "xin nghỉ",
+"file": "audio/tu/8bf7-5047.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 16,
+"tu": "干",
+"pinyin": "gàn",
+"nghia": "làm",
+"file": "audio/tu/5e72.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 16,
+"tu": "事",
+"pinyin": "shì",
+"nghia": "việc",
+"file": "audio/tu/4e8b.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 16,
+"tu": "开",
+"pinyin": "kāi",
+"nghia": "mở; lái",
+"file": "audio/tu/5f00.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 16,
+"tu": "关",
+"pinyin": "guān",
+"nghia": "đóng; tắt",
+"file": "audio/tu/5173.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 16,
+"tu": "放",
+"pinyin": "fàng",
+"nghia": "đặt, để",
+"file": "audio/tu/653e.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 16,
+"tu": "帮",
+"pinyin": "bāng",
+"nghia": "giúp",
+"file": "audio/tu/5e2e.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 16,
+"tu": "帮忙",
+"pinyin": "bāng máng",
+"nghia": "giúp đỡ",
+"file": "audio/tu/5e2e-5fd9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 16,
+"tu": "准备",
+"pinyin": "zhǔn bèi",
+"nghia": "chuẩn bị",
+"file": "audio/tu/51c6-5907.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 16,
+"tu": "等",
+"pinyin": "děng",
+"nghia": "đợi",
+"file": "audio/tu/7b49.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 16,
+"tu": "动",
+"pinyin": "dòng",
+"nghia": "động, cử động",
+"file": "audio/tu/52a8.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 16,
+"tu": "动作",
+"pinyin": "dòng zuò",
+"nghia": "động tác",
+"file": "audio/tu/52a8-4f5c.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 17,
+"tu": "看见",
+"pinyin": "kàn jiàn",
+"nghia": "nhìn thấy",
+"file": "audio/tu/770b-89c1.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 17,
+"tu": "看病",
+"pinyin": "kàn bìng",
+"nghia": "khám bệnh",
+"file": "audio/tu/770b-75c5.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 17,
+"tu": "听",
+"pinyin": "tīng",
+"nghia": "nghe",
+"file": "audio/tu/542c.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 17,
+"tu": "听见",
+"pinyin": "tīng jiàn",
+"nghia": "nghe thấy",
+"file": "audio/tu/542c-89c1.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 17,
+"tu": "知道",
+"pinyin": "zhī dào",
+"nghia": "biết",
+"file": "audio/tu/77e5-9053.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 17,
+"tu": "见",
+"pinyin": "jiàn",
+"nghia": "gặp",
+"file": "audio/tu/89c1.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 17,
+"tu": "见面",
+"pinyin": "jiàn miàn",
+"nghia": "gặp mặt",
+"file": "audio/tu/89c1-9762.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 17,
+"tu": "叫",
+"pinyin": "jiào",
+"nghia": "gọi; tên là",
+"file": "audio/tu/53eb.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 17,
+"tu": "介绍",
+"pinyin": "jiè shào",
+"nghia": "giới thiệu",
+"file": "audio/tu/4ecb-7ecd.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 17,
+"tu": "得到",
+"pinyin": "dé dào",
+"nghia": "nhận được",
+"file": "audio/tu/5f97-5230.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 18,
+"tu": "大",
+"pinyin": "dà",
+"nghia": "to, lớn",
+"file": "audio/tu/5927.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 18,
+"tu": "小",
+"pinyin": "xiǎo",
+"nghia": "nhỏ",
+"file": "audio/tu/5c0f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 18,
+"tu": "坏",
+"pinyin": "huài",
+"nghia": "xấu, hỏng",
+"file": "audio/tu/574f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 18,
+"tu": "新",
+"pinyin": "xīn",
+"nghia": "mới",
+"file": "audio/tu/65b0.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 18,
+"tu": "老",
+"pinyin": "lǎo",
+"nghia": "già, cũ",
+"file": "audio/tu/8001.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 18,
+"tu": "快",
+"pinyin": "kuài",
+"nghia": "nhanh",
+"file": "audio/tu/5feb.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 18,
+"tu": "慢",
+"pinyin": "màn",
+"nghia": "chậm",
+"file": "audio/tu/6162.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 18,
+"tu": "冷",
+"pinyin": "lěng",
+"nghia": "lạnh",
+"file": "audio/tu/51b7.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 18,
+"tu": "热",
+"pinyin": "rè",
+"nghia": "nóng",
+"file": "audio/tu/70ed.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 18,
+"tu": "忙",
+"pinyin": "máng",
+"nghia": "bận",
+"file": "audio/tu/5fd9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 18,
+"tu": "累",
+"pinyin": "lèi",
+"nghia": "mệt",
+"file": "audio/tu/7d2f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 18,
+"tu": "难",
+"pinyin": "nán",
+"nghia": "khó",
+"file": "audio/tu/96be.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 18,
+"tu": "干净",
+"pinyin": "gān jìng",
+"nghia": "sạch sẽ",
+"file": "audio/tu/5e72-51c0.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 18,
+"tu": "白",
+"pinyin": "bái",
+"nghia": "trắng",
+"file": "audio/tu/767d.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 18,
+"tu": "真",
+"pinyin": "zhēn",
+"nghia": "thật",
+"file": "audio/tu/771f.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 18,
+"tu": "有名",
+"pinyin": "yǒu míng",
+"nghia": "nổi tiếng",
+"file": "audio/tu/6709-540d.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 18,
+"tu": "重要",
+"pinyin": "zhòng yào",
+"nghia": "quan trọng",
+"file": "audio/tu/91cd-8981.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 18,
+"tu": "对",
+"pinyin": "duì",
+"nghia": "đúng; đối với",
+"file": "audio/tu/5bf9.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 18,
+"tu": "错",
+"pinyin": "cuò",
+"nghia": "sai",
+"file": "audio/tu/9519.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 18,
+"tu": "差",
+"pinyin": "chà",
+"nghia": "kém",
+"file": "audio/tu/5dee.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 18,
+"tu": "重",
+"pinyin": "zhòng",
+"nghia": "nặng",
+"file": "audio/tu/91cd.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 18,
+"tu": "比",
+"pinyin": "bǐ",
+"nghia": "so với",
+"file": "audio/tu/6bd4.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 19,
+"tu": "病",
+"pinyin": "bìng",
+"nghia": "bệnh",
+"file": "audio/tu/75c5.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 19,
+"tu": "生病",
+"pinyin": "shēng bìng",
+"nghia": "bị ốm",
+"file": "audio/tu/751f-75c5.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 19,
+"tu": "身体",
+"pinyin": "shēn tǐ",
+"nghia": "cơ thể, sức khỏe",
+"file": "audio/tu/8eab-4f53.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 19,
+"tu": "手",
+"pinyin": "shǒu",
+"nghia": "tay",
+"file": "audio/tu/624b.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 19,
+"tu": "高兴",
+"pinyin": "gāo xìng",
+"nghia": "vui mừng",
+"file": "audio/tu/9ad8-5174.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 19,
+"tu": "生气",
+"pinyin": "shēng qì",
+"nghia": "tức giận",
+"file": "audio/tu/751f-6c14.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 19,
+"tu": "天气",
+"pinyin": "tiān qì",
+"nghia": "thời tiết",
+"file": "audio/tu/5929-6c14.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 19,
+"tu": "风",
+"pinyin": "fēng",
+"nghia": "gió",
+"file": "audio/tu/98ce.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 19,
+"tu": "雨",
+"pinyin": "yǔ",
+"nghia": "mưa",
+"file": "audio/tu/96e8.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 19,
+"tu": "树",
+"pinyin": "shù",
+"nghia": "cây",
+"file": "audio/tu/6811.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 19,
+"tu": "山",
+"pinyin": "shān",
+"nghia": "núi",
+"file": "audio/tu/5c71.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 19,
+"tu": "别",
+"pinyin": "bié",
+"nghia": "đừng",
+"file": "audio/tu/522b.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 20,
+"tu": "没",
+"pinyin": "méi",
+"nghia": "không, chưa",
+"file": "audio/tu/6ca1.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 20,
+"tu": "再",
+"pinyin": "zài",
+"nghia": "lại, nữa",
+"file": "audio/tu/518d.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 20,
+"tu": "就",
+"pinyin": "jiù",
+"nghia": "thì, liền",
+"file": "audio/tu/5c31.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 20,
+"tu": "常",
+"pinyin": "cháng",
+"nghia": "thường",
+"file": "audio/tu/5e38.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 20,
+"tu": "常常",
+"pinyin": "cháng cháng",
+"nghia": "thường xuyên",
+"file": "audio/tu/5e38-5e38.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 20,
+"tu": "正",
+"pinyin": "zhèng",
+"nghia": "đang",
+"file": "audio/tu/6b63.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 20,
+"tu": "正在",
+"pinyin": "zhèng zài",
+"nghia": "đang",
+"file": "audio/tu/6b63-5728.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 21,
+"tu": "最",
+"pinyin": "zuì",
+"nghia": "nhất",
+"file": "audio/tu/6700.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 21,
+"tu": "最好",
+"pinyin": "zuì hǎo",
+"nghia": "tốt nhất là",
+"file": "audio/tu/6700-597d.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+},
+{
+"bai": 21,
+"tu": "有些",
+"pinyin": "yǒu xiē",
+"nghia": "có một số",
+"file": "audio/tu/6709-4e9b.mp3",
+"nguoi_doc": "Yue Tan",
+"ghi_chu": "",
+"muc": 3
+}
+]

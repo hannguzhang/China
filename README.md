@@ -42,7 +42,7 @@ Web tự học tiếng Trung cho người mới bắt đầu, theo danh sách t�
 
 - Âm thanh: phần Pinyin và 3 bài luyện nghe thanh điệu dùng ghi âm người thật (xem dưới). Câu và các từ chưa có ghi âm dùng giọng đọc có sẵn của thiết bị (Web Speech API), nên giọng và tốc độ có thể khác nhau giữa máy, hệ điều hành và trình duyệt; Safari trên iPhone/iPad không phải lúc nào cũng cho web dùng các giọng tải thêm trong Cài đặt. Web không bảo đảm có một giọng cụ thể. Luyện nói cần Chrome/Edge (máy tính, Android) hoặc Safari (iPhone) và quyền dùng micro.
 - **Hình minh họa từ vựng:** 29/506 từ (bài 1) trong `img/tu/`, tác giả web tạo bằng AI (Google Gemini); danh sách và số thứ tự ở `img/tu/DANH-SACH.md`, thêm hình bằng `python3 tools/them-hinh.py <thư mục>`. Từ chưa có hình hiện khung chờ.
-- **Ghi âm từ vựng:** 419/506 từ có ghi âm người thật cả từ trong `audio/tu/` (giọng **Yue Tan**, audio-cmn `64k/hsk/`, CC-BY-SA; nguồn và thay đổi ghi ở `audio/tu/NGUON.md`), 16 từ một âm tiết dùng ghi âm Pinyin, 71 từ và mọi câu dùng giọng máy. Không ghép từng âm. Bộ phát: `js/pinyin-audio.js`; danh sách: `js/data-am.js`.
+- **Ghi âm từ vựng:** 455/506 từ có ghi âm người thật cả từ trong `audio/tu/`: Yue Tan 419 (audio-cmn, CC-BY-SA 3.0), Wei Gao 15 và Congcong 7 (Shtooka, CC-BY 2.0 / 3.0, lấy từ bản lưu của web.archive.org), Luilui6666 12 (CC-BY-SA 4.0) và CanonNi 2 (CC0) trên Wikimedia Commons / Lingua Libre. 6 từ một âm tiết (爸 妈 哥 姐 弟 妹) dùng ghi âm Pinyin, **45 từ vẫn dùng giọng máy**, mọi câu dùng giọng máy. Bảng từng từ (file, người đọc, giấy phép, nguồn, thời lượng, âm lượng, ghi chú): `audio/tu/KIEM-KE.csv`; danh sách cần người nghe: `audio/tu/CAN-NGHE.md`, nghe duyệt ở `tools/nghe-duyet.html`. Thêm file: `tools/them-ghi-am.py`; kiểm tra: `tools/kiem-tra-ghi-am.py` (`--ghi` để tạo lại `js/data-am.js` và các bảng).
 - **Ghi âm pinyin (phần Pinyin, bảng ghép âm và các bài luyện nghe pinyin):** 408 âm tiết × 4 thanh (1.632 file) ghi âm người thật trong `audio/pinyin/` (tên file là pinyin có số thanh, ü viết là v: `ma3.mp3`, `nv3.mp3`). Nguồn: [audio-cmn](https://github.com/hugolpz/audio-cmn) (`64k/syllabs/`), giọng đọc **Chen Wang**, dự án do Hugo Lopez (PLIDAM, INALCO) quản lý, giấy phép **CC-BY-SA**. File chỉ đổi tên, không chỉnh sửa nội dung, và vẫn theo giấy phép CC-BY-SA. Âm tiết không có file (thanh nhẹ ma, de, le) dùng giọng trình duyệt.
 - Danh sách từ: HSK 3.0 – GF0025-2021, cấp 1. Ngày 25/11/2026 đã đối chiếu với bộ dữ liệu cộng đồng [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (`wordlists/exclusive/new/1.json`, commit 7ac65bf, bản số hóa của bên thứ ba): 506/506 thẻ có trong danh sách, 0 trùng, 0 mục bổ sung. 25 từ ghi pinyin theo cách đọc thực tế (biến điệu 一/不, khinh thanh) khác cách ghi thanh gốc của bộ tham chiếu. Chi tiết trong `js/curriculum.js`.
 - Nghĩa tiếng Việt, câu mẫu, hội thoại và bài kiểm tra tổng hợp được biên soạn để tự học, không phải tài liệu chính thức.
@@ -62,7 +62,9 @@ tools/kiem-tra-tien-do.js  kiểm tra tiến độ, ánh xạ SRS, gộp và đ�
 tools/kiem-tra-trinh-duyet.js  kiểm tra luồng học bằng cách bấm nút trên trang thật; chỉ chạy ở 127.0.0.1:8768 vì xóa dữ liệu học của địa chỉ đó
 tools/them-hinh.py         thêm hình minh họa từ một thư mục (macOS)
 tools/kiem-tra-hinh.js     kiểm tra hình trên trang thật (chỉ ở 127.0.0.1:8768)
-tools/kiem-tra-ghi-am.py   kiểm tra danh sách ghi âm khớp file và 506 từ
+tools/kiem-tra-ghi-am.py   kiểm kê 506 từ theo file thật: định dạng, giải mã, thời lượng, âm lượng, mapping
+tools/them-ghi-am.py       thêm ghi âm (wav, flac, mp3, ogg) thành .m4a, ghi nguồn vào audio/tu/nguon.json
+tools/nghe-duyet.html      trang nghe duyệt từng file, lưu kết quả trên trình duyệt
 tools/kiem-tra-am-thanh.js kiểm tra bộ phát trên trang thật (chỉ ở 127.0.0.1:8768)
 tools/chuan-hoa-ghi-am.py  cắt lặng, cân âm lượng ghi âm nguồn (macOS)
 tools/kiem-tra-tu-mo-rong.py  kiểm tra mọi từ ngoài 506 từ đều đã phân loại, không lẫn vào 506 từ

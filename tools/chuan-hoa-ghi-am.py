@@ -36,6 +36,7 @@ files = sorted(src.glob('*.mp3')); I = {f: info(f) for f in files}
 target = sorted(r for *_, r in I.values())[len(files) // 2]
 dst.mkdir(parents=True, exist_ok=True)
 tot = 0
+# thư mục đích có thể đã có file của nguồn khác (.m4a): không đụng tới
 for f in files:
     lead, tail, pk, rms = I[f]; fr = frames(f.read_bytes())
     if b'Xing' in fr[0] or b'Info' in fr[0]: fr = fr[1:]

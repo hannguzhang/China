@@ -1,0 +1,9 @@
+{
+ "歌": "nguồn ghi pinyin 'gēge' cho file này; đo thấy dài bằng một âm",
+ "生日": "nguồn ghi 'shēngri' (thanh nhẹ), web ghi shēng rì",
+ "他": "đo cao độ chưa khớp thanh 1", "子": "đo cao độ chưa khớp thanh 3", "分": "đo cao độ chưa khớp thanh 1", "家": "đo cao độ chưa khớp thanh 1", "包": "đo cao độ chưa khớp thanh 1",
+ "有的": "đo cao độ lệch nhiều", "认识": "đo cao độ lệch nhiều", "哪里": "đo cao độ lệch nhiều (có biến điệu)", "非常": "đo cao độ lệch nhiều", "小姐": "đo cao độ lệch (có biến điệu)", "水果": "đo cao độ lệch ở âm 2", "课本": "đo cao độ lệch ở âm 2",
+ "上边": "nguồn ghi biān, web ghi thanh nhẹ", "下边": "nguồn ghi biān, web ghi thanh nhẹ", "前边": "nguồn ghi biān, web ghi thanh nhẹ", "后边": "nguồn ghi biān, web ghi thanh nhẹ", "里边": "nguồn ghi biān, web ghi thanh nhẹ", "外边": "nguồn ghi biān, web ghi thanh nhẹ", "东边": "nguồn ghi biān, web ghi thanh nhẹ", "西边": "nguồn ghi biān, web ghi thanh nhẹ", "南边": "nguồn ghi biān, web ghi thanh nhẹ", "北边": "nguồn ghi biān, web ghi thanh nhẹ", "这边": "nguồn ghi biān, web ghi thanh nhẹ", "那边": "nguồn ghi biān, web ghi thanh nhẹ",
+ "这里": "nguồn ghi zhèli (thanh nhẹ)", "那里": "nguồn ghi nàli (thanh nhẹ)",
+ "回来": "nguồn ghi lái, web ghi thanh nhẹ", "回去": "nguồn ghi qù, web ghi thanh nhẹ", "进来": "nguồn ghi lái, web ghi thanh nhẹ", "进去": "nguồn ghi qù, web ghi thanh nhẹ", "出来": "nguồn ghi lái, web ghi thanh nhẹ", "出去": "nguồn ghi qù, web ghi thanh nhẹ", "起来": "nguồn ghi lái, web ghi thanh nhẹ", "还是": "nguồn ghi háishì, web ghi thanh nhẹ"
+}
