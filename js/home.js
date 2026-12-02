@@ -31,15 +31,6 @@ const ART={
   prac:`<svg viewBox="0 0 120 90" aria-hidden="true"><rect x="32" y="14" width="56" height="70" rx="8" fill="#e8964f"/><rect x="38" y="22" width="44" height="56" rx="4" fill="#fffaf2"/><rect x="48" y="9" width="24" height="12" rx="4" fill="#9a6a3a"/><path d="m45 36 4 4 7-8M45 51l4 4 7-8M45 66l4 4 7-8" stroke="#3f9f86" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 37h15M60 52h15M60 67h15" stroke="#d6c3ad" stroke-width="3" stroke-linecap="round"/></svg>`,
   nghe:`<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M28 56a32 32 0 0 1 64 0" fill="none" stroke="#4b5fc0" stroke-width="9" stroke-linecap="round"/><rect x="20" y="50" width="20" height="30" rx="9" fill="#5f74d6"/><rect x="80" y="50" width="20" height="30" rx="9" fill="#5f74d6"/><rect x="25" y="55" width="10" height="20" rx="5" fill="#8fa0ea"/><rect x="85" y="55" width="10" height="20" rx="5" fill="#8fa0ea"/></svg>`
 };
-/* cảnh nền của hero: trời, núi xa, mái đình, cành đào (vẽ riêng cho web) */
-const SCENE=`<svg class="hsc" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfeaf3"/><stop offset="1" stop-color="#fdf3ec"/></linearGradient></defs>
-<rect width="600" height="320" fill="url(#hsky)"/><circle cx="470" cy="70" r="34" fill="#fff6ef"/>
-<path d="M0 230 L70 170 L130 205 L210 140 L290 200 L360 160 L430 205 L520 150 L600 190 V320 H0Z" fill="#c9d8e6"/>
-<path d="M0 262 C90 230 160 240 240 222 C330 202 420 238 600 214 V320 H0Z" fill="#dce7ee"/>
-<g fill="#b4463f"><rect x="474" y="176" width="44" height="58" rx="2" fill="#c96a5c"/><path d="M458 180 Q496 160 534 180 L528 172 Q496 152 464 172Z"/><path d="M452 186 C480 176 492 160 496 150 C500 160 512 176 540 186 C512 182 500 178 496 172 C492 178 480 182 452 186Z"/><rect x="482" y="140" width="28" height="18" fill="#c96a5c"/><path d="M470 144 C486 138 492 128 496 120 C500 128 506 138 522 144 C506 142 500 140 496 136 C492 140 486 142 470 144Z"/></g>
-<path d="M600 18 C540 30 510 58 470 60 C445 62 425 80 405 92" stroke="#7a5a63" stroke-width="5" fill="none" stroke-linecap="round"/>
-<g fill="#f6b3c6"><circle cx="560" cy="26" r="8"/><circle cx="525" cy="44" r="7"/><circle cx="490" cy="58" r="8"/><circle cx="450" cy="66" r="6"/><circle cx="418" cy="86" r="7"/></g><g fill="#fbd5df"><circle cx="540" cy="36" r="4"/><circle cx="470" cy="62" r="4"/></g>
-<rect x="0" y="262" width="600" height="58" fill="#e9c7a6"/><rect x="0" y="262" width="600" height="8" fill="#d4a882"/></svg>`;
 const TIPS=['Học đều đặn mỗi ngày 15 phút hiệu quả hơn học dồn hai tiếng một lần.','Ôn từ đến hạn trước, rồi mới học từ mới.','Đọc to từ mới ba lần, mỗi lần chú ý một thanh điệu.','Học từ trong câu ví dụ sẽ nhớ lâu hơn học từ đơn lẻ.','Viết tay chữ Hán giúp nhớ hình chữ và thứ tự nét.','Nghe lại bài khóa khi đi đường để quen ngữ điệu.','Bấm Cần ôn lại thật lòng; web sẽ hẹn bạn ôn đúng lúc.','Luyện nói với ghi âm rồi nghe lại, so với giọng mẫu.','Gặp từ khó, hãy đặt một câu của riêng bạn với từ đó.','Nghỉ ngắn sau mỗi 10 từ mới để não kịp ghi nhớ.'];
 
 register('home',root=>{
@@ -57,13 +48,12 @@ register('home',root=>{
     <div class="hside-art" aria-hidden="true">${P.LANTERNS||''}</div></aside>
   <div class="hmain">
    <div class="htop">
-    <section class="hhero">${SCENE}
+    <section class="hhero hban-on"><img class="hban" src="img/banner.webp?v=20261212b" alt="" width="2000" height="750" decoding="async" fetchpriority="high">
       <div class="hhero-txt">${A.helloBlock?A.helloBlock():''}
         <h1 class="hh1">Hán Ngữ 3.0</h1>
         <p class="hslogan">Học tiếng Trung dễ dàng hơn, hiệu quả hơn mỗi ngày!</p>
         ${D?D.ctaBlock():'<a class="btn primary bigbtn" href="#bai">Bắt đầu học</a>'}
       </div>
-      <div class="hhero-art" aria-hidden="true">${P.PANDA||''}</div>
     </section>
     ${o?`<aside class="hprog" aria-labelledby="hpt"><h2 id="hpt">${ico('stat')} Tiến độ học tập</h2>
       <div class="hring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#f1e4dc" stroke-width="11"/><circle class="hring-v" cx="60" cy="60" r="52" fill="none" stroke="#3f9f86" stroke-width="11" stroke-linecap="round" stroke-dasharray="${(R*pct/100).toFixed(1)} ${R.toFixed(1)}" transform="rotate(-90 60 60)"/></svg>

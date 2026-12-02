@@ -1084,3 +1084,20 @@ body.home-on::before{background:#fbf3ec} body.home-on .page{padding-top:18px}
 @media (prefers-reduced-motion:reduce){.hring-v{animation:none}.hcardx{transition:none}.hcardx:hover{transform:none}}
 .hboxh h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .hboxh a{white-space:nowrap;flex:none}
 @media (max-width:640px){.hhero{background:linear-gradient(180deg,#e9eef7 0%,#fbeee6 100%)} .hhero .hsc{display:none} .hhero .bigbtn{font-size:14.5px;letter-spacing:.04em;padding:13px 16px} .hh1{font-size:34px} .hstat dt{font-size:11px}}
+/* Banner ảnh trang chủ (img/banner.webp, ảnh người dùng cung cấp) */
+.hhero.hban-on{display:block;min-height:340px;background:#e8eef6}
+.hban{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center}
+.hhero.hban-on::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,250,245,.92) 0%,rgba(255,250,245,.78) 34%,rgba(255,250,245,0) 54%);pointer-events:none}
+.hhero.hban-on .hhero-txt{max-width:48%;z-index:1}
+@media (max-width:640px){.hhero.hban-on{background:var(--ivory)} .hhero.hban-on::before{display:none}
+ .hban{position:relative;inset:auto;display:block;height:auto;aspect-ratio:16/10;object-position:80% center}
+ .hhero.hban-on .hhero-txt{max-width:none;padding-top:14px} .hhero.hban-on .hello,.hhero.hban-on .hh1{padding-right:0}}
+@media (min-width:641px){.htop:has(.hban-on){grid-template-columns:1fr}
+ .hhero.hban-on{display:flex;flex-direction:column;min-height:0;background:var(--ivory)} .hhero.hban-on::before{display:none}
+ .hhero.hban-on .hban{position:relative;inset:auto;display:block;height:auto;aspect-ratio:2000/750}
+ .hhero.hban-on .hhero-txt{max-width:none;padding:18px 26px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:28px;align-items:center}
+ .hhero.hban-on .hhero-txt>*{grid-column:1} .hhero.hban-on .hhero-txt>.nextcta,.hhero.hban-on .hhero-txt>.entry{grid-column:2;grid-row:1/span 4;max-width:340px}
+ .htop:has(.hban-on) .hprog{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"h h h" "r s m";column-gap:20px;align-items:center}
+ .htop:has(.hban-on) .hprog h2{grid-area:h} .htop:has(.hban-on) .hring{grid-area:r;width:112px;height:112px;margin:0}
+ .htop:has(.hban-on) .hstat{grid-area:s;grid-template-columns:repeat(4,1fr)} .htop:has(.hban-on) .hmore{grid-area:m;padding:0 18px}}
+@media (min-width:641px) and (max-width:900px){.htop:has(.hban-on) .hprog{grid-template-columns:auto 1fr;grid-template-areas:"h h" "r s" "m m"} .htop:has(.hban-on) .hstat{grid-template-columns:1fr 1fr}}
