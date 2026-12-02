@@ -5,15 +5,15 @@ const open=async(i,o)=>{A.cleanup();for(const k of Object.keys(S))delete S[k];Ob
 window.kiemTraHinh=async()=>{const ws=A.UNITS[0].words,ids=Object.keys(WORD_IMG),miss=[];
  for(const h of ids){const im=new Image();im.src='img/tu/'+[...h].map(c=>c.codePointAt(0).toString(16)).join('-')+'.'+WORD_IMG[h];try{await im.decode();if(im.naturalWidth<200)miss.push(h)}catch(e){miss.push(h)}if(!A.ALLWORDS.some(w=>w.h===h))miss.push(h+'?')}
  ok(`Cả ${ids.length} hình giải mã được và ứng với một từ`,!miss.length,miss);
- const wrong=[];for(let i=0;i<ws.length;i++){await open(i);const im=$('.lvimg img'),u=im?im.getAttribute('src'):'',want=WORD_IMG[ws[i].h]?[...ws[i].h].map(c=>c.codePointAt(0).toString(16)).join('-')+'.':'';if($('.lvhz').textContent!==ws[i].h||!!want!==!!im||(want&&!u.includes('/'+want)))wrong.push(ws[i].h+u)}
- ok('30 từ bài 1: đúng hình của đúng từ, từ chưa có hình hiện khung chờ',!wrong.length,wrong);
+ const wrong=[];for(let i=0;i<ws.length;i++){await open(i);const im=$('.lvimg:not(.e) img'),u=im?im.getAttribute('src'):'',want=WORD_IMG[ws[i].h]?[...ws[i].h].map(c=>c.codePointAt(0).toString(16)).join('-')+'.':'';if($('.lvhz').textContent!==ws[i].h||!!want!==!!im||(want&&!u.includes('/'+want)))wrong.push(ws[i].h+u)}
+ ok('30 từ bài 1: đúng hình của đúng từ, từ chưa có ảnh dùng hình biểu tượng',!wrong.length,wrong);
  const V=window.WORD_IMG_V||{},vm=[];for(const [h,u] of Object.entries(V)){const im=new Image();im.src=u;try{await im.decode()}catch(e){vm.push(h)}}
  ok(`${Object.keys(V).length} ảnh Openverse đã duyệt giải mã được`,!vm.length,vm);
  const pos=h=>{for(const u of A.UNITS){const i=u.words.findIndex(w=>w.h===h);if(i>=0)return [u.n,i]}};
  for(const h of Object.keys(V).slice(0,3)){const [n,i]=pos(h);await open(i,{unit:n,lesson:{[n]:{st:'vocab',vi:i,seen:{},mark:{},mt:{},t:1}}});ok(`${h}: thẻ dùng ảnh đã duyệt, giữ nguyên cả ảnh (không cắt)`,$('.lvhz').textContent===h&&$('.lvimg.v img')&&$('.lvimg.v img').getAttribute('src')===V[h]&&getComputedStyle($('.lvimg.v img')).objectFit==='contain')}
- for(const h of (window.WORD_IMG_NONE||[]).slice(0,2)){const [n,i]=pos(h);await open(i,{unit:n,lesson:{[n]:{st:'vocab',vi:i,seen:{},mark:{},mt:{},t:1}}});ok(`${h}: đánh dấu không cần ảnh, không hiện khung chờ`,$('.lvhz').textContent===h&&!$('.lvimg'))}
+ for(const h of (window.WORD_IMG_NONE||[]).slice(0,2)){const [n,i]=pos(h);await open(i,{unit:n,lesson:{[n]:{st:'vocab',vi:i,seen:{},mark:{},mt:{},t:1}}});ok(`${h}: đánh dấu không cần ảnh tìm thêm, dùng hình biểu tượng của flashcard`,$('.lvhz').textContent===h&&!!$('.lvimg.e img')&&!$('.lvimg.none'))}
  { const [n,i]=pos('谢谢'); await open(i,{unit:n,lesson:{[n]:{st:'vocab',vi:i,seen:{},mark:{},mt:{},t:1}}}); ok('Hình Gemini vẫn ưu tiên, không bị thay',$('.lvimg img').getAttribute('src').startsWith('img/tu/')&&!$('.lvimg.v')); }
- { const L=A.ALLWORDS.filter(w=>!WORD_IMG[w.h]&&!(window.WORD_IMG_V||{})[w.h]&&!(window.WORD_IMG_NONE||[]).includes(w.h)&&(A.EMOJI[w.h]||[]).length).slice(0,2);
+ { const L=A.ALLWORDS.filter(w=>!WORD_IMG[w.h]&&!(window.WORD_IMG_V||{})[w.h]&&(A.EMOJI[w.h]||[]).length).slice(0,2);
    for(const w of L){const [n,i]=pos(w.h);await open(i,{unit:n,lesson:{[n]:{st:'vocab',vi:i,seen:{},mark:{},mt:{},t:1}}});await W(500);const im=$('.lvimg.e img');ok(`${w.h}: chưa có ảnh nên dùng hình biểu tượng của flashcard`,$('.lvhz').textContent===w.h&&!!im&&/twemoji/.test(im.src)&&!$('.lvimg.none'),$('.lvword').innerHTML.slice(0,200))}
    if(L[0]){const [n,i]=pos(L[0].h);await open(i,{unit:n,lvTest:true,lesson:{[n]:{st:'vocab',vi:i,seen:{},mark:{},mt:{},t:1}}});ok('Tự kiểm tra: hình biểu tượng cũng bị che',$('.lvimg.e').classList.contains('lvhid'))} }
  const cr=await fetch('nguon-anh.html').then(r=>r.ok?r.text():''); ok('Trang nguồn ảnh có đủ ảnh đã duyệt',Object.keys(V).every(h=>cr.includes(V[h]))&&/Openverse/.test(cr));

@@ -28,12 +28,12 @@ function examples(w){
 const hl=(s,h)=>s.raw.trim().split(/\s+/).map(t=>{const m=t.match(/^([^，。？！、：]*)(.*)$/);return (m[1]===h?`<mark>${esc(m[1])}</mark>`:[...h].length===1&&!s.tokens.includes(h)&&m[1].includes(h)?esc(m[1]).replace(h,`<mark>${h}</mark>`):A.tap(m[1]))+m[2]}).join('');
 const exHTML=(s,h,i)=>`<div class="vex"><button class="say" data-ex="${i}" aria-label="Nghe câu ví dụ">${ICON.spk}</button><div><div class="hz">${hl(s,h)}</div><div class="vexp">${esc(s.p)}</div><div class="vexm ${S.lvTest?'lvhid':''}">${esc(s.m)}</div></div></div>`;
 /* ---------- hình minh họa (js/data-hinh.js, img/tu/): chỉ tải hình của từ đang mở và từ kế tiếp ---------- */
-/* Thứ tự: hình Gemini (WORD_IMG, img/tu/) → ảnh Openverse đã duyệt (WORD_IMG_V, img/vocab/) → từ đánh dấu không cần ảnh (WORD_IMG_NONE): không hiện gì
-   → còn lại: hình biểu tượng của flashcard (Twemoji, js/data-emoji.js) → không có thì khung chờ. */
+/* Thứ tự: hình Gemini (WORD_IMG, img/tu/) → ảnh Openverse đã duyệt (WORD_IMG_V, img/vocab/) → hình biểu tượng của flashcard (Twemoji, js/data-emoji.js)
+   → từ đánh dấu không cần ảnh (WORD_IMG_NONE, nghĩa là không cần ảnh tìm thêm) mà không có hình biểu tượng: không hiện gì → còn lại: khung chờ. */
 const IMG=window.WORD_IMG||{}, IMGV=window.WORD_IMG_V||{}, NOIMG=new Set(window.WORD_IMG_NONE||[]);
 const imgUrl=h=>IMG[h]?`img/tu/${[...h].map(c=>c.codePointAt(0).toString(16)).join('-')}.${IMG[h]}`:IMGV[h]||'';
 const noImg='<div class="lvimg none" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg><span>Chưa có hình</span></div>';
-const imgHTML=(w,test)=>imgUrl(w.h)?`<div class="lvimg ${IMG[w.h]?'':'v'} ${test?'lvhid':''}"><img src="${imgUrl(w.h)}" alt="${test?'':`Minh họa: ${esc(w.m)}`}" width="800" height="597" decoding="async" draggable="false"></div>`:NOIMG.has(w.h)?'':(A.EMOJI[w.h]||[]).length?`<div class="lvimg e ${test?'lvhid':''}">${A.pic(w.h,160)}</div>`:noImg;
+const imgHTML=(w,test)=>imgUrl(w.h)?`<div class="lvimg ${IMG[w.h]?'':'v'} ${test?'lvhid':''}"><img src="${imgUrl(w.h)}" alt="${test?'':`Minh họa: ${esc(w.m)}`}" width="800" height="597" decoding="async" draggable="false"></div>`:(A.EMOJI[w.h]||[]).length?`<div class="lvimg e ${test?'lvhid':''}">${A.pic(w.h,160)}</div>`:NOIMG.has(w.h)?'':noImg;
 /* ghi âm cả từ → ghi âm âm tiết (từ một âm) → giọng máy; không ghép từng âm vì sai biến điệu (js/pinyin-audio.js) */
 function sayWord(w,b,slow){hush();return A.wordAudio.play(w.h,b,{slow})}
 const srcText=w=>A.wordAudio.has(w.h)?'Ghi âm người thật':'speechSynthesis' in window?'Giọng máy (chưa có ghi âm)':'Máy này không có giọng đọc';
@@ -80,7 +80,7 @@ function play(root,n,deck,i,sub){
         <div class="lvpg"><span>${sub?'Luyện lại':`Bài ${n}`} · Từ <b>${i+1}</b>/${deck.length}</span><div class="lvbar" role="progressbar" aria-valuenow="${i+1}" aria-valuemin="1" aria-valuemax="${deck.length}"><i style="width:${(i+1)/deck.length*100}%"></i></div></div>
         <details class="lvopt"><summary aria-label="Tùy chọn">⋯</summary><div><label><input type="checkbox" id="lvt" ${test?'checked':''}> Tự kiểm tra (ẩn nghĩa)</label><label><input type="checkbox" id="lva" ${S.lvMute?'':'checked'}> Tự phát âm khi mở từ</label>${sub?'':'<button class="linkbtn" id="lvskip" type="button">Tôi đã biết các từ này, bỏ qua</button>'}</div></details></header>
       <main class="lvmain">
-        <section class="lvword ${imgUrl(w.h)||!NOIMG.has(w.h)&&(A.EMOJI[w.h]||[]).length?'has':''}"><div class="lvhz hz">${w.h}</div><div class="lvpy">${pyHTML(w.p)}</div>${imgHTML(w,test)}
+        <section class="lvword ${imgUrl(w.h)||(A.EMOJI[w.h]||[]).length?'has':''}"><div class="lvhz hz">${w.h}</div><div class="lvpy">${pyHTML(w.p)}</div>${imgHTML(w,test)}
           <div class="lvmean ${test?'lvhid':''}" id="lvmean">${esc(w.m)}</div>${test?'<button class="btn sm" id="lvshow" type="button">Hiện nghĩa</button>':''}
           <div class="lvsays"><button class="lvsay" id="lvsay" type="button">${ICON.spk} Nghe <kbd>Space</kbd></button><button class="lvsay slow" id="lvslow" type="button" aria-label="Nghe chậm">Chậm</button></div><small class="lvsrc" id="lvsrc" aria-live="polite">${srcText(w)}</small></section>
         <section class="lvside">
