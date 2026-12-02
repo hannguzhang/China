@@ -47,12 +47,14 @@ register('home',root=>{
   <aside class="hside" aria-label="Truy cập nhanh"><nav>${SIDE.map(([r,t,i])=>`<a href="#${r.split(':')[0]}" ${r.includes(':')?`data-tab="${r.split(':')[1]}"`:''} class="${r==='home'?'on':''}" ${r==='home'?'aria-current="page"':''}>${ico(i)}<span>${t}</span></a>`).join('')}</nav>
     <div class="hside-art" aria-hidden="true">${P.LANTERNS||''}</div></aside>
   <div class="hmain">
+   ${S.name?'':`<div class="hnamebar">${A.helloBlock?A.helloBlock():''}</div>`}
    <div class="htop">
-    <section class="hhero hban-on"><img class="hban" src="img/banner.webp?v=20261212b" alt="" width="2000" height="750" decoding="async" fetchpriority="high">
-      <div class="hhero-txt">${A.helloBlock?A.helloBlock():''}
+    <section class="hhero hban-on"><img class="hban" src="img/banner.webp?v=20261213a" alt="" width="2000" height="750" decoding="async" fetchpriority="high">
+      <div class="hhero-txt">
+        <p class="hhi">Chào ${S.name?esc(S.name):'bạn'}!${S.name?' <button class="linkbtn" id="rename" type="button">Đổi tên</button>':''}</p>
         <h1 class="hh1">Hán Ngữ 3.0</h1>
-        <p class="hslogan">Học tiếng Trung dễ dàng hơn, hiệu quả hơn mỗi ngày!</p>
-        ${D?D.ctaBlock():'<a class="btn primary bigbtn" href="#bai">Bắt đầu học</a>'}
+        <p class="hslogan">Học tiếng Trung dễ dàng hơn,<br>hiệu quả hơn mỗi ngày!</p>
+        <button class="hcta" id="hgo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Bắt đầu học ngay</span>${ico('arrow')}</button>
       </div>
     </section>
     ${o?`<aside class="hprog" aria-labelledby="hpt"><h2 id="hpt">${ico('stat')} Tiến độ học tập</h2>
@@ -75,14 +77,18 @@ register('home',root=>{
       <ul class="hach"><li><b>${S.xp||0}</b><small>XP</small></li><li><b>${S.streak||0}</b><small>ngày liên tiếp</small></li><li><b>${o?o.mastered:0}</b><small>từ nhớ dài hạn</small></li>${best!=null?`<li><b>${best}</b><small>điểm kiểm tra cao nhất</small></li>`:''}</ul></div>
     <div class="hbox htip"><div class="hboxh"><h2>Mẹo học hiệu quả</h2></div><p>“${esc(tip)}”</p></div>
     <div class="hbox hnext"><div class="hboxh"><h2>Hôm nay học gì?</h2></div>
-      <p>${ns?`<b>${esc(ns.t)}</b><br><small>${esc(ns.phase||'')}</small>`:S.track?'Bạn đã đi hết các bước gợi ý. Hãy ôn tập hoặc làm bài kiểm tra.':'Chọn điểm xuất phát ở phía trên để web gợi ý bài học.'}</p>
-      ${ns?`<button class="btn primary" id="hgo2" type="button">${ns.k==='review'?'Ôn tập ngay':'Học tiếp'} ${ico('arrow')}</button>`:''}</div>
+      ${D?D.ctaBlock()||'<p>Bạn đã đi hết các bước gợi ý. Hãy ôn tập hoặc làm bài kiểm tra.</p>':''}</div>
    </section>
    ${D?`<details class="homemore"><summary>Việc cần làm hôm nay, lộ trình chi tiết, điểm cần cải thiện</summary>${D.todayBlock()}${D.pathBlock()}${D.weakBlock()}${A.curBlock?A.curBlock():''}</details>`:''}
   </div></div>`;
   $$('.hside a[data-tab]',root).forEach(a=>a.onclick=()=>{S.tab=a.dataset.tab;A.save()});
   const c2=$('.hcardx.c2',root); if(c2)c2.onclick=()=>{S.tab='khoa';A.save()};
-  const g2=$('#hgo2',root); if(g2)g2.onclick=()=>{const b=$('#dgo',root);if(b)b.click()};
+  /* nút ở banner dùng chung logic với nút "bước tiếp theo" (#dgo) trong ô Hôm nay học gì */
+  const hg=$('#hgo',root), dg=$('#dgo',root);
+  if(hg){ if(dg&&dg.textContent.trim()!=='Bắt đầu bài học tiếp theo')$('span',hg).textContent=dg.textContent.trim();
+    hg.onclick=()=>{const b=$('#dgo',root); if(b){b.click();return}
+      const t=$('.hnext',root)||$('#hst',root); t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
+      const f=$('.hnext [data-track], .hnext button, #nm',root); if(f)f.focus({preventScroll:true}); else location.hash='#bai'}}
   if(A.bindHello)A.bindHello(root);
   if(D)D.bind(root);
 });
