@@ -5,19 +5,19 @@ Tạo tự động mỗi lần duyệt hoặc đánh dấu (tools/quan-ly-hinh).
 | Trạng thái | Số từ |
 |---|---|
 | Có hình Gemini | 29 |
-| Ảnh đã duyệt | 47 |
+| Ảnh đã duyệt | 52 |
 | Không cần ảnh | 297 |
 | Bỏ qua | 0 |
 | Giữ ảnh hiện tại | 0 |
-| Chưa có ảnh | 133 |
+| Chưa có ảnh | 128 |
 
 ## Có hình Gemini (29)
 
 我 我们 你 你们 您 他 他们 她 她们 谁 谢谢 不客气 对不起 没关系 再见 请 请问 请进 请坐 没什么 没事儿 是 不 吗 呢 很 也 好 的
 
-## Ảnh đã duyệt (47)
+## Ảnh đã duyệt (52)
 
-岁 爸 爸爸 妈 妈妈 奶 小孩儿 医生 今天 时间 新年 生日 早饭 肉 鸡蛋 面包 面条儿 包子 水果 喝 水 茶 牛奶 杯 杯子 好吃 渴 喜欢 学 学习 学校 学院 小学 中学 书包 跑 火车 冷 干净 白 手 天气 风 雨 下雨 树 山
+岁 爸 爸爸 妈 妈妈 奶 小孩儿 人 男 男人 女人 医生 今天 时间 新年 生日 早饭 肉 鸡蛋 面包 面条儿 包子 水果 喝 水 茶 牛奶 杯 杯子 好吃 渴 喜欢 学 学习 学校 学院 小学 中学 书包 跑 火车 大 冷 干净 白 手 天气 风 雨 下雨 树 山
 
 ## Không cần ảnh (297)
 
@@ -25,6 +25,6 @@ Tạo tự động mỗi lần duyệt hoặc đánh dấu (tools/quan-ly-hinh).
 
 ## Chưa có ảnh theo nhóm
 
-- Nhóm A: 133
+- Nhóm A: 128
 - Nhóm B: 0
 - Nhóm C: 0
