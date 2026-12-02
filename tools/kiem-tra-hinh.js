@@ -7,6 +7,13 @@ window.kiemTraHinh=async()=>{const ws=A.UNITS[0].words,ids=Object.keys(WORD_IMG)
  ok(`Cả ${ids.length} hình giải mã được và ứng với một từ`,!miss.length,miss);
  const wrong=[];for(let i=0;i<ws.length;i++){await open(i);const im=$('.lvimg img'),u=im?im.getAttribute('src'):'',want=WORD_IMG[ws[i].h]?[...ws[i].h].map(c=>c.codePointAt(0).toString(16)).join('-')+'.':'';if($('.lvhz').textContent!==ws[i].h||!!want!==!!im||(want&&!u.includes('/'+want)))wrong.push(ws[i].h+u)}
  ok('30 từ bài 1: đúng hình của đúng từ, từ chưa có hình hiện khung chờ',!wrong.length,wrong);
+ const V=window.WORD_IMG_V||{},vm=[];for(const [h,u] of Object.entries(V)){const im=new Image();im.src=u;try{await im.decode()}catch(e){vm.push(h)}}
+ ok(`${Object.keys(V).length} ảnh Openverse đã duyệt giải mã được`,!vm.length,vm);
+ const pos=h=>{for(const u of A.UNITS){const i=u.words.findIndex(w=>w.h===h);if(i>=0)return [u.n,i]}};
+ for(const h of Object.keys(V).slice(0,3)){const [n,i]=pos(h);await open(i,{unit:n,lesson:{[n]:{st:'vocab',vi:i,seen:{},mark:{},mt:{},t:1}}});ok(`${h}: thẻ dùng ảnh đã duyệt, giữ nguyên cả ảnh (không cắt)`,$('.lvhz').textContent===h&&$('.lvimg.v img')&&$('.lvimg.v img').getAttribute('src')===V[h]&&getComputedStyle($('.lvimg.v img')).objectFit==='contain')}
+ for(const h of (window.WORD_IMG_NONE||[]).slice(0,2)){const [n,i]=pos(h);await open(i,{unit:n,lesson:{[n]:{st:'vocab',vi:i,seen:{},mark:{},mt:{},t:1}}});ok(`${h}: đánh dấu không cần ảnh, không hiện khung chờ`,$('.lvhz').textContent===h&&!$('.lvimg'))}
+ { const [n,i]=pos('谢谢'); await open(i,{unit:n,lesson:{[n]:{st:'vocab',vi:i,seen:{},mark:{},mt:{},t:1}}}); ok('Hình Gemini vẫn ưu tiên, không bị thay',$('.lvimg img').getAttribute('src').startsWith('img/tu/')&&!$('.lvimg.v')); }
+ const cr=await fetch('nguon-anh.html').then(r=>r.ok?r.text():''); ok('Trang nguồn ảnh có đủ ảnh đã duyệt',Object.keys(V).every(h=>cr.includes(V[h]))&&/Openverse/.test(cr));
  await open(0); const o=['.lvhz','.lvpy','.lvimg','.lvmean','.lvsays'].map(s=>$(s)); ok('Thứ tự: chữ, pinyin, hình, nghĩa, nút nghe',o.every((e,i)=>!i||o[i-1].compareDocumentPosition(e)&4)); ok('Chỉ một thẻ trên màn hình',document.querySelectorAll('.lvhz').length===1); ok('Hình có mô tả',/Minh họa: tôi/.test($('.lvimg img').alt));
  performance.clearResourceTimings(); await open(3); await W(300); const n=performance.getEntriesByType('resource').filter(e=>/img\/tu/.test(e.name)).length; ok('Chỉ tải hình của từ đang mở và từ kế tiếp',n<=2,n);
  await open(0,{lvTest:true}); ok('Tự kiểm tra: hình bị che, không lộ nghĩa',$('.lvimg').classList.contains('lvhid')&&$('.lvimg img').alt===''); $('#lvshow').click(); ok('Bấm Hiện nghĩa: hiện cả hình',!$('.lvimg').classList.contains('lvhid'));

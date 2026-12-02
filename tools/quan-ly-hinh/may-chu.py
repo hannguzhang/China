@@ -21,6 +21,7 @@ TOKEN = secrets.token_urlsafe(24)
 UA = {'User-Agent': 'hanngu-quan-ly-hinh/0.1 (local admin tool)'}
 LICENSES = 'cc0,pdm,by,by-sa'
 LOCK = threading.Lock()
+FAKEPNG = re.compile(r'\bpng\b|transparent', re.I)
 NOISE = re.compile(r'\b(map|maps|chart|diagram|election|primary|coat of arms|blason|flag|logo|icon theme|graph|rate \d|congressional|district)\b', re.I)
 
 def load(p, d):
@@ -41,7 +42,7 @@ def words():
         for l in w.strip().splitlines():
             h, p, m = [c.strip() for c in l.split('|')[:3]]
             k = kw.get(h)
-            if not k: continue                                   # bản thử: chỉ các từ có trong tu-khoa.json
+            k = k or {'nhom': '?', 'tu_khoa': []}
             cur = f'img/tu/{code(h)}.{old[h]}' if h in old else (meta.get(wid(h), {}).get('image') or '')
             status = 'da-duyet' if wid(h) in meta else 'da-co' if h in old else st.get(wid(h), {}).get('trang_thai', 'chua-co')
             ex = next((s.replace(' ', '') for uu, s in sents if uu == u and h in s.split()), '')
@@ -69,7 +70,8 @@ def openverse(q, page=1, source=None, category=None):
         lic = (x.get('license') or '').lower()
         if lic not in LICENSES.split(',') or not x.get('url') or not x.get('foreign_landing_url'): continue   # không rõ quyền: bỏ
         if x.get('width') and x['width'] < 400: continue
-        if NOISE.search(x.get('title') or ''): continue           # bản đồ, biểu đồ, huy hiệu, bầu cử: gần như không bao giờ đúng nghĩa
+        if NOISE.search(x.get('title') or ''): continue
+        if (x.get('source') == 'rawpixel') and FAKEPNG.search(x.get('title') or ''): continue   # rawpixel trả bản JPG có nền ô caro giả cho ảnh "png / transparent"           # bản đồ, biểu đồ, huy hiệu, bầu cử: gần như không bao giờ đúng nghĩa
         out.append(dict(id=x['id'], title=x.get('title') or '', url=x['url'], thumb=x.get('thumbnail'), page=x['foreign_landing_url'],
                         creator=x.get('creator') or '', creator_url=x.get('creator_url') or '', license=lic, license_version=x.get('license_version') or '',
                         license_url=x.get('license_url') or '', attribution=x.get('attribution') or '', source=x.get('source') or '', provider=x.get('provider') or '',
@@ -131,14 +133,40 @@ def approve(item, word, replace):
                       license_version=x.get('license_version') or '', license_url=x.get('license_url') or '', attribution=x.get('attribution') or '',
                       sha256=sha, approved=True, approved_at=time.strftime('%Y-%m-%d %H:%M'), kich_thuoc_kb=round((OUT / name).stat().st_size / 1024))
     save(META, meta)
-    st = load(STATE, {}); st.pop(word, None); save(STATE, st)
+    st = load(STATE, {}); st.pop(word, None); save(STATE, st); publish()
     return meta[word]
 
 def set_state(word, state):
     st = load(STATE, {})
     if state: st[word] = {'trang_thai': state, 'luc': time.strftime('%Y-%m-%d %H:%M')}
     else: st.pop(word, None)
-    save(STATE, st)
+    save(STATE, st); publish()
+
+def publish():
+    """Ghi js/data-hinh-vocab.js (ảnh đã duyệt và từ không cần ảnh) và nguon-anh.html (ghi nguồn từng ảnh) cho web học."""
+    meta, st = load(META, {}), load(STATE, {})
+    order = {w: i for i, w in enumerate(x['tu'] for x in words())}
+    img = {v['tu']: v['image'] for v in sorted(meta.values(), key=lambda v: order.get(v['tu'], 9999))}
+    none = [k for k, v in st.items() if v.get('trang_thai') == 'khong-can']
+    rev = {wid(x['tu']): x['tu'] for x in words()}
+    js = '/* Ảnh từ vựng đã duyệt bằng tools/quan-ly-hinh (Openverse), và từ đánh dấu không cần ảnh. Tạo tự động, không sửa tay. */\n'
+    js += 'window.WORD_IMG_V=' + json.dumps(img, ensure_ascii=False) + ';\nwindow.WORD_IMG_NONE=' + json.dumps([rev[k] for k in none if k in rev], ensure_ascii=False) + ';\n'
+    (ROOT / 'js/data-hinh-vocab.js').write_text(js, encoding='utf8')
+    W = words(); ST = {'da-co': 'Có hình Gemini', 'da-duyet': 'Ảnh đã duyệt', 'khong-can': 'Không cần ảnh', 'bo-qua': 'Bỏ qua', 'giu': 'Giữ ảnh hiện tại', 'chua-co': 'Chưa có ảnh'}
+    md = '# Báo cáo ảnh từ vựng\n\nTạo tự động mỗi lần duyệt hoặc đánh dấu (tools/quan-ly-hinh). Ảnh chưa duyệt không bao giờ xuất hiện trên web học.\n\n'
+    md += '| Trạng thái | Số từ |\n|---|---|\n' + ''.join(f'| {v} | {sum(x["trang_thai"] == k for x in W)} |\n' for k, v in ST.items())
+    for k, v in ST.items():
+        L = [x for x in W if x['trang_thai'] == k]
+        if L and k != 'chua-co': md += f'\n## {v} ({len(L)})\n\n' + ' '.join(x['tu'] for x in L) + '\n'
+    md += '\n## Chưa có ảnh theo nhóm\n\n' + ''.join(f'- Nhóm {g}: {sum(x["trang_thai"] == "chua-co" and x["nhom"] == g for x in W)}\n' for g in 'ABC')
+    (HERE / 'BAO-CAO.md').write_text(md, encoding='utf8')
+    e = lambda s: str(s or '').replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
+    LN = {'cc0': 'CC0', 'pdm': 'Public Domain Mark', 'by': 'CC BY', 'by-sa': 'CC BY-SA'}
+    rows = ''.join(f'<tr><td class="hz">{e(v["tu"])}</td><td><img src="{e(v["image"])}" alt="" loading="lazy"></td><td><a href="{e(v["source_url"])}" rel="noopener">{e(v["title"] or "ảnh gốc")}</a><br>{e(v["creator"] or "không ghi tác giả")} · {e(v["provider"])}</td><td><a href="{e(v["license_url"])}" rel="noopener">{e(LN.get(v["license"], v["license"]))} {e(v["license_version"])}</a></td></tr>' for v in sorted(meta.values(), key=lambda v: order.get(v['tu'], 9999)))
+    (ROOT / 'nguon-anh.html').write_text(f'''<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nguồn ảnh từ vựng</title>
+<style>body{{font:15px/1.5 system-ui,sans-serif;max-width:900px;margin:0 auto;padding:16px;background:#fdf1eb;color:#2e2422}}table{{border-collapse:collapse;width:100%;background:#fff}}td{{border-bottom:1px solid #ead9d0;padding:8px;vertical-align:middle}}td img{{width:96px;height:72px;object-fit:contain}}.hz{{font-size:24px;font-weight:700}}a{{color:#24508f}}</style>
+<h1>Nguồn ảnh minh họa từ vựng</h1><p>Ảnh tìm qua <a href="https://openverse.org">Openverse</a>, người quản trị chọn từng ảnh. Ảnh đã được thu nhỏ và đổi định dạng (AVIF), không sửa nội dung. Thông tin dưới đây lấy đúng như Openverse trả về. Các hình phong cách 3D ở bài 1 do tác giả web tạo bằng AI (Google Gemini).</p>
+<p><a href="index.html">← Về trang học</a></p><table>{rows}</table></html>''', encoding='utf8')
 
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass

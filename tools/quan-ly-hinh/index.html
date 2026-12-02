@@ -33,7 +33,8 @@ a{color:#24508f}.empty{color:var(--muted);padding:30px;text-align:center}
 <main>
  <section class="box" aria-label="Danh sách từ">
   <div class="f">
-   <select id="fs" aria-label="Lọc theo trạng thái"><option value="">Mọi trạng thái</option><option value="chua-co">Chưa có ảnh</option><option value="co">Đã có ảnh</option><option value="bo-qua">Bỏ qua</option><option value="khong-can">Không cần ảnh</option></select>
+   <select id="fs" aria-label="Lọc theo trạng thái"><option value="">Mọi trạng thái</option><option value="chua-co">Chưa có ảnh</option><option value="co">Đã có ảnh</option><option value="bo-qua">Bỏ qua</option><option value="khong-can">Không cần ảnh</option><option value="cho">Chờ duyệt (đã tìm)</option></select>
+   <select id="fb" aria-label="Lọc theo bài" style="grid-column:1/-1"><option value="">Mọi bài (HSK 1)</option></select>
    <select id="fg" aria-label="Lọc theo nhóm"><option value="">Mọi nhóm</option><option value="A">Nhóm A: trực tiếp</option><option value="B">Nhóm B: tình huống</option><option value="C">Nhóm C: khó minh họa</option></select>
    <input id="fq" type="search" placeholder="Tìm chữ Hán, pinyin hoặc nghĩa" aria-label="Tìm từ">
   </div>
@@ -52,10 +53,10 @@ const ST={'chua-co':'Chưa có','da-co':'Đã có','da-duyet':'Đã duyệt','bo
 const LIC={cc0:'CC0',pdm:'Public Domain',by:'CC BY','by-sa':'CC BY-SA'};
 let W=[],cur=null,cache={},hidden={},pages={},kwSel={};
 async function api(p,o){const r=await fetch(p,{...o,headers:{'X-Token':TOKEN,'Content-Type':'application/json'}});let j={};try{j=await r.json()}catch(e){}if(!r.ok)throw new Error(j.loi||('Lỗi '+r.status));return j}
-async function load(){W=await api('/api/tu');list()}
+async function load(){W=await api('/api/tu');const fb=$('#fb');if(fb.options.length<2)[...new Set(W.map(w=>w.bai))].forEach(b=>{const w=W.find(x=>x.bai===b);fb.add(new Option(`Bài ${b}: ${w.chu_de}`,b))});list()}
 function shown(){const s=$('#fs').value,g=$('#fg').value,q=$('#fq').value.trim().toLowerCase();
- return W.filter(w=>(!s||(s==='co'?['da-co','da-duyet'].includes(w.trang_thai):w.trang_thai===s))&&(!g||w.nhom===g)&&(!q||(w.tu+w.pinyin+w.nghia).toLowerCase().includes(q)))}
-function list(){const L=shown();$('#cnt').textContent=`${L.length} từ · ${W.filter(w=>['da-co','da-duyet'].includes(w.trang_thai)).length}/${W.length} đã có ảnh`;
+ const b=$('#fb').value;return W.filter(w=>(!b||w.bai==+b)&&(!s||(s==='co'?['da-co','da-duyet'].includes(w.trang_thai):s==='cho'?(cache[w.id]&&w.trang_thai==='chua-co'):w.trang_thai===s))&&(!g||w.nhom===g)&&(!q||(w.tu+w.pinyin+w.nghia).toLowerCase().includes(q)))}
+function list(){const L=shown();const n=k=>W.filter(w=>k.includes(w.trang_thai)).length;$('#cnt').textContent=`Đang lọc ${L.length} từ · tổng ${W.length}: có ảnh ${n(['da-co','da-duyet'])}, không cần ${n(['khong-can'])}, bỏ qua ${n(['bo-qua'])}, chưa có ${n(['chua-co'])}`;
  $('#list').innerHTML=L.map(w=>`<li><button type="button" data-id="${w.id}" aria-current="${cur&&cur.id===w.id}"><span class="hz">${esc(w.tu)}</span><span style="flex:1;min-width:0"><span>${esc(w.pinyin)}</span><br><span class="sm">${esc(w.nghia)}</span></span><span style="text-align:right"><span class="tag g">${w.nhom}</span><br><span class="tag s-${w.trang_thai}">${cache[w.id]&&w.trang_thai==='chua-co'?'Chờ duyệt':ST[w.trang_thai]}</span></span></button></li>`).join('')||'<li class="empty">Không có từ nào.</li>';
  document.querySelectorAll('#list button[data-id]').forEach(b=>b.onclick=()=>open(b.dataset.id))}
 function open(id){cur=W.find(w=>w.id===id);kwSel[id]=kwSel[id]||(cur.tu_khoa[0]||'');list();show();if(innerWidth<820)$('#detail').scrollIntoView({behavior:'smooth'});if(!cache[id]&&cur.trang_thai==='chua-co'&&cur.nhom!=='C')find()}
@@ -92,6 +93,6 @@ async function mark(s){try{await api('/api/trang-thai',{method:'POST',body:JSON.
 $('#batch').onclick=async()=>{const L=shown().filter(w=>w.trang_thai==='chua-co'&&!cache[w.id]).slice(0,+$('#bn').value),b=$('#batch');b.disabled=true;let n=0;
  for(const w of L){b.textContent=`Đang tìm ${++n}/${L.length}…`;kwSel[w.id]=kwSel[w.id]||w.tu_khoa[0]||'';try{await find(w,true)}catch(e){alert(e.message);break}await new Promise(r=>setTimeout(r,1200))}
  b.disabled=false;b.textContent='Tìm ảnh cho cả đợt';list()};
-['#fs','#fg'].forEach(s=>$(s).onchange=list);$('#fq').oninput=list;
+['#fs','#fg','#fb'].forEach(s=>$(s).onchange=list);$('#fq').oninput=list;
 load().catch(e=>$('#detail').innerHTML=`<p class="msg err">${esc(e.message)}</p>`);
 </script></body></html>

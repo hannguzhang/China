@@ -28,9 +28,11 @@ function examples(w){
 const hl=(s,h)=>s.raw.trim().split(/\s+/).map(t=>{const m=t.match(/^([^，。？！、：]*)(.*)$/);return (m[1]===h?`<mark>${esc(m[1])}</mark>`:[...h].length===1&&!s.tokens.includes(h)&&m[1].includes(h)?esc(m[1]).replace(h,`<mark>${h}</mark>`):A.tap(m[1]))+m[2]}).join('');
 const exHTML=(s,h,i)=>`<div class="vex"><button class="say" data-ex="${i}" aria-label="Nghe câu ví dụ">${ICON.spk}</button><div><div class="hz">${hl(s,h)}</div><div class="vexp">${esc(s.p)}</div><div class="vexm ${S.lvTest?'lvhid':''}">${esc(s.m)}</div></div></div>`;
 /* ---------- hình minh họa (js/data-hinh.js, img/tu/): chỉ tải hình của từ đang mở và từ kế tiếp ---------- */
-const IMG=window.WORD_IMG||{}, imgUrl=h=>IMG[h]?`img/tu/${[...h].map(c=>c.codePointAt(0).toString(16)).join('-')}.${IMG[h]}`:'';
+/* WORD_IMG: hình Gemini (img/tu/). WORD_IMG_V: ảnh Openverse đã duyệt (img/vocab/, js/data-hinh-vocab.js). WORD_IMG_NONE: từ đánh dấu không cần ảnh, không hiện khung chờ. */
+const IMG=window.WORD_IMG||{}, IMGV=window.WORD_IMG_V||{}, NOIMG=new Set(window.WORD_IMG_NONE||[]);
+const imgUrl=h=>IMG[h]?`img/tu/${[...h].map(c=>c.codePointAt(0).toString(16)).join('-')}.${IMG[h]}`:IMGV[h]||'';
 const noImg='<div class="lvimg none" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg><span>Chưa có hình</span></div>';
-const imgHTML=(w,test)=>imgUrl(w.h)?`<div class="lvimg ${test?'lvhid':''}"><img src="${imgUrl(w.h)}" alt="${test?'':`Minh họa: ${esc(w.m)}`}" width="800" height="597" decoding="async" draggable="false"></div>`:noImg;
+const imgHTML=(w,test)=>imgUrl(w.h)?`<div class="lvimg ${IMG[w.h]?'':'v'} ${test?'lvhid':''}"><img src="${imgUrl(w.h)}" alt="${test?'':`Minh họa: ${esc(w.m)}`}" width="800" height="597" decoding="async" draggable="false"></div>`:NOIMG.has(w.h)?'':noImg;
 /* ghi âm cả từ → ghi âm âm tiết (từ một âm) → giọng máy; không ghép từng âm vì sai biến điệu (js/pinyin-audio.js) */
 function sayWord(w,b,slow){hush();return A.wordAudio.play(w.h,b,{slow})}
 const srcText=w=>A.wordAudio.has(w.h)?'Ghi âm người thật':'speechSynthesis' in window?'Giọng máy (chưa có ghi âm)':'Máy này không có giọng đọc';

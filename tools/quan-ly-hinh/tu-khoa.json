@@ -1,13 +1,3466 @@
 {
- "_ghi_chu": "Từ khóa tìm ảnh (tiếng Anh) theo nghĩa đang dạy. nhom: A minh họa trực tiếp, B tình huống, C khó minh họa. goi_y: lời khuyên hiện trên trang quản lý. Bản thử: 10 từ.",
- "医生": {"nhom": "A", "tu_khoa": ["doctor stethoscope", "doctor white coat", "doctor examining patient"]},
- "跑": {"nhom": "A", "tu_khoa": ["child running", "person running", "running athlete"]},
- "书包": {"nhom": "A", "tu_khoa": ["school backpack", "schoolbag", "student backpack"]},
- "火车": {"nhom": "A", "tu_khoa": ["passenger train", "train", "locomotive"]},
- "冷": {"nhom": "A", "tu_khoa": ["shivering cold", "cold winter scarf", "freezing snow person"], "goi_y": "Chọn ảnh người đang lạnh (co ro, quàng khăn), không chọn ảnh chỉ có tuyết."},
- "谢谢": {"nhom": "B", "tu_khoa": ["thank you", "grateful gesture", "saying thank you"], "goi_y": "Ảnh phải thấy hành động cảm ơn; tránh ảnh có chữ THANK YOU."},
- "帮忙": {"nhom": "B", "tu_khoa": ["helping someone", "helping hand", "people helping each other"]},
- "今天": {"nhom": "B", "tu_khoa": ["calendar today", "daily calendar", "calendar date circled"], "goi_y": "Lịch có đánh dấu một ngày. Tránh lịch có chữ hay số lớn."},
- "个": {"nhom": "C", "tu_khoa": ["one apple", "single object"], "goi_y": "Lượng từ chung, không có hình đúng nghĩa. Nên bấm Không cần ảnh."},
- "的": {"nhom": "C", "tu_khoa": ["my book", "belongs to me"], "goi_y": "Trợ từ sở hữu, hình dễ gây hiểu sai. Nên bấm Không cần ảnh."}
+"_ghi_chu": "Từ khóa tìm ảnh (tiếng Anh) theo nghĩa đang dạy. nhom: A minh họa trực tiếp, B tình huống, C khó minh họa. Tạo bằng tao-tu-khoa.py; mục có \"sua_tay\": true được giữ khi chạy lại.",
+"我": {
+"nhom": "C",
+"tu_khoa": [
+"child pointing at himself",
+"boy pointing to chest"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"我们": {
+"nhom": "C",
+"tu_khoa": [
+"group of friends together",
+"children group hug"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"你": {
+"nhom": "C",
+"tu_khoa": [
+"child pointing at viewer",
+"pointing at you"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"你们": {
+"nhom": "C",
+"tu_khoa": [
+"pointing at group of people",
+"group of children"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"您": {
+"nhom": "C",
+"tu_khoa": [
+"bowing politely to elder",
+"respectful greeting elderly"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"他": {
+"nhom": "C",
+"tu_khoa": [
+"boy portrait",
+"young man portrait"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"他们": {
+"nhom": "C",
+"tu_khoa": [
+"group of boys",
+"group of men"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"她": {
+"nhom": "C",
+"tu_khoa": [
+"girl portrait",
+"young woman portrait"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"她们": {
+"nhom": "C",
+"tu_khoa": [
+"group of girls",
+"group of women"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"们": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"谁": {
+"nhom": "C",
+"tu_khoa": [
+"question mark silhouette",
+"mystery person silhouette"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"谢谢": {
+"nhom": "B",
+"tu_khoa": [
+"saying thank you bow",
+"grateful gesture hands"
+],
+"goi_y": "Ảnh phải thấy hành động cảm ơn; tránh ảnh có chữ THANK YOU."
+},
+"不客气": {
+"nhom": "B",
+"tu_khoa": [
+"smiling welcome gesture",
+"friendly smile you are welcome"
+]
+},
+"对不起": {
+"nhom": "B",
+"tu_khoa": [
+"apologizing bow",
+"sorry apology gesture"
+]
+},
+"没关系": {
+"nhom": "B",
+"tu_khoa": [
+"it's okay gesture",
+"ok hand sign smile"
+]
+},
+"再见": {
+"nhom": "B",
+"tu_khoa": [
+"waving goodbye",
+"child waving hand"
+]
+},
+"请": {
+"nhom": "B",
+"tu_khoa": [
+"polite invitation gesture",
+"please come gesture hand"
+]
+},
+"请问": {
+"nhom": "B",
+"tu_khoa": [
+"asking a question politely",
+"person asking question"
+]
+},
+"请进": {
+"nhom": "B",
+"tu_khoa": [
+"welcome come in door",
+"host opening door welcome"
+]
+},
+"请坐": {
+"nhom": "B",
+"tu_khoa": [
+"please sit down chair",
+"offering seat"
+]
+},
+"没什么": {
+"nhom": "B",
+"tu_khoa": [
+"shrugging smile",
+"no problem shrug"
+]
+},
+"没事儿": {
+"nhom": "B",
+"tu_khoa": [
+"it's okay comforting",
+"reassuring friend"
+]
+},
+"是": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"不": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"吗": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"呢": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"很": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"也": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"好": {
+"nhom": "B",
+"tu_khoa": [
+"thumbs up",
+"good thumbs up child"
+]
+},
+"的": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Trợ từ sở hữu, hình dễ gây hiểu sai. Nên bấm Không cần ảnh."
+},
+"一": {
+"nhom": "B",
+"tu_khoa": [
+"one finger",
+"number one counting"
+]
+},
+"二": {
+"nhom": "B",
+"tu_khoa": [
+"two fingers",
+"two apples"
+]
+},
+"三": {
+"nhom": "B",
+"tu_khoa": [
+"three fingers",
+"three apples"
+]
+},
+"四": {
+"nhom": "B",
+"tu_khoa": [
+"four fingers",
+"four apples"
+]
+},
+"五": {
+"nhom": "B",
+"tu_khoa": [
+"five fingers hand",
+"five apples"
+]
+},
+"六": {
+"nhom": "B",
+"tu_khoa": [
+"six apples",
+"number six counting"
+]
+},
+"七": {
+"nhom": "B",
+"tu_khoa": [
+"seven apples",
+"number seven"
+]
+},
+"八": {
+"nhom": "B",
+"tu_khoa": [
+"eight apples",
+"number eight"
+]
+},
+"九": {
+"nhom": "B",
+"tu_khoa": [
+"nine apples",
+"number nine"
+]
+},
+"十": {
+"nhom": "B",
+"tu_khoa": [
+"ten fingers",
+"ten apples"
+]
+},
+"零": {
+"nhom": "B",
+"tu_khoa": [
+"zero empty plate",
+"empty basket"
+]
+},
+"百": {
+"nhom": "B",
+"tu_khoa": [
+"hundred coins pile",
+"many dots hundred"
+]
+},
+"两": {
+"nhom": "B",
+"tu_khoa": [
+"two apples",
+"pair of shoes"
+]
+},
+"半": {
+"nhom": "B",
+"tu_khoa": [
+"half apple",
+"half orange"
+]
+},
+"一半": {
+"nhom": "B",
+"tu_khoa": [
+"half cake",
+"apple cut in half"
+]
+},
+"几": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"多少": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"多": {
+"nhom": "C",
+"tu_khoa": [
+"many apples pile",
+"lots of candy"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"少": {
+"nhom": "C",
+"tu_khoa": [
+"few apples",
+"small amount"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"第": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"第二": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"个": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Lượng từ chung, không có hình đúng nghĩa. Nên bấm Không cần ảnh."
+},
+"口": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"块": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"次": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"岁": {
+"nhom": "B",
+"tu_khoa": [
+"birthday cake candles",
+"child birthday"
+]
+},
+"这": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"那": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"什么": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"哪儿": {
+"nhom": "B",
+"tu_khoa": [
+"where question",
+"person looking around"
+]
+},
+"有": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"没有": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"了": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"哪": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"爸": {
+"nhom": "A",
+"tu_khoa": [
+"father portrait",
+"dad with child"
+]
+},
+"爸爸": {
+"nhom": "A",
+"tu_khoa": [
+"father and child",
+"dad portrait"
+]
+},
+"妈": {
+"nhom": "A",
+"tu_khoa": [
+"mother portrait",
+"mom with child"
+]
+},
+"妈妈": {
+"nhom": "A",
+"tu_khoa": [
+"mother and child",
+"mom hugging child"
+]
+},
+"哥": {
+"nhom": "A",
+"tu_khoa": [
+"older brother and little sister",
+"big brother"
+]
+},
+"哥哥": {
+"nhom": "A",
+"tu_khoa": [
+"older brother with sibling",
+"teenage boy brother"
+]
+},
+"姐": {
+"nhom": "A",
+"tu_khoa": [
+"older sister with little brother",
+"big sister"
+]
+},
+"姐姐": {
+"nhom": "A",
+"tu_khoa": [
+"older sister with sibling",
+"teenage girl sister"
+]
+},
+"弟": {
+"nhom": "A",
+"tu_khoa": [
+"little brother",
+"younger brother child"
+]
+},
+"弟弟": {
+"nhom": "A",
+"tu_khoa": [
+"little brother toddler",
+"younger brother boy"
+]
+},
+"妹": {
+"nhom": "A",
+"tu_khoa": [
+"little sister",
+"younger sister girl"
+]
+},
+"妹妹": {
+"nhom": "A",
+"tu_khoa": [
+"little sister toddler",
+"younger sister child"
+]
+},
+"爷爷": {
+"nhom": "A",
+"tu_khoa": [
+"grandfather portrait",
+"grandpa smiling"
+]
+},
+"奶": {
+"nhom": "A",
+"tu_khoa": [
+"glass of milk",
+"milk bottle"
+]
+},
+"奶奶": {
+"nhom": "A",
+"tu_khoa": [
+"grandmother portrait",
+"grandma smiling"
+]
+},
+"儿子": {
+"nhom": "A",
+"tu_khoa": [
+"father and son",
+"mother and son"
+]
+},
+"女儿": {
+"nhom": "A",
+"tu_khoa": [
+"mother and daughter",
+"father and daughter"
+]
+},
+"孩子": {
+"nhom": "A",
+"tu_khoa": [
+"child portrait",
+"kids playing"
+]
+},
+"子": {
+"nhom": "C",
+"tu_khoa": [
+"child portrait",
+"kid"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"家人": {
+"nhom": "B",
+"tu_khoa": [
+"family portrait",
+"happy family"
+]
+},
+"小孩儿": {
+"nhom": "A",
+"tu_khoa": [
+"little child",
+"toddler"
+]
+},
+"小朋友": {
+"nhom": "A",
+"tu_khoa": [
+"children playing",
+"kindergarten kids"
+]
+},
+"在": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"和": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"吧": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"太": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"都": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"怎么": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"这些": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"那些": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"哪些": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"人": {
+"nhom": "A",
+"tu_khoa": [
+"person standing",
+"people"
+]
+},
+"男": {
+"nhom": "A",
+"tu_khoa": [
+"man standing",
+"male person"
+]
+},
+"女": {
+"nhom": "A",
+"tu_khoa": [
+"woman standing",
+"female person"
+]
+},
+"男人": {
+"nhom": "A",
+"tu_khoa": [
+"man portrait",
+"adult man"
+]
+},
+"女人": {
+"nhom": "A",
+"tu_khoa": [
+"woman portrait",
+"adult woman"
+]
+},
+"男孩儿": {
+"nhom": "A",
+"tu_khoa": [
+"boy",
+"little boy smiling"
+]
+},
+"女孩儿": {
+"nhom": "A",
+"tu_khoa": [
+"girl",
+"little girl smiling"
+]
+},
+"男生": {
+"nhom": "A",
+"tu_khoa": [
+"schoolboy",
+"boy student"
+]
+},
+"女生": {
+"nhom": "A",
+"tu_khoa": [
+"schoolgirl",
+"girl student"
+]
+},
+"朋友": {
+"nhom": "B",
+"tu_khoa": [
+"two friends",
+"friends smiling together"
+]
+},
+"男朋友": {
+"nhom": "A",
+"tu_khoa": [
+"young couple boyfriend",
+"boyfriend girlfriend"
+]
+},
+"女朋友": {
+"nhom": "A",
+"tu_khoa": [
+"young couple girlfriend",
+"couple holding hands"
+]
+},
+"老人": {
+"nhom": "A",
+"tu_khoa": [
+"elderly person",
+"old man smiling"
+]
+},
+"老师": {
+"nhom": "A",
+"tu_khoa": [
+"teacher classroom",
+"teacher blackboard"
+]
+},
+"学生": {
+"nhom": "A",
+"tu_khoa": [
+"student desk",
+"pupil studying"
+]
+},
+"同学": {
+"nhom": "B",
+"tu_khoa": [
+"classmates",
+"students together classroom"
+]
+},
+"医生": {
+"nhom": "A",
+"tu_khoa": [
+"doctor examining patient",
+"doctor white coat"
+]
+},
+"工人": {
+"nhom": "A",
+"tu_khoa": [
+"construction worker",
+"factory worker helmet"
+]
+},
+"先生": {
+"nhom": "A",
+"tu_khoa": [
+"gentleman suit",
+"businessman"
+]
+},
+"小姐": {
+"nhom": "A",
+"tu_khoa": [
+"young lady",
+"young woman smiling"
+]
+},
+"病人": {
+"nhom": "B",
+"tu_khoa": [
+"patient in bed",
+"sick person hospital"
+]
+},
+"网友": {
+"nhom": "B",
+"tu_khoa": [
+"online friends video chat",
+"chatting online"
+]
+},
+"别人": {
+"nhom": "C",
+"tu_khoa": [
+"other people",
+"strangers crowd"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"去": {
+"nhom": "B",
+"tu_khoa": [
+"person walking away",
+"going out door"
+]
+},
+"来": {
+"nhom": "B",
+"tu_khoa": [
+"person coming toward",
+"walking toward camera"
+]
+},
+"做": {
+"nhom": "B",
+"tu_khoa": [
+"doing work",
+"hands working"
+]
+},
+"这儿": {
+"nhom": "B",
+"tu_khoa": [
+"pointing here",
+"finger pointing down here"
+]
+},
+"那儿": {
+"nhom": "B",
+"tu_khoa": [
+"pointing over there",
+"pointing far away"
+]
+},
+"是不是": {
+"nhom": "C",
+"tu_khoa": [
+"question gesture",
+"confused question"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"今天": {
+"nhom": "B",
+"tu_khoa": [
+"calendar today",
+"daily calendar"
+],
+"goi_y": "Lịch có đánh dấu một ngày. Tránh lịch có chữ hay số lớn."
+},
+"明天": {
+"nhom": "B",
+"tu_khoa": [
+"tomorrow calendar",
+"calendar next day"
+]
+},
+"昨天": {
+"nhom": "B",
+"tu_khoa": [
+"yesterday calendar",
+"calendar past day"
+]
+},
+"后天": {
+"nhom": "B",
+"tu_khoa": [
+"calendar day after tomorrow",
+"calendar days"
+]
+},
+"前天": {
+"nhom": "B",
+"tu_khoa": [
+"calendar day before yesterday",
+"calendar days"
+]
+},
+"天": {
+"nhom": "B",
+"tu_khoa": [
+"blue sky sun",
+"daytime sky"
+]
+},
+"白天": {
+"nhom": "B",
+"tu_khoa": [
+"daytime sunny",
+"sunny day park"
+]
+},
+"早上": {
+"nhom": "B",
+"tu_khoa": [
+"early morning sunrise",
+"morning wake up"
+]
+},
+"上午": {
+"nhom": "B",
+"tu_khoa": [
+"morning sun",
+"morning school"
+]
+},
+"中午": {
+"nhom": "B",
+"tu_khoa": [
+"noon lunch",
+"midday sun"
+]
+},
+"下午": {
+"nhom": "B",
+"tu_khoa": [
+"afternoon sun",
+"afternoon park"
+]
+},
+"晚上": {
+"nhom": "B",
+"tu_khoa": [
+"night moon",
+"evening city lights"
+]
+},
+"早": {
+"nhom": "B",
+"tu_khoa": [
+"early morning",
+"sunrise"
+]
+},
+"晚": {
+"nhom": "B",
+"tu_khoa": [
+"night late",
+"evening dark"
+]
+},
+"现在": {
+"nhom": "B",
+"tu_khoa": [
+"clock now",
+"watch time"
+]
+},
+"时候": {
+"nhom": "B",
+"tu_khoa": [
+"clock time",
+"time"
+]
+},
+"时间": {
+"nhom": "B",
+"tu_khoa": [
+"clock",
+"hourglass"
+]
+},
+"小时": {
+"nhom": "B",
+"tu_khoa": [
+"hour clock",
+"stopwatch"
+]
+},
+"点": {
+"nhom": "B",
+"tu_khoa": [
+"clock o'clock",
+"wall clock"
+]
+},
+"分": {
+"nhom": "B",
+"tu_khoa": [
+"minute clock",
+"stopwatch minutes"
+]
+},
+"半天": {
+"nhom": "B",
+"tu_khoa": [
+"half day clock",
+"clock half"
+]
+},
+"一会儿": {
+"nhom": "B",
+"tu_khoa": [
+"wait a moment",
+"short break"
+]
+},
+"年": {
+"nhom": "B",
+"tu_khoa": [
+"calendar year",
+"new year calendar"
+]
+},
+"今年": {
+"nhom": "B",
+"tu_khoa": [
+"this year calendar",
+"yearly calendar"
+]
+},
+"明年": {
+"nhom": "B",
+"tu_khoa": [
+"next year calendar",
+"calendar new year"
+]
+},
+"去年": {
+"nhom": "B",
+"tu_khoa": [
+"last year calendar",
+"old calendar"
+]
+},
+"半年": {
+"nhom": "B",
+"tu_khoa": [
+"six months calendar",
+"calendar half year"
+]
+},
+"新年": {
+"nhom": "B",
+"tu_khoa": [
+"new year celebration",
+"new year fireworks"
+]
+},
+"月": {
+"nhom": "B",
+"tu_khoa": [
+"moon",
+"crescent moon"
+]
+},
+"日": {
+"nhom": "B",
+"tu_khoa": [
+"sun",
+"calendar date"
+]
+},
+"号": {
+"nhom": "C",
+"tu_khoa": [
+"calendar date",
+"date on calendar"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"日期": {
+"nhom": "B",
+"tu_khoa": [
+"calendar date",
+"date"
+]
+},
+"星期": {
+"nhom": "B",
+"tu_khoa": [
+"weekly calendar",
+"week planner"
+]
+},
+"星期日": {
+"nhom": "B",
+"tu_khoa": [
+"sunday family picnic",
+"weekend relax"
+]
+},
+"星期天": {
+"nhom": "B",
+"tu_khoa": [
+"sunday family picnic",
+"weekend relax"
+]
+},
+"生日": {
+"nhom": "B",
+"tu_khoa": [
+"birthday party",
+"birthday cake"
+]
+},
+"有时": {
+"nhom": "B",
+"tu_khoa": [
+"sometimes",
+"occasional"
+]
+},
+"有时候": {
+"nhom": "B",
+"tu_khoa": [
+"sometimes",
+"occasional"
+]
+},
+"上次": {
+"nhom": "B",
+"tu_khoa": [
+"last time",
+"previous"
+]
+},
+"下次": {
+"nhom": "B",
+"tu_khoa": [
+"next time",
+"next"
+]
+},
+"先": {
+"nhom": "C",
+"tu_khoa": [
+"first place",
+"first in line"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"最后": {
+"nhom": "B",
+"tu_khoa": [
+"last in line",
+"finish line"
+]
+},
+"马上": {
+"nhom": "B",
+"tu_khoa": [
+"hurry",
+"right away running"
+]
+},
+"吃": {
+"nhom": "A",
+"tu_khoa": [
+"eating food",
+"child eating"
+]
+},
+"吃饭": {
+"nhom": "A",
+"tu_khoa": [
+"eating meal",
+"family dinner"
+]
+},
+"饭": {
+"nhom": "A",
+"tu_khoa": [
+"meal rice bowl",
+"food"
+]
+},
+"米饭": {
+"nhom": "A",
+"tu_khoa": [
+"bowl of rice",
+"cooked rice"
+]
+},
+"早饭": {
+"nhom": "A",
+"tu_khoa": [
+"breakfast",
+"breakfast table"
+]
+},
+"午饭": {
+"nhom": "A",
+"tu_khoa": [
+"lunch",
+"lunch box"
+]
+},
+"晚饭": {
+"nhom": "A",
+"tu_khoa": [
+"dinner",
+"family dinner table"
+]
+},
+"菜": {
+"nhom": "A",
+"tu_khoa": [
+"vegetables",
+"vegetable dish"
+]
+},
+"肉": {
+"nhom": "A",
+"tu_khoa": [
+"meat",
+"raw meat"
+]
+},
+"鸡蛋": {
+"nhom": "A",
+"tu_khoa": [
+"eggs",
+"chicken egg"
+]
+},
+"面包": {
+"nhom": "A",
+"tu_khoa": [
+"bread",
+"loaf of bread"
+]
+},
+"面条儿": {
+"nhom": "A",
+"tu_khoa": [
+"noodles",
+"bowl of noodles"
+]
+},
+"包子": {
+"nhom": "A",
+"tu_khoa": [
+"steamed buns",
+"baozi"
+]
+},
+"水果": {
+"nhom": "A",
+"tu_khoa": [
+"fruit",
+"fruit basket"
+]
+},
+"喝": {
+"nhom": "A",
+"tu_khoa": [
+"drinking water",
+"child drinking"
+]
+},
+"水": {
+"nhom": "A",
+"tu_khoa": [
+"glass of water",
+"water"
+]
+},
+"茶": {
+"nhom": "A",
+"tu_khoa": [
+"cup of tea",
+"tea"
+]
+},
+"牛奶": {
+"nhom": "A",
+"tu_khoa": [
+"glass of milk",
+"milk"
+]
+},
+"杯": {
+"nhom": "A",
+"tu_khoa": [
+"cup",
+"glass"
+]
+},
+"杯子": {
+"nhom": "A",
+"tu_khoa": [
+"cup",
+"mug"
+]
+},
+"好吃": {
+"nhom": "A",
+"tu_khoa": [
+"delicious food happy",
+"tasty food child"
+]
+},
+"饿": {
+"nhom": "A",
+"tu_khoa": [
+"hungry child",
+"hungry person stomach"
+]
+},
+"渴": {
+"nhom": "A",
+"tu_khoa": [
+"thirsty",
+"thirsty drinking water"
+]
+},
+"要": {
+"nhom": "C",
+"tu_khoa": [
+"want",
+"asking for"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"想": {
+"nhom": "B",
+"tu_khoa": [
+"thinking",
+"child thinking"
+]
+},
+"喜欢": {
+"nhom": "B",
+"tu_khoa": [
+"like heart",
+"child loves"
+]
+},
+"看": {
+"nhom": "A",
+"tu_khoa": [
+"looking",
+"watching"
+]
+},
+"买": {
+"nhom": "A",
+"tu_khoa": [
+"shopping",
+"buying in shop"
+]
+},
+"学": {
+"nhom": "B",
+"tu_khoa": [
+"studying",
+"learning child"
+]
+},
+"学习": {
+"nhom": "B",
+"tu_khoa": [
+"studying",
+"student studying"
+]
+},
+"学校": {
+"nhom": "A",
+"tu_khoa": [
+"school building",
+"school"
+]
+},
+"学院": {
+"nhom": "A",
+"tu_khoa": [
+"college building",
+"campus"
+]
+},
+"小学": {
+"nhom": "A",
+"tu_khoa": [
+"primary school",
+"elementary school children"
+]
+},
+"中学": {
+"nhom": "A",
+"tu_khoa": [
+"high school",
+"secondary school students"
+]
+},
+"大学": {
+"nhom": "A",
+"tu_khoa": [
+"university campus",
+"university building"
+]
+},
+"小学生": {
+"nhom": "A",
+"tu_khoa": [
+"primary school student",
+"schoolchild backpack"
+]
+},
+"中学生": {
+"nhom": "A",
+"tu_khoa": [
+"high school student",
+"teenage student"
+]
+},
+"大学生": {
+"nhom": "A",
+"tu_khoa": [
+"university student",
+"college student"
+]
+},
+"上学": {
+"nhom": "B",
+"tu_khoa": [
+"going to school",
+"children walking to school"
+]
+},
+"放学": {
+"nhom": "B",
+"tu_khoa": [
+"leaving school",
+"kids after school"
+]
+},
+"上课": {
+"nhom": "B",
+"tu_khoa": [
+"class lesson",
+"classroom teacher"
+]
+},
+"下课": {
+"nhom": "B",
+"tu_khoa": [
+"school break",
+"recess"
+]
+},
+"课": {
+"nhom": "B",
+"tu_khoa": [
+"lesson classroom",
+"class"
+]
+},
+"课本": {
+"nhom": "A",
+"tu_khoa": [
+"textbook",
+"school book"
+]
+},
+"课文": {
+"nhom": "B",
+"tu_khoa": [
+"reading textbook",
+"text lesson"
+]
+},
+"考": {
+"nhom": "B",
+"tu_khoa": [
+"exam",
+"test paper"
+]
+},
+"考试": {
+"nhom": "A",
+"tu_khoa": [
+"exam",
+"students taking test"
+]
+},
+"教": {
+"nhom": "B",
+"tu_khoa": [
+"teaching",
+"teacher teaching"
+]
+},
+"教学楼": {
+"nhom": "A",
+"tu_khoa": [
+"school building",
+"classroom building"
+]
+},
+"班": {
+"nhom": "A",
+"tu_khoa": [
+"class students",
+"classroom"
+]
+},
+"书": {
+"nhom": "A",
+"tu_khoa": [
+"book",
+"books"
+]
+},
+"书包": {
+"nhom": "A",
+"tu_khoa": [
+"school backpack",
+"schoolbag"
+]
+},
+"本": {
+"nhom": "C",
+"tu_khoa": [
+"books stack",
+"notebook"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"本子": {
+"nhom": "A",
+"tu_khoa": [
+"notebook",
+"exercise book"
+]
+},
+"读书": {
+"nhom": "B",
+"tu_khoa": [
+"reading book",
+"child reading"
+]
+},
+"听写": {
+"nhom": "B",
+"tu_khoa": [
+"dictation writing",
+"writing while listening"
+]
+},
+"页": {
+"nhom": "C",
+"tu_khoa": [
+"book page",
+"open book pages"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"汉语": {
+"nhom": "B",
+"tu_khoa": [
+"Chinese language",
+"learning Chinese"
+]
+},
+"汉字": {
+"nhom": "B",
+"tu_khoa": [
+"Chinese characters",
+"calligraphy"
+]
+},
+"中文": {
+"nhom": "B",
+"tu_khoa": [
+"Chinese language",
+"Chinese book"
+]
+},
+"外语": {
+"nhom": "B",
+"tu_khoa": [
+"foreign language",
+"language learning"
+]
+},
+"字": {
+"nhom": "B",
+"tu_khoa": [
+"writing letters",
+"handwriting"
+]
+},
+"写": {
+"nhom": "A",
+"tu_khoa": [
+"writing",
+"child writing"
+]
+},
+"读": {
+"nhom": "A",
+"tu_khoa": [
+"reading aloud",
+"reading"
+]
+},
+"话": {
+"nhom": "B",
+"tu_khoa": [
+"speech bubble",
+"talking"
+]
+},
+"说": {
+"nhom": "A",
+"tu_khoa": [
+"speaking",
+"talking"
+]
+},
+"说话": {
+"nhom": "A",
+"tu_khoa": [
+"talking",
+"two people talking"
+]
+},
+"问": {
+"nhom": "B",
+"tu_khoa": [
+"asking question",
+"raising hand"
+]
+},
+"回答": {
+"nhom": "B",
+"tu_khoa": [
+"answering question",
+"student answering"
+]
+},
+"知识": {
+"nhom": "B",
+"tu_khoa": [
+"knowledge books",
+"library learning"
+]
+},
+"明白": {
+"nhom": "B",
+"tu_khoa": [
+"understanding idea",
+"lightbulb idea"
+]
+},
+"记": {
+"nhom": "B",
+"tu_khoa": [
+"taking notes",
+"writing notes"
+]
+},
+"记得": {
+"nhom": "B",
+"tu_khoa": [
+"remembering",
+"memory thinking"
+]
+},
+"记住": {
+"nhom": "B",
+"tu_khoa": [
+"memorize",
+"remembering"
+]
+},
+"忘": {
+"nhom": "B",
+"tu_khoa": [
+"forgetting",
+"forgetful"
+]
+},
+"忘记": {
+"nhom": "B",
+"tu_khoa": [
+"forgetting",
+"forgetful person"
+]
+},
+"认真": {
+"nhom": "B",
+"tu_khoa": [
+"concentrating studying",
+"focused student"
+]
+},
+"试": {
+"nhom": "B",
+"tu_khoa": [
+"trying",
+"try on"
+]
+},
+"会": {
+"nhom": "C",
+"tu_khoa": [
+"can do",
+"skill"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"能": {
+"nhom": "C",
+"tu_khoa": [
+"able",
+"can"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"家": {
+"nhom": "A",
+"tu_khoa": [
+"home",
+"house"
+]
+},
+"家里": {
+"nhom": "B",
+"tu_khoa": [
+"inside home",
+"living room"
+]
+},
+"住": {
+"nhom": "A",
+"tu_khoa": [
+"house living",
+"home"
+]
+},
+"在家": {
+"nhom": "B",
+"tu_khoa": [
+"at home",
+"family at home"
+]
+},
+"房子": {
+"nhom": "A",
+"tu_khoa": [
+"house",
+"home building"
+]
+},
+"房间": {
+"nhom": "A",
+"tu_khoa": [
+"room",
+"bedroom"
+]
+},
+"门": {
+"nhom": "A",
+"tu_khoa": [
+"door",
+"front door"
+]
+},
+"门口": {
+"nhom": "A",
+"tu_khoa": [
+"doorway",
+"front door entrance"
+]
+},
+"床": {
+"nhom": "A",
+"tu_khoa": [
+"bed",
+"bedroom bed"
+]
+},
+"桌子": {
+"nhom": "A",
+"tu_khoa": [
+"table",
+"desk"
+]
+},
+"东西": {
+"nhom": "B",
+"tu_khoa": [
+"things",
+"objects"
+]
+},
+"衣服": {
+"nhom": "A",
+"tu_khoa": [
+"clothes",
+"clothing"
+]
+},
+"穿": {
+"nhom": "A",
+"tu_khoa": [
+"putting on clothes",
+"getting dressed"
+]
+},
+"洗": {
+"nhom": "A",
+"tu_khoa": [
+"washing",
+"washing hands"
+]
+},
+"洗手间": {
+"nhom": "A",
+"tu_khoa": [
+"restroom",
+"bathroom"
+]
+},
+"楼": {
+"nhom": "A",
+"tu_khoa": [
+"building",
+"apartment building"
+]
+},
+"楼上": {
+"nhom": "B",
+"tu_khoa": [
+"upstairs",
+"stairs up"
+]
+},
+"楼下": {
+"nhom": "B",
+"tu_khoa": [
+"downstairs",
+"stairs down"
+]
+},
+"间": {
+"nhom": "C",
+"tu_khoa": [
+"room",
+"rooms"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"钱": {
+"nhom": "A",
+"tu_khoa": [
+"money",
+"coins banknotes"
+]
+},
+"钱包": {
+"nhom": "A",
+"tu_khoa": [
+"wallet",
+"purse"
+]
+},
+"手机": {
+"nhom": "A",
+"tu_khoa": [
+"mobile phone",
+"smartphone"
+]
+},
+"电话": {
+"nhom": "A",
+"tu_khoa": [
+"telephone",
+"phone"
+]
+},
+"打电话": {
+"nhom": "B",
+"tu_khoa": [
+"phone call",
+"talking on phone"
+]
+},
+"电": {
+"nhom": "A",
+"tu_khoa": [
+"electricity",
+"lightning bolt"
+]
+},
+"电脑": {
+"nhom": "A",
+"tu_khoa": [
+"computer",
+"laptop"
+]
+},
+"电视": {
+"nhom": "A",
+"tu_khoa": [
+"television",
+"tv"
+]
+},
+"电视机": {
+"nhom": "A",
+"tu_khoa": [
+"television set",
+"tv set"
+]
+},
+"哪里": {
+"nhom": "B",
+"tu_khoa": [
+"where question",
+"map location"
+]
+},
+"这里": {
+"nhom": "B",
+"tu_khoa": [
+"here",
+"pointing here"
+]
+},
+"那里": {
+"nhom": "B",
+"tu_khoa": [
+"there",
+"pointing there"
+]
+},
+"上": {
+"nhom": "B",
+"tu_khoa": [
+"on top",
+"above"
+]
+},
+"下": {
+"nhom": "B",
+"tu_khoa": [
+"below",
+"under"
+]
+},
+"前": {
+"nhom": "B",
+"tu_khoa": [
+"in front",
+"front"
+]
+},
+"后": {
+"nhom": "B",
+"tu_khoa": [
+"behind",
+"back"
+]
+},
+"里": {
+"nhom": "B",
+"tu_khoa": [
+"inside",
+"in box"
+]
+},
+"外": {
+"nhom": "B",
+"tu_khoa": [
+"outside",
+"outdoors"
+]
+},
+"中": {
+"nhom": "B",
+"tu_khoa": [
+"middle",
+"center"
+]
+},
+"中间": {
+"nhom": "B",
+"tu_khoa": [
+"middle",
+"in between"
+]
+},
+"旁边": {
+"nhom": "B",
+"tu_khoa": [
+"beside",
+"next to"
+]
+},
+"上边": {
+"nhom": "B",
+"tu_khoa": [
+"on top",
+"above"
+]
+},
+"下边": {
+"nhom": "B",
+"tu_khoa": [
+"below",
+"under"
+]
+},
+"前边": {
+"nhom": "B",
+"tu_khoa": [
+"in front",
+"ahead"
+]
+},
+"后边": {
+"nhom": "B",
+"tu_khoa": [
+"behind",
+"back"
+]
+},
+"里边": {
+"nhom": "B",
+"tu_khoa": [
+"inside",
+"in"
+]
+},
+"外边": {
+"nhom": "B",
+"tu_khoa": [
+"outside",
+"outdoors"
+]
+},
+"左": {
+"nhom": "B",
+"tu_khoa": [
+"left",
+"left arrow"
+]
+},
+"左边": {
+"nhom": "B",
+"tu_khoa": [
+"left side",
+"left arrow"
+]
+},
+"右": {
+"nhom": "B",
+"tu_khoa": [
+"right",
+"right arrow"
+]
+},
+"右边": {
+"nhom": "B",
+"tu_khoa": [
+"right side",
+"right arrow"
+]
+},
+"东": {
+"nhom": "B",
+"tu_khoa": [
+"east compass",
+"sunrise east"
+]
+},
+"东边": {
+"nhom": "B",
+"tu_khoa": [
+"east",
+"compass"
+]
+},
+"西": {
+"nhom": "B",
+"tu_khoa": [
+"west compass",
+"sunset west"
+]
+},
+"西边": {
+"nhom": "B",
+"tu_khoa": [
+"west",
+"compass"
+]
+},
+"南": {
+"nhom": "B",
+"tu_khoa": [
+"south compass",
+"south"
+]
+},
+"南边": {
+"nhom": "B",
+"tu_khoa": [
+"south",
+"compass"
+]
+},
+"北": {
+"nhom": "B",
+"tu_khoa": [
+"north compass",
+"north"
+]
+},
+"北边": {
+"nhom": "B",
+"tu_khoa": [
+"north",
+"compass"
+]
+},
+"这边": {
+"nhom": "B",
+"tu_khoa": [
+"this side",
+"here"
+]
+},
+"那边": {
+"nhom": "B",
+"tu_khoa": [
+"that side",
+"over there"
+]
+},
+"一边": {
+"nhom": "C",
+"tu_khoa": [
+"side",
+"one side"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"来到": {
+"nhom": "B",
+"tu_khoa": [
+"arriving",
+"arrival"
+]
+},
+"到": {
+"nhom": "B",
+"tu_khoa": [
+"arrive",
+"arrival"
+]
+},
+"回": {
+"nhom": "B",
+"tu_khoa": [
+"return",
+"going back"
+]
+},
+"回到": {
+"nhom": "B",
+"tu_khoa": [
+"return",
+"back home"
+]
+},
+"回家": {
+"nhom": "A",
+"tu_khoa": [
+"going home",
+"coming home"
+]
+},
+"回来": {
+"nhom": "B",
+"tu_khoa": [
+"coming back",
+"return"
+]
+},
+"回去": {
+"nhom": "B",
+"tu_khoa": [
+"going back",
+"return"
+]
+},
+"走": {
+"nhom": "B",
+"tu_khoa": [
+"walking",
+"walk"
+]
+},
+"走路": {
+"nhom": "A",
+"tu_khoa": [
+"walking",
+"people walking"
+]
+},
+"跑": {
+"nhom": "A",
+"tu_khoa": [
+"child running",
+"person running"
+]
+},
+"进": {
+"nhom": "B",
+"tu_khoa": [
+"entering",
+"going in door"
+]
+},
+"进来": {
+"nhom": "B",
+"tu_khoa": [
+"come in",
+"entering room"
+]
+},
+"进去": {
+"nhom": "B",
+"tu_khoa": [
+"go in",
+"entering"
+]
+},
+"出": {
+"nhom": "B",
+"tu_khoa": [
+"exit",
+"going out"
+]
+},
+"出来": {
+"nhom": "B",
+"tu_khoa": [
+"come out",
+"exit door"
+]
+},
+"出去": {
+"nhom": "B",
+"tu_khoa": [
+"going out",
+"leaving house"
+]
+},
+"起来": {
+"nhom": "B",
+"tu_khoa": [
+"standing up",
+"get up"
+]
+},
+"坐": {
+"nhom": "B",
+"tu_khoa": [
+"sitting",
+"sitting on chair"
+]
+},
+"坐下": {
+"nhom": "A",
+"tu_khoa": [
+"sit down",
+"sitting down"
+]
+},
+"站": {
+"nhom": "B",
+"tu_khoa": [
+"standing",
+"bus stop station"
+]
+},
+"从": {
+"nhom": "C",
+"tu_khoa": [
+"from",
+"departure"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"过": {
+"nhom": "C",
+"tu_khoa": [
+"crossing",
+"walking across"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"跟": {
+"nhom": "C",
+"tu_khoa": [
+"walking together",
+"following"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"车": {
+"nhom": "A",
+"tu_khoa": [
+"car",
+"vehicle"
+]
+},
+"汽车": {
+"nhom": "A",
+"tu_khoa": [
+"car",
+"automobile"
+]
+},
+"火车": {
+"nhom": "A",
+"tu_khoa": [
+"passenger train",
+"train"
+]
+},
+"飞机": {
+"nhom": "A",
+"tu_khoa": [
+"airplane",
+"aircraft"
+]
+},
+"飞": {
+"nhom": "A",
+"tu_khoa": [
+"flying bird",
+"flying"
+]
+},
+"打车": {
+"nhom": "B",
+"tu_khoa": [
+"taxi",
+"hailing taxi"
+]
+},
+"开车": {
+"nhom": "B",
+"tu_khoa": [
+"driving car",
+"driver"
+]
+},
+"上车": {
+"nhom": "B",
+"tu_khoa": [
+"getting into car",
+"boarding bus"
+]
+},
+"下车": {
+"nhom": "B",
+"tu_khoa": [
+"getting out of car",
+"leaving bus"
+]
+},
+"车上": {
+"nhom": "B",
+"tu_khoa": [
+"inside car",
+"passengers in car"
+]
+},
+"车站": {
+"nhom": "A",
+"tu_khoa": [
+"train station",
+"bus station"
+]
+},
+"车票": {
+"nhom": "A",
+"tu_khoa": [
+"train ticket",
+"bus ticket"
+]
+},
+"机场": {
+"nhom": "A",
+"tu_khoa": [
+"airport",
+"airport terminal"
+]
+},
+"机票": {
+"nhom": "A",
+"tu_khoa": [
+"plane ticket",
+"boarding pass"
+]
+},
+"票": {
+"nhom": "A",
+"tu_khoa": [
+"ticket",
+"tickets"
+]
+},
+"门票": {
+"nhom": "A",
+"tu_khoa": [
+"entrance ticket",
+"admission ticket"
+]
+},
+"路": {
+"nhom": "A",
+"tu_khoa": [
+"road",
+"path"
+]
+},
+"马路": {
+"nhom": "A",
+"tu_khoa": [
+"street",
+"road traffic"
+]
+},
+"路口": {
+"nhom": "A",
+"tu_khoa": [
+"crossroads",
+"intersection"
+]
+},
+"路上": {
+"nhom": "B",
+"tu_khoa": [
+"on the road",
+"street walking"
+]
+},
+"远": {
+"nhom": "A",
+"tu_khoa": [
+"far away",
+"distance road"
+]
+},
+"地方": {
+"nhom": "B",
+"tu_khoa": [
+"place",
+"location"
+]
+},
+"地点": {
+"nhom": "B",
+"tu_khoa": [
+"location pin",
+"place"
+]
+},
+"地图": {
+"nhom": "A",
+"tu_khoa": [
+"map",
+"world map"
+]
+},
+"北京": {
+"nhom": "A",
+"tu_khoa": [
+"Beijing",
+"Forbidden City"
+]
+},
+"中国": {
+"nhom": "A",
+"tu_khoa": [
+"China",
+"Great Wall"
+]
+},
+"国": {
+"nhom": "B",
+"tu_khoa": [
+"country",
+"flags"
+]
+},
+"国家": {
+"nhom": "B",
+"tu_khoa": [
+"country",
+"nation"
+]
+},
+"国外": {
+"nhom": "B",
+"tu_khoa": [
+"abroad travel",
+"traveling suitcase"
+]
+},
+"外国": {
+"nhom": "B",
+"tu_khoa": [
+"foreign country",
+"world travel"
+]
+},
+"贵": {
+"nhom": "A",
+"tu_khoa": [
+"expensive",
+"luxury price"
+]
+},
+"元": {
+"nhom": "C",
+"tu_khoa": [
+"Chinese yuan",
+"money coins"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"毛": {
+"nhom": "C",
+"tu_khoa": [
+"coins",
+"small change"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"商场": {
+"nhom": "A",
+"tu_khoa": [
+"shopping mall",
+"mall"
+]
+},
+"商店": {
+"nhom": "A",
+"tu_khoa": [
+"shop",
+"store"
+]
+},
+"书店": {
+"nhom": "A",
+"tu_khoa": [
+"bookstore",
+"bookshop"
+]
+},
+"饭店": {
+"nhom": "A",
+"tu_khoa": [
+"restaurant",
+"hotel restaurant"
+]
+},
+"医院": {
+"nhom": "A",
+"tu_khoa": [
+"hospital",
+"hospital building"
+]
+},
+"图书馆": {
+"nhom": "A",
+"tu_khoa": [
+"library",
+"library books"
+]
+},
+"电影院": {
+"nhom": "A",
+"tu_khoa": [
+"cinema",
+"movie theater"
+]
+},
+"地上": {
+"nhom": "B",
+"tu_khoa": [
+"on the ground",
+"floor"
+]
+},
+"花": {
+"nhom": "A",
+"tu_khoa": [
+"flower",
+"flowers"
+]
+},
+"拿": {
+"nhom": "B",
+"tu_khoa": [
+"holding",
+"picking up"
+]
+},
+"送": {
+"nhom": "B",
+"tu_khoa": [
+"giving gift",
+"present"
+]
+},
+"给": {
+"nhom": "B",
+"tu_khoa": [
+"giving",
+"handing over"
+]
+},
+"用": {
+"nhom": "B",
+"tu_khoa": [
+"using",
+"use tool"
+]
+},
+"有用": {
+"nhom": "B",
+"tu_khoa": [
+"useful",
+"handy tool"
+]
+},
+"找": {
+"nhom": "A",
+"tu_khoa": [
+"searching",
+"looking for"
+]
+},
+"找到": {
+"nhom": "B",
+"tu_khoa": [
+"found",
+"finding"
+]
+},
+"包": {
+"nhom": "A",
+"tu_khoa": [
+"bag",
+"handbag"
+]
+},
+"别的": {
+"nhom": "C",
+"tu_khoa": [
+"other",
+"others"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"爱": {
+"nhom": "B",
+"tu_khoa": [
+"love heart",
+"family love"
+]
+},
+"爱好": {
+"nhom": "B",
+"tu_khoa": [
+"hobbies",
+"hobby"
+]
+},
+"电影": {
+"nhom": "A",
+"tu_khoa": [
+"movie",
+"film"
+]
+},
+"球": {
+"nhom": "A",
+"tu_khoa": [
+"ball",
+"soccer ball"
+]
+},
+"打球": {
+"nhom": "A",
+"tu_khoa": [
+"playing ball",
+"basketball"
+]
+},
+"打": {
+"nhom": "B",
+"tu_khoa": [
+"hitting",
+"playing"
+]
+},
+"唱": {
+"nhom": "A",
+"tu_khoa": [
+"singing",
+"singer"
+]
+},
+"唱歌": {
+"nhom": "A",
+"tu_khoa": [
+"singing",
+"children singing"
+]
+},
+"歌": {
+"nhom": "A",
+"tu_khoa": [
+"song music notes",
+"music"
+]
+},
+"玩儿": {
+"nhom": "A",
+"tu_khoa": [
+"playing",
+"children playing"
+]
+},
+"好玩儿": {
+"nhom": "B",
+"tu_khoa": [
+"fun",
+"having fun"
+]
+},
+"上网": {
+"nhom": "B",
+"tu_khoa": [
+"using internet",
+"browsing laptop"
+]
+},
+"网上": {
+"nhom": "B",
+"tu_khoa": [
+"online",
+"internet"
+]
+},
+"开玩笑": {
+"nhom": "B",
+"tu_khoa": [
+"joking laughing",
+"friends laughing"
+]
+},
+"好看": {
+"nhom": "B",
+"tu_khoa": [
+"beautiful",
+"pretty"
+]
+},
+"好听": {
+"nhom": "B",
+"tu_khoa": [
+"listening music headphones",
+"beautiful music"
+]
+},
+"笑": {
+"nhom": "A",
+"tu_khoa": [
+"laughing",
+"smiling"
+]
+},
+"休息": {
+"nhom": "B",
+"tu_khoa": [
+"resting",
+"relaxing"
+]
+},
+"放假": {
+"nhom": "B",
+"tu_khoa": [
+"holiday",
+"vacation"
+]
+},
+"睡": {
+"nhom": "A",
+"tu_khoa": [
+"sleeping",
+"asleep"
+]
+},
+"睡觉": {
+"nhom": "A",
+"tu_khoa": [
+"sleeping in bed",
+"child sleeping"
+]
+},
+"起": {
+"nhom": "A",
+"tu_khoa": [
+"getting up",
+"waking up"
+]
+},
+"起床": {
+"nhom": "A",
+"tu_khoa": [
+"getting out of bed",
+"waking up morning"
+]
+},
+"上班": {
+"nhom": "B",
+"tu_khoa": [
+"going to work",
+"commuting office"
+]
+},
+"下班": {
+"nhom": "B",
+"tu_khoa": [
+"leaving work",
+"end of work day"
+]
+},
+"工作": {
+"nhom": "B",
+"tu_khoa": [
+"working",
+"office work"
+]
+},
+"开会": {
+"nhom": "A",
+"tu_khoa": [
+"meeting",
+"business meeting"
+]
+},
+"请假": {
+"nhom": "B",
+"tu_khoa": [
+"day off",
+"leave request"
+]
+},
+"干": {
+"nhom": "B",
+"tu_khoa": [
+"doing",
+"working"
+]
+},
+"干什么": {
+"nhom": "C",
+"tu_khoa": [
+"what are you doing",
+"question"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"事": {
+"nhom": "B",
+"tu_khoa": [
+"task",
+"things to do"
+]
+},
+"打开": {
+"nhom": "A",
+"tu_khoa": [
+"opening",
+"open box"
+]
+},
+"开": {
+"nhom": "B",
+"tu_khoa": [
+"open",
+"open door"
+]
+},
+"关": {
+"nhom": "B",
+"tu_khoa": [
+"close",
+"switch off"
+]
+},
+"关上": {
+"nhom": "A",
+"tu_khoa": [
+"closing",
+"close door"
+]
+},
+"放": {
+"nhom": "B",
+"tu_khoa": [
+"putting",
+"placing"
+]
+},
+"帮": {
+"nhom": "B",
+"tu_khoa": [
+"helping",
+"help"
+]
+},
+"帮忙": {
+"nhom": "B",
+"tu_khoa": [
+"helping each other",
+"helping hand"
+]
+},
+"准备": {
+"nhom": "B",
+"tu_khoa": [
+"preparing",
+"getting ready"
+]
+},
+"等": {
+"nhom": "B",
+"tu_khoa": [
+"waiting",
+"waiting for bus"
+]
+},
+"动": {
+"nhom": "B",
+"tu_khoa": [
+"moving",
+"movement"
+]
+},
+"动作": {
+"nhom": "B",
+"tu_khoa": [
+"action pose",
+"movement"
+]
+},
+"着": {
+"nhom": "C",
+"tu_khoa": [
+"in progress",
+"doing"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"看见": {
+"nhom": "B",
+"tu_khoa": [
+"seeing",
+"looking"
+]
+},
+"看到": {
+"nhom": "B",
+"tu_khoa": [
+"seeing",
+"noticing"
+]
+},
+"看病": {
+"nhom": "A",
+"tu_khoa": [
+"doctor visit",
+"seeing a doctor"
+]
+},
+"听": {
+"nhom": "A",
+"tu_khoa": [
+"listening",
+"listening ear"
+]
+},
+"听到": {
+"nhom": "B",
+"tu_khoa": [
+"hearing",
+"listening"
+]
+},
+"听见": {
+"nhom": "B",
+"tu_khoa": [
+"hearing",
+"ear listening"
+]
+},
+"觉得": {
+"nhom": "B",
+"tu_khoa": [
+"thinking feeling",
+"opinion"
+]
+},
+"知道": {
+"nhom": "B",
+"tu_khoa": [
+"knowing",
+"idea lightbulb"
+]
+},
+"认识": {
+"nhom": "B",
+"tu_khoa": [
+"meeting someone",
+"handshake introduction"
+]
+},
+"见": {
+"nhom": "B",
+"tu_khoa": [
+"meeting",
+"seeing friend"
+]
+},
+"见面": {
+"nhom": "B",
+"tu_khoa": [
+"meeting friends",
+"greeting handshake"
+]
+},
+"叫": {
+"nhom": "B",
+"tu_khoa": [
+"calling out",
+"shouting name"
+]
+},
+"名字": {
+"nhom": "B",
+"tu_khoa": [
+"name tag",
+"name badge"
+]
+},
+"介绍": {
+"nhom": "B",
+"tu_khoa": [
+"introducing",
+"introduction handshake"
+]
+},
+"告诉": {
+"nhom": "B",
+"tu_khoa": [
+"telling",
+"whispering"
+]
+},
+"得到": {
+"nhom": "B",
+"tu_khoa": [
+"receiving",
+"getting gift"
+]
+},
+"大": {
+"nhom": "A",
+"tu_khoa": [
+"big",
+"large elephant"
+]
+},
+"小": {
+"nhom": "A",
+"tu_khoa": [
+"small",
+"tiny"
+]
+},
+"高": {
+"nhom": "A",
+"tu_khoa": [
+"tall",
+"tall building"
+]
+},
+"坏": {
+"nhom": "B",
+"tu_khoa": [
+"broken",
+"broken toy"
+]
+},
+"新": {
+"nhom": "B",
+"tu_khoa": [
+"new",
+"brand new"
+]
+},
+"老": {
+"nhom": "B",
+"tu_khoa": [
+"old",
+"elderly"
+]
+},
+"快": {
+"nhom": "A",
+"tu_khoa": [
+"fast",
+"speed running"
+]
+},
+"慢": {
+"nhom": "A",
+"tu_khoa": [
+"slow",
+"snail"
+]
+},
+"冷": {
+"nhom": "A",
+"tu_khoa": [
+"shivering cold",
+"cold winter scarf"
+],
+"goi_y": "Chọn ảnh người đang lạnh (co ro, quàng khăn), không chọn ảnh chỉ có tuyết."
+},
+"热": {
+"nhom": "A",
+"tu_khoa": [
+"hot weather",
+"sweating sun"
+]
+},
+"忙": {
+"nhom": "B",
+"tu_khoa": [
+"busy",
+"busy office"
+]
+},
+"累": {
+"nhom": "B",
+"tu_khoa": [
+"tired",
+"exhausted"
+]
+},
+"难": {
+"nhom": "B",
+"tu_khoa": [
+"difficult",
+"hard problem"
+]
+},
+"干净": {
+"nhom": "A",
+"tu_khoa": [
+"clean",
+"tidy room"
+]
+},
+"白": {
+"nhom": "A",
+"tu_khoa": [
+"white",
+"white color"
+]
+},
+"真": {
+"nhom": "B",
+"tu_khoa": [
+"real",
+"true"
+]
+},
+"有名": {
+"nhom": "B",
+"tu_khoa": [
+"famous",
+"celebrity"
+]
+},
+"重要": {
+"nhom": "B",
+"tu_khoa": [
+"important",
+"key"
+]
+},
+"一样": {
+"nhom": "B",
+"tu_khoa": [
+"same",
+"identical"
+]
+},
+"对": {
+"nhom": "C",
+"tu_khoa": [
+"correct check mark",
+"right"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"不对": {
+"nhom": "B",
+"tu_khoa": [
+"wrong cross",
+"incorrect"
+]
+},
+"错": {
+"nhom": "B",
+"tu_khoa": [
+"mistake",
+"wrong"
+]
+},
+"差": {
+"nhom": "B",
+"tu_khoa": [
+"bad",
+"poor"
+]
+},
+"行": {
+"nhom": "B",
+"tu_khoa": [
+"okay",
+"ok gesture"
+]
+},
+"重": {
+"nhom": "A",
+"tu_khoa": [
+"heavy",
+"heavy box"
+]
+},
+"比": {
+"nhom": "C",
+"tu_khoa": [
+"compare",
+"comparison"
+],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"病": {
+"nhom": "A",
+"tu_khoa": [
+"sick",
+"illness"
+]
+},
+"生病": {
+"nhom": "A",
+"tu_khoa": [
+"sick child",
+"ill in bed"
+]
+},
+"身体": {
+"nhom": "A",
+"tu_khoa": [
+"body",
+"healthy body"
+]
+},
+"身上": {
+"nhom": "B",
+"tu_khoa": [
+"on body",
+"wearing"
+]
+},
+"手": {
+"nhom": "A",
+"tu_khoa": [
+"hand",
+"hands"
+]
+},
+"高兴": {
+"nhom": "B",
+"tu_khoa": [
+"happy",
+"joyful child"
+]
+},
+"生气": {
+"nhom": "B",
+"tu_khoa": [
+"angry",
+"angry child"
+]
+},
+"天气": {
+"nhom": "A",
+"tu_khoa": [
+"weather",
+"weather forecast"
+]
+},
+"风": {
+"nhom": "A",
+"tu_khoa": [
+"wind",
+"windy"
+]
+},
+"雨": {
+"nhom": "A",
+"tu_khoa": [
+"rain",
+"rainy day"
+]
+},
+"下雨": {
+"nhom": "A",
+"tu_khoa": [
+"raining",
+"rain umbrella"
+]
+},
+"树": {
+"nhom": "A",
+"tu_khoa": [
+"tree",
+"trees"
+]
+},
+"山": {
+"nhom": "A",
+"tu_khoa": [
+"mountain",
+"mountains"
+]
+},
+"别": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"地": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"没": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"还": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"再": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"就": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"常": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"常常": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"正": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"正在": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"非常": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"最": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"最好": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"一点儿": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"一些": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"有些": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"有一些": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"有的": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"一起": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"一块儿": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"一下儿": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"还是": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"还有": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"真的": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"不用": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+},
+"不大": {
+"nhom": "C",
+"tu_khoa": [],
+"goi_y": "Từ chức năng / trừu tượng: hình dễ gây hiểu sai. Nên bấm Không cần ảnh, trừ khi thấy ảnh thật sự rõ nghĩa."
+}
 }

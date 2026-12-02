@@ -986,3 +986,6 @@ body.lesson-on .toast{bottom:calc(132px + env(safe-area-inset-bottom,0px))}
 @media (max-width:760px){.lvimg{height:min(36vh,calc((100vw - 28px)*.75));height:min(36dvh,calc((100vw - 28px)*.75))}}
 @media (max-width:760px) and (max-height:700px){.lvimg{height:30vh;height:30dvh}.lvword.has .lvhz{font-size:46px}.lvword.has{gap:2px}.lvimg.none{display:none}}
 @media (max-height:480px) and (min-width:560px){.lvimg.none{display:none}.lvword.has{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;row-gap:2px;align-content:center}.lvword.has .lvimg{grid-column:1;grid-row:1/span 5;height:48vh;height:48dvh;align-self:center;border-radius:16px}.lvword.has>:not(.lvimg){grid-column:2}.lvword.has .lvhz{font-size:44px}.lvword.has .lvsays{flex-wrap:wrap}.lvsay kbd{display:none}}
+
+/* ảnh tìm từ Openverse: đủ loại tỉ lệ, giữ nguyên cả ảnh trên nền trắng, không cắt mất chủ thể */
+.lvimg.v{background:#fff;border:1px solid var(--line)} .lvimg.v img{object-fit:contain;transform:none}
