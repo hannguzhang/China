@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-bold.css">
 <!-- ?v=… buộc trình duyệt tải lại bản mới cùng lúc; đổi số này mỗi lần cập nhật js/css -->
-<link rel="stylesheet" href="css/style.css?v=20261210e">
+<link rel="stylesheet" href="css/style.css?v=20261211b">
 </head>
 <body>
 <div class="frame">
@@ -29,53 +29,53 @@
 <main class="wrap page" id="root"></main>
 
 <footer class="wrap foot">
-  <p>Chương trình: HSK 3.0 – GF0025-2021, cấp 1 (bộ dữ liệu tham chiếu, không đồng nhất với đề cương thi HSK mới). Nghĩa tiếng Việt, câu mẫu, hội thoại và bài kiểm tra tổng hợp được biên soạn để tự học; bài kiểm tra là đề luyện tập nội bộ, không phải đề thi chính thức. Hình minh họa ở màn học từ: bộ 3D do tác giả tạo bằng AI (Google Gemini), các ảnh khác tìm qua Openverse (<a href="nguon-anh.html">nguồn và giấy phép từng ảnh</a>). Biểu tượng ở các phần khác dùng Twemoji (CC-BY 4.0). Ghi âm âm tiết và từ vựng: <a href="https://github.com/hugolpz/audio-cmn" target="_blank" rel="noopener">audio-cmn</a>, giọng đọc Chen Wang (âm tiết) và Yue Tan (từ), giấy phép <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.vi" target="_blank" rel="noopener">CC-BY-SA</a>; Wei Gao và Congcong (<a href="https://web.archive.org/web/2021/http://packs.shtooka.net/" target="_blank" rel="noopener">Shtooka</a>, CC-BY 2.0 và 3.0); Luilui6666 (CC-BY-SA 4.0) và CanonNi (CC0) trên Wikimedia Commons / Lingua Libre. Các file đã cắt khoảng lặng và cân âm lượng; <a href="audio/tu/KIEM-KE.csv">bảng nguồn từng từ</a>. Câu và các từ chưa có ghi âm dùng giọng đọc có sẵn của thiết bị nên giọng và tốc độ có thể khác nhau giữa các máy; nhận dạng giọng nói cũng dùng tính năng của trình duyệt. Tiến độ lưu trên trình duyệt này; muốn dùng chung giữa các máy thì bấm Đồng bộ và đăng nhập Google (tùy chọn).</p>
+  <details class="footmore"><summary>Chương trình HSK 3.0 cấp 1 · nguồn hình ảnh, âm thanh và giấy phép</summary><p>Chương trình: HSK 3.0 – GF0025-2021, cấp 1 (bộ dữ liệu tham chiếu, không đồng nhất với đề cương thi HSK mới). Nghĩa tiếng Việt, câu mẫu, hội thoại và bài kiểm tra tổng hợp được biên soạn để tự học; bài kiểm tra là đề luyện tập nội bộ, không phải đề thi chính thức. Hình minh họa ở màn học từ: bộ 3D do tác giả tạo bằng AI (Google Gemini), các ảnh khác tìm qua Openverse (<a href="nguon-anh.html">nguồn và giấy phép từng ảnh</a>). Biểu tượng ở các phần khác dùng Twemoji (CC-BY 4.0). Ghi âm âm tiết và từ vựng: <a href="https://github.com/hugolpz/audio-cmn" target="_blank" rel="noopener">audio-cmn</a>, giọng đọc Chen Wang (âm tiết) và Yue Tan (từ), giấy phép <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.vi" target="_blank" rel="noopener">CC-BY-SA</a>; Wei Gao và Congcong (<a href="https://web.archive.org/web/2021/http://packs.shtooka.net/" target="_blank" rel="noopener">Shtooka</a>, CC-BY 2.0 và 3.0); Luilui6666 (CC-BY-SA 4.0) và CanonNi (CC0) trên Wikimedia Commons / Lingua Libre. Các file đã cắt khoảng lặng và cân âm lượng; <a href="audio/tu/KIEM-KE.csv">bảng nguồn từng từ</a>. Câu và các từ chưa có ghi âm dùng giọng đọc có sẵn của thiết bị nên giọng và tốc độ có thể khác nhau giữa các máy; nhận dạng giọng nói cũng dùng tính năng của trình duyệt. Tiến độ lưu trên trình duyệt này; muốn dùng chung giữa các máy thì bấm Đồng bộ và đăng nhập Google (tùy chọn).</p></details>
 </footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5.0/dist/hanzi-writer.min.js"></script>
-<script src="js/nen.js?v=20261210e" defer></script>
-<script src="js/art.js?v=20261210e"></script>
-<script src="js/data-hsk1.js?v=20261210e"></script>
-<script src="js/data-extra.js?v=20261210e"></script>
-<script src="js/data-gram2.js?v=20261210e"></script>
-<script src="js/data-gram-chitiet.js?v=20261210e"></script>
-<script src="js/data-mo-rong.js?v=20261210e"></script>
-<script src="js/data-emoji.js?v=20261210e"></script>
-<script src="js/core.js?v=20261210e"></script>
-<script src="js/grammar.js?v=20261210e"></script>
-<script src="js/data-am.js?v=20261210e"></script>
-<script src="js/pinyin-audio.js?v=20261210e"></script>
-<script src="js/curriculum.js?v=20261210e"></script>
-<script src="js/explain.js?v=20261210e"></script>
-<script src="js/srs.js?v=20261210e"></script>
-<script src="js/dashboard.js?v=20261210e"></script>
-<script src="js/speech.js?v=20261210e"></script>
-<script src="js/pitch.js?v=20261210e"></script>
-<script src="js/hoc.js?v=20261210e"></script>
-<script src="js/modules.js?v=20261210e"></script>
-<script src="js/data-exam.js?v=20261210e"></script>
-<script src="js/modules2.js?v=20261210e"></script>
-<script src="js/data-khoa.js?v=20261210e"></script>
-<script src="js/khoa.js?v=20261210e"></script>
-<script src="js/pybang.js?v=20261210e"></script>
-<script src="js/modules3.js?v=20261210e"></script>
-<script src="js/data-read.js?v=20261210e"></script>
-<script src="js/doc.js?v=20261210e"></script>
-<script src="js/lesson.js?v=20261210e"></script>
-<script src="js/data-hinh.js?v=20261210e"></script>
-<script src="js/data-hinh-vocab.js?v=20261210e"></script>
-<script src="js/lesson-vocab.js?v=20261210e"></script>
-<script src="js/lesson-study.js?v=20261210e"></script>
-<script src="js/lesson-practice.js?v=20261210e"></script>
-<script src="js/shadow.js?v=20261210e"></script>
-<script src="js/history.js?v=20261210e"></script>
+<script src="js/nen.js?v=20261211b" defer></script>
+<script src="js/art.js?v=20261211b"></script>
+<script src="js/data-hsk1.js?v=20261211b"></script>
+<script src="js/data-extra.js?v=20261211b"></script>
+<script src="js/data-gram2.js?v=20261211b"></script>
+<script src="js/data-gram-chitiet.js?v=20261211b"></script>
+<script src="js/data-mo-rong.js?v=20261211b"></script>
+<script src="js/data-emoji.js?v=20261211b"></script>
+<script src="js/core.js?v=20261211b"></script>
+<script src="js/grammar.js?v=20261211b"></script>
+<script src="js/data-am.js?v=20261211b"></script>
+<script src="js/pinyin-audio.js?v=20261211b"></script>
+<script src="js/curriculum.js?v=20261211b"></script>
+<script src="js/explain.js?v=20261211b"></script>
+<script src="js/srs.js?v=20261211b"></script>
+<script src="js/dashboard.js?v=20261211b"></script>
+<script src="js/speech.js?v=20261211b"></script>
+<script src="js/pitch.js?v=20261211b"></script>
+<script src="js/hoc.js?v=20261211b"></script>
+<script src="js/modules.js?v=20261211b"></script>
+<script src="js/data-exam.js?v=20261211b"></script>
+<script src="js/modules2.js?v=20261211b"></script>
+<script src="js/data-khoa.js?v=20261211b"></script>
+<script src="js/khoa.js?v=20261211b"></script>
+<script src="js/pybang.js?v=20261211b"></script>
+<script src="js/modules3.js?v=20261211b"></script>
+<script src="js/data-read.js?v=20261211b"></script>
+<script src="js/doc.js?v=20261211b"></script>
+<script src="js/lesson.js?v=20261211b"></script>
+<script src="js/data-hinh.js?v=20261211b"></script>
+<script src="js/data-hinh-vocab.js?v=20261211b"></script>
+<script src="js/lesson-vocab.js?v=20261211b"></script>
+<script src="js/lesson-study.js?v=20261211b"></script>
+<script src="js/lesson-practice.js?v=20261211b"></script>
+<script src="js/shadow.js?v=20261211b"></script>
+<script src="js/history.js?v=20261211b"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script defer src="js/firebase-config.js?v=20261210e"></script>
-<script defer src="js/sync.js?v=20261210e"></script>
+<script defer src="js/firebase-config.js?v=20261211b"></script>
+<script defer src="js/sync.js?v=20261211b"></script>
 <script>document.getElementById('logo').insertAdjacentHTML('afterbegin',ART.LOGO);App.start();</script>
 </body>
 </html>

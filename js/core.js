@@ -515,14 +515,14 @@ register('home',root=>{
     </div>
     <div class="hero-art">${ART.PANDA||''}</div>
   </section>
-  ${D?D.todayBlock()+D.overviewBlock()+D.pathBlock()+D.weakBlock():''}
-  ${curBlock()}
-  <div class="home-row">
-    <div class="hcard wod"><p class="eyebrow">Từ của hôm nay</p>${pic(w.h,56)}<div class="big">${w.h}</div>${pyHTML(w.p)}<div>${esc(w.m)}</div>
-      <button class="btn sm" id="wsay" style="margin-top:8px">${ICON.spk} Nghe phát âm</button></div>
-    <div><h2 class="eyebrow">Tất cả chuyên mục</h2>
-    <div class="mods">${MODS.map(m=>`<a class="mod" href="#${m[0]}"><span class="ghz">${m[1]}</span><b>${m[2]}</b><small>${m[3]}</small>${m[4]?`<span class="tag">${m[4]}</span>`:''}</a>`).join('')}</div></div>
-  </div>`;
+  ${D?D.todayBlock()+D.overviewBlock():''}
+  <section class="dsec home-row2">
+    <div class="hcard wod2"><p class="eyebrow">Từ của hôm nay</p><div class="wodin">${pic(w.h,44)}<div><div class="big hz">${w.h}</div>${pyHTML(w.p)}<div class="meta">${esc(w.m)}</div></div>
+      <button class="say" id="wsay" type="button" aria-label="Nghe phát âm ${esc(w.h)}">${ICON.spk}</button></div></div>
+    <div><h2 class="eyebrow">Chuyên mục</h2>
+    <nav class="mods2" aria-label="Tất cả chuyên mục">${MODS.map(m=>`<a class="mod2" href="#${m[0]}" title="${esc(m[3])}"><span class="ghz">${m[1]}</span><b>${m[2]}</b></a>`).join('')}</nav></div>
+  </section>
+  ${D?`<details class="homemore"><summary>Lộ trình chi tiết, điểm cần cải thiện, chương trình học</summary>${D.pathBlock()}${D.weakBlock()}${curBlock()}</details>`:curBlock()}`;
   $('#wsay').onclick=e=>speak(w.h,false,e.currentTarget);
   bindHello(root);
   if(D)D.bind(root);

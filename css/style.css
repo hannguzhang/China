@@ -1012,3 +1012,18 @@ body.lesson-on .frame{background:var(--veil)} .lvtop{background:var(--veil)} .lv
 /* hình biểu tượng flashcard (Twemoji) khi từ chưa có ảnh: đặt giữa khung, nền nhẹ */
 .lvimg.e{display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#fff,var(--jade-soft))} .lvword .lvimg.e .pic{display:flex!important;gap:4%;width:100%;height:100%;align-items:center;justify-content:center;font-size:clamp(60px,18vw,120px)}
 .lvimg.e .pic img{height:58%;width:auto;aspect-ratio:1/1;max-width:44%;object-fit:contain;transform:none}
+
+/* trang chủ gọn: hero thấp hơn, từ của hôm nay và chuyên mục trên một hàng, phần chi tiết gập lại */
+.hero2{min-height:340px;margin:-8px 0 22px} .hero-art svg{max-width:360px} .display{font-size:clamp(40px,5.6vw,68px)} .hero2 .water{font-size:160px}
+.home-row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:16px;align-items:start}
+.wod2 .wodin{display:flex;align-items:center;gap:14px} .wod2 .big{font-size:46px;font-weight:600;line-height:1.1} .wod2 .say{margin-left:auto;flex:none}
+.mods2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.mod2{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 12px;min-height:48px;font-size:14px}
+.mod2:hover{border-color:var(--jade)} .mod2 .ghz{font-family:var(--f-hz);font-weight:700;font-size:18px;color:var(--jade);width:32px;height:32px;border-radius:50%;background:var(--jade-soft);display:grid;place-items:center;flex:none} .mod2 b{font-weight:600}
+.homemore{margin:4px 0 8px;border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:0 16px}
+.homemore>summary{cursor:pointer;padding:14px 0;font-weight:600;color:var(--deep);list-style:none} .homemore>summary::-webkit-details-marker{display:none} .homemore>summary::before{content:'▸ ';color:var(--jade)} .homemore[open]>summary::before{content:'▾ '}
+.homemore[open]{padding-bottom:8px} .homemore .dsec{margin-bottom:18px}
+.kpis.dk{grid-template-columns:repeat(4,minmax(0,1fr))} .kpis.dk .kpi span{display:none} .kpis.dk .kpi{padding:12px 14px}
+@media (max-width:900px){.home-row2{grid-template-columns:1fr}.kpis.dk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.hero2{min-height:0}.mods2{grid-template-columns:repeat(2,minmax(0,1fr))}.mod2{font-size:13.5px;padding:8px 10px}}
+.footmore>summary{cursor:pointer;padding:12px 0 4px;list-style:none} .footmore>summary::-webkit-details-marker{display:none} .footmore>summary::before{content:'ⓘ ';color:var(--jade)}
