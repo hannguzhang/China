@@ -1,0 +1,13 @@
+{
+ "_ghi_chu": "Từ khóa tìm ảnh (tiếng Anh) theo nghĩa đang dạy. nhom: A minh họa trực tiếp, B tình huống, C khó minh họa. goi_y: lời khuyên hiện trên trang quản lý. Bản thử: 10 từ.",
+ "医生": {"nhom": "A", "tu_khoa": ["doctor stethoscope", "doctor white coat", "doctor examining patient"]},
+ "跑": {"nhom": "A", "tu_khoa": ["child running", "person running", "running athlete"]},
+ "书包": {"nhom": "A", "tu_khoa": ["school backpack", "schoolbag", "student backpack"]},
+ "火车": {"nhom": "A", "tu_khoa": ["passenger train", "train", "locomotive"]},
+ "冷": {"nhom": "A", "tu_khoa": ["shivering cold", "cold winter scarf", "freezing snow person"], "goi_y": "Chọn ảnh người đang lạnh (co ro, quàng khăn), không chọn ảnh chỉ có tuyết."},
+ "谢谢": {"nhom": "B", "tu_khoa": ["thank you", "grateful gesture", "saying thank you"], "goi_y": "Ảnh phải thấy hành động cảm ơn; tránh ảnh có chữ THANK YOU."},
+ "帮忙": {"nhom": "B", "tu_khoa": ["helping someone", "helping hand", "people helping each other"]},
+ "今天": {"nhom": "B", "tu_khoa": ["calendar today", "daily calendar", "calendar date circled"], "goi_y": "Lịch có đánh dấu một ngày. Tránh lịch có chữ hay số lớn."},
+ "个": {"nhom": "C", "tu_khoa": ["one apple", "single object"], "goi_y": "Lượng từ chung, không có hình đúng nghĩa. Nên bấm Không cần ảnh."},
+ "的": {"nhom": "C", "tu_khoa": ["my book", "belongs to me"], "goi_y": "Trợ từ sở hữu, hình dễ gây hiểu sai. Nên bấm Không cần ảnh."}
+}
