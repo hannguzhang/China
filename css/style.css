@@ -10,9 +10,10 @@
   --t1:#D1412F; --t2:#C07A0E; --t3:#2C8A55; --t4:#3561B8; --t0:#8A7A75;
   --sky1:#FCE6DC; --sky2:#FFF9F5;
   --shadow:0 2px 4px rgba(180,70,63,.06),0 10px 28px rgba(180,70,63,.09);
-  --f-body:"Raleway","Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-display:"Josefin Sans","Raleway",system-ui,sans-serif;
-  --f-hz:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --f-body:"Noto Serif","Be Vietnam Pro",Georgia,"Times New Roman",serif;
+  --f-display:"Noto Serif",Georgia,serif;
+  --f-hz:"LXGW WenKai","Kaiti SC","STKaiti","KaiTi","Noto Sans SC","PingFang SC",serif;     /* khải thư mềm, tự dạng chuẩn */
+  --veil:rgba(253,241,235,.62);
   color-scheme:light;
 }
 
@@ -918,7 +919,7 @@ select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid 
 .lplist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px} .lpu{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 14px;min-height:60px} .lpu .hz{font-size:22px;font-weight:700;color:var(--jade);min-width:48px} .lpu.on{border-color:var(--jade)} .lpu.ok .hz{color:var(--ok)}
 /* màn học từng từ */
 body.lesson-on .top,body.lesson-on .foot,body.lesson-on .nav{display:none!important}
-html.lesson-on{padding-bottom:0;background:var(--paper)} body.lesson-on{background:var(--paper);padding-bottom:0} body.lesson-on::before{background:var(--paper)}
+html.lesson-on{padding-bottom:0;background:transparent} body.lesson-on{background:transparent;padding-bottom:0} body.lesson-on::before{background:var(--veil)}
 body.lesson-on .frame{margin:0;border:0;border-radius:0;max-width:none;box-shadow:none;overflow:visible;min-height:100vh;min-height:calc(100dvh - env(safe-area-inset-top,0px))}
 body.lesson-on .page{padding-block:0;max-width:none;min-height:0;padding-left:max(clamp(14px,3vw,56px),env(safe-area-inset-left,0px));padding-right:max(clamp(14px,3vw,56px),env(safe-area-inset-right,0px))}
 .lv{display:flex;flex-direction:column;min-height:100vh;min-height:calc(100dvh - env(safe-area-inset-top,0px));margin:0}
@@ -989,3 +990,21 @@ body.lesson-on .toast{bottom:calc(132px + env(safe-area-inset-bottom,0px))}
 
 /* ảnh tìm từ Openverse: đủ loại tỉ lệ, giữ nguyên cả ảnh trên nền trắng, không cắt mất chủ thể */
 .lvimg.v{background:#fff;border:1px solid var(--line)} .lvimg.v img{object-fit:contain;transform:none}
+
+/* nền động (js/nen.js): cảnh sơn thủy cố định phía sau, khung nội dung trong mờ để chữ vẫn dễ đọc */
+html,body{background:transparent} html{background:#cdc6e6}
+#nen{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict}
+#nen svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#nen canvas{position:absolute;inset:0}
+.frame{background:var(--veil);border-color:rgba(255,255,255,.55);box-shadow:0 20px 60px rgba(60,60,110,.22);backdrop-filter:blur(6px) saturate(1.1);-webkit-backdrop-filter:blur(6px) saturate(1.1)}
+body::before{background:rgba(205,198,230,.6)}
+body.lesson-on .frame{background:var(--veil)} .lvtop{background:var(--veil)} .lvnav{background:linear-gradient(to top,var(--veil) 82%,transparent)}
+@media (max-width:767.98px){.frame{backdrop-filter:none;-webkit-backdrop-filter:none;--veil:rgba(253,241,235,.74);background:var(--veil)} .top{background:var(--veil)} .nav{background:rgba(255,250,247,.94)}}
+.n-c1{animation:ndrift 90s linear infinite alternate} .n-c2{animation:ndrift 70s linear infinite alternate-reverse}
+.n-mist{animation:nmist 14s ease-in-out infinite alternate} .n-moon{animation:nmoon 8s ease-in-out infinite alternate;transform-origin:1230px 175px}
+.n-fl{animation:nfall 1.1s linear infinite} .n-ripple{animation:nrip 6s ease-in-out infinite alternate} .n-lotus{animation:nbob 7s ease-in-out infinite alternate}
+.n-bl{animation:nsway 9s ease-in-out infinite alternate;transform-origin:0 60px} .n-br{animation:nsway 11s ease-in-out infinite alternate-reverse;transform-origin:1600px 250px}
+@keyframes ndrift{from{transform:translateX(-60px)}to{transform:translateX(60px)}} @keyframes nmist{from{opacity:.55;transform:translateX(-30px)}to{opacity:.9;transform:translateX(30px)}}
+@keyframes nmoon{from{opacity:.9}to{opacity:1}} @keyframes nfall{to{stroke-dashoffset:-36}} @keyframes nrip{from{transform:translateX(-12px);opacity:.35}to{transform:translateX(12px);opacity:.7}}
+@keyframes nbob{from{transform:translateY(0)}to{transform:translateY(-4px)}} @keyframes nsway{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}
+@media (prefers-reduced-motion:reduce){#nen *{animation:none!important}}
