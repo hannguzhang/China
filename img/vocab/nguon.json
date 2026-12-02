@@ -1194,5 +1194,28 @@
   "approved": true,
   "approved_at": "2026-12-02 11:38",
   "kich_thuoc_kb": 37
+ },
+ "hsk1-5973": {
+  "word_id": "hsk1-5973",
+  "tu": "女",
+  "image": "img/vocab/hsk1-5973.avif",
+  "width": 900,
+  "height": 600,
+  "source": "openverse",
+  "openverse_id": "5e8e2ca1-8353-40c0-bfce-4dde3303c1ff",
+  "provider": "rawpixel",
+  "source_url": "https://www.rawpixel.com/image/5922537/woman-standing-with-open-arms-beach",
+  "original_url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg1MTQ3OC1pbWFnZS1rd3Z4bnlycS5qcGc.jpg",
+  "title": "Woman standing open arms beach",
+  "creator": "",
+  "creator_url": "",
+  "license": "cc0",
+  "license_version": "1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": "\"Woman standing open arms beach\" is marked with CC0 1.0. To view the terms, visit https://creativecommons.org/publicdomain/zero/1.0/.",
+  "sha256": "45394fad4180e68185f9fa721507e9833a61a88d6707f6d53a86575e63b49ba4",
+  "approved": true,
+  "approved_at": "2026-12-02 11:38",
+  "kich_thuoc_kb": 14
  }
 }
