@@ -1139,3 +1139,5 @@ h2.sect{font-weight:700;color:var(--ink);font-size:clamp(22px,2.8vw,28px);letter
 @media (min-width:641px) and (max-width:860px){.htop:has(.hban-on) .hprog{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"h h" "r s" "m m"} .htop:has(.hban-on) .hstat{grid-template-columns:1fr 1fr}}
 /* menu trên cùng: mục đang mở thành viên thuốc trắng như mẫu (chỉ máy tính; điện thoại giữ thanh dưới) */
 @media (min-width:768px){a.ngbtn.on,.ng.on>.ngbtn{background:#fff;box-shadow:0 2px 10px rgba(180,90,70,.12);border-radius:999px;padding:9px 16px} .ng.on>.ngbtn .navl,a.ngbtn.on .navl{text-decoration:none} .ngbtn{border-radius:999px} .ngbtn[aria-expanded="true"]{border-radius:999px}}
+/* QA: nút "Đổi tên" trên banner chỉ cao ~13px, khó chạm trên điện thoại. Nới vùng chạm bằng padding và margin âm bằng nhau, chữ không dịch chỗ */
+@media (pointer:coarse){.hhi .linkbtn{padding:12px 8px;margin:-12px -8px -12px -2px}}
