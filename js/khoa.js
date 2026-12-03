@@ -7,7 +7,7 @@ const WMAP=new Map(ALLWORDS.map(w=>[w.h,w]));
 const cut=x=>{const [h,p,m]=x.split('|');return {raw:h,h:h.replace(/\s+/g,''),p:p||'',m:m||''}};
 const DATA={}; for(const [n,k] of Object.entries(window.KHOA||{}))DATA[n]={
   texts:k.texts.map(t=>({...t,lines:t.lines.map(x=>{const i=x.indexOf('|');return {who:x.slice(0,i),...cut(x.slice(i+1))}})})),
-  qs:k.qs.map(q=>({q:cut(q.q),o:q.o.map(cut),e:q.e}))};
+  qs:k.qs.map(q=>({q:cut(q.q),o:q.o.map(cut),e:q.e,x:q.x}))};
 const isDlg=t=>t.lines.some(l=>l.who), kind=t=>isDlg(t)?'Hội thoại':'Đoạn văn';
 A.khoa={data:DATA,has:n=>!!DATA[n],isDlg,kinds:n=>{const d=DATA[n].texts.filter(isDlg).length,p=DATA[n].texts.length-d;return [d&&`${d} hội thoại`,p&&`${p} đoạn văn`].filter(Boolean).join(', ')}};
 const V={py:true,vi:false,t:0,hide:'',n:0};
@@ -54,14 +54,14 @@ A.khoa.render=(M,n,opt={})=>{
   $$('[data-kg]',M).forEach(b=>b.onclick=()=>{S.tab='gram';A.save();A.route()});
   if(!fl)quiz();
   function quiz(){
-    const Q=K.qs.map(q=>({...q,opts:shuffle(q.o.map((o,k)=>({...o,ok:k===0})))})), ans=new Array(Q.length).fill(-1);
+    const Q=K.qs.map(q=>({...q,opts:shuffle(q.o.map((o,k)=>({...o,ok:k===0,i:k})))})), ans=new Array(Q.length).fill(-1);
     $('#kres').innerHTML='';
     $('#kqs').innerHTML=Q.map((q,i)=>`<div class="qitem" id="kq${i}"><span class="qnum">Câu ${i+1}</span><div class="qtext">${q.q.h?`<span class="hz">${esc(q.q.h)}</span><div class="rpy">${esc(q.q.p)}</div>`:esc(q.q.m)}</div>
       <div class="opts one">${q.opts.map((o,k)=>`<button class="opt" data-q="${i}" data-k="${k}"><kbd>${'ABC'[k]}</kbd><span class="htx"><span class="hz">${esc(o.h)}</span><small class="rpy">${esc(o.p)}</small></span></button>`).join('')}</div><div class="qexp" id="kx${i}"></div></div>`).join('');
     $$('.opt',$('#kqs')).forEach(b=>b.onclick=()=>{const i=+b.dataset.q,k=+b.dataset.k;if(ans[i]>=0)return;ans[i]=k;const q=Q[i],ok=q.opts[k].ok,l=K.texts[q.e[0]].lines[q.e[1]];
       $$(`.opt[data-q="${i}"]`,$('#kqs')).forEach((x,j)=>{x.disabled=true;if(q.opts[j].ok)x.classList.add('ok');else if(j===k)x.classList.add('bad')});
       $('#kq'+i).classList.add(ok?'right':'wrong'); if(!fl&&q.e[0]===V.t)$('#kl'+q.e[1]).classList.add('ev');
-      $('#kx'+i).innerHTML=`${ok?'<b style="color:var(--ok)">Đúng</b>':'<b style="color:var(--cinnabar)">Chưa đúng</b>'}${q.q.h?` · ${esc(q.q.m)}`:''} · Bài khóa ${q.e[0]+1}${A.explain.read(q.q,q.opts.find(o=>o.ok),q.opts[k],l,ok)}`;
+      $('#kx'+i).innerHTML=`${ok?'<b style="color:var(--ok)">Đúng</b>':'<b style="color:var(--cinnabar)">Chưa đúng</b>'}${q.q.h?` · ${esc(q.q.m)}`:''} · Bài khóa ${q.e[0]+1}${A.explain.read(q.q,q.opts.find(o=>o.ok),q.opts[k],l,ok,q.x)}`;
       if(ans.every(x=>x>=0)){const c=Q.filter((q,j)=>q.opts[ans[j]].ok).length,pct=Math.round(c/Q.length*100),key='khoa-'+n;
         if(!S.done||typeof S.done!=='object')S.done={}; S.done[key]=(S.done[key]||0)+1; S.best[key]=Math.max(S.best[key]||0,pct);
         A.addXP(2+c*2,'Bài khóa',`Bài ${n} · đúng ${c}/${Q.length}`);

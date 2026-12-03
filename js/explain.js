@@ -261,9 +261,14 @@ E.qa=(x,o={})=>{const pick=o.pick&&o.pick.h!==x.a.h?o.pick:null;
     row('Vì sao đúng',FAM[x.fam]||'')+(pick?row('Bạn chọn',`<span class="hz">${A.tap(pick.h)}</span><div class="xgl">${gloss(pick.h)}</div>Câu này không trả lời điều được hỏi.`):'')
     +row('Cấu trúc',pointRow(x.q.h))+(()=>{const s=similar(x.q.h);return s?row('Ví dụ tương tự',line(s.s.raw,s.s.p,s.s.m)):''})())};
 /* câu hỏi đọc hiểu: ev câu chứa đáp án */
-E.read=(q,right,pick,ev,ok)=>frame(ok,line(ev.raw||ev.h,ev.p,ev.m),
+/* x (tùy chọn, bài khóa): {y: vì sao đúng, n: [vì sao lựa chọn 2, 3 sai], g: từ vựng, ngữ pháp}; pick.i là vị trí gốc của lựa chọn */
+const xt=s=>String(s).split(/([\u3400-\u9fff]+)/).map((p,i)=>i%2?A.tap(p):esc(p)).join('');
+E.read=(q,right,pick,ev,ok,x)=>frame(ok,line(ev.raw||ev.h,ev.p,ev.m),
   row('Đáp án đúng',`<span class="hz">${A.tap(right.raw||right.h)}</span> <span class="xp">${esc(right.p)}</span><div class="xgl">${gloss(right.raw||right.h)}</div>`)
-  +(ok?'':row('Bạn chọn',`<span class="hz">${A.tap(pick.raw||pick.h)}</span><div class="xgl">${gloss(pick.raw||pick.h)}</div>Câu chứa thông tin (ở trên) không nói như vậy.`))
+  +(x&&x.y?row('Vì sao đúng',xt(x.y)):'')
+  +(ok?'':row('Bạn chọn',`<span class="hz">${A.tap(pick.raw||pick.h)}</span><div class="xgl">${gloss(pick.raw||pick.h)}</div>${x&&x.n&&pick.i>0&&x.n[pick.i-1]?xt(x.n[pick.i-1]):'Câu chứa thông tin (ở trên) không nói như vậy.'}`))
+  +(x&&x.n&&ok?row('Vì sao sai',x.n.filter(Boolean).map(t=>`<div>${xt(t)}</div>`).join("")):'')
+  +(x&&x.g?row('Từ vựng, ngữ pháp',xt(x.g)):'')
   +row('Cấu trúc',pointRow(ev.raw||ev.h))+(()=>{const s=similar(ev.raw||ev.h);return s?row('Ví dụ tương tự',line(s.s.raw,s.s.p,s.s.m)):''})());
 E.pyOf=pyOf; E.row=row; E.frame=frame; E.wline=wline; E.pointRow=pointRow;
 A.explain=E;

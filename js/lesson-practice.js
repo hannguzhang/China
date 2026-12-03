@@ -57,9 +57,9 @@ function lfill(n,back){A.runMC({key:'lfill',title:'Nghe và điền từ',rounds
 /* ---------- nghe cấp 4 / đọc hiểu: câu hỏi bài khóa ---------- */
 function khoaRounds(n,listen){
   const K=A.khoa.data[n];
-  return K.qs.map(q=>{const T=K.texts[q.e[0]], ev=T.lines[q.e[1]], right=q.o[0], os=shuffle(q.o.map((o,i)=>({...o,ok:i===0})));
+  return K.qs.map(q=>{const T=K.texts[q.e[0]], ev=T.lines[q.e[1]], right=q.o[0], os=shuffle(q.o.map((o,i)=>({...o,ok:i===0,i})));
     return {cat:listen?'nghe':'đọc',prompt:`<div class="q">${listen?`Nghe bài “${esc(T.t)}” rồi trả lời`:'Đọc rồi trả lời'}</div>${listen?A.listenBtns():`<div class="lvread">${A.khoa.isDlg(T)?T.lines.map(l=>`<div>${l.who?`<b>${l.who}:</b> `:''}<span class="hz">${esc(l.h)}</span></div>`).join(''):`<div class="hz">${esc(T.lines.map(l=>l.h).join(''))}</div>`}</div>`}<div class="mid" style="font-size:20px">${q.q.h?esc(q.q.h):''}</div><div class="q">${esc(q.q.m.replace(/^Trong bài \d+, ?/,''))}</div>`,cols:'one',
-      options:os.map(o=>({ok:o.ok,html:`<span class="hz">${esc(o.h)}</span>`})),onShow:listen?()=>A.bindListen(T.lines.map(l=>l.h).join('')):null,explain:(k,ok)=>E().read(q.q,right,k>=0?os[k]:right,ev,ok||k<0)}});
+      options:os.map(o=>({ok:o.ok,html:`<span class="hz">${esc(o.h)}</span>`})),onShow:listen?()=>A.bindListen(T.lines.map(l=>l.h).join('')):null,explain:(k,ok)=>E().read(q.q,right,k>=0?os[k]:right,ev,ok||k<0,q.x)}});
 }
 function lcomp(n,back){A.runMC({key:'lcomp',title:'Nghe và hiểu',rounds:khoaRounds(n,true),replay:()=>lcomp(n,back),back,backLabel:'Chọn bài khác'})}
 
