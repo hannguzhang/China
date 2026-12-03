@@ -2,7 +2,7 @@
 
 Web tự học tiếng Trung cho người mới bắt đầu, theo danh sách từ **HSK 3.0 – GF0025-2021, cấp 1** (506 thẻ học). Đây là bộ dữ liệu tham chiếu theo GF0025-2021, không mặc định đồng nhất với đề cương thi HSK mới.
 
-**Mở web:** https://thutrangktqd93-hash.github.io/China/
+**Mở web:** https://hannguzhang.github.io/China/
 
 ## Chuyên mục
 
