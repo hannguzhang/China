@@ -57,7 +57,7 @@ function unitSteps(n){
     {k:'vocab',t:`Học từ mới bài ${n}`,detail:(v=>v.seen?`Đã xem ${v.seen}/${v.total} từ`:`${v.total} từ`)(A.lesson.vocabStat(n)),done:A.lesson.vocabStat(n).done,
       route:'baihoc',prep:()=>{A.lesson.aim(n,'vocab')}},
     /* xong khi đã trả lời hết câu hỏi bài khóa của bài (S.done['khoa-n'], js/khoa.js) */
-    ...(A.khoa&&A.khoa.has(n)?[{k:'khoa',t:`Đọc bài khóa bài ${n}`,detail:`${window.KHOA[n].texts.length} bài khóa và ${window.KHOA[n].qs.length} câu hỏi`,done:d('khoa'),
+    ...(A.khoa&&A.khoa.has(n)?[{k:'khoa',t:`Đọc bài khóa bài ${n}`,detail:`${window.KHOA[n].texts.length} bài khóa và ${A.khoa.nq(n)} câu hỏi`,done:d('khoa'),
       route:'baihoc',prep:()=>{A.lesson.aim(n,'khoa')}}]:[]),
     /* chỉ bài có điểm ngữ pháp (js/grammar.js); xong khi đã làm bài tập ngữ pháp của bài (S.done['gram-n']) */
     ...(A.gram&&A.gram.forUnit(n).length?[{k:'gram',t:`Ngữ pháp bài ${n}`,detail:A.gram.forUnit(n).map(x=>x.g.t).join(' · '),done:d('gram'),

@@ -1,6 +1,7 @@
 /* ================= Giai đoạn bài khóa và ngữ pháp trong luồng học theo bài =================
    Dùng lại js/khoa.js (đọc, nghe, câu hỏi), A.orderGame (xếp câu), A.gram + A.runMC (bài tập ngữ pháp). Không có bộ dữ liệu riêng.
-   Vị trí: S.lesson[n].ti bài khóa đang đọc, .ks bước (0 đọc, 1 câu hỏi, 2 xếp câu), .gi điểm ngữ pháp, .gq {tên thẻ:1} điểm đã làm bài tập.
+   Vị trí: S.lesson[n].ti bài khóa đang học, .ks bước (0 đọc bài khóa ti, 1 câu hỏi riêng của bài khóa ti, 2 xếp câu), .gi điểm ngữ pháp, .gq {tên thẻ:1} điểm đã làm bài tập.
+   Thứ tự: đọc bài khóa 1 → câu hỏi bài khóa 1 → đọc bài khóa 2 → câu hỏi bài khóa 2 → … → xếp câu.
    Hoàn thành: S.done['khoa-n'], S.done['gram-n'] như trước. Bỏ qua: S.skipSteps['un-khoa'|'un-gram'] như Dashboard. */
 (function(){
 const A=window.App, {UNITS,S,save,$,$$,esc,shuffle,ICON,speak}=A, L=A.lesson;
@@ -19,24 +20,26 @@ const askSkip=(t,f)=>L.confirmBox(`Bỏ qua ${t}?`,'<p class="meta">Phần này 
 /* ---------- bài khóa ---------- */
 function khoa(root,n){
   A.cleanup(); const l=L.get(n), K=A.khoa.data[n], T=K.texts.length, ks=l.ks||0;
-  if(ks===1)return khoaQuiz(root,n); if(ks===2)return khoaOrder(root,n);
+  if(ks===2)return khoaOrder(root,n);
   const ti=Math.min(l.ti||0,T-1);
+  if(ks===1)return khoaQuiz(root,n,ti);
   L.put(n,{st:'khoa',ti,ks:0});
-  const M=frame(root,{n,label:`Bài khóa ${ti+1}/${T}`,pct:(ti+1)/(T+1)*100,
-    foot:`<button class="btn" id="kpv" type="button">← <span>${ti?'Bài khóa trước':'Từ vựng'}</span></button>${ti<T-1?'':'<button class="btn" id="kskip" type="button">Bỏ qua kiểm tra</button>'}<button class="btn primary" id="knx" type="button">${ti<T-1?'Bài khóa tiếp theo':'Làm kiểm tra ngắn'} →</button>`});
+  const hasQ=K.texts[ti].qs.length>0, last=ti===T-1;
+  const M=frame(root,{n,label:`Bài khóa ${ti+1}/${T}`,pct:(2*ti+1)/(2*T+1)*100,
+    foot:`<button class="btn" id="kpv" type="button">← <span>${ti?'Bài khóa trước':'Từ vựng'}</span></button><button class="btn primary" id="knx" type="button">${hasQ?`Câu hỏi bài khóa ${ti+1}`:last?'Tiếp: xếp câu':'Bài khóa tiếp theo'} →</button>`});
   A.khoa.render(M,n,{flow:'text',t:ti});
-  $('#kpv').onclick=()=>{if(ti){L.put(n,{ti:ti-1});khoa(root,n)}else{A.cleanup();L.openStage(n,'vocab')}};
-  $('#knx').onclick=()=>{L.put(n,ti<T-1?{ti:ti+1}:{ks:1});khoa(root,n)};
-  const sk=$('#kskip'); if(sk)sk.onclick=()=>askSkip('kiểm tra bài khóa',()=>{skip(n,'khoa');after(root,n,'khoa')});
+  $('#kpv').onclick=()=>{if(ti){L.put(n,{ti:ti-1,ks:0});khoa(root,n)}else{A.cleanup();L.openStage(n,'vocab')}};
+  $('#knx').onclick=()=>{L.put(n,hasQ?{ks:1}:last?{ks:2}:{ti:ti+1,ks:0});khoa(root,n)};
 }
-/* câu hỏi hiểu bài (3–4 câu có sẵn) */
-function khoaQuiz(root,n){
-  A.cleanup(); const T=A.khoa.data[n].texts.length;
-  const M=frame(root,{n,label:'Kiểm tra bài khóa',pct:T/(T+1)*100,foot:'<button class="btn" id="kpv" type="button">← <span>Đọc lại</span></button><button class="btn" id="kskip" type="button">Bỏ qua</button><button class="btn primary" id="knx" type="button" disabled>Tiếp: xếp câu →</button>'});
-  A.khoa.render(M,n,{flow:'quiz',onDone:()=>{const b=$('#knx');if(b){b.disabled=false;b.focus({preventScroll:true})}}});
+/* câu hỏi riêng của bài khóa ti (chỉ hỏi về bài khóa đó) */
+function khoaQuiz(root,n,ti){
+  A.cleanup(); const T=A.khoa.data[n].texts.length, last=ti===T-1;
+  L.put(n,{st:'khoa',ti,ks:1});
+  const M=frame(root,{n,label:`Câu hỏi bài khóa ${ti+1}/${T}`,pct:(2*ti+2)/(2*T+1)*100,foot:`<button class="btn" id="kpv" type="button">← <span>Đọc lại</span></button><button class="btn" id="kskip" type="button">Bỏ qua</button><button class="btn primary" id="knx" type="button" disabled>${last?'Tiếp: xếp câu':'Bài khóa tiếp theo'} →</button>`});
+  A.khoa.render(M,n,{flow:'quiz',t:ti,onDone:()=>{const b=$('#knx');if(b){b.disabled=false;b.focus({preventScroll:true})}}});
   $('#kpv').onclick=()=>{L.put(n,{ks:0});khoa(root,n)};
   $('#kskip').onclick=()=>askSkip('kiểm tra bài khóa',()=>{skip(n,'khoa');L.put(n,{ks:0,ti:0});after(root,n,'khoa')});
-  $('#knx').onclick=()=>{L.put(n,{ks:2});khoaOrder(root,n)};
+  $('#knx').onclick=()=>{if(last){L.put(n,{ks:2});khoaOrder(root,n)}else{L.put(n,{ti:ti+1,ks:0});khoa(root,n)}};
 }
 /* xếp 2 câu lấy từ chính bài khóa */
 function khoaOrder(root,n){
@@ -46,7 +49,7 @@ function khoaOrder(root,n){
   if(!P.length)return end();
   frame(root,{n,label:'Xếp câu trong bài khóa',pct:96,foot:'<button class="btn" id="kskip" type="button">Bỏ qua xếp câu</button>'});
   $('#kskip').onclick=end;
-  A.orderGame(shuffle(P).slice(0,2),'Xếp câu',{back:()=>{L.put(n,{ks:1});khoaQuiz(root,n)},replay:()=>khoaOrder(root,n),listenMode:false,onFinish:end});
+  A.orderGame(shuffle(P).slice(0,2),'Xếp câu',{back:()=>{const t=A.khoa.data[n].texts.length-1;L.put(n,{ti:t,ks:1});khoaQuiz(root,n,t)},replay:()=>khoaOrder(root,n),listenMode:false,onFinish:end});
 }
 
 /* ---------- ngữ pháp: mỗi màn một điểm ---------- */

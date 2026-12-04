@@ -2,11 +2,14 @@
    nhân vật xuyên suốt (小文 Tiểu Văn, 大明 Đại Minh, 王老师 cô Vương), chỉ dùng từ đã học đến bài đó cộng một vài từ bổ sung có kiểm soát
    (tên riêng trong js/data-mo-rong.js, hiện gạch chấm, không vào SRS); mọi từ mới đều có trong bài khóa (kiểm tra: python3 tools/kiem-tra-bai-khoa.py).
    Không lấy từ giáo trình nào. lines: vai|chữ|pinyin|nghĩa (vai trống là đoạn văn).
-   qs: q câu hỏi, o lựa chọn (đúng đứng đầu), e [bài khóa, dòng chứa đáp án], x giải thích {y: vì sao đúng, n: vì sao hai lựa chọn kia sai, g: từ vựng, ngữ pháp}. */
+   Mỗi bài khóa có id riêng (b01-k1) và bộ câu hỏi riêng qs, chỉ hỏi về chính bài khóa đó:
+   id (b01-k1-c1), q câu hỏi, o lựa chọn (đúng đứng đầu, khi hiện thì xáo), e dòng chứa bằng chứng trong bài khóa này,
+   x giải thích {y: vì sao đúng, n: vì sao hai lựa chọn kia sai, g: từ vựng, ngữ pháp}. */
 window.KHOA = {
  "1": {
   "texts": [
    {
+    "id": "b01-k1",
     "t": "Lần đầu gặp nhau",
     "hz": "你是大明吗",
     "lines": [
@@ -17,9 +20,66 @@ window.KHOA = {
      "A|我 很 好。 你 呢？|wǒ hěn hǎo. nǐ ne?|Mình khỏe. Còn bạn?",
      "B|我 也 很 好。 请坐！|wǒ yě hěn hǎo. qǐngzuò!|Mình cũng khỏe. Bạn ngồi đi!",
      "A|谢谢！|xièxie!|Cảm ơn!"
+    ],
+    "qs": [
+     {
+      "id": "b01-k1-c1",
+      "q": "||Khi gặp Đại Minh, Tiểu Văn hỏi câu nào đầu tiên?",
+      "o": [
+       "请问， 你 是 大明 吗？|qǐngwèn, nǐ shì Dàmíng ma?",
+       "请问， 你 是 小文 吗？|qǐngwèn, nǐ shì Xiǎo Wén ma?",
+       "你 好 吗？|nǐ hǎo ma?"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Dòng 1 Tiểu Văn nói 你好！请问，你是大明吗？ để hỏi xem người trước mặt có phải Đại Minh không.",
+       "n": [
+        "你是小文吗？ là câu Đại Minh hỏi lại (dòng 2).",
+        "你好吗？ là câu Đại Minh hỏi sau đó (dòng 4)."
+       ],
+       "g": "请问 = xin hỏi, dùng trước câu hỏi cho lịch sự. Câu hỏi có / không: … 吗？"
+      }
+     },
+     {
+      "id": "b01-k1-c2",
+      "q": "大明 好 吗？|Dàmíng hǎo ma?|Đại Minh có khỏe không?",
+      "o": [
+       "他 也 很 好|tā yě hěn hǎo",
+       "他 不 好|tā bù hǎo",
+       "他 很 好， 小文 不 好|tā hěn hǎo, Xiǎo Wén bù hǎo"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 Đại Minh nói 我也很好: cậu ấy cũng khỏe.",
+       "n": [
+        "Đại Minh không nói mình không khỏe.",
+        "Tiểu Văn cũng khỏe (dòng 5 我很好)."
+       ],
+       "g": "也 = cũng, đứng trước 很 / động từ: 我也很好. 你呢？ = còn bạn thì sao?"
+      }
+     },
+     {
+      "id": "b01-k1-c3",
+      "q": "||Cuối bài, Đại Minh mời Tiểu Văn làm gì?",
+      "o": [
+       "请坐|qǐngzuò",
+       "请进|qǐngjìn",
+       "再见|zàijiàn"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 Đại Minh nói 请坐！ (mời ngồi), dòng 7 Tiểu Văn đáp 谢谢！",
+       "n": [
+        "请进 là mời vào nhà, bài này không có câu đó.",
+        "再见 là lời tạm biệt, hai bạn mới gặp nhau."
+       ],
+       "g": "请 + động từ: lời mời lịch sự. 请坐 mời ngồi, 请进 mời vào."
+      }
+     }
     ]
    },
    {
+    "id": "b01-k2",
     "t": "Đến chơi nhà Đại Minh",
     "hz": "请进",
     "lines": [
@@ -30,9 +90,66 @@ window.KHOA = {
      "A|谢谢。 您 好 吗？|xièxie. nín hǎo ma?|Cảm ơn bác. Bác có khỏe không ạ?",
      "B|我 很 好。 你们 好 吗？|wǒ hěn hǎo. nǐmen hǎo ma?|Bác khỏe. Các cháu có khỏe không?",
      "A|我们 也 很 好。|wǒmen yě hěn hǎo.|Chúng cháu cũng khỏe ạ."
+    ],
+    "qs": [
+     {
+      "id": "b01-k2-c1",
+      "q": "||Tiểu Văn chào bác bằng câu nào?",
+      "o": [
+       "您 好|nín hǎo",
+       "你们 好|nǐmen hǎo",
+       "再见|zàijiàn"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Dòng 1 Tiểu Văn nói 您好！ vì đang chào người lớn tuổi.",
+       "n": [
+        "你们好 dùng để chào nhiều người.",
+        "再见 là lời tạm biệt."
+       ],
+       "g": "您 là cách nói lịch sự của 你, dùng với người lớn tuổi, người cần kính trọng."
+      }
+     },
+     {
+      "id": "b01-k2-c2",
+      "q": "||Bác mời Tiểu Văn làm gì trước tiên?",
+      "o": [
+       "请进|qǐngjìn",
+       "请坐|qǐngzuò",
+       "再见|zàijiàn"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 bác nói 请进！ (mời vào) trước, đến dòng 4 mới nói 请坐！",
+       "n": [
+        "请坐 là lời mời đến sau (dòng 4).",
+        "Bác không nói 再见."
+       ],
+       "g": "Thứ tự khi đón khách: 请进 (mời vào) → 请坐 (mời ngồi)."
+      }
+     },
+     {
+      "id": "b01-k2-c3",
+      "q": "||Bác hỏi 你们好吗？, Tiểu Văn trả lời thế nào?",
+      "o": [
+       "我们 也 很 好|wǒmen yě hěn hǎo",
+       "我 不 好|wǒ bù hǎo",
+       "不客气|búkèqi"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7 Tiểu Văn trả lời 我们也很好 (chúng cháu cũng khỏe).",
+       "n": [
+        "Tiểu Văn không nói mình không khỏe.",
+        "不客气 dùng để đáp lời cảm ơn, không trả lời câu hỏi thăm sức khỏe."
+       ],
+       "g": "你们 / 我们: thêm 们 để chỉ số nhiều. Hỏi 你们好吗？ thì đáp 我们很好."
+      }
+     }
     ]
    },
    {
+    "id": "b01-k3",
     "t": "Của ai vậy?",
     "hz": "是谁的",
     "lines": [
@@ -45,9 +162,66 @@ window.KHOA = {
      "A|没关系。|méiguānxi.|Không sao.",
      "B|谢谢 你， 大明！|xièxie nǐ, Dàmíng!|Cảm ơn bạn, Đại Minh!",
      "A|不客气。|búkèqi.|Không có gì."
+    ],
+    "qs": [
+     {
+      "id": "b01-k3-c1",
+      "q": "||Cuối cùng, cái đó là của ai?",
+      "o": [
+       "小文 的|Xiǎo Wén de",
+       "他们 的|tāmen de",
+       "她们 的|tāmen de"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 Tiểu Văn nói 对不起，是我的！: hóa ra là của Tiểu Văn.",
+       "n": [
+        "Dòng 4 nói 不是他们的.",
+        "Dòng 4 cũng nói 也不是她们的."
+       ],
+       "g": "的 chỉ sở hữu: 我的 của tôi, 他们的 của họ. 是谁的？ = của ai?"
+      }
+     },
+     {
+      "id": "b01-k3-c2",
+      "q": "||Lúc đầu, Tiểu Văn trả lời thế nào?",
+      "o": [
+       "不 是 我 的|bú shì wǒ de",
+       "是 我 的|shì wǒ de",
+       "是 他们 的|shì tāmen de"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 Tiểu Văn nói 不是我的, đến dòng 6 mới nhận ra là của mình.",
+       "n": [
+        "是我的 là câu Tiểu Văn nói sau (dòng 6).",
+        "Dòng 4 nói không phải của họ."
+       ],
+       "g": "Phủ định câu chữ 是: 不是 + …: 不是我的."
+      }
+     },
+     {
+      "id": "b01-k3-c3",
+      "q": "||Tiểu Văn nói 对不起, Đại Minh đáp thế nào?",
+      "o": [
+       "没关系|méiguānxi",
+       "不客气|búkèqi",
+       "再见|zàijiàn"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7 Đại Minh nói 没关系 (không sao) để đáp lời xin lỗi.",
+       "n": [
+        "不客气 là câu đáp lời cảm ơn (dòng 9).",
+        "Đại Minh không nói 再见."
+       ],
+       "g": "对不起 → 没关系 (xin lỗi → không sao). 谢谢 → 不客气 (cảm ơn → không có gì)."
+      }
+     }
     ]
    },
    {
+    "id": "b01-k4",
     "t": "Xin lỗi!",
     "hz": "对不起",
     "lines": [
@@ -59,95 +233,88 @@ window.KHOA = {
      "B|没什么。 请问， 你 是 小文 吗？|méishénme. qǐngwèn, nǐ shì Xiǎo Wén ma?|Có gì đâu. Xin hỏi, bạn là Tiểu Văn phải không?",
      "A|是， 我 是 小文。 再见！|shì, wǒ shì Xiǎo Wén. zàijiàn!|Đúng, mình là Tiểu Văn. Tạm biệt!",
      "B|再见！|zàijiàn!|Tạm biệt!"
+    ],
+    "qs": [
+     {
+      "id": "b01-k4-c1",
+      "q": "||Người được hỏi 你没事儿吗？ trả lời thế nào?",
+      "o": [
+       "我 没事儿|wǒ méishìr",
+       "我 很 不 好|wǒ hěn bù hǎo",
+       "对不起|duìbuqǐ"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 trả lời 我没事儿 (mình không sao).",
+       "n": [
+        "Bài không nói ai bị đau hay không khỏe.",
+        "对不起 là câu xin lỗi ở dòng 1."
+       ],
+       "g": "没事儿 = không sao, không có chuyện gì. 你没事儿吗？ = bạn không sao chứ?"
+      }
+     },
+     {
+      "id": "b01-k4-c2",
+      "q": "||没什么 ở dòng 6 dùng để đáp lại câu nào?",
+      "o": [
+       "谢谢 你|xièxie nǐ",
+       "对不起|duìbuqǐ",
+       "你 呢？|nǐ ne?"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 5 nói 谢谢你！, dòng 6 đáp 没什么 (có gì đâu).",
+       "n": [
+        "对不起 ở dòng 1 đã được đáp bằng 没关系.",
+        "你呢？ ở dòng 4 được trả lời bằng 我也没事儿."
+       ],
+       "g": "没什么 giống 不客气: đáp lời cảm ơn."
+      }
+     },
+     {
+      "id": "b01-k4-c3",
+      "q": "||Ở dòng 6, người kia hỏi gì?",
+      "o": [
+       "你 是 小文 吗？|nǐ shì Xiǎo Wén ma?",
+       "你 是 大明 吗？|nǐ shì Dàmíng ma?",
+       "你 好 吗？|nǐ hǎo ma?"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 hỏi 请问，你是小文吗？, dòng 7 đáp 是，我是小文.",
+       "n": [
+        "Bài không có câu hỏi về Đại Minh.",
+        "Bài không có câu hỏi thăm sức khỏe 你好吗？"
+       ],
+       "g": "Trả lời câu 你是…吗？: 是，我是… hoặc 不是."
+      }
+     },
+     {
+      "id": "b01-k4-c4",
+      "q": "||Cuộc nói chuyện kết thúc bằng câu nào?",
+      "o": [
+       "再见|zàijiàn",
+       "没关系|méiguānxi",
+       "谢谢 你|xièxie nǐ"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 7 và 8 hai người chào nhau 再见！",
+       "n": [
+        "没关系 ở dòng 2, khi mới bắt đầu.",
+        "谢谢你 ở dòng 5."
+       ],
+       "g": "再见 = tạm biệt, câu chào khi chia tay."
+      }
+     }
     ]
-   }
-  ],
-  "qs": [
-   {
-    "q": "小文 好 吗？|Xiǎo Wén hǎo ma?|Tiểu Văn có khỏe không?",
-    "o": [
-     "她 很 好|tā hěn hǎo",
-     "她 不 好|tā bù hǎo",
-     "她 不 是 小文|tā bú shì Xiǎo Wén"
-    ],
-    "e": [
-     0,
-     4
-    ],
-    "x": {
-     "y": "Dòng 5 Tiểu Văn trả lời 我很好 (Mình khỏe).",
-     "n": [
-      "Trong bài không ai nói 不好 (không khỏe).",
-      "Ở dòng 3 Tiểu Văn nói 我是小文, nên câu “cô ấy không phải Tiểu Văn” sai."
-     ],
-     "g": "很 + tính từ làm vị ngữ: 我很好. Hỏi lại bằng 呢: 你呢？ = Còn bạn?"
-    }
-   },
-   {
-    "q": "||Bác chủ nhà nói gì khi Tiểu Văn đến?",
-    "o": [
-     "请进|qǐngjìn",
-     "再见|zàijiàn",
-     "对不起|duìbuqǐ"
-    ],
-    "e": [
-     1,
-     1
-    ],
-    "x": {
-     "y": "Dòng 2 bác nói 请进 (mời vào), sau đó nói 请坐 (mời ngồi).",
-     "n": [
-      "再见 là tạm biệt, dùng khi chia tay.",
-      "对不起 là xin lỗi, không dùng để mời khách."
-     ],
-     "g": "请 + động từ để mời lịch sự: 请进, 请坐. Với người lớn tuổi dùng 您 thay cho 你."
-    }
-   },
-   {
-    "q": "是 谁 的？|shì shéi de?|Đồ đó là của ai?",
-    "o": [
-     "是 小文 的|shì Xiǎo Wén de",
-     "是 他们 的|shì tāmen de",
-     "是 她们 的|shì tāmen de"
-    ],
-    "e": [
-     2,
-     5
-    ],
-    "x": {
-     "y": "Đại Minh hỏi Tiểu Văn ở dòng 1. Đến dòng 6 Tiểu Văn nhận ra: 对不起，是我的 (Xin lỗi, là của mình).",
-     "n": [
-      "Dòng 4 nói rõ 不是他们的 (không phải của các bạn nam).",
-      "Dòng 4 cũng nói 也不是她们的 (cũng không phải của các bạn nữ kia)."
-     ],
-     "g": "Sở hữu với 的: 我的, 他们的. Câu hỏi 是谁的？ hỏi “của ai”. 也不是 = cũng không phải."
-    }
-   },
-   {
-    "q": "||Được hỏi 你没事儿吗？, B trả lời thế nào?",
-    "o": [
-     "我 没事儿|wǒ méishìr",
-     "不客气|búkèqi",
-     "再见|zàijiàn"
-    ],
-    "e": [
-     3,
-     3
-    ],
-    "x": {
-     "y": "Dòng 4 B trả lời 我没事儿 (Mình không sao), rồi hỏi lại 你呢？.",
-     "n": [
-      "不客气 dùng để đáp lời cảm ơn, không trả lời câu hỏi có sao không.",
-      "再见 là lời tạm biệt ở cuối bài."
-     ],
-     "g": "没事儿 = không sao đâu; 没关系 dùng để đáp lời xin lỗi; 没什么 = có gì đâu."
-    }
    }
   ]
  },
  "2": {
   "texts": [
    {
+    "id": "b02-k1",
     "t": "Mua đồ",
     "hz": "这个多少块",
     "lines": [
@@ -160,9 +327,84 @@ window.KHOA = {
      "A|两 个 七十 块， 好 吗？|liǎng ge qīshí kuài, hǎo ma?|Hai cái bảy mươi tệ, được không ạ?",
      "B|好， 两 个 七十 块。|hǎo, liǎng ge qīshí kuài.|Được, hai cái bảy mươi tệ.",
      "A|谢谢！|xièxie!|Cảm ơn!"
+    ],
+    "qs": [
+     {
+      "id": "b02-k1-c1",
+      "q": "那 个 多少 块？|nà ge duōshao kuài?|Cái kia giá bao nhiêu?",
+      "o": [
+       "四十 块|sìshí kuài",
+       "一百零八 块|yìbǎilíngbā kuài",
+       "三十 块|sānshí kuài"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 người bán nói 那个四十块.",
+       "n": [
+        "一百零八块 là giá của cái này (dòng 2).",
+        "三十块 là giá người mua hỏi, nhưng không có (dòng 5, 6)."
+       ],
+       "g": "这个 cái này, 那个 cái kia. Hỏi giá: … 多少块？"
+      }
+     },
+     {
+      "id": "b02-k1-c2",
+      "q": "||Vì sao người mua nói 很多！?",
+      "o": [
+       "这 个 一百零八 块|zhè ge yìbǎilíngbā kuài",
+       "那 个 四十 块|nà ge sìshí kuài",
+       "没有 三十 块 的|méiyǒu sānshí kuài de"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 2 nói cái này 一百零八块, dòng 3 người mua thấy đắt nên nói 很多！",
+       "n": [
+        "Người mua nói 很多 trước khi biết giá cái kia.",
+        "Chuyện không có cái 30 tệ đến sau (dòng 6)."
+       ],
+       "g": "Số có 零: 一百零八 = 108. 很多 = nhiều."
+      }
+     },
+     {
+      "id": "b02-k1-c3",
+      "q": "有 没有 三十 块 的？|yǒu méiyǒu sānshí kuài de?|Có cái nào ba mươi tệ không?",
+      "o": [
+       "没有 了|méiyǒu le",
+       "有|yǒu",
+       "有 两 个|yǒu liǎng ge"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 người bán đáp 没有了 (hết rồi).",
+       "n": [
+        "Người bán nói là hết rồi.",
+        "Bài không nói còn hai cái 30 tệ."
+       ],
+       "g": "有没有…？ = có … không? 没有了 = hết rồi (trước có, bây giờ không còn)."
+      }
+     },
+     {
+      "id": "b02-k1-c4",
+      "q": "||Cuối cùng hai bên đồng ý thế nào?",
+      "o": [
+       "两 个 七十 块|liǎng ge qīshí kuài",
+       "一 个 四十 块|yí ge sìshí kuài",
+       "两 个 一百零八 块|liǎng ge yìbǎilíngbā kuài"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 7 người mua hỏi, dòng 8 người bán đồng ý 好，两个七十块.",
+       "n": [
+        "Người mua không mua một cái 40 tệ.",
+        "Hai cái 108 tệ là sai giá."
+       ],
+       "g": "两 + lượng từ: 两个 (không nói 二个)."
+      }
+     }
     ]
    },
    {
+    "id": "b02-k2",
     "t": "Em mấy tuổi rồi?",
     "hz": "你几岁了",
     "lines": [
@@ -173,9 +415,66 @@ window.KHOA = {
      "A|他 是 大明， 二十一 岁。|tā shì Dàmíng, èrshíyī suì.|Anh ấy là Đại Minh, hai mươi mốt tuổi.",
      "B|他 是 大明？ 我 也 是 大明！|tā shì Dàmíng? wǒ yě shì Dàmíng!|Anh ấy là Đại Minh ạ? Em cũng tên là Đại Minh!",
      "A|是 吗？ 你 好， 大明！|shì ma? nǐ hǎo, Dàmíng!|Thật à? Chào em, Đại Minh!"
+    ],
+    "qs": [
+     {
+      "id": "b02-k2-c1",
+      "q": "||Em bé mấy tuổi?",
+      "o": [
+       "八 岁|bā suì",
+       "十九 岁|shíjiǔ suì",
+       "二十一 岁|èrshíyī suì"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 em bé nói 我八岁了.",
+       "n": [
+        "十九岁 là tuổi của Tiểu Văn (dòng 3).",
+        "二十一岁 là tuổi của Đại Minh (dòng 5)."
+       ],
+       "g": "Hỏi tuổi trẻ em: 你几岁了？ Trả lời: số + 岁 (+ 了)."
+      }
+     },
+     {
+      "id": "b02-k2-c2",
+      "q": "你们 有 几 口？|nǐmen yǒu jǐ kǒu?|Nhà em bé có mấy người?",
+      "o": [
+       "五 口|wǔ kǒu",
+       "八 口|bā kǒu",
+       "三 口|sān kǒu"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 em bé nói 我们有五口.",
+       "n": [
+        "八 là tuổi của em bé.",
+        "Bài không nhắc đến số ba."
+       ],
+       "g": "几 dùng hỏi số nhỏ. 口 là lượng từ đếm người trong nhà."
+      }
+     },
+     {
+      "id": "b02-k2-c3",
+      "q": "||Câu nào cho thấy em bé cũng tên là Đại Minh?",
+      "o": [
+       "我 也 是 大明！|wǒ yě shì Dàmíng!",
+       "他 是 大明， 二十一 岁。|tā shì Dàmíng, èrshíyī suì.",
+       "他 是 谁？|tā shì shéi?"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 em bé nói 他是大明？我也是大明！",
+       "n": [
+        "Câu này giới thiệu Đại Minh lớn (dòng 5).",
+        "他是谁？ là câu em bé hỏi về Đại Minh lớn (dòng 4)."
+       ],
+       "g": "也 = cũng: 我也是大明. 是吗？ = thật à?"
+      }
+     }
     ]
    },
    {
+    "id": "b02-k3",
     "t": "Xếp hàng",
     "hz": "你是第几个",
     "lines": [
@@ -186,9 +485,66 @@ window.KHOA = {
      "A|你 呢？ 你 是 第 几 次？|nǐ ne? nǐ shì dì jǐ cì?|Còn bạn? Bạn là lần thứ mấy?",
      "B|我 是 第 一 次。 你 也 是 第 一 次 吗？|wǒ shì dì yī cì. nǐ yě shì dì yī cì ma?|Mình là lần đầu. Bạn cũng lần đầu à?",
      "A|不 是， 我 是 第 三 次 了！|bú shì, wǒ shì dì sān cì le!|Không, mình là lần thứ ba rồi!"
+    ],
+    "qs": [
+     {
+      "id": "b02-k3-c1",
+      "q": "||Tiểu Văn là người thứ mấy trong hàng?",
+      "o": [
+       "第 九 个|dì jiǔ ge",
+       "第 六 个|dì liù ge",
+       "第 一 个|dì yī ge"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3 Tiểu Văn nói 我是第九个.",
+       "n": [
+        "第六个 là bạn đang nói chuyện với Tiểu Văn (dòng 2).",
+        "第一个 là một anh khác (dòng 3, 4)."
+       ],
+       "g": "Số thứ tự: 第 + số: 第一, 第六, 第九. Hỏi thứ tự: 第几个？"
+      }
+     },
+     {
+      "id": "b02-k3-c2",
+      "q": "||Ai đến đây lần đầu tiên (第一次)?",
+      "o": [
+       "第 六 个|dì liù ge",
+       "第 一 个|dì yī ge",
+       "小文|Xiǎo Wén"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 người đứng thứ sáu nói 我是第一次.",
+       "n": [
+        "Người đứng thứ nhất đến lần thứ hai (dòng 4).",
+        "Tiểu Văn đến lần thứ ba (dòng 7)."
+       ],
+       "g": "第一个 người thứ nhất (thứ tự trong hàng), 第一次 lần đầu tiên (số lần)."
+      }
+     },
+     {
+      "id": "b02-k3-c3",
+      "q": "小文 是 第 几 次？|Xiǎo Wén shì dì jǐ cì?|Tiểu Văn đến lần thứ mấy?",
+      "o": [
+       "第 三 次|dì sān cì",
+       "第 一 次|dì yī cì",
+       "第二 次|dì'èr cì"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7 Tiểu Văn nói 不是，我是第三次了！",
+       "n": [
+        "第一次 là của bạn đứng thứ sáu (dòng 6).",
+        "第二次 là của người đứng đầu hàng (dòng 4)."
+       ],
+       "g": "次 = lần. 了 cuối câu: đã đến mức đó rồi: 第三次了."
+      }
+     }
     ]
    },
    {
+    "id": "b02-k4",
     "t": "Chia đôi",
     "hz": "一半是你的",
     "lines": [
@@ -200,115 +556,88 @@ window.KHOA = {
      "B|一 个 半。 这 个 是 你 的， 那 个 的 一半 也 是 你 的。|yí ge bàn. zhè ge shì nǐ de, nà ge de yíbàn yě shì nǐ de.|Một quả rưỡi. Quả này là của bạn, một nửa quả kia cũng là của bạn.",
      "A|谢谢！ 你 的 少 了。|xièxie! nǐ de shǎo le.|Cảm ơn! Phần của bạn ít đi rồi.",
      "B|没事儿！|méishìr!|Không sao đâu!"
+    ],
+    "qs": [
+     {
+      "id": "b02-k4-c1",
+      "q": "||Đại Minh có mấy quả táo?",
+      "o": [
+       "三 个|sān ge",
+       "一 个 半|yí ge bàn",
+       "两 个|liǎng ge"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 Đại Minh nói 我有三个.",
+       "n": [
+        "一个半 là phần Tiểu Văn được chia (dòng 6).",
+        "Bài không nói hai quả."
+       ],
+       "g": "有 = có. Số + 个 + danh từ: 三个苹果."
+      }
+     },
+     {
+      "id": "b02-k4-c2",
+      "q": "||Tiểu Văn được mấy quả táo?",
+      "o": [
+       "一 个 半|yí ge bàn",
+       "三 个|sān ge",
+       "半 个|bàn ge"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 Đại Minh nói 一个半: một nửa của ba quả là một quả rưỡi.",
+       "n": [
+        "三个 là số táo Đại Minh có lúc đầu.",
+        "半个 chỉ là nửa quả, Tiểu Văn được thêm một quả nữa."
+       ],
+       "g": "一半 = một nửa; số + 个 + 半 = … rưỡi: 一个半. 半个 = nửa cái."
+      }
+     },
+     {
+      "id": "b02-k4-c3",
+      "q": "||Vì sao Tiểu Văn nói 你的少了?",
+      "o": [
+       "一半 是 小文 的|yíbàn shì Xiǎo Wén de",
+       "大明 没有 苹果|Dàmíng méiyǒu píngguǒ",
+       "苹果 很 多|píngguǒ hěn duō"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 Đại Minh nói 一半是你的: chia cho Tiểu Văn một nửa nên phần của Đại Minh ít đi.",
+       "n": [
+        "Đại Minh vẫn còn một nửa số táo.",
+        "Chỉ có ba quả, không phải nhiều."
+       ],
+       "g": "少 = ít; 少了 = ít đi rồi (có thay đổi)."
+      }
+     },
+     {
+      "id": "b02-k4-c4",
+      "q": "||Đại Minh trả lời câu 你的少了 thế nào?",
+      "o": [
+       "没事儿|méishìr",
+       "谢谢|xièxie",
+       "对不起|duìbuqǐ"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8 Đại Minh nói 没事儿！ (không sao đâu).",
+       "n": [
+        "谢谢 là câu Tiểu Văn nói (dòng 7).",
+        "Đại Minh không có lỗi gì để xin lỗi."
+       ],
+       "g": "没事儿 = không sao, dùng để trấn an người khác."
+      }
+     }
     ]
-   }
-  ],
-  "qs": [
-   {
-    "q": "两 个 多少 块？|liǎng ge duōshao kuài?|Hai cái bao nhiêu tệ?",
-    "o": [
-     "七十 块|qīshí kuài",
-     "四十 块|sìshí kuài",
-     "一百零八 块|yìbǎilíngbā kuài"
-    ],
-    "e": [
-     0,
-     7
-    ],
-    "x": {
-     "y": "Dòng 8 người bán đồng ý: 好，两个七十块 (Được, hai cái bảy mươi tệ).",
-     "n": [
-      "四十块 là giá một cái loại thứ hai (dòng 4).",
-      "一百零八块 là giá cái đầu tiên (dòng 2)."
-     ],
-     "g": "Hỏi giá: 多少块？ Số lớn: 一百零八 = 108 (có 零 khi hàng chục bằng 0), 七十 = 70."
-    }
-   },
-   {
-    "q": "||Em bé mấy tuổi?",
-    "o": [
-     "八 岁|bā suì",
-     "十九 岁|shíjiǔ suì",
-     "二十一 岁|èrshíyī suì"
-    ],
-    "e": [
-     1,
-     1
-    ],
-    "x": {
-     "y": "Dòng 2 em bé nói 我八岁了 (Em tám tuổi rồi).",
-     "n": [
-      "十九岁 là tuổi của Tiểu Văn (dòng 3).",
-      "二十一岁 là tuổi của anh Đại Minh (dòng 5)."
-     ],
-     "g": "Hỏi tuổi trẻ nhỏ dùng 几岁？ (dưới 10 tuổi). 了 cuối câu: 八岁了 = đã tám tuổi rồi."
-    }
-   },
-   {
-    "q": "小文 是 第 几 个？|Xiǎo Wén shì dì jǐ ge?|Tiểu Văn là người thứ mấy?",
-    "o": [
-     "第 九 个|dì jiǔ ge",
-     "第 六 个|dì liù ge",
-     "第 一 个|dì yī ge"
-    ],
-    "e": [
-     2,
-     2
-    ],
-    "x": {
-     "y": "Dòng 3 Tiểu Văn nói 我是第九个 (Mình là người thứ chín).",
-     "n": [
-      "第六个 là bạn đang nói chuyện với Tiểu Văn (dòng 2).",
-      "第一个 là anh đứng đầu hàng (dòng 3, 4)."
-     ],
-     "g": "Số thứ tự: 第 + số: 第一, 第六, 第九. Hỏi thứ tự: 第几个？"
-    }
-   },
-   {
-    "q": "小文 是 第 几 次？|Xiǎo Wén shì dì jǐ cì?|Tiểu Văn đến lần thứ mấy?",
-    "o": [
-     "第 三 次|dì sān cì",
-     "第 一 次|dì yī cì",
-     "第二 次|dì'èr cì"
-    ],
-    "e": [
-     2,
-     6
-    ],
-    "x": {
-     "y": "Dòng 7 Tiểu Văn nói 我是第三次了 (Mình là lần thứ ba rồi).",
-     "n": [
-      "第一次 là lần của bạn kia (dòng 6).",
-      "第二次 là lần của anh đứng đầu hàng (dòng 4)."
-     ],
-     "g": "次 = lần: 第二次 = lần thứ hai. 了 cuối câu báo tình hình đã đến mức đó: 第三次了."
-    }
-   },
-   {
-    "q": "小文 有 几 个 苹果？|Xiǎo Wén yǒu jǐ ge píngguǒ?|Tiểu Văn được mấy quả táo?",
-    "o": [
-     "一 个 半|yí ge bàn",
-     "三 个|sān ge",
-     "两 个|liǎng ge"
-    ],
-    "e": [
-     3,
-     5
-    ],
-    "x": {
-     "y": "Đại Minh có ba quả và chia một nửa: dòng 6 nói 一个半 (một quả rưỡi).",
-     "n": [
-      "三个 là số táo Đại Minh có lúc đầu (dòng 2).",
-      "Không có câu nào nói hai quả."
-     ],
-     "g": "一半 = một nửa; số + 个 + 半 = … rưỡi: 一个半 = một cái rưỡi."
-    }
    }
   ]
  },
  "3": {
   "texts": [
    {
+    "id": "b03-k1",
     "t": "Người nhà Đại Minh",
     "hz": "这些是你的家人吗",
     "lines": [
@@ -323,9 +652,102 @@ window.KHOA = {
      "A|你 的 家人 太 多 了！|nǐ de jiārén tài duō le!|Nhà bạn đông người quá!",
      "B|是。 你 的 家人 呢？ 都 在 哪儿？|shì. nǐ de jiārén ne? dōu zài nǎr?|Ừ. Còn người nhà bạn? Đều ở đâu?",
      "A|他们 都 在 越南。|tāmen dōu zài Yuènán.|Mọi người đều ở Việt Nam."
+    ],
+    "qs": [
+     {
+      "id": "b03-k1-c1",
+      "q": "||Hai bạn đang nói về những ai?",
+      "o": [
+       "大明 的 家人|Dàmíng de jiārén",
+       "小文 的 家人|Xiǎo Wén de jiārén",
+       "小朋友 的 妈妈|xiǎopéngyou de māma"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Dòng 1 Tiểu Văn hỏi 这些是你的家人吗？, dòng 2 Đại Minh đáp 是 và giới thiệu ông bà.",
+       "n": [
+        "Gia đình Tiểu Văn chỉ được nhắc ở cuối (dòng 10, 11).",
+        "Bài không nói đến mẹ của em bé nào."
+       ],
+       "g": "这些 / 那些 = những … này / kia (số nhiều). 家人 = người nhà."
+      }
+     },
+     {
+      "id": "b03-k1-c2",
+      "q": "你 哥哥 有 几 个 孩子？|nǐ gēge yǒu jǐ ge háizi?|Anh trai Đại Minh có mấy con?",
+      "o": [
+       "三 个|sān ge",
+       "两 个|liǎng ge",
+       "一 个|yí ge"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8 nói 三个，两个儿子，一个女儿.",
+       "n": [
+        "两个 chỉ là số con trai.",
+        "一个 chỉ là số con gái."
+       ],
+       "g": "Câu chữ 有: 你哥哥有几个孩子？ 两个儿子 (dùng 两, không dùng 二)."
+      }
+     },
+     {
+      "id": "b03-k1-c3",
+      "q": "||Trong những đứa trẻ, ai không phải con của anh trai Đại Minh?",
+      "o": [
+       "大明 的 妹妹|Dàmíng de mèimei",
+       "哥哥 的 女儿|gēge de nǚ'ér",
+       "哥哥 的 儿子|gēge de érzi"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 Đại Minh nói 这是我妹妹，那些都是我哥哥的孩子: em gái là em của Đại Minh.",
+       "n": [
+        "Con gái anh trai là con của anh ấy (dòng 8).",
+        "Con trai anh trai cũng là con của anh ấy."
+       ],
+       "g": "都 = đều, đứng trước động từ: 那些都是…."
+      }
+     },
+     {
+      "id": "b03-k1-c4",
+      "q": "小文 的 家人 在 哪儿？|Xiǎo Wén de jiārén zài nǎr?|Người nhà Tiểu Văn ở đâu?",
+      "o": [
+       "都 在 越南|dōu zài Yuènán",
+       "爸爸 在 越南， 妈妈 不 在|bàba zài Yuènán, māma bú zài",
+       "都 不 在 越南|dōu bú zài Yuènán"
+      ],
+      "e": 10,
+      "x": {
+       "y": "Dòng 11 Tiểu Văn nói 他们都在越南.",
+       "n": [
+        "Dòng 11 nói tất cả đều ở Việt Nam.",
+        "Ngược với 都在越南."
+       ],
+       "g": "在 + nơi chốn = ở đâu đó. 都在 = đều ở."
+      }
+     },
+     {
+      "id": "b03-k1-c5",
+      "q": "||Vì sao Tiểu Văn nói 你的家人太多了?",
+      "o": [
+       "大明 有 爷爷、 奶奶、 爸爸、 妈妈、 妹妹 和 三 个 小孩儿|Dàmíng yǒu yéye, nǎinai, bàba, māma, mèimei hé sān ge xiǎoháir",
+       "大明 有 三 个 孩子|Dàmíng yǒu sān ge háizi",
+       "大明 有 两 个 妹妹|Dàmíng yǒu liǎng ge mèimei"
+      ],
+      "e": 8,
+      "x": {
+       "y": "Các dòng 2–8 kể ông, bà, bố, mẹ, em gái và ba đứa con của anh trai, nên dòng 9 Tiểu Văn nói nhà đông quá.",
+       "n": [
+        "Ba đứa trẻ là con của anh trai, không phải của Đại Minh.",
+        "Đại Minh chỉ có một em gái."
+       ],
+       "g": "太 + tính từ + 了 = … quá: 太多了."
+      }
+     }
     ]
    },
    {
+    "id": "b03-k2",
     "t": "Bé bị lạc mẹ",
     "hz": "小朋友，你怎么了",
     "lines": [
@@ -339,9 +761,84 @@ window.KHOA = {
      "B|是！ 妈妈！ 谢谢 你！|shì! māma! xièxie nǐ!|Đúng rồi! Mẹ ơi! Em cảm ơn chị!",
      "A|不客气。 再见， 小朋友！|búkèqi. zàijiàn, xiǎopéngyou!|Không có gì. Tạm biệt em nhé!",
      "B|再见！|zàijiàn!|Tạm biệt chị!"
+    ],
+    "qs": [
+     {
+      "id": "b03-k2-c1",
+      "q": "||Em bé gặp chuyện gì?",
+      "o": [
+       "妈妈 不 在|māma bú zài",
+       "姐姐 在， 妈妈 也 在|jiějie zài, māma yě zài",
+       "没有 妈妈|méiyǒu māma"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 em bé nói 我妈妈呢？我妈妈不在！: em không thấy mẹ đâu.",
+       "n": [
+        "Dòng 6 nói chị gái cũng không ở đó.",
+        "Em có mẹ, mẹ đến ở cuối bài."
+       ],
+       "g": "不在 = không có ở đây. …呢？ = … đâu rồi?"
+      }
+     },
+     {
+      "id": "b03-k2-c2",
+      "q": "小朋友 几 岁？|xiǎopéngyou jǐ suì?|Em bé mấy tuổi?",
+      "o": [
+       "五 岁|wǔ suì",
+       "两 岁|liǎng suì",
+       "八 岁|bā suì"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 em bé nói 我五岁.",
+       "n": [
+        "Bài này không nhắc đến hai tuổi.",
+        "Bài này không nhắc đến tám tuổi."
+       ],
+       "g": "Hỏi tuổi trẻ em: 你几岁了？"
+      }
+     },
+     {
+      "id": "b03-k2-c3",
+      "q": "小朋友 有 姐姐 吗？|xiǎopéngyou yǒu jiějie ma?|Em bé có chị gái không?",
+      "o": [
+       "有 一 个 姐姐|yǒu yí ge jiějie",
+       "没有 姐姐|méiyǒu jiějie",
+       "有 一 个 哥哥|yǒu yí ge gēge"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 nói 有一个姐姐，她也不在.",
+       "n": [
+        "Em có một chị gái.",
+        "Em không nói mình có anh trai."
+       ],
+       "g": "你有…吗？ hỏi có / không. 也不在 = cũng không có ở đây."
+      }
+     },
+     {
+      "id": "b03-k2-c4",
+      "q": "||Cuối cùng chuyện gì xảy ra?",
+      "o": [
+       "那 是 小朋友 的 妈妈|nà shì xiǎopéngyou de māma",
+       "那 是 小朋友 的 姐姐|nà shì xiǎopéngyou de jiějie",
+       "那 不 是 小朋友 的 妈妈|nà bú shì xiǎopéngyou de māma"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 7 hỏi 那是你妈妈吗？, dòng 8 em bé reo 是！妈妈！: em đã tìm thấy mẹ.",
+       "n": [
+        "Người đến là mẹ chứ không phải chị gái.",
+        "Em bé trả lời 是！"
+       ],
+       "g": "那 = kia, đó. 那是…吗？ hỏi người ở xa."
+      }
+     }
     ]
    },
    {
+    "id": "b03-k3",
     "t": "Gia đình Tiểu Văn",
     "hz": "我的家人",
     "lines": [
@@ -351,9 +848,66 @@ window.KHOA = {
      "|哥哥 二十五 岁， 他 有 一 个 女儿， 两 岁 了。|gēge èrshíwǔ suì, tā yǒu yí ge nǚ'ér, liǎng suì le.|Anh trai hai mươi lăm tuổi, anh có một con gái, bé hai tuổi rồi.",
      "|爷爷 和 奶奶 都 八十 多 岁 了。|yéye hé nǎinai dōu bāshí duō suì le.|Ông bà đều hơn tám mươi tuổi rồi.",
      "|他们 都 很 好， 我 也 很 好。|tāmen dōu hěn hǎo, wǒ yě hěn hǎo.|Mọi người đều khỏe, mình cũng khỏe."
+    ],
+    "qs": [
+     {
+      "id": "b03-k3-c1",
+      "q": "小文 有 姐姐 吗？|Xiǎo Wén yǒu jiějie ma?|Tiểu Văn có chị gái không?",
+      "o": [
+       "没有|méiyǒu",
+       "有 一 个|yǒu yí ge",
+       "有 两 个|yǒu liǎng ge"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Câu 2 viết 没有姐姐，也没有弟弟妹妹.",
+       "n": [
+        "Tiểu Văn chỉ có một anh trai, không có chị gái.",
+        "Không có chị gái nào."
+       ],
+       "g": "没有 phủ định 有: 没有姐姐 (không nói 不有)."
+      }
+     },
+     {
+      "id": "b03-k3-c2",
+      "q": "||Anh trai Tiểu Văn đã có con chưa?",
+      "o": [
+       "有 一 个 女儿|yǒu yí ge nǚ'ér",
+       "没有 孩子|méiyǒu háizi",
+       "有 两 个 女儿|yǒu liǎng ge nǚ'ér"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Câu 4 viết 他有一个女儿，两岁了.",
+       "n": [
+        "Anh ấy có một con gái.",
+        "两 là tuổi của bé, không phải số con."
+       ],
+       "g": "一个女儿，两岁了: chú ý con số nào là số người, con số nào là tuổi."
+      }
+     },
+     {
+      "id": "b03-k3-c3",
+      "q": "||Ai đã hơn tám mươi tuổi?",
+      "o": [
+       "爷爷 和 奶奶|yéye hé nǎinai",
+       "爸爸 和 妈妈|bàba hé māma",
+       "哥哥|gēge"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Câu 5 viết 爷爷和奶奶都八十多岁了.",
+       "n": [
+        "Bố 52 tuổi, mẹ 49 tuổi (câu 3).",
+        "Anh trai 25 tuổi (câu 4)."
+       ],
+       "g": "Số + 多 + 岁 = hơn … tuổi: 八十多岁."
+      }
+     }
     ]
    },
    {
+    "id": "b03-k4",
     "t": "Bà nội hỏi chuyện",
     "hz": "奶奶问小文",
     "lines": [
@@ -367,115 +921,88 @@ window.KHOA = {
      "B|大明 的 爸爸 是 哥哥 吧？|Dàmíng de bàba shì gēge ba?|Bố của Đại Minh là anh cả phải không ạ?",
      "A|是。 小文， 你 也 是 我们 的 家人！|shì. Xiǎo Wén, nǐ yě shì wǒmen de jiārén!|Đúng rồi. Tiểu Văn, cháu cũng là người nhà của bà!",
      "B|谢谢 奶奶！|xièxie nǎinai!|Cháu cảm ơn bà!"
+    ],
+    "qs": [
+     {
+      "id": "b03-k4-c1",
+      "q": "奶奶 有 几 个 孩子？|nǎinai yǒu jǐ ge háizi?|Bà nội Đại Minh có mấy người con?",
+      "o": [
+       "两 个|liǎng ge",
+       "一 个|yí ge",
+       "三 个|sān ge"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7 bà nói 两个，都是儿子，没有女儿.",
+       "n": [
+        "Bà có hai người con.",
+        "Bài không nói ba người con."
+       ],
+       "g": "两个，都是儿子: cả hai đều là con trai."
+      }
+     },
+     {
+      "id": "b03-k4-c2",
+      "q": "大明 的 爸爸 是 哥哥 吗？|Dàmíng de bàba shì gēge ma?|Bố Đại Minh là con cả phải không?",
+      "o": [
+       "是|shì",
+       "不 是， 是 弟弟|bú shì, shì dìdi",
+       "奶奶 没有 儿子|nǎinai méiyǒu érzi"
+      ],
+      "e": 8,
+      "x": {
+       "y": "Dòng 8 Tiểu Văn hỏi, dòng 9 bà xác nhận 是.",
+       "n": [
+        "Bà trả lời 是.",
+        "Bà có hai con trai (dòng 7)."
+       ],
+       "g": "…吧？ hỏi để xác nhận điều mình đoán: 大明的爸爸是哥哥吧？"
+      }
+     },
+     {
+      "id": "b03-k4-c3",
+      "q": "||Ai có một con gái hai tuổi?",
+      "o": [
+       "小文 的 哥哥|Xiǎo Wén de gēge",
+       "奶奶|nǎinai",
+       "小文 的 爸爸|Xiǎo Wén de bàba"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 Tiểu Văn nói 我哥哥有一个女儿, dòng 6 nói bé 两岁了.",
+       "n": [
+        "Bà nội có hai con trai, không có con gái.",
+        "Bài không nói bố Tiểu Văn có con gái hai tuổi."
+       ],
+       "g": "女儿 con gái, 儿子 con trai, 孩子 con, đứa trẻ."
+      }
+     },
+     {
+      "id": "b03-k4-c4",
+      "q": "||Câu cuối của bà cho thấy bà nghĩ gì về Tiểu Văn?",
+      "o": [
+       "小文 也 是 家人|Xiǎo Wén yě shì jiārén",
+       "小文 是 奶奶 的 女儿|Xiǎo Wén shì nǎinai de nǚ'ér",
+       "小文 不 是 家人|Xiǎo Wén bú shì jiārén"
+      ],
+      "e": 8,
+      "x": {
+       "y": "Dòng 9 bà nói 你也是我们的家人！: bà coi Tiểu Văn như người nhà.",
+       "n": [
+        "Bà không có con gái (dòng 7).",
+        "Ngược với lời bà nói."
+       ],
+       "g": "也 = cũng: 你也是我们的家人."
+      }
+     }
     ]
-   }
-  ],
-  "qs": [
-   {
-    "q": "大明 的 哥哥 有 几 个 孩子？|Dàmíng de gēge yǒu jǐ ge háizi?|Anh trai Đại Minh có mấy con?",
-    "o": [
-     "三 个|sān ge",
-     "两 个|liǎng ge",
-     "一 个|yí ge"
-    ],
-    "e": [
-     0,
-     7
-    ],
-    "x": {
-     "y": "Dòng 8 Đại Minh nói 三个，两个儿子，一个女儿 (ba đứa: hai con trai, một con gái).",
-     "n": [
-      "两个 chỉ là số con trai.",
-      "一个 chỉ là số con gái."
-     ],
-     "g": "Câu chữ 有: 你哥哥有几个孩子？ Số + 个 + danh từ: 两个儿子, 一个女儿."
-    }
-   },
-   {
-    "q": "小朋友 几 岁？|xiǎopéngyou jǐ suì?|Em bé bị lạc mẹ mấy tuổi?",
-    "o": [
-     "五 岁|wǔ suì",
-     "两 岁|liǎng suì",
-     "八 岁|bā suì"
-    ],
-    "e": [
-     1,
-     3
-    ],
-    "x": {
-     "y": "Dòng 4 em bé nói 我五岁 (Em năm tuổi).",
-     "n": [
-      "两岁 là tuổi con gái anh trai Tiểu Văn (bài khóa 3).",
-      "Không ai trong bài này tám tuổi."
-     ],
-     "g": "小朋友 dùng để gọi trẻ em một cách thân thiện. 你怎么了？ = Em sao thế?"
-    }
-   },
-   {
-    "q": "小文 有 姐姐 吗？|Xiǎo Wén yǒu jiějie ma?|Tiểu Văn có chị gái không?",
-    "o": [
-     "没有|méiyǒu",
-     "有 一 个|yǒu yí ge",
-     "有 两 个|yǒu liǎng ge"
-    ],
-    "e": [
-     2,
-     1
-    ],
-    "x": {
-     "y": "Câu 2 nói 没有姐姐，也没有弟弟妹妹: Tiểu Văn không có chị gái, cũng không có em.",
-     "n": [
-      "Tiểu Văn chỉ có một anh trai (一个哥哥), không có chị gái.",
-      "Không có câu nào nói hai chị gái."
-     ],
-     "g": "Phủ định 有 phải dùng 没有, không dùng 不有: 没有姐姐."
-    }
-   },
-   {
-    "q": "||Ông bà của Tiểu Văn bao nhiêu tuổi?",
-    "o": [
-     "八十 多 岁|bāshí duō suì",
-     "五十二 岁|wǔshí'èr suì",
-     "四十九 岁|sìshíjiǔ suì"
-    ],
-    "e": [
-     2,
-     4
-    ],
-    "x": {
-     "y": "Câu 5 nói 爷爷和奶奶都八十多岁了 (ông bà đều hơn tám mươi tuổi rồi).",
-     "n": [
-      "五十二岁 là tuổi của bố Tiểu Văn.",
-      "四十九岁 là tuổi của mẹ Tiểu Văn."
-     ],
-     "g": "Số + 多 + 岁 = hơn … tuổi: 八十多岁. 都 (đều) đứng sau chủ ngữ, trước động từ."
-    }
-   },
-   {
-    "q": "奶奶 有 几 个 儿子？|nǎinai yǒu jǐ ge érzi?|Bà nội Đại Minh có mấy người con trai?",
-    "o": [
-     "两 个|liǎng ge",
-     "一 个|yí ge",
-     "三 个|sān ge"
-    ],
-    "e": [
-     3,
-     6
-    ],
-    "x": {
-     "y": "Dòng 7 bà nói 两个，都是儿子，没有女儿 (hai người, đều là con trai).",
-     "n": [
-      "Bà có hai con trai, không phải một.",
-      "三个 là số con của anh trai Đại Minh (bài khóa 1)."
-     ],
-     "g": "都是 = đều là. 没有女儿 = không có con gái."
-    }
    }
   ]
  },
  "4": {
   "texts": [
    {
+    "id": "b04-k1",
     "t": "Buổi học đầu tiên",
     "hz": "她是我们的老师",
     "lines": [
@@ -487,9 +1014,84 @@ window.KHOA = {
      "B|他们 都 是 我们 的 同学， 四 个 男生， 六 个 女生。|tāmen dōu shì wǒmen de tóngxué, sì ge nánshēng, liù ge nǚshēng.|Họ đều là bạn học của chúng ta, bốn bạn nam, sáu bạn nữ.",
      "A|那 个 男生 是不是 你 的 朋友？|nà ge nánshēng shìbushì nǐ de péngyou?|Bạn nam kia có phải bạn của cậu không?",
      "B|是， 他 是 我 的 好 朋友。 老师 来 了！|shì, tā shì wǒ de hǎo péngyou. lǎoshī lái le!|Phải, cậu ấy là bạn thân của mình. Cô giáo đến rồi!"
+    ],
+    "qs": [
+     {
+      "id": "b04-k1-c1",
+      "q": "那 个 女人 是 谁？|nà ge nǚrén shì shéi?|Người phụ nữ kia là ai?",
+      "o": [
+       "王 老师|Wáng lǎoshī",
+       "大明 的 妈妈|Dàmíng de māma",
+       "一 个 同学|yí ge tóngxué"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 3 Tiểu Văn hỏi 是老师吗？, dòng 4 Đại Minh đáp 是，她是王老师.",
+       "n": [
+        "Bài không nhắc đến mẹ Đại Minh.",
+        "Các bạn học là 那些人 ở dòng 5, 6."
+       ],
+       "g": "Hỏi người: …是谁？ Trả lời: 她是…. 那个 + danh từ: người / cái kia."
+      }
+     },
+     {
+      "id": "b04-k1-c2",
+      "q": "||Trong lớp có mấy bạn nam, mấy bạn nữ?",
+      "o": [
+       "四 个 男生， 六 个 女生|sì ge nánshēng, liù ge nǚshēng",
+       "六 个 男生， 四 个 女生|liù ge nánshēng, sì ge nǚshēng",
+       "十 个 女生|shí ge nǚshēng"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 nói 四个男生，六个女生.",
+       "n": [
+        "Đảo ngược số bạn nam và bạn nữ.",
+        "Có cả bạn nam, không phải mười bạn nữ."
+       ],
+       "g": "男生 bạn nam, 女生 bạn nữ. 他们都是… = họ đều là…."
+      }
+     },
+     {
+      "id": "b04-k1-c3",
+      "q": "那 个 男生 是 谁？|nà ge nánshēng shì shéi?|Bạn nam mà Tiểu Văn hỏi là ai?",
+      "o": [
+       "大明 的 好 朋友|Dàmíng de hǎo péngyou",
+       "大明 的 哥哥|Dàmíng de gēge",
+       "老师|lǎoshī"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 7 hỏi 是不是你的朋友？, dòng 8 đáp 是，他是我的好朋友.",
+       "n": [
+        "Bài không nói đó là anh trai Đại Minh.",
+        "Cô giáo là cô Vương, một người nữ."
+       ],
+       "g": "是不是…？ = có phải … không? 好朋友 = bạn thân."
+      }
+     },
+     {
+      "id": "b04-k1-c4",
+      "q": "||Vì sao hai bạn ngừng nói chuyện?",
+      "o": [
+       "老师 来 了|lǎoshī lái le",
+       "同学 来 了|tóngxué lái le",
+       "大明 的 朋友 来 了|Dàmíng de péngyou lái le"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Cuối dòng 8 Đại Minh nói 老师来了！: cô giáo đến, giờ học bắt đầu.",
+       "n": [
+        "Các bạn học đã ở trong lớp từ trước (dòng 5, 6).",
+        "Bạn của Đại Minh cũng đã ở đó (dòng 7)."
+       ],
+       "g": "来了 = đến rồi. 了 cuối câu báo tình hình mới."
+      }
+     }
     ]
    },
    {
+    "id": "b04-k2",
     "t": "Bố bạn làm nghề gì?",
     "hz": "你爸爸是做什么的",
     "lines": [
@@ -501,9 +1103,84 @@ window.KHOA = {
      "B|他 也 是 工人。 你 爸爸 妈妈 是 做 什么 的？|tā yě shì gōngrén. nǐ bàba māma shì zuò shénme de?|Anh ấy cũng là công nhân. Bố mẹ cậu làm nghề gì?",
      "A|我 爸爸 是 老师， 妈妈 是 医生。|wǒ bàba shì lǎoshī, māma shì yīshēng.|Bố mình là giáo viên, mẹ mình là bác sĩ.",
      "B|你 妈妈 是 医生， 我 爸爸 也 是 医生！|nǐ māma shì yīshēng, wǒ bàba yě shì yīshēng!|Mẹ cậu là bác sĩ, bố mình cũng là bác sĩ!"
+    ],
+    "qs": [
+     {
+      "id": "b04-k2-c1",
+      "q": "大明 的 爸爸 是 做 什么 的？|Dàmíng de bàba shì zuò shénme de?|Bố Đại Minh làm nghề gì?",
+      "o": [
+       "医生|yīshēng",
+       "工人|gōngrén",
+       "老师|lǎoshī"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 Đại Minh nói 他是医生，他的病人很多.",
+       "n": [
+        "Mẹ và anh trai Đại Minh mới là công nhân.",
+        "Giáo viên là bố của Tiểu Văn (dòng 7)."
+       ],
+       "g": "Hỏi nghề nghiệp: …是做什么的？"
+      }
+     },
+     {
+      "id": "b04-k2-c2",
+      "q": "||Trong nhà Đại Minh, những ai là công nhân?",
+      "o": [
+       "妈妈 和 哥哥|māma hé gēge",
+       "爸爸 和 哥哥|bàba hé gēge",
+       "爸爸 和 妈妈|bàba hé māma"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 4 nói mẹ 是工人, dòng 6 nói anh trai 也是工人.",
+       "n": [
+        "Bố Đại Minh là bác sĩ.",
+        "Bố là bác sĩ, chỉ mẹ là công nhân."
+       ],
+       "g": "也 = cũng: 他也是工人 (giống mẹ)."
+      }
+     },
+     {
+      "id": "b04-k2-c3",
+      "q": "大明 爸爸 的 病人 多 吗？|Dàmíng bàba de bìngrén duō ma?|Bố Đại Minh có nhiều bệnh nhân không?",
+      "o": [
+       "很 多|hěn duō",
+       "不 多|bù duō",
+       "没有 病人|méiyǒu bìngrén"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 nói 他的病人很多.",
+       "n": [
+        "Bài nói là rất nhiều.",
+        "Bố là bác sĩ và có nhiều bệnh nhân."
+       ],
+       "g": "病人 = bệnh nhân. 很 + tính từ: 很多."
+      }
+     },
+     {
+      "id": "b04-k2-c4",
+      "q": "||Câu cuối của Đại Minh cho thấy hai gia đình giống nhau ở điểm nào?",
+      "o": [
+       "小文 的 妈妈 和 大明 的 爸爸 都 是 医生|Xiǎo Wén de māma hé Dàmíng de bàba dōu shì yīshēng",
+       "两 个 人 的 爸爸 都 是 老师|liǎng ge rén de bàba dōu shì lǎoshī",
+       "两 个 人 的 妈妈 都 是 工人|liǎng ge rén de māma dōu shì gōngrén"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 7 Tiểu Văn nói mẹ mình là bác sĩ, dòng 8 Đại Minh nói 我爸爸也是医生.",
+       "n": [
+        "Bố Đại Minh là bác sĩ, không phải giáo viên.",
+        "Mẹ Tiểu Văn là bác sĩ, không phải công nhân."
+       ],
+       "g": "都 = đều: A 和 B 都是…."
+      }
+     }
     ]
    },
    {
+    "id": "b04-k3",
     "t": "Ở bệnh viện",
     "hz": "医生在哪儿",
     "lines": [
@@ -517,9 +1194,84 @@ window.KHOA = {
      "B|是， 那些 老人 都 是 病人。 你 来 做 什么？|shì, nàxiē lǎorén dōu shì bìngrén. nǐ lái zuò shénme?|Ừ, mấy cụ già kia đều là bệnh nhân. Cháu đến làm gì?",
      "A|我 朋友 的 奶奶 是 病人， 我 和 她 来。|wǒ péngyou de nǎinai shì bìngrén, wǒ hé tā lái.|Bà của bạn cháu bị bệnh, cháu đi cùng bà.",
      "B|你 是 好 孩子！|nǐ shì hǎo háizi!|Cháu ngoan quá!"
+    ],
+    "qs": [
+     {
+      "id": "b04-k3-c1",
+      "q": "||Người đầu tiên bạn nhỏ hỏi là ai?",
+      "o": [
+       "一 个 病人|yí ge bìngrén",
+       "医生|yīshēng",
+       "朋友 的 奶奶|péngyou de nǎinai"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 1 hỏi 您是医生吗？, dòng 2 người đó đáp 不是，我是病人.",
+       "n": [
+        "Người đó nói mình không phải bác sĩ.",
+        "Bà của bạn là người bạn nhỏ đi cùng (dòng 9)."
+       ],
+       "g": "先生 = ông, chú (gọi lịch sự người đàn ông). 您是…吗？ hỏi lịch sự."
+      }
+     },
+     {
+      "id": "b04-k3-c2",
+      "q": "医生 是 哪 个 人？|yīshēng shì nǎ ge rén?|Bác sĩ là người nào?",
+      "o": [
+       "那 个 女人|nà ge nǚrén",
+       "那 个 男人|nà ge nánrén",
+       "那些 老人|nàxiē lǎorén"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 nói 那个男人也是病人，那个女人是医生.",
+       "n": [
+        "Người đàn ông kia cũng là bệnh nhân.",
+        "Các cụ già đều là bệnh nhân (dòng 8)."
+       ],
+       "g": "哪个 = cái / người nào. 那个 = cái / người kia."
+      }
+     },
+     {
+      "id": "b04-k3-c3",
+      "q": "||Bạn nhỏ đến bệnh viện làm gì?",
+      "o": [
+       "朋友 的 奶奶 是 病人， 孩子 和 她 来|péngyou de nǎinai shì bìngrén, háizi hé tā lái",
+       "孩子 是 病人|háizi shì bìngrén",
+       "孩子 的 妈妈 是 医生|háizi de māma shì yīshēng"
+      ],
+      "e": 8,
+      "x": {
+       "y": "Dòng 9 nói 我朋友的奶奶是病人，我和她来.",
+       "n": [
+        "Bạn nhỏ không bị bệnh.",
+        "Bài không nói mẹ bạn nhỏ là bác sĩ."
+       ],
+       "g": "和 = và, cùng với: 我和她来."
+      }
+     },
+     {
+      "id": "b04-k3-c4",
+      "q": "||Ở bệnh viện có đông bệnh nhân không?",
+      "o": [
+       "很 多|hěn duō",
+       "不 多|bù duō",
+       "没有 病人|méiyǒu bìngrén"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7 nói 这儿的病人很多！, dòng 8 nói thêm các cụ già kia đều là bệnh nhân.",
+       "n": [
+        "Bài nói là rất đông.",
+        "Có nhiều bệnh nhân."
+       ],
+       "g": "这儿 = ở đây. 那些 + danh từ = những … kia."
+      }
+     }
     ]
    },
    {
+    "id": "b04-k4",
     "t": "Bạn trên mạng",
     "hz": "你是我的网友吗",
     "lines": [
@@ -532,9 +1284,84 @@ window.KHOA = {
      "A|不 是 她， 是 别人。|bú shì tā, shì biéren.|Không phải bạn ấy, là người khác.",
      "B|那儿 有 一 个 女生， 她 来 了！|nàr yǒu yí ge nǚshēng, tā lái le!|Đằng kia có một bạn nữ, bạn ấy đến rồi kìa!",
      "A|是 她！ 谢谢 你！|shì tā! xièxie nǐ!|Đúng bạn ấy rồi! Em cảm ơn chị!"
+    ],
+    "qs": [
+     {
+      "id": "b04-k4-c1",
+      "q": "||Bạn trên mạng mà người hỏi đang tìm là ai?",
+      "o": [
+       "女生， 十九 岁|nǚshēng, shíjiǔ suì",
+       "男生， 十九 岁|nánshēng, shíjiǔ suì",
+       "女生， 二十 岁|nǚshēng, èrshí suì"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5 nói 是女生，十九岁.",
+       "n": [
+        "Dòng 5 nói 不是 (không phải bạn nam).",
+        "Bạn ấy mười chín tuổi."
+       ],
+       "g": "网友 = bạn trên mạng. 男生 / 女生 = bạn nam / bạn nữ."
+      }
+     },
+     {
+      "id": "b04-k4-c2",
+      "q": "那 个 小姐 有 网友 吗？|nà ge xiǎojie yǒu wǎngyǒu ma?|Người chị được hỏi có bạn trên mạng không?",
+      "o": [
+       "没有|méiyǒu",
+       "有 一 个|yǒu yí ge",
+       "有 很 多|yǒu hěn duō"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 chị ấy nói 不是，我没有网友.",
+       "n": [
+        "Chị ấy nói mình không có.",
+        "Chị ấy không có bạn trên mạng nào."
+       ],
+       "g": "小姐 = cô, chị (gọi người phụ nữ trẻ). 没有 = không có."
+      }
+     },
+     {
+      "id": "b04-k4-c3",
+      "q": "||Cô bé (女孩儿) ở dòng 6 có phải bạn trên mạng không?",
+      "o": [
+       "不 是， 是 别人|bú shì, shì biéren",
+       "是|shì",
+       "是 小姐 的 网友|shì xiǎojie de wǎngyǒu"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7 nói 不是她，是别人.",
+       "n": [
+        "Dòng 7 nói không phải.",
+        "Chị kia không có bạn trên mạng (dòng 2)."
+       ],
+       "g": "别人 = người khác."
+      }
+     },
+     {
+      "id": "b04-k4-c4",
+      "q": "||Cuối cùng ai là bạn trên mạng?",
+      "o": [
+       "那儿 的 一 个 女生|nàr de yí ge nǚshēng",
+       "那 个 女孩儿|nà ge nǚháir",
+       "那 个 小姐|nà ge xiǎojie"
+      ],
+      "e": 8,
+      "x": {
+       "y": "Dòng 8 nói 那儿有一个女生，她来了！, dòng 9 nói 是她！",
+       "n": [
+        "Cô bé kia là người khác (dòng 7).",
+        "Chị được hỏi không phải bạn trên mạng (dòng 2)."
+       ],
+       "g": "那儿 = đằng kia. 有 + người: 那儿有一个女生."
+      }
+     }
     ]
    },
    {
+    "id": "b04-k5",
     "t": "Bạn bè của tôi",
     "hz": "我的朋友",
     "lines": [
@@ -545,135 +1372,88 @@ window.KHOA = {
      "|大明 的 妹妹 有 一 个 好 朋友， 是 一 个 男孩儿， 八 岁。|Dàmíng de mèimei yǒu yí ge hǎo péngyou, shì yí ge nánháir, bā suì.|Em gái Đại Minh có một người bạn thân, là một bé trai tám tuổi.",
      "|王 老师 是 我们 的 老师， 她 的 学生 都 很 好。|Wáng lǎoshī shì wǒmen de lǎoshī, tā de xuésheng dōu hěn hǎo.|Cô Vương là cô giáo của chúng mình, học sinh của cô đều ngoan.",
      "|我 的 朋友 都 很 好！|wǒ de péngyou dōu hěn hǎo!|Bạn bè của mình đều rất tốt!"
+    ],
+    "qs": [
+     {
+      "id": "b04-k5-c1",
+      "q": "大明 是 小文 的 什么 人？|Dàmíng shì Xiǎo Wén de shénme rén?|Đại Minh là gì của Tiểu Văn?",
+      "o": [
+       "同学， 也 是 好 朋友|tóngxué, yě shì hǎo péngyou",
+       "男朋友|nánpéngyou",
+       "网友|wǎngyǒu"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Câu 2 viết 大明是我的同学，也是我的好朋友.",
+       "n": [
+        "Câu 3 nói Tiểu Văn không có bạn trai.",
+        "Bạn trên mạng của Tiểu Văn là một bạn nữ (câu 4)."
+       ],
+       "g": "是…，也是… = là …, cũng là …."
+      }
+     },
+     {
+      "id": "b04-k5-c2",
+      "q": "小文 的 网友 是 什么 人？|Xiǎo Wén de wǎngyǒu shì shénme rén?|Bạn trên mạng của Tiểu Văn là người thế nào?",
+      "o": [
+       "女生， 也 是 学生|nǚshēng, yě shì xuésheng",
+       "男生|nánshēng",
+       "老师|lǎoshī"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Câu 4 viết 她是女生，也是学生.",
+       "n": [
+        "Bạn ấy là nữ.",
+        "Bạn ấy là học sinh, sinh viên."
+       ],
+       "g": "她 dùng cho nữ, 他 dùng cho nam."
+      }
+     },
+     {
+      "id": "b04-k5-c3",
+      "q": "大明 妹妹 的 好 朋友 是 谁？|Dàmíng mèimei de hǎo péngyou shì shéi?|Bạn thân của em gái Đại Minh là ai?",
+      "o": [
+       "一 个 八 岁 的 男孩儿|yí ge bā suì de nánháir",
+       "一 个 女孩儿|yí ge nǚháir",
+       "王 老师|Wáng lǎoshī"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Câu 5 viết 是一个男孩儿，八岁.",
+       "n": [
+        "Bạn ấy là bé trai.",
+        "Cô Vương là cô giáo (câu 6)."
+       ],
+       "g": "男孩儿 bé trai, 女孩儿 bé gái."
+      }
+     },
+     {
+      "id": "b04-k5-c4",
+      "q": "||Câu nào đúng với bài?",
+      "o": [
+       "大明 没有 女朋友|Dàmíng méiyǒu nǚpéngyou",
+       "小文 有 男朋友|Xiǎo Wén yǒu nánpéngyou",
+       "大明 有 女朋友|Dàmíng yǒu nǚpéngyou"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Câu 3 viết 他没有女朋友，我也没有男朋友.",
+       "n": [
+        "Tiểu Văn cũng không có bạn trai.",
+        "Đại Minh không có bạn gái."
+       ],
+       "g": "女朋友 bạn gái, 男朋友 bạn trai. 也没有 = cũng không có."
+      }
+     }
     ]
-   }
-  ],
-  "qs": [
-   {
-    "q": "||Theo Đại Minh, trong số các bạn học kia có mấy bạn nữ?",
-    "o": [
-     "六 个|liù ge",
-     "四 个|sì ge",
-     "十 个|shí ge"
-    ],
-    "e": [
-     0,
-     5
-    ],
-    "x": {
-     "y": "Dòng 6 Đại Minh nói 四个男生，六个女生: có sáu bạn nữ.",
-     "n": [
-      "四个 là số bạn nam.",
-      "十个 là tổng số bạn học (4 + 6), không phải số bạn nữ."
-     ],
-     "g": "Số + 个 + danh từ chỉ người: 四个男生, 六个女生. 他们都是… = họ đều là…"
-    }
-   },
-   {
-    "q": "大明 的 妈妈 是 做 什么 的？|Dàmíng de māma shì zuò shénme de?|Mẹ của Đại Minh làm nghề gì?",
-    "o": [
-     "工人|gōngrén",
-     "医生|yīshēng",
-     "老师|lǎoshī"
-    ],
-    "e": [
-     1,
-     3
-    ],
-    "x": {
-     "y": "Dòng 4 Đại Minh nói 她是工人 (mẹ mình là công nhân).",
-     "n": [
-      "医生 là nghề của bố Đại Minh (dòng 2).",
-      "老师 là nghề của bố Tiểu Văn (dòng 7)."
-     ],
-     "g": "Hỏi nghề nghiệp: …是做什么的？ Trả lời: 他是医生, 她是工人."
-    }
-   },
-   {
-    "q": "小文 的 爸爸 是 做 什么 的？|Xiǎo Wén de bàba shì zuò shénme de?|Bố của Tiểu Văn làm nghề gì?",
-    "o": [
-     "老师|lǎoshī",
-     "医生|yīshēng",
-     "工人|gōngrén"
-    ],
-    "e": [
-     1,
-     6
-    ],
-    "x": {
-     "y": "Dòng 7 Tiểu Văn nói 我爸爸是老师 (bố mình là giáo viên).",
-     "n": [
-      "医生 là nghề của mẹ Tiểu Văn và bố Đại Minh.",
-      "工人 là nghề của mẹ và anh trai Đại Minh."
-     ],
-     "g": "是 nối chủ ngữ với nghề nghiệp: 我爸爸是老师，妈妈是医生 (vế sau có thể lược chủ ngữ “我”)."
-    }
-   },
-   {
-    "q": "谁 是 医生？|shéi shì yīshēng?|Ai là bác sĩ?",
-    "o": [
-     "那 个 女人|nà ge nǚrén",
-     "那 个 男人|nà ge nánrén",
-     "那 个 先生|nà ge xiānsheng"
-    ],
-    "e": [
-     2,
-     5
-    ],
-    "x": {
-     "y": "Dòng 6 nói 那个女人是医生 (người phụ nữ kia là bác sĩ).",
-     "n": [
-      "Dòng 6 nói 那个男人也是病人 (người đàn ông đó cũng là bệnh nhân).",
-      "先生 ở dòng 1 trả lời 我是病人, ông ấy là bệnh nhân."
-     ],
-     "g": "这个 / 那个 + danh từ chỉ người: 那个女人, 那个男人. 也是 = cũng là."
-    }
-   },
-   {
-    "q": "小文 的 网友 是 男生 吗？|Xiǎo Wén de wǎngyǒu shì nánshēng ma?|Bạn trên mạng của Tiểu Văn là con trai à?",
-    "o": [
-     "不 是， 是 女生|bú shì, shì nǚshēng",
-     "是， 是 男生|shì, shì nánshēng",
-     "她 没有 网友|tā méiyǒu wǎngyǒu"
-    ],
-    "e": [
-     3,
-     4
-    ],
-    "x": {
-     "y": "Dòng 5 Tiểu Văn nói 不是，是女生，十九岁 (không, là con gái, mười chín tuổi).",
-     "n": [
-      "Tiểu Văn nói rõ bạn ấy không phải con trai.",
-      "Người không có bạn trên mạng là chị được hỏi nhầm (dòng 2), không phải Tiểu Văn."
-     ],
-     "g": "Câu hỏi chính phản: 是不是 = có phải… không. Trả lời phủ định: 不是，是…"
-    }
-   },
-   {
-    "q": "大明 有 女朋友 吗？|Dàmíng yǒu nǚpéngyou ma?|Đại Minh có bạn gái không?",
-    "o": [
-     "没有|méiyǒu",
-     "有 一 个|yǒu yí ge",
-     "有， 是 网友|yǒu, shì wǎngyǒu"
-    ],
-    "e": [
-     4,
-     2
-    ],
-    "x": {
-     "y": "Câu 3 nói 他没有女朋友 (cậu ấy không có bạn gái).",
-     "n": [
-      "Bài nói rõ Đại Minh không có bạn gái.",
-      "网友 là bạn trên mạng của Tiểu Văn, không phải bạn gái của Đại Minh."
-     ],
-     "g": "男朋友 / 女朋友 = bạn trai / bạn gái; 好朋友 = bạn thân. Phủ định 有 dùng 没有."
-    }
    }
   ]
  },
  "5": {
   "texts": [
    {
+    "id": "b05-k1",
     "t": "Mấy giờ rồi?",
     "hz": "现在几点",
     "lines": [
@@ -685,9 +1465,84 @@ window.KHOA = {
      "B|我们 有 时间， 去 我 奶奶 那儿 吧。|wǒmen yǒu shíjiān, qù wǒ nǎinai nàr ba.|Chúng mình có thời gian, đến chỗ bà nội mình đi.",
      "A|好。 中午 我们 来 这儿， 好 吗？|hǎo. zhōngwǔ wǒmen lái zhèr, hǎo ma?|Được. Buổi trưa chúng mình quay lại đây nhé?",
      "B|好， 十二 点 半 吧。|hǎo, shí'èr diǎn bàn ba.|Được, mười hai rưỡi nhé."
+    ],
+    "qs": [
+     {
+      "id": "b05-k1-c1",
+      "q": "现在 几 点？|xiànzài jǐ diǎn?|Lúc hai bạn gặp nhau là mấy giờ?",
+      "o": [
+       "七 点 五十 分|qī diǎn wǔshí fēn",
+       "八 点|bā diǎn",
+       "两 点|liǎng diǎn"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 nói 现在七点五十分.",
+       "n": [
+        "八点 là giờ Tiểu Văn tưởng cô Vương đến.",
+        "两点 là giờ cô Vương đến."
+       ],
+       "g": "Nói giờ: số + 点 + số + 分: 七点五十分."
+      }
+     },
+     {
+      "id": "b05-k1-c2",
+      "q": "王 老师 几 点 来？|Wáng lǎoshī jǐ diǎn lái?|Cô Vương mấy giờ đến?",
+      "o": [
+       "下午 两 点|xiàwǔ liǎng diǎn",
+       "上午 八 点|shàngwǔ bā diǎn",
+       "十二 点 半|shí'èr diǎn bàn"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 nói 今天上午王老师不来，下午两点来.",
+       "n": [
+        "Sáng nay cô không đến.",
+        "十二点半 là giờ hai bạn hẹn quay lại (dòng 8)."
+       ],
+       "g": "Thời gian đứng trước động từ: 下午两点来. 是不是…？ hỏi để xác nhận."
+      }
+     },
+     {
+      "id": "b05-k1-c3",
+      "q": "||Còn thời gian, hai bạn đi đâu?",
+      "o": [
+       "去 奶奶 那儿|qù nǎinai nàr",
+       "去 王 老师 那儿|qù Wáng lǎoshī nàr",
+       "不 去|bú qù"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 nói 我们有时间，去我奶奶那儿吧.",
+       "n": [
+        "Cô Vương chiều mới đến.",
+        "Hai bạn có đi."
+       ],
+       "g": "去 + người + 那儿 = đến chỗ ai. 吧 cuối câu: rủ rê, đề nghị."
+      }
+     },
+     {
+      "id": "b05-k1-c4",
+      "q": "||Mấy giờ hai bạn quay lại đây?",
+      "o": [
+       "十二 点 半|shí'èr diǎn bàn",
+       "两 点|liǎng diǎn",
+       "七 点 五十|qī diǎn wǔshí"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 7 nói 中午我们来这儿, dòng 8 chốt 十二点半吧.",
+       "n": [
+        "Hai giờ là lúc cô Vương đến.",
+        "七点五十 là giờ lúc đầu bài."
+       ],
+       "g": "半 = rưỡi: 十二点半. 中午 = buổi trưa."
+      }
+     }
     ]
    },
    {
+    "id": "b05-k2",
     "t": "Bạn đến muộn",
     "hz": "他什么时候来",
     "lines": [
@@ -699,9 +1554,84 @@ window.KHOA = {
      "B|是。 昨天 他 也 很 晚， 前天 也 很 晚。|shì. zuótiān tā yě hěn wǎn, qiántiān yě hěn wǎn.|Đúng. Hôm qua cậu ấy cũng muộn, hôm kia cũng muộn.",
      "A|没事儿， 他 一会儿 来 吧。|méishìr, tā yíhuìr lái ba.|Không sao, chắc lát nữa cậu ấy đến thôi.",
      "B|他 来 了！ 太 晚 了！|tā lái le! tài wǎn le!|Cậu ấy đến rồi! Muộn quá!"
+    ],
+    "qs": [
+     {
+      "id": "b05-k2-c1",
+      "q": "||Lúc đầu, bạn của Đại Minh đến chưa?",
+      "o": [
+       "没有 来|méiyǒu lái",
+       "来 了|lái le",
+       "不 来 了|bù lái le"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 nói 半天了，他没有来.",
+       "n": [
+        "Lúc đó bạn ấy chưa đến.",
+        "Bạn ấy không hủy hẹn, cuối bài có đến."
+       ],
+       "g": "没有 + động từ = chưa / không (việc đã qua): 没有来. 半天 = lâu lắm."
+      }
+     },
+     {
+      "id": "b05-k2-c2",
+      "q": "现在 几 点 了？|xiànzài jǐ diǎn le?|Lúc đó là mấy giờ?",
+      "o": [
+       "十 点 二十|shí diǎn èrshí",
+       "十 点|shí diǎn",
+       "两 点 二十|liǎng diǎn èrshí"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 nói 十点二十了.",
+       "n": [
+        "十点 là giờ hẹn (dòng 5, 6).",
+        "Bài không nhắc đến hai giờ."
+       ],
+       "g": "几点了？ = mấy giờ rồi? 了 cho biết thời gian đã trôi đến lúc đó."
+      }
+     },
+     {
+      "id": "b05-k2-c3",
+      "q": "||Câu 6 cho biết gì về người bạn đó?",
+      "o": [
+       "他 昨天、 前天 都 很 晚|tā zuótiān, qiántiān dōu hěn wǎn",
+       "他 今天 很 早|tā jīntiān hěn zǎo",
+       "他 不 来 了|tā bù lái le"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 nói 昨天他也很晚，前天也很晚.",
+       "n": [
+        "Hôm nay bạn ấy cũng muộn.",
+        "Bạn ấy vẫn đến (dòng 8)."
+       ],
+       "g": "昨天 hôm qua, 前天 hôm kia. 也 = cũng."
+      }
+     },
+     {
+      "id": "b05-k2-c4",
+      "q": "||Cuối cùng chuyện gì xảy ra?",
+      "o": [
+       "他 来 了， 太 晚 了|tā lái le, tài wǎn le",
+       "他 没有 来|tā méiyǒu lái",
+       "他 十 点 来 了|tā shí diǎn lái le"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8 nói 他来了！太晚了！",
+       "n": [
+        "Bạn ấy đã đến.",
+        "Mười giờ hai mươi bạn ấy vẫn chưa đến (dòng 4), nên không phải đến đúng mười giờ."
+       ],
+       "g": "太…了 = … quá: 太晚了. 一会儿 = lát nữa."
+      }
+     }
     ]
    },
    {
+    "id": "b05-k3",
     "t": "Hẹn gặp",
     "hz": "你明天有时间吗",
     "lines": [
@@ -713,9 +1643,84 @@ window.KHOA = {
      "B|后天 上午 我 有 三 个 小时。|hòutiān shàngwǔ wǒ yǒu sān ge xiǎoshí.|Sáng ngày kia mình có ba tiếng.",
      "A|后天 早上 九 点， 是不是 太 早 了？|hòutiān zǎoshang jiǔ diǎn, shìbushì tài zǎo le?|Chín giờ sáng ngày kia, có sớm quá không?",
      "B|不 早， 九 点 吧！|bù zǎo, jiǔ diǎn ba!|Không sớm đâu, chín giờ nhé!"
+    ],
+    "qs": [
+     {
+      "id": "b05-k3-c1",
+      "q": "||Ngày mai lúc nào Tiểu Văn rảnh?",
+      "o": [
+       "晚上|wǎnshang",
+       "白天|báitiān",
+       "上午|shàngwǔ"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 nói 明天白天没有时间，晚上有.",
+       "n": [
+        "Ban ngày Tiểu Văn không rảnh.",
+        "Buổi sáng là ban ngày, cũng không rảnh."
+       ],
+       "g": "有时间 = có thời gian, rảnh. 白天 = ban ngày."
+      }
+     },
+     {
+      "id": "b05-k3-c2",
+      "q": "||Vì sao không hẹn bảy rưỡi tối mai?",
+      "o": [
+       "太 晚 了|tài wǎn le",
+       "太 早 了|tài zǎo le",
+       "小文 没有 时间|Xiǎo Wén méiyǒu shíjiān"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5 nói 七点半太晚了.",
+       "n": [
+        "Đại Minh thấy muộn, không phải sớm.",
+        "Tiểu Văn rảnh lúc đó (dòng 2–4)."
+       ],
+       "g": "太 + tính từ + 了: 太晚了, 太早了."
+      }
+     },
+     {
+      "id": "b05-k3-c3",
+      "q": "||Sáng ngày kia Tiểu Văn rảnh bao lâu?",
+      "o": [
+       "三 个 小时|sān ge xiǎoshí",
+       "一 个 小时|yí ge xiǎoshí",
+       "九 个 小时|jiǔ ge xiǎoshí"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 nói 后天上午我有三个小时.",
+       "n": [
+        "Bài không nói một tiếng.",
+        "九 là giờ hẹn, không phải số tiếng."
+       ],
+       "g": "小时 = tiếng đồng hồ. 三个小时 (thời lượng) khác 三点 (thời điểm)."
+      }
+     },
+     {
+      "id": "b05-k3-c4",
+      "q": "||Cuối cùng hai bạn hẹn lúc nào?",
+      "o": [
+       "后天 早上 九 点|hòutiān zǎoshang jiǔ diǎn",
+       "明天 晚上 七 点 半|míngtiān wǎnshang qī diǎn bàn",
+       "后天 下午|hòutiān xiàwǔ"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 7 đề nghị 后天早上九点, dòng 8 đồng ý 九点吧！",
+       "n": [
+        "Giờ này bị chê muộn (dòng 5).",
+        "Bài không nhắc đến buổi chiều ngày kia."
+       ],
+       "g": "后天 ngày kia. 是不是太早了？ = có phải sớm quá không?"
+      }
+     }
     ]
    },
    {
+    "id": "b05-k4",
     "t": "Lời nhắn của Đại Minh",
     "hz": "大明的话",
     "lines": [
@@ -726,115 +1731,88 @@ window.KHOA = {
      "|你 一 点 来， 好 吗？|nǐ yī diǎn lái, hǎo ma?|Một giờ cậu đến, được không?",
      "|我们 有 一 个 小时， 两 点 我们 去 王 老师 那儿。|wǒmen yǒu yí ge xiǎoshí, liǎng diǎn wǒmen qù Wáng lǎoshī nàr.|Chúng mình có một tiếng, hai giờ chúng mình đến chỗ cô Vương.",
      "|再见！|zàijiàn!|Hẹn gặp cậu!"
+    ],
+    "qs": [
+     {
+      "id": "b05-k4-c1",
+      "q": "王 老师 什么 时候 来？|Wáng lǎoshī shénme shíhou lái?|Khi nào cô Vương đến?",
+      "o": [
+       "下午 两 点|xiàwǔ liǎng diǎn",
+       "上午|shàngwǔ",
+       "中午|zhōngwǔ"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Câu 2 viết 她下午两点来.",
+       "n": [
+        "Sáng nay cô không đến.",
+        "Buổi trưa Đại Minh rảnh, không phải cô Vương đến."
+       ],
+       "g": "什么时候 = khi nào."
+      }
+     },
+     {
+      "id": "b05-k4-c2",
+      "q": "||Đại Minh hẹn Tiểu Văn mấy giờ đến?",
+      "o": [
+       "一 点|yī diǎn",
+       "两 点|liǎng diǎn",
+       "十二 点|shí'èr diǎn"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Câu 5 viết 你一点来，好吗？",
+       "n": [
+        "两点 là giờ hai bạn đến chỗ cô Vương.",
+        "Bài không nhắc đến mười hai giờ."
+       ],
+       "g": "…，好吗？ = …, được không? (hỏi ý kiến)."
+      }
+     },
+     {
+      "id": "b05-k4-c3",
+      "q": "||Ai cũng đang ở chỗ Đại Minh?",
+      "o": [
+       "大明 的 奶奶|Dàmíng de nǎinai",
+       "王 老师|Wáng lǎoshī",
+       "小文|Xiǎo Wén"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Câu 4 viết 我奶奶也在，她很好.",
+       "n": [
+        "Hai giờ hai bạn mới đến chỗ cô Vương.",
+        "Tiểu Văn chưa đến, Đại Minh đang hẹn."
+       ],
+       "g": "在 = có mặt, ở đây. 也在 = cũng có ở đây."
+      }
+     },
+     {
+      "id": "b05-k4-c4",
+      "q": "||Hai giờ hai bạn sẽ đi đâu?",
+      "o": [
+       "去 王 老师 那儿|qù Wáng lǎoshī nàr",
+       "去 奶奶 那儿|qù nǎinai nàr",
+       "来 大明 这儿|lái Dàmíng zhèr"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Câu 6 viết 两点我们去王老师那儿.",
+       "n": [
+        "Bà nội ở chỗ Đại Minh, không cần đi.",
+        "Một giờ Tiểu Văn mới đến chỗ Đại Minh."
+       ],
+       "g": "去 + người + 那儿 / 来 + người + 这儿: đi đến chỗ ai / đến chỗ ai (về phía người nói)."
+      }
+     }
     ]
-   }
-  ],
-  "qs": [
-   {
-    "q": "王 老师 几 点 来？|Wáng lǎoshī jǐ diǎn lái?|Cô Vương mấy giờ đến?",
-    "o": [
-     "下午 两 点|xiàwǔ liǎng diǎn",
-     "上午 八 点|shàngwǔ bā diǎn",
-     "十二 点 半|shí'èr diǎn bàn"
-    ],
-    "e": [
-     0,
-     3
-    ],
-    "x": {
-     "y": "Dòng 4 nói 今天上午王老师不来，下午两点来 (sáng nay cô không đến, hai giờ chiều mới đến).",
-     "n": [
-      "Tiểu Văn đoán tám giờ (dòng 3), nhưng Đại Minh nói không phải.",
-      "十二点半 là giờ hai bạn hẹn quay lại (dòng 8)."
-     ],
-     "g": "Từ chỉ thời gian đứng trước động từ: 下午两点来. Câu hỏi chính phản: 是不是八点来？"
-    }
-   },
-   {
-    "q": "现在 几 点 了？|xiànzài jǐ diǎn le?|Lúc Đại Minh trả lời, bây giờ là mấy giờ?",
-    "o": [
-     "十 点 二十|shí diǎn èrshí",
-     "十 点|shí diǎn",
-     "两 点 二十|liǎng diǎn èrshí"
-    ],
-    "e": [
-     1,
-     3
-    ],
-    "x": {
-     "y": "Dòng 4 Đại Minh nói 十点二十了 (mười giờ hai mươi rồi).",
-     "n": [
-      "十点 là giờ người bạn hẹn đến (dòng 5), lúc đó đã qua rồi.",
-      "两点二十 không có trong bài."
-     ],
-     "g": "Nói giờ: số + 点 + số phút (分 có thể lược): 十点二十. 了 cuối câu: đã đến giờ đó rồi."
-    }
-   },
-   {
-    "q": "||Người bạn của Đại Minh mấy ngày nay đều thế nào?",
-    "o": [
-     "很 晚|hěn wǎn",
-     "很 早|hěn zǎo",
-     "没有 来|méiyǒu lái"
-    ],
-    "e": [
-     1,
-     5
-    ],
-    "x": {
-     "y": "Dòng 6 nói 昨天他也很晚，前天也很晚 (hôm qua, hôm kia cậu ấy cũng muộn).",
-     "n": [
-      "Bài không nói cậu ấy đến sớm.",
-      "Cuối bài (dòng 8) cậu ấy có đến, chỉ là muộn."
-     ],
-     "g": "昨天 hôm qua, 前天 hôm kia. 很 + tính từ: 很晚. 太晚了 = muộn quá."
-    }
-   },
-   {
-    "q": "||Hai bạn hẹn gặp lúc nào?",
-    "o": [
-     "后天 早上 九 点|hòutiān zǎoshang jiǔ diǎn",
-     "明天 晚上 七 点 半|míngtiān wǎnshang qī diǎn bàn",
-     "后天 下午|hòutiān xiàwǔ"
-    ],
-    "e": [
-     2,
-     6
-    ],
-    "x": {
-     "y": "Dòng 7 Đại Minh đề nghị 后天早上九点, dòng 8 Tiểu Văn đồng ý 九点吧.",
-     "n": [
-      "Bảy rưỡi tối mai bị Đại Minh chê muộn quá (dòng 5).",
-      "Tiểu Văn chỉ nói buổi sáng ngày kia có ba tiếng, không hẹn buổi chiều."
-     ],
-     "g": "明天 ngày mai, 后天 ngày kia. 吧 cuối câu để đề nghị hoặc đồng ý nhẹ nhàng: 九点吧."
-    }
-   },
-   {
-    "q": "||Đại Minh hẹn Tiểu Văn mấy giờ đến?",
-    "o": [
-     "一 点|yī diǎn",
-     "两 点|liǎng diǎn",
-     "十二 点|shí'èr diǎn"
-    ],
-    "e": [
-     3,
-     4
-    ],
-    "x": {
-     "y": "Câu 5 viết 你一点来，好吗？ (một giờ cậu đến, được không?).",
-     "n": [
-      "两点 là giờ hai bạn đến chỗ cô Vương.",
-      "Bài chỉ nói “buổi trưa” (中午), không nói mười hai giờ."
-     ],
-     "g": "…，好吗？ dùng để hỏi ý kiến người nghe. 我这儿 = chỗ mình, 王老师那儿 = chỗ cô Vương."
-    }
    }
   ]
  },
  "6": {
   "texts": [
    {
+    "id": "b06-k1",
     "t": "Sinh nhật Tiểu Văn",
     "hz": "你的生日是几月几号",
     "lines": [
@@ -846,9 +1824,84 @@ window.KHOA = {
      "B|有。 怎么 了？|yǒu. zěnme le?|Có. Sao thế?",
      "A|星期 六 下午 三 点， 你 来 我 奶奶 那儿 吧。 我们 都 在。|xīngqī liù xiàwǔ sān diǎn, nǐ lái wǒ nǎinai nàr ba. wǒmen dōu zài.|Ba giờ chiều thứ Bảy, cậu đến chỗ bà nội mình nhé. Cả nhà mình đều ở đó.",
      "B|太 好 了！ 谢谢 你！|tài hǎo le! xièxie nǐ!|Tuyệt quá! Cảm ơn cậu!"
+    ],
+    "qs": [
+     {
+      "id": "b06-k1-c1",
+      "q": "小文 的 生日 是 几 月 几 号？|Xiǎo Wén de shēngrì shì jǐ yuè jǐ hào?|Sinh nhật Tiểu Văn là ngày mấy tháng mấy?",
+      "o": [
+       "十 月 十二 号|shí yuè shí'èr hào",
+       "十 月 九 号|shí yuè jiǔ hào",
+       "十二 月 十 号|shí'èr yuè shí hào"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 Tiểu Văn đáp 十月十二号.",
+       "n": [
+        "十月九号 là hôm nay (dòng 4).",
+        "Đảo ngược ngày và tháng."
+       ],
+       "g": "Ngày tháng: 几月几号？ Tháng đứng trước, ngày đứng sau."
+      }
+     },
+     {
+      "id": "b06-k1-c2",
+      "q": "今天 星期 几？|jīntiān xīngqī jǐ?|Hôm nay là thứ mấy?",
+      "o": [
+       "星期 三|xīngqī sān",
+       "星期 六|xīngqī liù",
+       "星期 一|xīngqī yī"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 nói 今天十月九号，星期三.",
+       "n": [
+        "星期六 là ngày sinh nhật (dòng 5).",
+        "Bài không nhắc đến thứ Hai."
+       ],
+       "g": "星期 + số: 星期三 thứ Tư. Hỏi: 星期几？"
+      }
+     },
+     {
+      "id": "b06-k1-c3",
+      "q": "||Sinh nhật Tiểu Văn rơi vào thứ mấy?",
+      "o": [
+       "星期 六|xīngqī liù",
+       "星期 三|xīngqī sān",
+       "星期 天|xīngqī tiān"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5 nói 十二号是这个星期六！",
+       "n": [
+        "Thứ Tư là hôm nay, ngày 9.",
+        "Bài không nói Chủ nhật."
+       ],
+       "g": "这个星期六 = thứ Bảy tuần này."
+      }
+     },
+     {
+      "id": "b06-k1-c4",
+      "q": "||Đại Minh mời Tiểu Văn đến đâu, lúc nào?",
+      "o": [
+       "星期 六 下午 三 点， 去 大明 奶奶 那儿|xīngqī liù xiàwǔ sān diǎn, qù Dàmíng nǎinai nàr",
+       "星期 三 下午， 去 大明 那儿|xīngqī sān xiàwǔ, qù Dàmíng nàr",
+       "星期 六 上午， 去 大明 奶奶 那儿|xīngqī liù shàngwǔ, qù Dàmíng nǎinai nàr"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7 nói 星期六下午三点，你来我奶奶那儿吧.",
+       "n": [
+        "Thứ Tư là hôm nay, không phải ngày hẹn.",
+        "Hẹn buổi chiều, không phải buổi sáng."
+       ],
+       "g": "Thứ tự thời gian: ngày → buổi → giờ: 星期六下午三点."
+      }
+     }
     ]
    },
    {
+    "id": "b06-k2",
     "t": "Em sang đây khi nào?",
     "hz": "你是什么时候来的",
     "lines": [
@@ -861,9 +1914,84 @@ window.KHOA = {
      "A|下次 是 什么 时候？|xiàcì shì shénme shíhou?|Lần sau là khi nào?",
      "B|明年 一 月， 新年 的 时候。|míngnián yī yuè, xīnnián de shíhou.|Tháng Một năm sau, dịp năm mới ạ.",
      "A|太 好 了！ 上次 我 没有 时间， 下次 我 也 来！|tài hǎo le! shàngcì wǒ méiyǒu shíjiān, xiàcì wǒ yě lái!|Hay quá! Lần trước cô không có thời gian, lần sau cô cũng đến!"
+    ],
+    "qs": [
+     {
+      "id": "b06-k2-c1",
+      "q": "小文 是 什么 时候 来 的？|Xiǎo Wén shì shénme shíhou lái de?|Tiểu Văn sang đây khi nào?",
+      "o": [
+       "今年 七 月|jīnnián qī yuè",
+       "去年 七 月|qùnián qī yuè",
+       "今年 十 月|jīnnián shí yuè"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 nói 今年七月来的.",
+       "n": [
+        "Tiểu Văn sang năm nay.",
+        "Tháng Mười là lúc mẹ sang thăm (dòng 4)."
+       ],
+       "g": "是…的 nhấn mạnh thời gian của việc đã xảy ra: 你是什么时候来的？"
+      }
+     },
+     {
+      "id": "b06-k2-c2",
+      "q": "||Ai đã sang thăm Tiểu Văn?",
+      "o": [
+       "她 妈妈|tā māma",
+       "她 爸爸|tā bàba",
+       "爸爸 妈妈 都 来 了|bàba māma dōu lái le"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 nói 我妈妈来了一次.",
+       "n": [
+        "Dòng 6 nói 爸爸没有来.",
+        "Chỉ có mẹ sang."
+       ],
+       "g": "来了一次 = đã đến một lần. 没有来 = chưa đến."
+      }
+     },
+     {
+      "id": "b06-k2-c3",
+      "q": "||Lần sau bố mẹ Tiểu Văn sang khi nào?",
+      "o": [
+       "明年 一 月|míngnián yī yuè",
+       "今年 十 月|jīnnián shí yuè",
+       "明年 七 月|míngnián qī yuè"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8 nói 明年一月，新年的时候.",
+       "n": [
+        "Tháng Mười năm nay mẹ đã sang rồi.",
+        "Tháng Bảy là lúc Tiểu Văn sang."
+       ],
+       "g": "明年 năm sau, 今年 năm nay, 去年 năm ngoái. 新年 = năm mới."
+      }
+     },
+     {
+      "id": "b06-k2-c4",
+      "q": "||Đại Minh định làm gì vào lần sau?",
+      "o": [
+       "他 也 来|tā yě lái",
+       "他 没有 时间|tā méiyǒu shíjiān",
+       "他 去 越南|tā qù Yuènán"
+      ],
+      "e": 8,
+      "x": {
+       "y": "Dòng 9 Đại Minh nói 上次我没有时间，下次我也来！",
+       "n": [
+        "Lần trước cậu ấy mới không có thời gian.",
+        "Đại Minh không nói sẽ đi Việt Nam."
+       ],
+       "g": "上次 lần trước, 下次 lần sau."
+      }
+     }
     ]
    },
    {
+    "id": "b06-k3",
     "t": "Mình đến ngay!",
     "hz": "我马上来",
     "lines": [
@@ -875,9 +2003,84 @@ window.KHOA = {
      "B|有时候 我 是 第 一 个！|yǒushíhou wǒ shì dì yī ge!|Có khi mình là người đầu tiên mà!",
      "A|下次 你 先 来， 好 吗？|xiàcì nǐ xiān lái, hǎo ma?|Lần sau cậu đến trước nhé?",
      "B|好， 下次 我 第 一 个 来！|hǎo, xiàcì wǒ dì yī ge lái!|Được, lần sau mình đến đầu tiên!"
+    ],
+    "qs": [
+     {
+      "id": "b06-k3-c1",
+      "q": "现在 几 点？|xiànzài jǐ diǎn?|Lúc Tiểu Văn gọi Đại Minh là mấy giờ?",
+      "o": [
+       "九 点|jiǔ diǎn",
+       "十 点|shí diǎn",
+       "八 点|bā diǎn"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Dòng 1 nói 现在九点了.",
+       "n": [
+        "Bài không nhắc đến mười giờ.",
+        "Bài không nhắc đến tám giờ."
+       ],
+       "g": "了 cuối câu: đã đến lúc đó rồi: 九点了."
+      }
+     },
+     {
+      "id": "b06-k3-c2",
+      "q": "||Đại Minh bảo mọi người làm gì?",
+      "o": [
+       "你们 先 去|nǐmen xiān qù",
+       "你们 不 去 了|nǐmen bú qù le",
+       "你们 明天 去|nǐmen míngtiān qù"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 nói 你们先去吧，我一会儿来.",
+       "n": [
+        "Mọi người vẫn đi.",
+        "Đại Minh không nói chuyện ngày mai."
+       ],
+       "g": "先 = trước; 一会儿 = lát nữa; 马上 = ngay."
+      }
+     },
+     {
+      "id": "b06-k3-c3",
+      "q": "||Lần trước Đại Minh đến thế nào?",
+      "o": [
+       "最后 来 的|zuìhòu lái de",
+       "第 一 个 来 的|dì yī ge lái de",
+       "没有 来|méiyǒu lái"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5 Tiểu Văn nói 上次你也是最后来的！",
+       "n": [
+        "Đại Minh nói có lúc mình đến đầu tiên, nhưng lần trước thì không.",
+        "Lần trước Đại Minh có đến, nhưng đến cuối cùng."
+       ],
+       "g": "最后 = cuối cùng. 有时候 = có lúc."
+      }
+     },
+     {
+      "id": "b06-k3-c4",
+      "q": "||Cuối cùng Đại Minh hứa gì?",
+      "o": [
+       "下次 第 一 个 来|xiàcì dì yī ge lái",
+       "下次 不 来|xiàcì bù lái",
+       "下次 最后 来|xiàcì zuìhòu lái"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8 nói 好，下次我第一个来！",
+       "n": [
+        "Đại Minh hứa sẽ đến.",
+        "Ngược với lời hứa."
+       ],
+       "g": "第一个来 = đến đầu tiên."
+      }
+     }
     ]
    },
    {
+    "id": "b06-k4",
     "t": "Ngày cuối năm",
     "hz": "十二月三十一日",
     "lines": [
@@ -888,115 +2091,88 @@ window.KHOA = {
      "|星期天 我 有时 去 王 老师 那儿， 有时 去 大明 奶奶 那儿。|xīngqītiān wǒ yǒushí qù Wáng lǎoshī nàr, yǒushí qù Dàmíng nǎinai nàr.|Chủ nhật mình có khi đến chỗ cô Vương, có khi đến chỗ bà nội Đại Minh.",
      "|明天 上午 十 点， 我 爸爸 妈妈 都 来 这儿！|míngtiān shàngwǔ shí diǎn, wǒ bàba māma dōu lái zhèr!|Mười giờ sáng mai, bố mẹ mình đều sang đây!",
      "|一 月 五 日 是 星期日， 也 是 大明 的 生日。|yī yuè wǔ rì shì xīngqīrì, yě shì Dàmíng de shēngrì.|Ngày 5 tháng 1 là Chủ nhật, cũng là sinh nhật Đại Minh."
+    ],
+    "qs": [
+     {
+      "id": "b06-k4-c1",
+      "q": "今天 是 几 月 几 日？|jīntiān shì jǐ yuè jǐ rì?|Hôm nay là ngày mấy tháng mấy?",
+      "o": [
+       "十二 月 三十一 日|shí'èr yuè sānshíyī rì",
+       "一 月 一 日|yī yuè yī rì",
+       "一 月 五 日|yī yuè wǔ rì"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Câu 1 viết 今天的日期是十二月三十一日.",
+       "n": [
+        "一月一日 là ngày mai (câu 2).",
+        "一月五日 là sinh nhật Đại Minh (câu 7)."
+       ],
+       "g": "日 dùng trong văn viết, 号 dùng trong văn nói: 三十一日 = 三十一号."
+      }
+     },
+     {
+      "id": "b06-k4-c2",
+      "q": "||Năm mới năm ngoái, Tiểu Văn ở đâu?",
+      "o": [
+       "越南|Yuènán",
+       "这儿|zhèr",
+       "王 老师 那儿|Wáng lǎoshī nàr"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Câu 3 viết 去年新年的时候，我在越南.",
+       "n": [
+        "Năm nay Tiểu Văn mới ở đây (câu 4).",
+        "Cô Vương là nơi Tiểu Văn hay đến vào Chủ nhật năm nay."
+       ],
+       "g": "…的时候 = lúc …: 新年的时候."
+      }
+     },
+     {
+      "id": "b06-k4-c3",
+      "q": "||Ngày mai ai đến?",
+      "o": [
+       "小文 的 爸爸 妈妈|Xiǎo Wén de bàba māma",
+       "王 老师|Wáng lǎoshī",
+       "大明|Dàmíng"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Câu 6 viết 明天上午十点，我爸爸妈妈都来这儿！",
+       "n": [
+        "Bài không nói cô Vương đến.",
+        "Bài không nói Đại Minh đến."
+       ],
+       "g": "都 = đều, cả hai: 爸爸妈妈都来."
+      }
+     },
+     {
+      "id": "b06-k4-c4",
+      "q": "||Ngày 5 tháng 1 là ngày gì?",
+      "o": [
+       "大明 的 生日|Dàmíng de shēngrì",
+       "新年|xīnnián",
+       "小文 的 生日|Xiǎo Wén de shēngrì"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Câu 7 viết 一月五日是星期日，也是大明的生日.",
+       "n": [
+        "Năm mới là ngày 1/1 (câu 2).",
+        "Câu này không nói đến sinh nhật Tiểu Văn."
+       ],
+       "g": "是…，也是… = là …, cũng là …."
+      }
+     }
     ]
-   }
-  ],
-  "qs": [
-   {
-    "q": "小文 的 生日 是 几 月 几 号？|Xiǎo Wén de shēngrì shì jǐ yuè jǐ hào?|Sinh nhật Tiểu Văn là ngày nào?",
-    "o": [
-     "十 月 十二 号|shí yuè shí'èr hào",
-     "十 月 九 号|shí yuè jiǔ hào",
-     "十二 月 十 号|shí'èr yuè shí hào"
-    ],
-    "e": [
-     0,
-     1
-    ],
-    "x": {
-     "y": "Dòng 2 Tiểu Văn nói 十月十二号 (ngày 12 tháng 10).",
-     "n": [
-      "十月九号 là ngày hôm nay trong bài (dòng 4).",
-      "十二月十号 đảo số tháng và số ngày; tiếng Trung nói tháng trước, ngày sau."
-     ],
-     "g": "Nói ngày: 月 trước, 号 (日) sau: 十月十二号. Hỏi: 几月几号？"
-    }
-   },
-   {
-    "q": "十二 号 是 星期 几？|shí'èr hào shì xīngqī jǐ?|Ngày 12 là thứ mấy?",
-    "o": [
-     "星期 六|xīngqī liù",
-     "星期 三|xīngqī sān",
-     "星期天|xīngqītiān"
-    ],
-    "e": [
-     0,
-     4
-    ],
-    "x": {
-     "y": "Dòng 5 Đại Minh nói 十二号是这个星期六 (ngày 12 là thứ Bảy tuần này).",
-     "n": [
-      "星期三 là thứ của hôm nay, ngày 9 (dòng 4).",
-      "Trong bài này không nhắc đến Chủ nhật."
-     ],
-     "g": "星期 + số = thứ: 星期三 thứ Tư, 星期六 thứ Bảy; Chủ nhật là 星期天 / 星期日. Hỏi: 星期几？"
-    }
-   },
-   {
-    "q": "小文 是 什么 时候 来 的？|Xiǎo Wén shì shénme shíhou lái de?|Tiểu Văn sang đây khi nào?",
-    "o": [
-     "今年 七 月|jīnnián qī yuè",
-     "去年 七 月|qùnián qī yuè",
-     "今年 十 月|jīnnián shí yuè"
-    ],
-    "e": [
-     1,
-     1
-    ],
-    "x": {
-     "y": "Dòng 2 Tiểu Văn trả lời 今年七月来的 (sang hồi tháng Bảy năm nay).",
-     "n": [
-      "Bài không nói năm ngoái; cô Vương còn nói em sang được nửa năm (dòng 3).",
-      "十月 là lúc mẹ Tiểu Văn sang thăm (dòng 4)."
-     ],
-     "g": "是…的 nhấn mạnh thời gian của việc đã xảy ra: 你是什么时候来的？ 今年七月来的."
-    }
-   },
-   {
-    "q": "上次 谁 是 最后 来 的？|shàngcì shéi shì zuìhòu lái de?|Lần trước ai là người đến cuối cùng?",
-    "o": [
-     "大明|Dàmíng",
-     "小文|Xiǎo Wén",
-     "王 老师|Wáng lǎoshī"
-    ],
-    "e": [
-     2,
-     4
-    ],
-    "x": {
-     "y": "Dòng 5 Tiểu Văn nói với Đại Minh: 上次你也是最后来的 (lần trước cậu cũng đến cuối cùng).",
-     "n": [
-      "Tiểu Văn là người đang chờ và trách bạn.",
-      "Cô Vương đã đến rồi (dòng 3)."
-     ],
-     "g": "上次 lần trước, 下次 lần sau, 最后 cuối cùng, 先 trước, 马上 ngay lập tức."
-    }
-   },
-   {
-    "q": "大明 的 生日 是 星期 几？|Dàmíng de shēngrì shì xīngqī jǐ?|Sinh nhật Đại Minh vào thứ mấy?",
-    "o": [
-     "星期日|xīngqīrì",
-     "星期 二|xīngqī èr",
-     "星期 六|xīngqī liù"
-    ],
-    "e": [
-     3,
-     6
-    ],
-    "x": {
-     "y": "Câu 7 viết 一月五日是星期日，也是大明的生日.",
-     "n": [
-      "星期二 là ngày 31 tháng 12, hôm Tiểu Văn viết bài (câu 1).",
-      "星期六 là sinh nhật của Tiểu Văn ở bài khóa 1."
-     ],
-     "g": "星期日 = 星期天 = Chủ nhật. Trong văn viết hay dùng 日, khi nói hay dùng 号."
-    }
    }
   ]
  },
  "7": {
   "texts": [
    {
+    "id": "b07-k1",
     "t": "Ở quán ăn",
     "hz": "你们想吃什么",
     "lines": [
@@ -1008,9 +2184,84 @@ window.KHOA = {
      "B|好， 我们 要 六 个 包子、 一 个 菜。|hǎo, wǒmen yào liù ge bāozi, yí ge cài.|Vâng, cho chúng cháu sáu cái bánh bao và một món rau.",
      "A|你们 喝 什么？|nǐmen hē shénme?|Hai bạn uống gì?",
      "B|我 要 一 杯 茶， 他 要 一 杯 水。 谢谢！|wǒ yào yì bēi chá, tā yào yì bēi shuǐ. xièxie!|Cho cháu một cốc trà, bạn ấy một cốc nước. Cảm ơn ạ!"
+    ],
+    "qs": [
+     {
+      "id": "b07-k1-c1",
+      "q": "今天 有 面条儿 吗？|jīntiān yǒu miàntiáor ma?|Hôm nay quán có mì không?",
+      "o": [
+       "没有|méiyǒu",
+       "有|yǒu",
+       "有， 也 有 包子|yǒu, yě yǒu bāozi"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3 người phục vụ nói 今天没有面条儿，有包子和米饭.",
+       "n": [
+        "Quán nói hôm nay không có mì.",
+        "Có bánh bao nhưng không có mì."
+       ],
+       "g": "有…吗？ hỏi có không. 今天没有… = hôm nay không có …."
+      }
+     },
+     {
+      "id": "b07-k1-c2",
+      "q": "||Vì sao hai người gọi bánh bao?",
+      "o": [
+       "包子 很 好吃， 很 多 人 都 喜欢 吃|bāozi hěn hǎochī, hěn duō rén dōu xǐhuan chī",
+       "包子 很 少|bāozi hěn shǎo",
+       "他们 不 喜欢 米饭|tāmen bù xǐhuan mǐfàn"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Không có mì (dòng 3); dòng 5 người phục vụ nói bánh bao 很好吃，很多人都喜欢吃, nên họ gọi bánh bao.",
+       "n": [
+        "Bài không nói bánh bao ít.",
+        "Bài không nói họ không thích cơm."
+       ],
+       "g": "好吃 = ngon. 喜欢 + động từ: 喜欢吃 thích ăn."
+      }
+     },
+     {
+      "id": "b07-k1-c3",
+      "q": "||Hai người gọi những món ăn gì?",
+      "o": [
+       "六 个 包子、 一 个 菜|liù ge bāozi, yí ge cài",
+       "一 个 包子、 六 个 菜|yí ge bāozi, liù ge cài",
+       "六 个 包子 和 米饭|liù ge bāozi hé mǐfàn"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 nói 我们要六个包子、一个菜.",
+       "n": [
+        "Đảo ngược số lượng.",
+        "Họ không gọi cơm."
+       ],
+       "g": "要 = muốn, gọi (món): 我们要六个包子."
+      }
+     },
+     {
+      "id": "b07-k1-c4",
+      "q": "他 要 喝 什么？|tā yào hē shénme?|Người đi cùng uống gì?",
+      "o": [
+       "一 杯 水|yì bēi shuǐ",
+       "一 杯 茶|yì bēi chá",
+       "一 杯 牛奶|yì bēi niúnǎi"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8 nói 我要一杯茶，他要一杯水.",
+       "n": [
+        "Trà là của người đang gọi món.",
+        "Bài không nhắc đến sữa."
+       ],
+       "g": "杯 là lượng từ của cốc, ly: 一杯茶, 一杯水."
+      }
+     }
     ]
    },
    {
+    "id": "b07-k2",
     "t": "Đói rồi!",
     "hz": "我饿了",
     "lines": [
@@ -1022,9 +2273,84 @@ window.KHOA = {
      "B|我 不 太 喜欢 吃 肉， 我 想 吃 菜 和 鸡蛋。|wǒ bú tài xǐhuan chī ròu, wǒ xiǎng chī cài hé jīdàn.|Mình không thích ăn thịt lắm, mình muốn ăn rau và trứng.",
      "A|你 喜欢 喝 牛奶 吗？|nǐ xǐhuan hē niúnǎi ma?|Cậu có thích uống sữa không?",
      "B|喜欢。 早上 我 喝 了 一 杯 牛奶。|xǐhuan. zǎoshang wǒ hē le yì bēi niúnǎi.|Thích. Sáng nay mình đã uống một cốc sữa rồi."
+    ],
+    "qs": [
+     {
+      "id": "b07-k2-c1",
+      "q": "||Lúc Đại Minh hỏi, Tiểu Văn đang làm gì?",
+      "o": [
+       "在 想 晚饭 吃 什么|zài xiǎng wǎnfàn chī shénme",
+       "在 吃 晚饭|zài chī wǎnfàn",
+       "在 喝 牛奶|zài hē niúnǎi"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 nói 我在想晚饭吃什么呢.",
+       "n": [
+        "Hai bạn chưa ăn tối.",
+        "Sữa là thứ Tiểu Văn uống buổi sáng (dòng 8)."
+       ],
+       "g": "在 + động từ + 呢 = đang làm gì."
+      }
+     },
+     {
+      "id": "b07-k2-c2",
+      "q": "||Vì sao Đại Minh rủ đi ăn?",
+      "o": [
+       "他 饿 了， 也 很 渴|tā è le, yě hěn kě",
+       "小文 饿 了|Xiǎo Wén è le",
+       "他 想 喝 牛奶|tā xiǎng hē niúnǎi"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3 Đại Minh nói 我饿了，也很渴。我们去吃饭吧！",
+       "n": [
+        "Người nói đói là Đại Minh.",
+        "Đại Minh hỏi Tiểu Văn có thích sữa không, không nói mình muốn uống."
+       ],
+       "g": "饿 đói, 渴 khát. 去 + động từ + 吧: rủ đi làm gì."
+      }
+     },
+     {
+      "id": "b07-k2-c3",
+      "q": "小文 想 吃 什么？|Xiǎo Wén xiǎng chī shénme?|Tiểu Văn muốn ăn gì?",
+      "o": [
+       "菜 和 鸡蛋|cài hé jīdàn",
+       "肉|ròu",
+       "牛奶 和 鸡蛋|niúnǎi hé jīdàn"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 nói 我不太喜欢吃肉，我想吃菜和鸡蛋.",
+       "n": [
+        "Tiểu Văn không thích thịt lắm, Đại Minh mới muốn ăn thịt.",
+        "Sữa là đồ uống buổi sáng."
+       ],
+       "g": "不太 + động từ / tính từ = không … lắm."
+      }
+     },
+     {
+      "id": "b07-k2-c4",
+      "q": "小文 早上 喝 了 什么？|Xiǎo Wén zǎoshang hē le shénme?|Buổi sáng Tiểu Văn uống gì?",
+      "o": [
+       "一 杯 牛奶|yì bēi niúnǎi",
+       "一 杯 茶|yì bēi chá",
+       "一 杯 水|yì bēi shuǐ"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8 nói 早上我喝了一杯牛奶.",
+       "n": [
+        "Bài này không nhắc đến trà.",
+        "Bài này không nhắc đến nước."
+       ],
+       "g": "Động từ + 了: việc đã xảy ra: 喝了一杯牛奶."
+      }
+     }
     ]
    },
    {
+    "id": "b07-k3",
     "t": "Mua cốc tặng bạn",
     "hz": "买杯子",
     "lines": [
@@ -1037,9 +2363,84 @@ window.KHOA = {
      "A|我 朋友 喜欢 喝 茶， 一 月 五 号 是 他 的 生日。|wǒ péngyou xǐhuan hē chá, yī yuè wǔ hào shì tā de shēngrì.|Bạn em thích uống trà, ngày 5 tháng 1 là sinh nhật bạn ấy.",
      "B|那 你 买 三十八 块 的 吧， 很 多 人 都 买 这 个。|nà nǐ mǎi sānshíbā kuài de ba, hěn duō rén dōu mǎi zhè ge.|Vậy em mua cái ba mươi tám tệ đi, nhiều người mua cái này lắm.",
      "A|好， 我 要 三十八 块 的。|hǎo, wǒ yào sānshíbā kuài de.|Vâng, em lấy cái ba mươi tám tệ."
+    ],
+    "qs": [
+     {
+      "id": "b07-k3-c1",
+      "q": "这 个 杯子 多少 块？|zhè ge bēizi duōshao kuài?|Cái cốc đầu tiên giá bao nhiêu?",
+      "o": [
+       "三十八 块|sānshíbā kuài",
+       "二十 块|èrshí kuài",
+       "十八 块|shíbā kuài"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 nói 三十八块.",
+       "n": [
+        "二十块 là giá cái kia (dòng 6).",
+        "Bài không nhắc đến mười tám tệ."
+       ],
+       "g": "多少块？ hỏi giá. 这个 / 那个: cái này / cái kia."
+      }
+     },
+     {
+      "id": "b07-k3-c2",
+      "q": "||Người mua mua cốc để làm gì?",
+      "o": [
+       "朋友 的 生日|péngyou de shēngrì",
+       "买 的 人 喜欢 喝 茶|mǎi de rén xǐhuan hē chá",
+       "买 的 人 没有 杯子|mǎi de rén méiyǒu bēizi"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7 nói 我朋友喜欢喝茶，一月五号是他的生日: mua tặng sinh nhật bạn.",
+       "n": [
+        "Người thích uống trà là bạn của người mua.",
+        "Bài không nói người mua không có cốc."
+       ],
+       "g": "你买杯子做什么？ = cậu mua cốc làm gì? 生日 = sinh nhật."
+      }
+     },
+     {
+      "id": "b07-k3-c3",
+      "q": "||Vì sao người bán khuyên mua cái 38 tệ?",
+      "o": [
+       "很 多 人 都 买 这 个|hěn duō rén dōu mǎi zhè ge",
+       "这 个 二十 块|zhè ge èrshí kuài",
+       "那 个 没有 了|nà ge méiyǒu le"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8 nói 那你买三十八块的吧，很多人都买这个.",
+       "n": [
+        "Hai mươi tệ là giá cái kia.",
+        "Cái kia vẫn còn."
+       ],
+       "g": "那 đầu câu = vậy thì. 三十八块的 = cái 38 tệ (的 thay cho danh từ)."
+      }
+     },
+     {
+      "id": "b07-k3-c4",
+      "q": "||Cuối cùng người mua chọn cái nào?",
+      "o": [
+       "三十八 块 的|sānshíbā kuài de",
+       "二十 块 的|èrshí kuài de",
+       "两 个 都 买|liǎng ge dōu mǎi"
+      ],
+      "e": 8,
+      "x": {
+       "y": "Dòng 9 nói 好，我要三十八块的.",
+       "n": [
+        "Người mua không chọn cái rẻ hơn.",
+        "Người mua chỉ lấy một cái."
+       ],
+       "g": "我要… = tôi lấy …."
+      }
+     }
     ]
    },
    {
+    "id": "b07-k4",
     "t": "Ba bữa trong ngày",
     "hz": "早饭午饭晚饭",
     "lines": [
@@ -1050,115 +2451,88 @@ window.KHOA = {
      "|晚饭 我 在 大明 奶奶 那儿 吃， 奶奶 做 的 菜 很 好吃。|wǎnfàn wǒ zài Dàmíng nǎinai nàr chī, nǎinai zuò de cài hěn hǎochī.|Bữa tối mình ăn ở chỗ bà nội Đại Minh, món bà nấu rất ngon.",
      "|最后 我们 吃 水果， 喝 茶。|zuìhòu wǒmen chī shuǐguǒ, hē chá.|Cuối cùng chúng mình ăn hoa quả, uống trà.",
      "|现在 我 不 饿， 也 不 渴！|xiànzài wǒ bú è, yě bù kě!|Bây giờ mình không đói, cũng không khát!"
+    ],
+    "qs": [
+     {
+      "id": "b07-k4-c1",
+      "q": "||Bữa sáng Tiểu Văn ăn gì?",
+      "o": [
+       "一 个 面包、 一 个 鸡蛋 和 一 杯 牛奶|yí ge miànbāo, yí ge jīdàn hé yì bēi niúnǎi",
+       "米饭 和 菜|mǐfàn hé cài",
+       "面条儿|miàntiáor"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Câu 2 viết 我的早饭是一个面包、一个鸡蛋和一杯牛奶.",
+       "n": [
+        "Cơm là món Tiểu Văn thích ăn buổi trưa.",
+        "Mì là món Đại Minh thích ăn buổi trưa."
+       ],
+       "g": "早饭 bữa sáng, 午饭 bữa trưa, 晚饭 bữa tối."
+      }
+     },
+     {
+      "id": "b07-k4-c2",
+      "q": "大明 中午 喜欢 吃 什么？|Dàmíng zhōngwǔ xǐhuan chī shénme?|Buổi trưa Đại Minh thích ăn gì?",
+      "o": [
+       "面条儿|miàntiáor",
+       "米饭|mǐfàn",
+       "面包|miànbāo"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Câu 3 viết 我喜欢吃米饭，他喜欢吃面条儿.",
+       "n": [
+        "Cơm là món Tiểu Văn thích.",
+        "Bánh mì là bữa sáng của Tiểu Văn."
+       ],
+       "g": "我…，他… : so sánh hai người. 喜欢吃 = thích ăn."
+      }
+     },
+     {
+      "id": "b07-k4-c3",
+      "q": "||Bữa tối Tiểu Văn ăn ở đâu?",
+      "o": [
+       "大明 奶奶 那儿|Dàmíng nǎinai nàr",
+       "王 老师 那儿|Wáng lǎoshī nàr",
+       "大明 那儿|Dàmíng nàr"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Câu 5 viết 晚饭我在大明奶奶那儿吃.",
+       "n": [
+        "Bài không nhắc đến cô Vương.",
+        "Tiểu Văn ăn ở chỗ bà nội của Đại Minh."
+       ],
+       "g": "在 + nơi chốn + động từ: 在大明奶奶那儿吃."
+      }
+     },
+     {
+      "id": "b07-k4-c4",
+      "q": "||Thứ tự các việc trong ngày là gì?",
+      "o": [
+       "早饭、 午饭、 买 水果、 晚饭|zǎofàn, wǔfàn, mǎi shuǐguǒ, wǎnfàn",
+       "早饭、 买 水果、 午饭、 晚饭|zǎofàn, mǎi shuǐguǒ, wǔfàn, wǎnfàn",
+       "午饭、 早饭、 晚饭、 买 水果|wǔfàn, zǎofàn, wǎnfàn, mǎi shuǐguǒ"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Câu 1 bữa sáng, câu 3 bữa trưa, câu 4 buổi chiều mua hoa quả, câu 5 bữa tối.",
+       "n": [
+        "Hoa quả mua vào buổi chiều, sau bữa trưa.",
+        "Bữa sáng phải đến trước bữa trưa."
+       ],
+       "g": "Từ chỉ thời gian: 早上 → 中午 → 下午 → 晚上. 最后 = cuối cùng."
+      }
+     }
     ]
-   }
-  ],
-  "qs": [
-   {
-    "q": "他们 要 了 几 个 包子？|tāmen yào le jǐ ge bāozi?|Hai bạn gọi mấy cái bánh bao?",
-    "o": [
-     "六 个|liù ge",
-     "一 个|yí ge",
-     "两 个|liǎng ge"
-    ],
-    "e": [
-     0,
-     5
-    ],
-    "x": {
-     "y": "Dòng 6 nói 我们要六个包子、一个菜 (cho chúng cháu sáu cái bánh bao và một món rau).",
-     "n": [
-      "一个 là số món rau, không phải số bánh bao.",
-      "Hai là số người, không phải số bánh bao."
-     ],
-     "g": "要 + số lượng: gọi món, mua hàng. Lượng từ: 六个包子, 一杯茶."
-    }
-   },
-   {
-    "q": "小文 喝 什么？|Xiǎo Wén hē shénme?|Tiểu Văn uống gì?",
-    "o": [
-     "茶|chá",
-     "水|shuǐ",
-     "牛奶|niúnǎi"
-    ],
-    "e": [
-     0,
-     7
-    ],
-    "x": {
-     "y": "Dòng 8 Tiểu Văn nói 我要一杯茶 (cho cháu một cốc trà).",
-     "n": [
-      "一杯水 là của bạn đi cùng (他要一杯水).",
-      "Ở quán ăn không ai gọi sữa."
-     ],
-     "g": "Câu động từ: Chủ ngữ + 要 / 喝 + tân ngữ: 我要一杯茶, 他要一杯水."
-    }
-   },
-   {
-    "q": "小文 想 吃 什么？|Xiǎo Wén xiǎng chī shénme?|Tối nay Tiểu Văn muốn ăn gì?",
-    "o": [
-     "菜 和 鸡蛋|cài hé jīdàn",
-     "肉|ròu",
-     "包子|bāozi"
-    ],
-    "e": [
-     1,
-     5
-    ],
-    "x": {
-     "y": "Dòng 6 Tiểu Văn nói 我想吃菜和鸡蛋 (mình muốn ăn rau và trứng).",
-     "n": [
-      "Đại Minh mới là người muốn ăn thịt; Tiểu Văn nói 不太喜欢吃肉.",
-      "Bánh bao là món ở quán ăn trong bài khóa 1."
-     ],
-     "g": "想 + động từ = muốn làm gì. 不太 + động từ / tính từ = không… lắm: 不太喜欢."
-    }
-   },
-   {
-    "q": "小文 买 了 哪 个 杯子？|Xiǎo Wén mǎi le nǎ ge bēizi?|Tiểu Văn mua cái cốc nào?",
-    "o": [
-     "三十八 块 的|sānshíbā kuài de",
-     "二十 块 的|èrshí kuài de",
-     "两 个 都 买 了|liǎng ge dōu mǎi le"
-    ],
-    "e": [
-     2,
-     8
-    ],
-    "x": {
-     "y": "Dòng 9 Tiểu Văn nói 我要三十八块的 (em lấy cái ba mươi tám tệ).",
-     "n": [
-      "Cái hai mươi tệ là cái kia (dòng 6), Tiểu Văn không lấy.",
-      "Tiểu Văn chỉ muốn mua một cái cốc (dòng 1)."
-     ],
-     "g": "三十八块的 = cái (giá) 38 tệ: 的 thay cho danh từ đã biết. 买…做什么？ = mua … để làm gì?"
-    }
-   },
-   {
-    "q": "小文 的 早饭 是 什么？|Xiǎo Wén de zǎofàn shì shénme?|Bữa sáng của Tiểu Văn gồm những gì?",
-    "o": [
-     "面包、 鸡蛋 和 牛奶|miànbāo, jīdàn hé niúnǎi",
-     "米饭 和 菜|mǐfàn hé cài",
-     "面条儿 和 茶|miàntiáor hé chá"
-    ],
-    "e": [
-     3,
-     1
-    ],
-    "x": {
-     "y": "Câu 2 viết 我的早饭是一个面包、一个鸡蛋和一杯牛奶.",
-     "n": [
-      "Cơm là món Tiểu Văn thích ăn buổi trưa.",
-      "Mì là món Đại Minh thích, trà là đồ uống buổi tối."
-     ],
-     "g": "Liệt kê: A、B 和 C. 早饭 bữa sáng, 午饭 bữa trưa, 晚饭 bữa tối."
-    }
    }
   ]
  },
  "8": {
   "texts": [
    {
+    "id": "b08-k1",
     "t": "Ngày mai nghe viết",
     "hz": "明天有听写",
     "lines": [
@@ -1170,9 +2544,84 @@ window.KHOA = {
      "B|你 先 看 我 的 吧。|nǐ xiān kàn wǒ de ba.|Cậu xem tạm của mình trước đi.",
      "A|谢谢！ 明天 几 点 上课？|xièxie! míngtiān jǐ diǎn shàngkè?|Cảm ơn! Mai mấy giờ vào học?",
      "B|八 点 上课， 九 点 半 下课。|bā diǎn shàngkè, jiǔ diǎn bàn xiàkè.|Tám giờ vào học, chín rưỡi tan lớp."
+    ],
+    "qs": [
+     {
+      "id": "b08-k1-c1",
+      "q": "明天 有 考试 吗？|míngtiān yǒu kǎoshì ma?|Mai có thi không?",
+      "o": [
+       "没有 考试， 有 听写|méiyǒu kǎoshì, yǒu tīngxiě",
+       "有 考试|yǒu kǎoshì",
+       "没有 考试， 也 没有 听写|méiyǒu kǎoshì, yě méiyǒu tīngxiě"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 Đại Minh nói 没有考试，有听写.",
+       "n": [
+        "Mai không có thi.",
+        "Mai có nghe viết."
+       ],
+       "g": "考试 thi, kiểm tra; 听写 nghe viết."
+      }
+     },
+     {
+      "id": "b08-k1-c2",
+      "q": "||Nghe viết bài nào?",
+      "o": [
+       "第 五 课 的 课文|dì wǔ kè de kèwén",
+       "第 三十六 课|dì sānshíliù kè",
+       "课本 第 五 页|kèběn dì wǔ yè"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 nói 第五课的课文，在课本第三十六页.",
+       "n": [
+        "三十六 là số trang, không phải số bài.",
+        "Bài 5 ở trang 36, không phải trang 5."
+       ],
+       "g": "第 + số: thứ tự. 课 bài học, 页 trang, 课本 sách giáo khoa."
+      }
+     },
+     {
+      "id": "b08-k1-c3",
+      "q": "||Tiểu Văn không có sách giáo khoa thì làm thế nào?",
+      "o": [
+       "先 看 大明 的|xiān kàn Dàmíng de",
+       "明天 不 去 上课|míngtiān bú qù shàngkè",
+       "去 买 两 本|qù mǎi liǎng běn"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 5 Tiểu Văn định mua một quyển, dòng 6 Đại Minh nói 你先看我的吧.",
+       "n": [
+        "Bài không nói Tiểu Văn nghỉ học.",
+        "Tiểu Văn định mua một quyển, không phải hai."
+       ],
+       "g": "先 = trước (tạm thời). 本 là lượng từ của sách: 一本."
+      }
+     },
+     {
+      "id": "b08-k1-c4",
+      "q": "明天 几 点 下课？|míngtiān jǐ diǎn xiàkè?|Mai mấy giờ tan lớp?",
+      "o": [
+       "九 点 半|jiǔ diǎn bàn",
+       "八 点|bā diǎn",
+       "九 点|jiǔ diǎn"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8 nói 八点上课，九点半下课.",
+       "n": [
+        "八点 là giờ vào học.",
+        "Tan lớp lúc chín rưỡi, không phải chín giờ đúng."
+       ],
+       "g": "上课 vào học, 下课 tan lớp."
+      }
+     }
     ]
    },
    {
+    "id": "b08-k2",
     "t": "Em gái Đại Minh đi học",
     "hz": "妹妹上学",
     "lines": [
@@ -1184,9 +2633,84 @@ window.KHOA = {
      "B|我 明天 有 听写， 我 不 喜欢 听写！|wǒ míngtiān yǒu tīngxiě, wǒ bù xǐhuan tīngxiě!|Mai em có nghe viết, em không thích nghe viết!",
      "A|我 教 你 吧！|wǒ jiāo nǐ ba!|Chị dạy em nhé!",
      "B|太 好 了！|tài hǎo le!|Tuyệt quá!"
+    ],
+    "qs": [
+     {
+      "id": "b08-k2-c1",
+      "q": "妹妹 几 点 放学？|mèimei jǐ diǎn fàngxué?|Em gái tan học lúc mấy giờ?",
+      "o": [
+       "下午 四 点|xiàwǔ sì diǎn",
+       "七 点 半|qī diǎn bàn",
+       "下午 五 点|xiàwǔ wǔ diǎn"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 nói 七点半上学，下午四点放学.",
+       "n": [
+        "七点半 là giờ đi học.",
+        "Bài không nhắc đến năm giờ."
+       ],
+       "g": "上学 đi học, 放学 tan học."
+      }
+     },
+     {
+      "id": "b08-k2-c2",
+      "q": "妹妹 的 班 有 多少 学生？|mèimei de bān yǒu duōshao xuésheng?|Lớp của em gái có bao nhiêu học sinh?",
+      "o": [
+       "四十 个|sìshí ge",
+       "十 个|shí ge",
+       "四 个|sì ge"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 em gái nói 有四十个.",
+       "n": [
+        "Bài này không nhắc đến mười.",
+        "Bốn mươi, không phải bốn."
+       ],
+       "g": "多少 dùng hỏi số lớn (từ 10 trở lên)."
+      }
+     },
+     {
+      "id": "b08-k2-c3",
+      "q": "||Vì sao em gái không vui về ngày mai?",
+      "o": [
+       "明天 有 听写， 她 不 喜欢 听写|míngtiān yǒu tīngxiě, tā bù xǐhuan tīngxiě",
+       "她 星期 五 考试|tā xīngqī wǔ kǎoshì",
+       "她 不 想 上学|tā bù xiǎng shàngxué"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 nói 我明天有听写，我不喜欢听写！",
+       "n": [
+        "Thứ Sáu là ngày thi của chị (dòng 5).",
+        "Em không nói không muốn đi học."
+       ],
+       "g": "不喜欢 + danh từ / động từ: không thích."
+      }
+     },
+     {
+      "id": "b08-k2-c4",
+      "q": "||Chị định giúp em thế nào?",
+      "o": [
+       "教 她|jiāo tā",
+       "和 她 上学|hé tā shàngxué",
+       "买 课本|mǎi kèběn"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7 nói 我教你吧！, dòng 8 em gái đáp 太好了！",
+       "n": [
+        "Bài không nói chị đi học cùng em.",
+        "Bài không nói mua sách."
+       ],
+       "g": "教 + người = dạy ai. 太好了 = tuyệt quá."
+      }
+     }
     ]
    },
    {
+    "id": "b08-k3",
     "t": "Trường của tôi",
     "hz": "我的大学",
     "lines": [
@@ -1197,9 +2721,84 @@ window.KHOA = {
      "|我们 上午 在 教学楼 上课， 下午 有时 有 课。|wǒmen shàngwǔ zài jiàoxuélóu shàngkè, xiàwǔ yǒushí yǒu kè.|Buổi sáng chúng mình học ở tòa nhà giảng đường, buổi chiều có khi có tiết.",
      "|下课 了， 我 喜欢 去 买 书。|xiàkè le, wǒ xǐhuan qù mǎi shū.|Tan lớp, mình thích đi mua sách.",
      "|星期 五 有 考试， 我 要 学习 了！|xīngqī wǔ yǒu kǎoshì, wǒ yào xuéxí le!|Thứ Sáu có bài thi, mình phải học bài thôi!"
+    ],
+    "qs": [
+     {
+      "id": "b08-k3-c1",
+      "q": "学院 有 多少 学生？|xuéyuàn yǒu duōshao xuésheng?|Học viện có bao nhiêu sinh viên?",
+      "o": [
+       "八百 个|bābǎi ge",
+       "十 个|shí ge",
+       "一百 个|yìbǎi ge"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Câu 2 viết 我们学院有八百个学生.",
+       "n": [
+        "十个 là số sinh viên của lớp.",
+        "Bài không nhắc đến một trăm."
+       ],
+       "g": "百 = trăm: 八百."
+      }
+     },
+     {
+      "id": "b08-k3-c2",
+      "q": "||Trong trường còn có những trường nào?",
+      "o": [
+       "一 个 中学 和 一 个 小学|yí ge zhōngxué hé yí ge xiǎoxué",
+       "两 个 大学|liǎng ge dàxué",
+       "一 个 中学|yí ge zhōngxué"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Câu 4 viết 我们学校有一个中学和一个小学.",
+       "n": [
+        "Bài không nói có hai trường đại học.",
+        "Còn có cả một trường tiểu học."
+       ],
+       "g": "中学 trung học, 小学 tiểu học, 大学 đại học."
+      }
+     },
+     {
+      "id": "b08-k3-c3",
+      "q": "||Buổi chiều có học không?",
+      "o": [
+       "有时 有 课|yǒushí yǒu kè",
+       "都 有 课|dōu yǒu kè",
+       "没有 课|méiyǒu kè"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Câu 5 viết 下午有时有课.",
+       "n": [
+        "Không phải chiều nào cũng có tiết.",
+        "Có những buổi chiều có tiết."
+       ],
+       "g": "有时 = có khi, có lúc."
+      }
+     },
+     {
+      "id": "b08-k3-c4",
+      "q": "||Tan học Tiểu Văn thích làm gì?",
+      "o": [
+       "去 买 书|qù mǎi shū",
+       "去 中学|qù zhōngxué",
+       "去 上课|qù shàngkè"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Câu 6 viết 下课了，我喜欢去买书.",
+       "n": [
+        "Trường trung học là nơi học sinh trung học học (câu 4).",
+        "Tan học thì không đi học nữa."
+       ],
+       "g": "去 + động từ: đi làm gì: 去买书."
+      }
+     }
     ]
    },
    {
+    "id": "b08-k4",
     "t": "Quà của Đại Minh",
     "hz": "你买了什么",
     "lines": [
@@ -1211,115 +2810,88 @@ window.KHOA = {
      "B|一 本 是 我 的， 一 本 是 你 的。|yì běn shì wǒ de, yì běn shì nǐ de.|Một quyển của mình, một quyển của cậu.",
      "A|我 的？ 这 本 书 有 多少 页？|wǒ de? zhè běn shū yǒu duōshao yè?|Của mình á? Quyển này bao nhiêu trang?",
      "B|三百 页。 你 喜欢 读书， 你 先 看 吧！|sānbǎi yè. nǐ xǐhuan dúshū, nǐ xiān kàn ba!|Ba trăm trang. Cậu thích đọc sách, cậu đọc trước đi!"
+    ],
+    "qs": [
+     {
+      "id": "b08-k4-c1",
+      "q": "大明 买 了 几 本 书？|Dàmíng mǎi le jǐ běn shū?|Đại Minh mua mấy quyển sách?",
+      "o": [
+       "两 本|liǎng běn",
+       "三 本|sān běn",
+       "一 本|yì běn"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 nói 我买了两本书、一个书包和三个本子.",
+       "n": [
+        "Ba là số quyển vở.",
+        "Một quyển trong số đó là của Đại Minh (dòng 6)."
+       ],
+       "g": "Lượng từ: 本 (sách, vở), 个 (cặp)."
+      }
+     },
+     {
+      "id": "b08-k4-c2",
+      "q": "书包 是 谁 的？|shūbāo shì shéi de?|Cặp sách là của ai?",
+      "o": [
+       "大明 妹妹 的|Dàmíng mèimei de",
+       "大明 的|Dàmíng de",
+       "小文 的|Xiǎo Wén de"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 nói 不是，是我妹妹的.",
+       "n": [
+        "Đại Minh nói không phải của mình.",
+        "Tiểu Văn được tặng một quyển sách, không phải cặp."
+       ],
+       "g": "是…的 chỉ người sở hữu: 是我妹妹的."
+      }
+     },
+     {
+      "id": "b08-k4-c3",
+      "q": "||Vì sao Đại Minh mua cặp sách?",
+      "o": [
+       "后天 是 妹妹 的 生日|hòutiān shì mèimei de shēngrì",
+       "他 没有 书包|tā méiyǒu shūbāo",
+       "妹妹 明天 上学|mèimei míngtiān shàngxué"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 nói 后天是她的生日: cặp là quà sinh nhật em gái.",
+       "n": [
+        "Cặp không phải của Đại Minh.",
+        "Bài không nói chuyện đi học ngày mai."
+       ],
+       "g": "后天 = ngày kia."
+      }
+     },
+     {
+      "id": "b08-k4-c4",
+      "q": "这 本 书 有 多少 页？|zhè běn shū yǒu duōshao yè?|Quyển sách tặng Tiểu Văn có bao nhiêu trang?",
+      "o": [
+       "三百 页|sānbǎi yè",
+       "三十六 页|sānshíliù yè",
+       "一百 页|yìbǎi yè"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8 nói 三百页.",
+       "n": [
+        "Bài này không nhắc đến 36.",
+        "Bài không nhắc đến một trăm."
+       ],
+       "g": "页 = trang. 有多少页？ = có bao nhiêu trang?"
+      }
+     }
     ]
-   }
-  ],
-  "qs": [
-   {
-    "q": "明天 考 什么？|míngtiān kǎo shénme?|Mai kiểm tra nội dung gì?",
-    "o": [
-     "第 五 课 的 课文|dì wǔ kè de kèwén",
-     "第 三十六 课|dì sānshíliù kè",
-     "第 九 课 的 课文|dì jiǔ kè de kèwén"
-    ],
-    "e": [
-     0,
-     3
-    ],
-    "x": {
-     "y": "Dòng 4 Đại Minh nói 第五课的课文，在课本第三十六页.",
-     "n": [
-      "三十六 là số trang, không phải số bài.",
-      "Bài khóa không nhắc đến bài 9."
-     ],
-     "g": "第 + số + 课 = bài thứ…; 第 + số + 页 = trang thứ…. 的 nối định ngữ: 第五课的课文."
-    }
-   },
-   {
-    "q": "明天 几 点 下课？|míngtiān jǐ diǎn xiàkè?|Mai mấy giờ tan lớp?",
-    "o": [
-     "九 点 半|jiǔ diǎn bàn",
-     "八 点|bā diǎn",
-     "九 点|jiǔ diǎn"
-    ],
-    "e": [
-     0,
-     7
-    ],
-    "x": {
-     "y": "Dòng 8 nói 八点上课，九点半下课.",
-     "n": [
-      "八点 là giờ vào học (上课).",
-      "九点 thiếu “rưỡi” (半)."
-     ],
-     "g": "上课 vào học, 下课 tan lớp; 上学 đi học, 放学 tan học (ở trường phổ thông)."
-    }
-   },
-   {
-    "q": "妹妹 下午 几 点 放学？|mèimei xiàwǔ jǐ diǎn fàngxué?|Em gái Đại Minh tan học lúc mấy giờ chiều?",
-    "o": [
-     "四 点|sì diǎn",
-     "七 点 半|qī diǎn bàn",
-     "五 点|wǔ diǎn"
-    ],
-    "e": [
-     1,
-     1
-    ],
-    "x": {
-     "y": "Dòng 2 em nói 七点半上学，下午四点放学.",
-     "n": [
-      "七点半 là giờ đi học buổi sáng.",
-      "Bài không nhắc đến năm giờ."
-     ],
-     "g": "Thời gian đứng trước động từ: 下午四点放学, không nói 放学下午四点."
-    }
-   },
-   {
-    "q": "小文 的 班 有 几 个 学生？|Xiǎo Wén de bān yǒu jǐ ge xuésheng?|Lớp của Tiểu Văn có mấy sinh viên?",
-    "o": [
-     "十 个|shí ge",
-     "八百 个|bābǎi ge",
-     "四十 个|sìshí ge"
-    ],
-    "e": [
-     2,
-     1
-    ],
-    "x": {
-     "y": "Câu 2 viết 我们班有十个学生 (lớp mình có mười sinh viên).",
-     "n": [
-      "八百个 là số sinh viên của cả học viện.",
-      "四十个 là sĩ số lớp của em gái Đại Minh (bài khóa 2)."
-     ],
-     "g": "班 lớp, 学院 học viện. Câu chữ 有: Nơi chốn / tập thể + 有 + số lượng."
-    }
-   },
-   {
-    "q": "书包 是 谁 的？|shūbāo shì shéi de?|Cái cặp sách là của ai?",
-    "o": [
-     "大明 妹妹 的|Dàmíng mèimei de",
-     "大明 的|Dàmíng de",
-     "小文 的|Xiǎo Wén de"
-    ],
-    "e": [
-     3,
-     3
-    ],
-    "x": {
-     "y": "Dòng 4 Đại Minh nói 不是，是我妹妹的。后天是她的生日.",
-     "n": [
-      "Tiểu Văn hỏi “có phải của cậu không” và Đại Minh nói 不是.",
-      "Thứ Đại Minh dành cho Tiểu Văn là một quyển sách (dòng 6)."
-     ],
-     "g": "Hỏi sở hữu: …是谁的？ / …是你的吗？ Lượng từ: 两本书, 一个书包."
-    }
    }
   ]
  },
  "9": {
   "texts": [
    {
+    "id": "b09-k1",
     "t": "Bà hỏi chuyện học",
     "hz": "你会写汉字吗",
     "lines": [
@@ -1331,9 +2903,84 @@ window.KHOA = {
      "B|对不起， 这 个 字 我 不 会 读。|duìbuqǐ, zhè ge zì wǒ bú huì dú.|Cháu xin lỗi, chữ này cháu không biết đọc.",
      "A|没关系， 我 会 读， 我 教 你。|méiguānxi, wǒ huì dú, wǒ jiāo nǐ.|Không sao, bà biết đọc, bà dạy cháu.",
      "B|谢谢 奶奶！ 我 记住 了。|xièxie nǎinai! wǒ jìzhù le.|Cảm ơn bà! Cháu nhớ rồi ạ."
+    ],
+    "qs": [
+     {
+      "id": "b09-k1-c1",
+      "q": "小文 会 写 多少 汉字？|Xiǎo Wén huì xiě duōshao hànzì?|Tiểu Văn biết viết bao nhiêu chữ Hán?",
+      "o": [
+       "三百 个|sānbǎi ge",
+       "一百 个|yìbǎi ge",
+       "三十 个|sānshí ge"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 nói 会。我会写三百个汉字.",
+       "n": [
+        "Bài không nhắc đến một trăm.",
+        "Ba trăm, không phải ba mươi."
+       ],
+       "g": "会 + động từ = biết (làm được nhờ học)."
+      }
+     },
+     {
+      "id": "b09-k1-c2",
+      "q": "小文 学 汉语 几 年 了？|Xiǎo Wén xué Hànyǔ jǐ nián le?|Tiểu Văn học tiếng Hán được mấy năm rồi?",
+      "o": [
+       "两 年|liǎng nián",
+       "一 年 半|yì nián bàn",
+       "半 年|bàn nián"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 nói 两年了: một năm rưỡi ở Việt Nam và nửa năm ở đây.",
+       "n": [
+        "一年半 chỉ là thời gian học ở Việt Nam.",
+        "半年 chỉ là thời gian học ở đây."
+       ],
+       "g": "Động từ + thời gian + 了: đã … được bao lâu: 学了一年半."
+      }
+     },
+     {
+      "id": "b09-k1-c3",
+      "q": "||Vì sao bà dạy Tiểu Văn?",
+      "o": [
+       "小文 不 会 读 这 个 字|Xiǎo Wén bú huì dú zhè ge zì",
+       "小文 不 会 写 汉字|Xiǎo Wén bú huì xiě hànzì",
+       "小文 忘 了 这 个 字|Xiǎo Wén wàng le zhè ge zì"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 Tiểu Văn nói 这个字我不会读, dòng 7 bà nói 我教你.",
+       "n": [
+        "Tiểu Văn biết viết 300 chữ.",
+        "Tiểu Văn chưa học chữ này, không phải quên."
+       ],
+       "g": "能 = có thể; 会 = biết. 你能读这个字吗？"
+      }
+     },
+     {
+      "id": "b09-k1-c4",
+      "q": "||Cuối cùng Tiểu Văn thế nào?",
+      "o": [
+       "记住 了|jìzhù le",
+       "忘 了|wàng le",
+       "不 想 学|bù xiǎng xué"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8 nói 谢谢奶奶！我记住了.",
+       "n": [
+        "Ngược với 记住.",
+        "Tiểu Văn cảm ơn bà và nhớ được chữ."
+       ],
+       "g": "记住 = nhớ được, 忘 = quên."
+      }
+     }
     ]
    },
    {
+    "id": "b09-k2",
     "t": "Em quên rồi à?",
     "hz": "这个字怎么读",
     "lines": [
@@ -1345,9 +2992,84 @@ window.KHOA = {
      "B|好， 你 试 试： 写 三 次， 读 三 次。|hǎo, nǐ shì shi: xiě sān cì, dú sān cì.|Được, em thử xem: viết ba lần, đọc ba lần.",
      "A|我 写 了， 也 读 了。 老师， 我 记住 了！|wǒ xiě le, yě dú le. lǎoshī, wǒ jìzhù le!|Em viết rồi, đọc rồi. Cô ơi, em nhớ rồi!",
      "B|很 好！ 你 学习 很 认真。|hěn hǎo! nǐ xuéxí hěn rènzhēn.|Tốt lắm! Em học rất chăm chỉ."
+    ],
+    "qs": [
+     {
+      "id": "b09-k2-c1",
+      "q": "||Học sinh hỏi cô điều gì?",
+      "o": [
+       "这 个 字 怎么 读|zhè ge zì zěnme dú",
+       "这 个 字 怎么 写|zhè ge zì zěnme xiě",
+       "这 个 字 我们 学 了 吗|zhè ge zì wǒmen xué le ma"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Dòng 1 hỏi 王老师，这个字怎么读？",
+       "n": [
+        "Học sinh vẫn nhớ cách viết (dòng 5).",
+        "Câu 我们学了 là cô nói (dòng 2)."
+       ],
+       "g": "怎么 + động từ = làm thế nào: 怎么读, 怎么写."
+      }
+     },
+     {
+      "id": "b09-k2-c2",
+      "q": "||Học sinh còn nhớ gì về chữ này?",
+      "o": [
+       "记得 怎么 写|jìde zěnme xiě",
+       "记得 怎么 读|jìde zěnme dú",
+       "都 不 记得|dōu bú jìde"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 4 cô hỏi, dòng 5 học sinh nói 记得，我会写.",
+       "n": [
+        "Học sinh quên cách đọc.",
+        "Học sinh vẫn nhớ cách viết."
+       ],
+       "g": "记得 = còn nhớ; 忘记 = quên."
+      }
+     },
+     {
+      "id": "b09-k2-c3",
+      "q": "||Cô bảo học sinh làm gì?",
+      "o": [
+       "写 三 次， 读 三 次|xiě sān cì, dú sān cì",
+       "写 一 次|xiě yí cì",
+       "读 三 次|dú sān cì"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 cô nói 你试试：写三次，读三次.",
+       "n": [
+        "Cô bảo viết ba lần.",
+        "Còn phải viết ba lần nữa."
+       ],
+       "g": "Động từ + số + 次 = làm mấy lần."
+      }
+     },
+     {
+      "id": "b09-k2-c4",
+      "q": "||Cô nhận xét học sinh thế nào?",
+      "o": [
+       "学习 很 认真|xuéxí hěn rènzhēn",
+       "不 认真|bú rènzhēn",
+       "忘 了 很 多 字|wàng le hěn duō zì"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8 cô nói 很好！你学习很认真.",
+       "n": [
+        "Ngược với lời cô.",
+        "Học sinh chỉ quên cách đọc một chữ."
+       ],
+       "g": "认真 = chăm chỉ, cẩn thận."
+      }
+     }
     ]
    },
    {
+    "id": "b09-k3",
     "t": "Giờ học tiếng Trung",
     "hz": "中文课",
     "lines": [
@@ -1358,9 +3080,84 @@ window.KHOA = {
      "|王 老师 教 我们 汉字， 也 教 我们 很 多 知识。|Wáng lǎoshī jiāo wǒmen hànzì, yě jiāo wǒmen hěn duō zhīshi.|Cô Vương dạy chúng mình chữ Hán, cũng dạy chúng mình nhiều kiến thức.",
      "|学 的 汉字， 我 都 写 三 次， 读 三 次。|xué de hànzì, wǒ dōu xiě sān cì, dú sān cì.|Những chữ Hán đã học, mình đều viết ba lần, đọc ba lần.",
      "|我 学习 很 认真， 不 想 忘记 学 的 字。|wǒ xuéxí hěn rènzhēn, bù xiǎng wàngjì xué de zì.|Mình học rất chăm, không muốn quên những chữ đã học."
+    ],
+    "qs": [
+     {
+      "id": "b09-k3-c1",
+      "q": "小文 学 什么 外语？|Xiǎo Wén xué shénme wàiyǔ?|Tiểu Văn học ngoại ngữ gì?",
+      "o": [
+       "中文|Zhōngwén",
+       "越南 话|Yuènán huà",
+       "不 学 外语|bù xué wàiyǔ"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Câu 1 viết 我们学院的学生都学外语，我学中文.",
+       "n": [
+        "Tiếng Việt là tiếng mẹ đẻ của Tiểu Văn.",
+        "Sinh viên học viện đều học ngoại ngữ."
+       ],
+       "g": "外语 = ngoại ngữ. 中文 / 汉语 = tiếng Trung."
+      }
+     },
+     {
+      "id": "b09-k3-c2",
+      "q": "||Trong giờ học cô Vương nói tiếng gì?",
+      "o": [
+       "汉语|Hànyǔ",
+       "越南 话|Yuènán huà",
+       "不 说话|bù shuōhuà"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Câu 2 viết 王老师上课的时候说汉语.",
+       "n": [
+        "Bài không nói cô nói tiếng Việt.",
+        "Cô có nói, và Tiểu Văn hiểu hết."
+       ],
+       "g": "…的时候 = lúc …. 明白 = hiểu."
+      }
+     },
+     {
+      "id": "b09-k3-c3",
+      "q": "||Trong giờ học không được làm gì?",
+      "o": [
+       "和 同学 说话|hé tóngxué shuōhuà",
+       "回答 老师|huídá lǎoshī",
+       "写 汉字|xiě hànzì"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Câu 4 viết 上课的时候不能和同学说话.",
+       "n": [
+        "Cô hỏi thì học sinh trả lời (câu 3).",
+        "Cô dạy chữ Hán, học sinh viết chữ."
+       ],
+       "g": "不能 = không được, không thể."
+      }
+     },
+     {
+      "id": "b09-k3-c4",
+      "q": "||Vì sao Tiểu Văn viết mỗi chữ ba lần?",
+      "o": [
+       "不 想 忘记 学 的 字|bù xiǎng wàngjì xué de zì",
+       "老师 不 认真|lǎoshī bú rènzhēn",
+       "她 不 会 写|tā bú huì xiě"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Câu 6 nói viết ba lần, đọc ba lần; câu 7 nói lý do: 不想忘记学的字.",
+       "n": [
+        "Bài không nói cô giáo không chăm chỉ.",
+        "Tiểu Văn biết viết."
+       ],
+       "g": "学的字 = chữ đã học (động từ + 的 + danh từ)."
+      }
+     }
     ]
    },
    {
+    "id": "b09-k4",
     "t": "Học tiếng Việt",
     "hz": "你会说什么外语",
     "lines": [
@@ -1372,115 +3169,88 @@ window.KHOA = {
      "B|星期 六 下午 我 不 能， 我 有 课。 星期天 上午 吧。|xīngqī liù xiàwǔ wǒ bù néng, wǒ yǒu kè. xīngqītiān shàngwǔ ba.|Chiều thứ Bảy mình không được, mình có tiết học. Sáng Chủ nhật nhé.",
      "A|好！ 我 会 很 认真！|hǎo! wǒ huì hěn rènzhēn!|Được! Mình sẽ học thật chăm!",
      "B|好， 我 记 了： 星期天 上午 九 点。|hǎo, wǒ jì le: xīngqītiān shàngwǔ jiǔ diǎn.|Được, mình ghi lại rồi: chín giờ sáng Chủ nhật."
+    ],
+    "qs": [
+     {
+      "id": "b09-k4-c1",
+      "q": "小文 会 说 什么 外语？|Xiǎo Wén huì shuō shénme wàiyǔ?|Tiểu Văn biết nói ngoại ngữ nào?",
+      "o": [
+       "中文|Zhōngwén",
+       "越南 话|Yuènán huà",
+       "不 会 说 外语|bú huì shuō wàiyǔ"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 Tiểu Văn nói 我会说中文.",
+       "n": [
+        "Tiếng Việt là tiếng của Tiểu Văn, không phải ngoại ngữ.",
+        "Tiểu Văn biết tiếng Trung."
+       ],
+       "g": "会说 + ngôn ngữ = biết nói tiếng …."
+      }
+     },
+     {
+      "id": "b09-k4-c2",
+      "q": "||Đại Minh muốn học gì?",
+      "o": [
+       "越南 话|Yuènán huà",
+       "中文|Zhōngwén",
+       "汉字|hànzì"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3 Đại Minh nói 我想学越南话，你能教我吗？",
+       "n": [
+        "Đại Minh là người Trung Quốc, đã biết tiếng Trung.",
+        "Đại Minh đã biết chữ Hán."
+       ],
+       "g": "想 + động từ = muốn. 能 + động từ = có thể."
+      }
+     },
+     {
+      "id": "b09-k4-c3",
+      "q": "||Chiều thứ Bảy Tiểu Văn có rảnh không?",
+      "o": [
+       "不 能， 她 有 课|bù néng, tā yǒu kè",
+       "能|néng",
+       "她 有 时间|tā yǒu shíjiān"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 nói 星期六下午我不能，我有课.",
+       "n": [
+        "Tiểu Văn nói không được.",
+        "Tiểu Văn có giờ học, không rảnh."
+       ],
+       "g": "不能 + lý do: 不能，我有课."
+      }
+     },
+     {
+      "id": "b09-k4-c4",
+      "q": "||Cuối cùng hai bạn hẹn học lúc nào?",
+      "o": [
+       "星期天 上午 九 点|xīngqītiān shàngwǔ jiǔ diǎn",
+       "星期 六 下午|xīngqī liù xiàwǔ",
+       "星期天 下午|xīngqītiān xiàwǔ"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8 nói 星期天上午九点.",
+       "n": [
+        "Chiều thứ Bảy Tiểu Văn có giờ học.",
+        "Hẹn buổi sáng, không phải buổi chiều."
+       ],
+       "g": "星期天 = Chủ nhật."
+      }
+     }
     ]
-   }
-  ],
-  "qs": [
-   {
-    "q": "小文 会 写 多少 个 汉字？|Xiǎo Wén huì xiě duōshao ge hànzì?|Tiểu Văn viết được bao nhiêu chữ Hán?",
-    "o": [
-     "三百 个|sānbǎi ge",
-     "一百 个|yìbǎi ge",
-     "三十 个|sānshí ge"
-    ],
-    "e": [
-     0,
-     1
-    ],
-    "x": {
-     "y": "Dòng 2 Tiểu Văn nói 我会写三百个汉字.",
-     "n": [
-      "Bài không nói một trăm chữ.",
-      "三十个 thiếu chữ 百 (trăm); bà còn ngạc nhiên 三百个！ ở dòng 3."
-     ],
-     "g": "会 + động từ: biết làm (nhờ học mà biết): 会说中文, 会写汉字."
-    }
-   },
-   {
-    "q": "小文 学 汉语 几 年 了？|Xiǎo Wén xué Hànyǔ jǐ nián le?|Tiểu Văn học tiếng Hán mấy năm rồi?",
-    "o": [
-     "两 年|liǎng nián",
-     "一 年 半|yì nián bàn",
-     "半年|bànnián"
-    ],
-    "e": [
-     0,
-     3
-    ],
-    "x": {
-     "y": "Dòng 4 nói 两年了。在越南学了一年半，在这儿学了半年 (tổng cộng hai năm).",
-     "n": [
-      "一年半 chỉ là thời gian học ở Việt Nam.",
-      "半年 chỉ là thời gian học ở đây."
-     ],
-     "g": "Động từ + 了 + thời gian: 学了一年半 (đã học một năm rưỡi). …几年了？ hỏi đã bao nhiêu năm."
-    }
-   },
-   {
-    "q": "王 老师 要 小文 做 什么？|Wáng lǎoshī yào Xiǎo Wén zuò shénme?|Cô Vương bảo Tiểu Văn làm gì?",
-    "o": [
-     "写 三 次， 读 三 次|xiě sān cì, dú sān cì",
-     "去 问 大明|qù wèn Dàmíng",
-     "写 一 次|xiě yí cì"
-    ],
-    "e": [
-     1,
-     5
-    ],
-    "x": {
-     "y": "Dòng 6 cô nói 你试试：写三次，读三次.",
-     "n": [
-      "Cô không bảo Tiểu Văn hỏi Đại Minh.",
-      "Cô bảo viết ba lần, không phải một lần."
-     ],
-     "g": "试试 = thử xem (lặp động từ cho nhẹ nhàng). 忘了 / 忘记了 = quên rồi; 记住了 = nhớ kỹ rồi."
-    }
-   },
-   {
-    "q": "上课 的 时候 不 能 做 什么？|shàngkè de shíhou bù néng zuò shénme?|Trong giờ học không được làm gì?",
-    "o": [
-     "和 同学 说话|hé tóngxué shuōhuà",
-     "回答 老师|huídá lǎoshī",
-     "说 汉语|shuō Hànyǔ"
-    ],
-    "e": [
-     2,
-     3
-    ],
-    "x": {
-     "y": "Câu 4 viết 上课的时候不能和同学说话.",
-     "n": [
-      "Câu 3 nói 老师问，我们回答: sinh viên phải trả lời.",
-      "Câu 2 nói cô Vương nói tiếng Hán trong giờ học."
-     ],
-     "g": "能 / 不能: có thể / không được (vì điều kiện hoặc quy định). 和 + người + 说话 = nói chuyện với ai."
-    }
-   },
-   {
-    "q": "大明 想 学 什么？|Dàmíng xiǎng xué shénme?|Đại Minh muốn học gì?",
-    "o": [
-     "越南 话|Yuènán huà",
-     "中文|Zhōngwén",
-     "汉字|hànzì"
-    ],
-    "e": [
-     3,
-     2
-    ],
-    "x": {
-     "y": "Dòng 3 Đại Minh nói 我想学越南话，你能教我吗？",
-     "n": [
-      "Đại Minh là người Trung Quốc, tiếng Trung là tiếng mẹ đẻ của cậu.",
-      "Bài không nói Đại Minh muốn học chữ Hán."
-     ],
-     "g": "会 (biết, do học) khác 能 (có thể, làm được trong hoàn cảnh này): 我会说中文 / 星期六下午我不能."
-    }
    }
   ]
  },
  "10": {
   "texts": [
    {
+    "id": "b10-k1",
     "t": "Mẹ đến thăm phòng",
     "hz": "你住在哪里",
     "lines": [
@@ -1493,9 +3263,84 @@ window.KHOA = {
      "A|洗手间 在 哪里？|xǐshǒujiān zài nǎlǐ?|Nhà vệ sinh ở đâu?",
      "B|在 这里， 门口 那 间。|zài zhèlǐ, ménkǒu nà jiān.|Ở đây, gian cạnh cửa ra vào ạ.",
      "A|这里 很 好！ 你 爸爸 也 来 看 看 吧。|zhèlǐ hěn hǎo! nǐ bàba yě lái kàn kan ba.|Ở đây tốt đấy! Bố con cũng vào xem đi."
+    ],
+    "qs": [
+     {
+      "id": "b10-k1-c1",
+      "q": "小文 住 在 哪里？|Xiǎo Wén zhù zài nǎlǐ?|Tiểu Văn ở đâu?",
+      "o": [
+       "学校|xuéxiào",
+       "大明 家|Dàmíng jiā",
+       "越南|Yuènán"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 nói 我住在学校，那是我住的楼.",
+       "n": [
+        "Bài không nói Tiểu Văn ở nhà Đại Minh.",
+        "Tiểu Văn đang ở bên này, mẹ sang thăm."
+       ],
+       "g": "住在 + nơi chốn = sống ở đâu. 哪里 = 哪儿."
+      }
+     },
+     {
+      "id": "b10-k1-c2",
+      "q": "小文 的 房间 在 几 楼？|Xiǎo Wén de fángjiān zài jǐ lóu?|Phòng Tiểu Văn ở tầng mấy?",
+      "o": [
+       "五 楼|wǔ lóu",
+       "一 楼|yī lóu",
+       "三 楼|sān lóu"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 nói 在五楼.",
+       "n": [
+        "Bài này không nhắc đến tầng một.",
+        "Bài này không nhắc đến tầng ba."
+       ],
+       "g": "几楼？ = tầng mấy? Số + 楼: 五楼."
+      }
+     },
+     {
+      "id": "b10-k1-c3",
+      "q": "||Trong phòng có gì?",
+      "o": [
+       "一 个 电脑|yí ge diànnǎo",
+       "一 个 电视|yí ge diànshì",
+       "电视 和 电脑|diànshì hé diànnǎo"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 nói 没有电视，有一个电脑.",
+       "n": [
+        "Phòng không có ti vi.",
+        "Chỉ có máy tính."
+       ],
+       "g": "没有…，有… = không có …, có …."
+      }
+     },
+     {
+      "id": "b10-k1-c4",
+      "q": "洗手间 在 哪里？|xǐshǒujiān zài nǎlǐ?|Nhà vệ sinh ở đâu?",
+      "o": [
+       "门口 那 间|ménkǒu nà jiān",
+       "一 楼|yī lóu",
+       "没有 洗手间|méiyǒu xǐshǒujiān"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8 nói 在这里，门口那间.",
+       "n": [
+        "Phòng ở tầng năm, nhà vệ sinh ở ngay trong phòng.",
+        "Có nhà vệ sinh ngay cạnh cửa."
+       ],
+       "g": "间 là lượng từ của phòng. 门口 = cửa ra vào."
+      }
+     }
     ]
    },
    {
+    "id": "b10-k2",
     "t": "Ví của con đâu?",
     "hz": "我的钱包呢",
     "lines": [
@@ -1507,9 +3352,84 @@ window.KHOA = {
      "B|楼上 的 手机 没有 电 了。|lóushàng de shǒujī méiyǒu diàn le.|Điện thoại trên lầu hết pin rồi.",
      "A|那 怎么 打电话？|nà zěnme dǎdiànhuà?|Thế thì gọi điện bằng gì ạ?",
      "B|家里 有 电话， 这里！|jiālǐ yǒu diànhuà, zhèlǐ!|Trong nhà có điện thoại bàn, đây này!"
+    ],
+    "qs": [
+     {
+      "id": "b10-k2-c1",
+      "q": "||Đại Minh định làm gì?",
+      "o": [
+       "和 小文 去 买 东西|hé Xiǎo Wén qù mǎi dōngxi",
+       "一 个 人 去 学校|yí ge rén qù xuéxiào",
+       "和 妈妈 去 买 东西|hé māma qù mǎi dōngxi"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5 nói 我和小文去买东西，我要打电话.",
+       "n": [
+        "Đại Minh đi cùng Tiểu Văn, không đi trường.",
+        "Đại Minh đi với Tiểu Văn, không phải với mẹ."
+       ],
+       "g": "买东西 = mua đồ, đi mua sắm."
+      }
+     },
+     {
+      "id": "b10-k2-c2",
+      "q": "钱包 在 哪儿？|qiánbāo zài nǎr?|Ví ở đâu?",
+      "o": [
+       "在 门口|zài ménkǒu",
+       "在 楼上|zài lóushàng",
+       "不 在 家里|bú zài jiālǐ"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 2 mẹ bảo xem áo ở cửa, dòng 3 Đại Minh thấy 钱包在，钱也在.",
+       "n": [
+        "Trên lầu là điện thoại.",
+        "Ví vẫn ở nhà."
+       ],
+       "g": "在 = có ở đó: 钱包在 (ví còn đây)."
+      }
+     },
+     {
+      "id": "b10-k2-c3",
+      "q": "||Vì sao không dùng được điện thoại trên lầu?",
+      "o": [
+       "手机 没有 电 了|shǒujī méiyǒu diàn le",
+       "手机 不 在 家|shǒujī bú zài jiā",
+       "没有 钱|méiyǒu qián"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 mẹ nói 楼上的手机没有电了.",
+       "n": [
+        "Điện thoại vẫn ở nhà, trên lầu.",
+        "Đại Minh có tiền (dòng 3)."
+       ],
+       "g": "电 = điện. 没有电了 = hết pin rồi."
+      }
+     },
+     {
+      "id": "b10-k2-c4",
+      "q": "||Cuối cùng Đại Minh gọi điện bằng gì?",
+      "o": [
+       "家里 的 电话|jiālǐ de diànhuà",
+       "楼上 的 手机|lóushàng de shǒujī",
+       "妈妈 的 手机|māma de shǒujī"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8 mẹ nói 家里有电话，这里！",
+       "n": [
+        "Điện thoại di động đã hết pin.",
+        "Bài không nhắc đến điện thoại của mẹ."
+       ],
+       "g": "电话 điện thoại (bàn), 手机 điện thoại di động."
+      }
+     }
     ]
    },
    {
+    "id": "b10-k3",
     "t": "Nhà của tôi",
     "hz": "我的家",
     "lines": [
@@ -1520,9 +3440,84 @@ window.KHOA = {
      "|爸爸 喜欢 看 电视， 他 的 房间 有 一 个 电视机。|bàba xǐhuan kàn diànshì, tā de fángjiān yǒu yí ge diànshìjī.|Bố thích xem ti vi, phòng bố có một cái ti vi.",
      "|星期天 我 在家 洗 衣服， 星期 一 穿。|xīngqītiān wǒ zàijiā xǐ yīfu, xīngqī yī chuān.|Chủ nhật mình ở nhà giặt quần áo, để thứ Hai mặc.",
      "|我 很 喜欢 我 的 家！|wǒ hěn xǐhuan wǒ de jiā!|Mình rất thích nhà của mình!"
+    ],
+    "qs": [
+     {
+      "id": "b10-k3-c1",
+      "q": "大明 家 在 几 楼？|Dàmíng jiā zài jǐ lóu?|Nhà Đại Minh ở tầng mấy?",
+      "o": [
+       "三 楼|sān lóu",
+       "五 楼|wǔ lóu",
+       "一 楼|yī lóu"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Câu 1 viết 我家在三楼.",
+       "n": [
+        "Bài này không nhắc đến tầng năm.",
+        "Bài này không nhắc đến tầng một."
+       ],
+       "g": "家 = nhà. 在 + số + 楼."
+      }
+     },
+     {
+      "id": "b10-k3-c2",
+      "q": "||Ông bà Đại Minh ở đâu?",
+      "o": [
+       "楼下|lóuxià",
+       "三 楼|sān lóu",
+       "越南|Yuènán"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Câu 3 viết 爷爷奶奶不住在这里，他们住在楼下.",
+       "n": [
+        "Tầng ba là nhà Đại Minh, ông bà không ở đó.",
+        "Bài không nhắc đến Việt Nam."
+       ],
+       "g": "楼上 tầng trên, 楼下 tầng dưới."
+      }
+     },
+     {
+      "id": "b10-k3-c3",
+      "q": "||Phòng Đại Minh không có gì?",
+      "o": [
+       "电视|diànshì",
+       "电脑|diànnǎo",
+       "床|chuáng"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Câu 4 viết 我的房间有床、桌子和电脑，没有电视.",
+       "n": [
+        "Phòng có máy tính.",
+        "Phòng có giường."
+       ],
+       "g": "Liệt kê: A、B 和 C."
+      }
+     },
+     {
+      "id": "b10-k3-c4",
+      "q": "||Đại Minh giặt quần áo khi nào?",
+      "o": [
+       "星期天|xīngqītiān",
+       "星期 一|xīngqī yī",
+       "星期 六|xīngqī liù"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Câu 6 viết 星期天我在家洗衣服，星期一穿.",
+       "n": [
+        "Thứ Hai là ngày mặc.",
+        "Bài không nhắc đến thứ Bảy."
+       ],
+       "g": "洗衣服 = giặt quần áo, 穿 = mặc."
+      }
+     }
     ]
    },
    {
+    "id": "b10-k4",
     "t": "Gọi điện cho mẹ",
     "hz": "打电话",
     "lines": [
@@ -1534,135 +3529,88 @@ window.KHOA = {
      "B|你 有 钱 吗？ 衣服 多 不 多？|nǐ yǒu qián ma? yīfu duō bu duō?|Con có tiền không? Quần áo có đủ không?",
      "A|有 钱， 衣服 也 很 多。 妈妈， 我 的 手机 没有 电 了， 晚上 打电话， 好 吗？|yǒu qián, yīfu yě hěn duō. māma, wǒ de shǒujī méiyǒu diàn le, wǎnshang dǎdiànhuà, hǎo ma?|Con có tiền, quần áo cũng nhiều. Mẹ ơi, điện thoại con sắp hết pin, tối con gọi lại nhé?",
      "B|好！ 再见！|hǎo! zàijiàn!|Ừ! Tạm biệt con!"
+    ],
+    "qs": [
+     {
+      "id": "b10-k4-c1",
+      "q": "小文 在 哪里？|Xiǎo Wén zài nǎlǐ?|Lúc gọi điện Tiểu Văn ở đâu?",
+      "o": [
+       "在 大明 家里|zài Dàmíng jiālǐ",
+       "在 学校|zài xuéxiào",
+       "在 越南|zài Yuènán"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3 nói 我在大明家里.",
+       "n": [
+        "Lúc đó Tiểu Văn không ở trường.",
+        "Mẹ Tiểu Văn mới ở Việt Nam."
+       ],
+       "g": "你在哪里？ = con đang ở đâu?"
+      }
+     },
+     {
+      "id": "b10-k4-c2",
+      "q": "||Hôm nay là ngày gì?",
+      "o": [
+       "大明 的 生日|Dàmíng de shēngrì",
+       "小文 的 生日|Xiǎo Wén de shēngrì",
+       "新年|xīnnián"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5 nói 今天是大明的生日，我们在吃饭.",
+       "n": [
+        "Bài này không nói đến sinh nhật Tiểu Văn.",
+        "Bài không nói đến năm mới."
+       ],
+       "g": "在 + động từ = đang: 我们在吃饭."
+      }
+     },
+     {
+      "id": "b10-k4-c3",
+      "q": "||Mẹ lo chuyện gì?",
+      "o": [
+       "钱 和 衣服|qián hé yīfu",
+       "电脑|diànnǎo",
+       "学习|xuéxí"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 mẹ hỏi 你有钱吗？衣服多不多？",
+       "n": [
+        "Bài không nhắc đến máy tính.",
+        "Mẹ không hỏi chuyện học."
+       ],
+       "g": "Câu hỏi chính phản với tính từ: 多不多？ = có nhiều không?"
+      }
+     },
+     {
+      "id": "b10-k4-c4",
+      "q": "||Vì sao Tiểu Văn hẹn tối gọi lại?",
+      "o": [
+       "手机 没有 电 了|shǒujī méiyǒu diàn le",
+       "她 没有 钱|tā méiyǒu qián",
+       "她 在 学校|tā zài xuéxiào"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7 nói 我的手机没有电了，晚上打电话，好吗？",
+       "n": [
+        "Tiểu Văn nói mình có tiền.",
+        "Tiểu Văn đang ở nhà Đại Minh."
+       ],
+       "g": "打电话 = gọi điện."
+      }
+     }
     ]
-   }
-  ],
-  "qs": [
-   {
-    "q": "小文 的 房间 在 几 楼？|Xiǎo Wén de fángjiān zài jǐ lóu?|Phòng của Tiểu Văn ở tầng mấy?",
-    "o": [
-     "五 楼|wǔ lóu",
-     "三 楼|sān lóu",
-     "一 楼|yī lóu"
-    ],
-    "e": [
-     0,
-     3
-    ],
-    "x": {
-     "y": "Dòng 4 Tiểu Văn nói 在五楼.",
-     "n": [
-      "三楼 là tầng nhà Đại Minh (bài khóa 3).",
-      "Bài không nhắc đến tầng một."
-     ],
-     "g": "Số + 楼 = tầng…: 五楼. Hỏi: 在几楼？"
-    }
-   },
-   {
-    "q": "小文 的 房间 有 什么？|Xiǎo Wén de fángjiān yǒu shénme?|Phòng của Tiểu Văn có gì?",
-    "o": [
-     "一 个 电脑|yí ge diànnǎo",
-     "一 个 电视|yí ge diànshì",
-     "电视 和 电脑|diànshì hé diànnǎo"
-    ],
-    "e": [
-     0,
-     5
-    ],
-    "x": {
-     "y": "Dòng 6 Tiểu Văn nói 没有电视，有一个电脑.",
-     "n": [
-      "Tiểu Văn nói rõ không có ti vi.",
-      "Chỉ có máy tính, không có ti vi."
-     ],
-     "g": "Câu chữ 有 và phủ định 没有: 没有电视，有一个电脑."
-    }
-   },
-   {
-    "q": "大明 的 钱包 在 哪里？|Dàmíng de qiánbāo zài nǎlǐ?|Ví của Đại Minh ở đâu?",
-    "o": [
-     "门口|ménkǒu",
-     "楼上|lóushàng",
-     "楼下|lóuxià"
-    ],
-    "e": [
-     1,
-     1
-    ],
-    "x": {
-     "y": "Dòng 2 mẹ nói 你的衣服在门口，你看看; dòng 3 Đại Minh tìm thấy ví ở đó: 钱包在，钱也在.",
-     "n": [
-      "楼上 là chỗ để điện thoại di động (dòng 4).",
-      "Tầng dưới là nơi ông bà Đại Minh ở (bài khóa 3), không liên quan đến cái ví."
-     ],
-     "g": "在 + nơi chốn: 衣服在门口, 手机在楼上. 看看 = xem thử."
-    }
-   },
-   {
-    "q": "||Vì sao Đại Minh không dùng điện thoại di động được?",
-    "o": [
-     "手机 没有 电 了|shǒujī méiyǒu diàn le",
-     "手机 不 在 家里|shǒujī bú zài jiālǐ",
-     "他 没有 钱|tā méiyǒu qián"
-    ],
-    "e": [
-     1,
-     5
-    ],
-    "x": {
-     "y": "Dòng 6 mẹ nói 楼上的手机没有电了 (điện thoại trên lầu hết pin rồi).",
-     "n": [
-      "Điện thoại vẫn ở trong nhà, trên lầu (dòng 4).",
-      "Dòng 3 nói 钱也在, Đại Minh có tiền."
-     ],
-     "g": "没有电了 = hết điện, hết pin. 了 cuối câu báo tình hình đã thay đổi."
-    }
-   },
-   {
-    "q": "大明 的 爷爷 奶奶 住 在 哪里？|Dàmíng de yéye nǎinai zhù zài nǎlǐ?|Ông bà của Đại Minh sống ở đâu?",
-    "o": [
-     "楼下|lóuxià",
-     "楼上|lóushàng",
-     "大明 的 房间|Dàmíng de fángjiān"
-    ],
-    "e": [
-     2,
-     2
-    ],
-    "x": {
-     "y": "Câu 3 viết 爷爷奶奶不住在这里，他们住在楼下.",
-     "n": [
-      "Bài không nói ông bà ở tầng trên.",
-      "Phòng của Đại Minh chỉ có Đại Minh ở (câu 2)."
-     ],
-     "g": "住在 + nơi chốn = sống ở…. 楼上 tầng trên, 楼下 tầng dưới."
-    }
-   },
-   {
-    "q": "小文 在 哪里 打电话？|Xiǎo Wén zài nǎlǐ dǎdiànhuà?|Tiểu Văn gọi điện cho mẹ từ đâu?",
-    "o": [
-     "大明 家里|Dàmíng jiālǐ",
-     "越南|Yuènán",
-     "学校|xuéxiào"
-    ],
-    "e": [
-     3,
-     2
-    ],
-    "x": {
-     "y": "Dòng 3 Tiểu Văn nói 我在大明家里.",
-     "n": [
-      "Người đang ở Việt Nam là mẹ Tiểu Văn.",
-      "Tiểu Văn ở trường, nhưng hôm nay đến nhà Đại Minh dự sinh nhật."
-     ],
-     "g": "在 + nơi chốn + 做 什么: 你在那里做什么？ 在 + động từ: đang làm: 我们在吃饭."
-    }
    }
   ]
  },
  "11": {
   "texts": [
    {
+    "id": "b11-k1",
     "t": "Hỏi đường trong trường",
     "hz": "王老师在哪儿",
     "lines": [
@@ -1675,9 +3623,84 @@ window.KHOA = {
      "A|是 外边 那 个 门 吗？|shì wàibian nà ge mén ma?|Có phải cửa bên ngoài kia không ạ?",
      "B|不 是， 是 里边 这 个 门。|bú shì, shì lǐbian zhè ge mén.|Không phải, là cửa bên trong này.",
      "A|谢谢 您！|xièxie nín!|Em cảm ơn ạ!"
+    ],
+    "qs": [
+     {
+      "id": "b11-k1-c1",
+      "q": "王 老师 的 房间 在 哪儿？|Wáng lǎoshī de fángjiān zài nǎr?|Phòng cô Vương ở đâu?",
+      "o": [
+       "二 楼 左边 第 一 个|èr lóu zuǒbian dì yī ge",
+       "二 楼 右边|èr lóu yòubian",
+       "一 楼 门 的 旁边|yī lóu mén de pángbiān"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 nói 你上二楼，左边第一个房间是王老师的.",
+       "n": [
+        "Bên phải không phải phòng cô.",
+        "Cạnh cửa tầng một là nhà vệ sinh."
+       ],
+       "g": "Phương vị: 左边 bên trái, 右边 bên phải, 旁边 bên cạnh."
+      }
+     },
+     {
+      "id": "b11-k1-c2",
+      "q": "||这边 ở dòng 3 là bên nào?",
+      "o": [
+       "右边|yòubian",
+       "左边|zuǒbian",
+       "外边|wàibian"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 nói 不是，这边是右边.",
+       "n": [
+        "Phòng cô Vương mới ở bên trái.",
+        "Bài không nói đến bên ngoài ở đây."
+       ],
+       "g": "这边 bên này, 那边 bên kia."
+      }
+     },
+     {
+      "id": "b11-k1-c3",
+      "q": "洗手间 在 哪儿？|xǐshǒujiān zài nǎr?|Nhà vệ sinh ở đâu?",
+      "o": [
+       "一 楼， 门 的 旁边|yī lóu, mén de pángbiān",
+       "二 楼 左边|èr lóu zuǒbian",
+       "二 楼 右边|èr lóu yòubian"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 nói 在一楼，门的旁边.",
+       "n": [
+        "Tầng hai bên trái là phòng cô Vương.",
+        "Bài không nói nhà vệ sinh ở tầng hai."
+       ],
+       "g": "Danh từ + 的 + phương vị: 门的旁边."
+      }
+     },
+     {
+      "id": "b11-k1-c4",
+      "q": "||Nhà vệ sinh ở cạnh cửa nào?",
+      "o": [
+       "里边 这 个 门|lǐbian zhè ge mén",
+       "外边 那 个 门|wàibian nà ge mén",
+       "二 楼 的 门|èr lóu de mén"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8 nói 不是，是里边这个门.",
+       "n": [
+        "Dòng 8 nói không phải cửa ngoài.",
+        "Nhà vệ sinh ở tầng một."
+       ],
+       "g": "里边 bên trong, 外边 bên ngoài."
+      }
+     }
     ]
    },
    {
+    "id": "b11-k2",
     "t": "Điện thoại đâu rồi?",
     "hz": "我的手机呢",
     "lines": [
@@ -1689,9 +3712,84 @@ window.KHOA = {
      "B|床 上 有 很 多 衣服， 是不是 在 衣服 中间？|chuáng shang yǒu hěn duō yīfu, shìbushì zài yīfu zhōngjiān?|Trên giường nhiều quần áo, có phải ở giữa đống quần áo không?",
      "A|在 这里！ 在 衣服 下边。 谢谢 你！|zài zhèlǐ! zài yīfu xiàbian. xièxie nǐ!|Đây rồi! Ở dưới đống quần áo. Cảm ơn cậu!",
      "B|不客气。 我们 的 手机 都 在 下边！|búkèqi. wǒmen de shǒujī dōu zài xiàbian!|Không có gì. Điện thoại của hai đứa mình đều nằm ở dưới!"
+    ],
+    "qs": [
+     {
+      "id": "b11-k2-c1",
+      "q": "桌子 下边 的 手机 是 谁 的？|zhuōzi xiàbian de shǒujī shì shéi de?|Điện thoại dưới gầm bàn là của ai?",
+      "o": [
+       "大明 的|Dàmíng de",
+       "小文 的|Xiǎo Wén de",
+       "王 老师 的|Wáng lǎoshī de"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 3 nói không phải của mình, dòng 4 Đại Minh nói 那是我的！",
+       "n": [
+        "Tiểu Văn nói 不是我的 (dòng 3).",
+        "Bài không nhắc đến cô Vương."
+       ],
+       "g": "下边 phía dưới, 上边 phía trên."
+      }
+     },
+     {
+      "id": "b11-k2-c2",
+      "q": "||Điện thoại của Tiểu Văn có ở trong cặp không?",
+      "o": [
+       "没有|méiyǒu",
+       "有|yǒu",
+       "有 两 个|yǒu liǎng ge"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5 nói 书包里也没有.",
+       "n": [
+        "Dòng 5 nói không có.",
+        "Trong cặp không có cái nào."
+       ],
+       "g": "Danh từ + 里 = trong …: 书包里."
+      }
+     },
+     {
+      "id": "b11-k2-c3",
+      "q": "||Cuối cùng điện thoại của Tiểu Văn ở đâu?",
+      "o": [
+       "衣服 下边|yīfu xiàbian",
+       "桌子 下边|zhuōzi xiàbian",
+       "书包 里|shūbāo li"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7 nói 在这里！在衣服下边.",
+       "n": [
+        "Dưới bàn là điện thoại của Đại Minh.",
+        "Trong cặp không có."
+       ],
+       "g": "中间 = ở giữa. 在 + nơi chốn: 在衣服下边."
+      }
+     },
+     {
+      "id": "b11-k2-c4",
+      "q": "||Câu cuối của Đại Minh có ý gì?",
+      "o": [
+       "两 个 人 的 手机 都 在 下边|liǎng ge rén de shǒujī dōu zài xiàbian",
+       "两 个 手机 都 在 桌子 上边|liǎng ge shǒujī dōu zài zhuōzi shàngbian",
+       "大明 没有 手机|Dàmíng méiyǒu shǒujī"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8 nói 我们的手机都在下边: một cái dưới bàn, một cái dưới quần áo.",
+       "n": [
+        "Không có cái nào ở trên bàn (dòng 1).",
+        "Đại Minh có điện thoại, ở dưới bàn."
+       ],
+       "g": "都 = đều: 我们的手机都在下边."
+      }
+     }
     ]
    },
    {
+    "id": "b11-k3",
     "t": "Trường của chúng tôi",
     "hz": "我们的学校",
     "lines": [
@@ -1702,9 +3800,84 @@ window.KHOA = {
      "|我们 班 在 教学楼 三 楼， 左边 是 王 老师 的 房间， 右边 是 洗手间。|wǒmen bān zài jiàoxuélóu sān lóu, zuǒbian shì Wáng lǎoshī de fángjiān, yòubian shì xǐshǒujiān.|Lớp mình ở tầng ba tòa giảng đường, bên trái là phòng cô Vương, bên phải là nhà vệ sinh.",
      "|中午， 我 和 大明 一边 吃饭， 一边 说话。|zhōngwǔ, wǒ hé Dàmíng yìbiān chīfàn, yìbiān shuōhuà.|Buổi trưa, mình và Đại Minh vừa ăn cơm vừa nói chuyện.",
      "|我 很 喜欢 我们 的 学校。|wǒ hěn xǐhuan wǒmen de xuéxiào.|Mình rất thích trường của chúng mình."
+    ],
+    "qs": [
+     {
+      "id": "b11-k3-c1",
+      "q": "||Phía sau trường là gì?",
+      "o": [
+       "小文 住 的 楼|Xiǎo Wén zhù de lóu",
+       "教学楼|jiàoxuélóu",
+       "小学|xiǎoxué"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Câu 2 viết 前边是教学楼，后边是我住的楼.",
+       "n": [
+        "Giảng đường ở phía trước.",
+        "Trường tiểu học ở phía tây giảng đường (câu 3)."
+       ],
+       "g": "前边 phía trước, 后边 phía sau. 我住的楼 = tòa nhà tôi ở."
+      }
+     },
+     {
+      "id": "b11-k3-c2",
+      "q": "教学楼 的 西边 是 什么？|jiàoxuélóu de xībian shì shénme?|Phía tây giảng đường là gì?",
+      "o": [
+       "小学|xiǎoxué",
+       "中学|zhōngxué",
+       "洗手间|xǐshǒujiān"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Câu 3 viết 东边是一个中学，西边是一个小学.",
+       "n": [
+        "Trường trung học ở phía đông.",
+        "Nhà vệ sinh ở trong giảng đường (câu 5)."
+       ],
+       "g": "东边 đông, 西边 tây, 南边 nam, 北边 bắc."
+      }
+     },
+     {
+      "id": "b11-k3-c3",
+      "q": "||Cổng nào đông người?",
+      "o": [
+       "南边 的 门|nánbian de mén",
+       "北边 的 门|běibian de mén",
+       "东边 的 门|dōngbian de mén"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Câu 4 viết 南边的门人很多.",
+       "n": [
+        "Phía bắc cũng có cổng nhưng bài không nói đông người.",
+        "Bài không nói có cổng phía đông."
+       ],
+       "g": "Danh từ + 的 + danh từ: 南边的门."
+      }
+     },
+     {
+      "id": "b11-k3-c4",
+      "q": "||Phòng cô Vương ở bên nào của lớp Tiểu Văn?",
+      "o": [
+       "左边|zuǒbian",
+       "右边|yòubian",
+       "后边|hòubian"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Câu 5 viết 左边是王老师的房间，右边是洗手间.",
+       "n": [
+        "Bên phải là nhà vệ sinh.",
+        "Bài không nói đến phía sau lớp."
+       ],
+       "g": "左边是…，右边是… : mô tả vị trí."
+      }
+     }
     ]
    },
    {
+    "id": "b11-k4",
     "t": "Chọn bàn ở quán",
     "hz": "我们坐哪儿",
     "lines": [
@@ -1717,115 +3890,88 @@ window.KHOA = {
      "A|王 老师 后边 的 人 是 谁？|Wáng lǎoshī hòubian de rén shì shéi?|Người phía sau cô Vương là ai thế?",
      "B|是 她 的 先生。|shì tā de xiānsheng.|Là chồng cô.",
      "A|王 老师 好！ 你们 来 这边 吧！|Wáng lǎoshī hǎo! nǐmen lái zhèbian ba!|Chào cô Vương! Cô chú qua bên này đi ạ!"
+    ],
+    "qs": [
+     {
+      "id": "b11-k4-c1",
+      "q": "||Vì sao hai người ăn ở ngoài?",
+      "o": [
+       "里边 人 很 多|lǐbian rén hěn duō",
+       "外边 人 很 多|wàibian rén hěn duō",
+       "里边 没有 桌子|lǐbian méiyǒu zhuōzi"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Dòng 1 nói 里边人很多，我们在外边吃吧.",
+       "n": [
+        "Bên ngoài mới vắng.",
+        "Bài không nói bên trong không có bàn."
+       ],
+       "g": "在 + nơi chốn + động từ: 在外边吃."
+      }
+     },
+     {
+      "id": "b11-k4-c2",
+      "q": "||Hai người ngồi bàn nào?",
+      "o": [
+       "左边 的|zuǒbian de",
+       "中间 的|zhōngjiān de",
+       "右边 的|yòubian de"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 4 nói bàn bên trái 没有人, dòng 5 nói 我们去左边.",
+       "n": [
+        "Bàn giữa đã có người (dòng 4).",
+        "Bài không nhắc đến bàn bên phải."
+       ],
+       "g": "的 thay danh từ: 左边的 = cái (bàn) bên trái."
+      }
+     },
+     {
+      "id": "b11-k4-c3",
+      "q": "王 老师 后边 的 人 是 谁？|Wáng lǎoshī hòubian de rén shì shéi?|Người phía sau cô Vương là ai?",
+      "o": [
+       "她 的 先生|tā de xiānsheng",
+       "她 的 学生|tā de xuésheng",
+       "大明|Dàmíng"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8 nói 是她的先生.",
+       "n": [
+        "Bài không nói đó là học sinh của cô.",
+        "Đại Minh đang ngồi ăn."
+       ],
+       "g": "先生 = chồng (cũng dùng để gọi ông, anh)."
+      }
+     },
+     {
+      "id": "b11-k4-c4",
+      "q": "||Cuối cùng người nói mời cô Vương làm gì?",
+      "o": [
+       "来 这边|lái zhèbian",
+       "去 里边|qù lǐbian",
+       "先 吃饭|xiān chīfàn"
+      ],
+      "e": 8,
+      "x": {
+       "y": "Dòng 9 nói 王老师好！你们来这边吧！",
+       "n": [
+        "Bên trong đông người.",
+        "Người nói mời cô ngồi cùng, không nói chuyện ăn trước."
+       ],
+       "g": "来 + nơi chốn + 吧: mời đến đâu."
+      }
+     }
     ]
-   }
-  ],
-  "qs": [
-   {
-    "q": "王 老师 的 房间 在 哪儿？|Wáng lǎoshī de fángjiān zài nǎr?|Phòng của cô Vương ở đâu?",
-    "o": [
-     "二 楼 左边|èr lóu zuǒbian",
-     "二 楼 右边|èr lóu yòubian",
-     "一 楼|yī lóu"
-    ],
-    "e": [
-     0,
-     1
-    ],
-    "x": {
-     "y": "Dòng 2 nói 二楼左边第一个房间; dòng 4 nhắc lại: 左边第一个房间是王老师的.",
-     "n": [
-      "Dòng 4 nói 这边是右边, phòng cô ở bên trái.",
-      "一楼 là chỗ nhà vệ sinh (dòng 6)."
-     ],
-     "g": "Vị trí: 左边 bên trái, 右边 bên phải, 这边 bên này, 那边 bên kia. 第一个房间 = phòng thứ nhất."
-    }
-   },
-   {
-    "q": "洗手间 在 哪儿？|xǐshǒujiān zài nǎr?|Nhà vệ sinh ở đâu?",
-    "o": [
-     "一 楼 门 的 旁边|yī lóu mén de pángbiān",
-     "二 楼 左边|èr lóu zuǒbian",
-     "外边|wàibian"
-    ],
-    "e": [
-     0,
-     5
-    ],
-    "x": {
-     "y": "Dòng 6 nói 在一楼，门的旁边.",
-     "n": [
-      "二楼左边 là phòng cô Vương.",
-      "Dòng 8 nói là cửa bên trong (里边), không phải bên ngoài."
-     ],
-     "g": "Danh từ + 的 + từ chỉ vị trí: 门的旁边 = bên cạnh cửa. 旁边 = bên cạnh."
-    }
-   },
-   {
-    "q": "小文 的 手机 在 哪儿？|Xiǎo Wén de shǒujī zài nǎr?|Điện thoại của Tiểu Văn ở đâu?",
-    "o": [
-     "衣服 下边|yīfu xiàbian",
-     "桌子 下边|zhuōzi xiàbian",
-     "书包 里|shūbāo li"
-    ],
-    "e": [
-     1,
-     6
-    ],
-    "x": {
-     "y": "Dòng 7 Tiểu Văn nói 在这里！在衣服下边.",
-     "n": [
-      "Điện thoại dưới gầm bàn là của Đại Minh (dòng 4).",
-      "Dòng 5 nói 书包里也没有."
-     ],
-     "g": "Từ chỉ vị trí đứng sau danh từ: 桌子上, 书包里, 衣服下边 (khác tiếng Việt: trên bàn, trong cặp)."
-    }
-   },
-   {
-    "q": "教学楼 的 东边 是 什么？|jiàoxuélóu de dōngbian shì shénme?|Phía đông tòa giảng đường là gì?",
-    "o": [
-     "中学|zhōngxué",
-     "小学|xiǎoxué",
-     "洗手间|xǐshǒujiān"
-    ],
-    "e": [
-     2,
-     2
-    ],
-    "x": {
-     "y": "Câu 3 viết 教学楼的东边是一个中学.",
-     "n": [
-      "小学 ở phía tây (西边).",
-      "Nhà vệ sinh ở tầng ba, bên phải lớp học (câu 5)."
-     ],
-     "g": "Câu 是 chỉ vị trí: Nơi chốn + 是 + vật: 东边是一个中学. 东 đông, 西 tây, 南 nam, 北 bắc."
-    }
-   },
-   {
-    "q": "王 老师 后边 的 人 是 谁？|Wáng lǎoshī hòubian de rén shì shéi?|Người phía sau cô Vương là ai?",
-    "o": [
-     "她 的 先生|tā de xiānsheng",
-     "她 的 学生|tā de xuésheng",
-     "大明|Dàmíng"
-    ],
-    "e": [
-     3,
-     7
-    ],
-    "x": {
-     "y": "Dòng 8 trả lời 是她的先生 (là chồng cô).",
-     "n": [
-      "Bài không nói người đó là học sinh của cô.",
-      "Đại Minh đang ngồi ăn cùng Tiểu Văn."
-     ],
-     "g": "先生 có nghĩa “ông, ngài” và “chồng”: 她的先生 = chồng của cô ấy."
-    }
    }
   ]
  },
  "12": {
   "texts": [
    {
+    "id": "b12-k1",
     "t": "Cậu từ đâu đến?",
     "hz": "你从哪儿来",
     "lines": [
@@ -1837,9 +3983,84 @@ window.KHOA = {
      "B|好！ 几 点 回来？|hǎo! jǐ diǎn huílai?|Được! Mấy giờ về?",
      "A|五 点 回来。 从 三 点 到 五 点， 我们 在 王 老师 家。|wǔ diǎn huílai. cóng sān diǎn dào wǔ diǎn, wǒmen zài Wáng lǎoshī jiā.|Năm giờ về. Từ ba giờ đến năm giờ, chúng mình ở nhà cô Vương.",
      "B|好， 我们 走！|hǎo, wǒmen zǒu!|Được, chúng mình đi thôi!"
+    ],
+    "qs": [
+     {
+      "id": "b12-k1-c1",
+      "q": "大明 从 哪儿 来？|Dàmíng cóng nǎr lái?|Đại Minh từ đâu đến?",
+      "o": [
+       "从 他 哥哥 那儿|cóng tā gēge nàr",
+       "从 王 老师 家|cóng Wáng lǎoshī jiā",
+       "从 学校|cóng xuéxiào"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 nói 我从我哥哥那儿来.",
+       "n": [
+        "Nhà cô Vương là nơi Tiểu Văn định đi.",
+        "Bài không nói Đại Minh từ trường đến."
+       ],
+       "g": "从 + nơi chốn + 来 = từ đâu đến."
+      }
+     },
+     {
+      "id": "b12-k1-c2",
+      "q": "||Tiểu Văn định đi đâu?",
+      "o": [
+       "王 老师 家|Wáng lǎoshī jiā",
+       "大明 哥哥 那儿|Dàmíng gēge nàr",
+       "学校|xuéxiào"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3 nói 我去王老师家.",
+       "n": [
+        "Đó là nơi Đại Minh vừa ở.",
+        "Bài không nói Tiểu Văn đi đến trường."
+       ],
+       "g": "去过 = đã từng đi. 你去过…吗？ — 没有去过."
+      }
+     },
+     {
+      "id": "b12-k1-c3",
+      "q": "他们 怎么 去？|tāmen zěnme qù?|Hai bạn đi bằng cách nào?",
+      "o": [
+       "走路 去|zǒulù qù",
+       "跑 去|pǎo qù",
+       "明天 去|míngtiān qù"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5 nói 我走路去。你跟我去吧！",
+       "n": [
+        "Bài không nói chạy.",
+        "Hai bạn đi ngay hôm nay."
+       ],
+       "g": "怎么去？ hỏi cách đi. 跟 + người + 去 = đi cùng ai."
+      }
+     },
+     {
+      "id": "b12-k1-c4",
+      "q": "||Hai bạn ở nhà cô Vương từ mấy giờ đến mấy giờ?",
+      "o": [
+       "从 三 点 到 五 点|cóng sān diǎn dào wǔ diǎn",
+       "从 两 点 到 五 点|cóng liǎng diǎn dào wǔ diǎn",
+       "从 三 点 到 六 点|cóng sān diǎn dào liù diǎn"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7 nói 从三点到五点，我们在王老师家.",
+       "n": [
+        "Bài không nhắc đến hai giờ.",
+        "Năm giờ hai bạn về, không phải sáu giờ."
+       ],
+       "g": "从…到… = từ … đến …: 从三点到五点."
+      }
+     }
     ]
    },
    {
+    "id": "b12-k2",
     "t": "Ở nhà cô Vương",
     "hz": "请进来",
     "lines": [
@@ -1851,9 +4072,84 @@ window.KHOA = {
      "B|您 的 孩子 呢？|nín de háizi ne?|Còn con cô đâu ạ?",
      "A|他 在 里边 看 电视。|tā zài lǐbian kàn diànshì.|Bé đang xem ti vi ở trong phòng.",
      "B|他 出来 了！ 你 好！|tā chūlai le! nǐ hǎo!|Bé ra rồi kìa! Chào em!"
+    ],
+    "qs": [
+     {
+      "id": "b12-k2-c1",
+      "q": "||Ai được giới thiệu với cô Vương?",
+      "o": [
+       "大明|Dàmíng",
+       "小文|Xiǎo Wén",
+       "王 老师 的 先生|Wáng lǎoshī de xiānsheng"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 nói 王老师好！这是大明.",
+       "n": [
+        "Người giới thiệu là Tiểu Văn.",
+        "Chồng cô Vương đã ra ngoài (dòng 5)."
+       ],
+       "g": "这是 + người: giới thiệu ai đó."
+      }
+     },
+     {
+      "id": "b12-k2-c2",
+      "q": "王 老师 的 先生 在 哪儿？|Wáng lǎoshī de xiānsheng zài nǎr?|Chồng cô Vương ở đâu?",
+      "o": [
+       "出去 了|chūqu le",
+       "在 里边 看 电视|zài lǐbian kàn diànshì",
+       "在 家里|zài jiālǐ"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5 nói 他出去了，一会儿回来.",
+       "n": [
+        "Đó là con cô Vương (dòng 7).",
+        "Chú ấy đi ra ngoài rồi."
+       ],
+       "g": "Động từ + 出去 / 进来 / 回来: chỉ hướng đi ra, vào, về."
+      }
+     },
+     {
+      "id": "b12-k2-c3",
+      "q": "||Con cô Vương đang làm gì?",
+      "o": [
+       "在 里边 看 电视|zài lǐbian kàn diànshì",
+       "出去 了|chūqu le",
+       "在 学习|zài xuéxí"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7 nói 他在里边看电视.",
+       "n": [
+        "Người đi ra ngoài là chồng cô.",
+        "Bài không nói em đang học."
+       ],
+       "g": "在 + động từ = đang: 在看电视. 里边 = bên trong."
+      }
+     },
+     {
+      "id": "b12-k2-c4",
+      "q": "||Cuối bài chuyện gì xảy ra?",
+      "o": [
+       "孩子 出来 了|háizi chūlai le",
+       "先生 回来 了|xiānsheng huílai le",
+       "他们 回去 了|tāmen huíqu le"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8 nói 他出来了！你好！: con cô Vương đi ra chào.",
+       "n": [
+        "Chồng cô chưa về trong bài này.",
+        "Hai bạn vừa mới đến."
+       ],
+       "g": "出来 = đi ra (về phía người nói)."
+      }
+     }
     ]
    },
    {
+    "id": "b12-k3",
     "t": "Một ngày của Đại Minh",
     "hz": "回到家里",
     "lines": [
@@ -1864,9 +4160,84 @@ window.KHOA = {
      "|下午 五 点， 我 回到 家里。|xiàwǔ wǔ diǎn, wǒ huídào jiālǐ.|Năm giờ chiều, mình về đến nhà.",
      "|妹妹 从 房间 里 跑 出来， 说： 哥哥， 你 回来 了！|mèimei cóng fángjiān li pǎo chūlai, shuō: gēge, nǐ huílai le!|Em gái từ trong phòng chạy ra, nói: Anh về rồi!",
      "|我 跟 妹妹 去 楼下 奶奶 那儿 吃 晚饭。|wǒ gēn mèimei qù lóuxià nǎinai nàr chī wǎnfàn.|Mình cùng em gái xuống tầng dưới ăn tối ở chỗ bà nội."
+    ],
+    "qs": [
+     {
+      "id": "b12-k3-c1",
+      "q": "大明 怎么 去 学校？|Dàmíng zěnme qù xuéxiào?|Đại Minh đến trường bằng cách nào?",
+      "o": [
+       "走路 去|zǒulù qù",
+       "跑 去|pǎo qù",
+       "和 妹妹 去|hé mèimei qù"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Câu 1 viết 我从家里出来，走路去学校.",
+       "n": [
+        "Đại Minh chỉ chạy vào giảng đường (câu 2).",
+        "Bài không nói đi cùng em gái."
+       ],
+       "g": "从 + nơi chốn + 出来: đi ra từ đâu."
+      }
+     },
+     {
+      "id": "b12-k3-c2",
+      "q": "||Đại Minh đến cổng trường lúc mấy giờ?",
+      "o": [
+       "七 点 五十|qī diǎn wǔshí",
+       "七 点|qī diǎn",
+       "五 点|wǔ diǎn"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Câu 2 viết 七点五十，我来到学校门口.",
+       "n": [
+        "七点 là giờ ra khỏi nhà (câu 1).",
+        "五点 là giờ về nhà (câu 5)."
+       ],
+       "g": "来到 = đến nơi."
+      }
+     },
+     {
+      "id": "b12-k3-c3",
+      "q": "||Khi cô Vương vào lớp, học sinh làm gì?",
+      "o": [
+       "站 起来|zhàn qǐlai",
+       "坐下|zuòxia",
+       "跑 出去|pǎo chūqu"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Câu 3 viết 王老师进来了，我们都站起来.",
+       "n": [
+        "Cô bảo ngồi xuống sau đó (câu 4).",
+        "Bài không nói ai chạy ra ngoài."
+       ],
+       "g": "站起来 đứng dậy, 坐下 ngồi xuống."
+      }
+     },
+     {
+      "id": "b12-k3-c4",
+      "q": "||Đại Minh ăn tối ở đâu?",
+      "o": [
+       "楼下 奶奶 那儿|lóuxià nǎinai nàr",
+       "学校|xuéxiào",
+       "王 老师 家|Wáng lǎoshī jiā"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Câu 7 viết 我跟妹妹去楼下奶奶那儿吃晚饭.",
+       "n": [
+        "Đại Minh đã về nhà rồi.",
+        "Bài không nhắc đến nhà cô Vương."
+       ],
+       "g": "跟 + người = cùng ai: 跟妹妹去."
+      }
+     }
     ]
    },
    {
+    "id": "b12-k4",
     "t": "Chúng em về đây ạ",
     "hz": "我们回去了",
     "lines": [
@@ -1878,115 +4249,88 @@ window.KHOA = {
      "B|你们 进去 坐 一会儿 吧。|nǐmen jìnqu zuò yíhuìr ba.|Các em vào trong ngồi một lát đã.",
      "A|不 了， 谢谢！ 我们 走 了， 再见！|bù le, xièxie! wǒmen zǒu le, zàijiàn!|Thôi ạ, cảm ơn cô! Chúng em đi đây, chào cô ạ!",
      "B|再见！|zàijiàn!|Chào các em!"
+    ],
+    "qs": [
+     {
+      "id": "b12-k4-c1",
+      "q": "||Vì sao hai bạn xin về?",
+      "o": [
+       "五 点 了|wǔ diǎn le",
+       "老师 的 先生 回来 了|lǎoshī de xiānsheng huílai le",
+       "他们 不 想 坐|tāmen bù xiǎng zuò"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Dòng 1 nói 五点了，我们回去了.",
+       "n": [
+        "Chồng cô về sau khi hai bạn xin về (dòng 5).",
+        "Bài không nói vậy."
+       ],
+       "g": "回去 = về (rời khỏi chỗ người nghe)."
+      }
+     },
+     {
+      "id": "b12-k4-c2",
+      "q": "||Tiểu Văn về đâu?",
+      "o": [
+       "回 学校|huí xuéxiào",
+       "回家|huíjiā",
+       "去 大明 家|qù Dàmíng jiā"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3 nói 大明回家，我回学校.",
+       "n": [
+        "Người về nhà là Đại Minh.",
+        "Hai bạn về hai nơi khác nhau."
+       ],
+       "g": "回 + nơi chốn: 回学校, 回家."
+      }
+     },
+     {
+      "id": "b12-k4-c3",
+      "q": "||Cô Vương mời lần sau thế nào?",
+      "o": [
+       "跟 同学 来|gēn tóngxué lái",
+       "一 个 人 来|yí ge rén lái",
+       "不 要 来 了|bú yào lái le"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 nói 下次你们跟同学来吧！",
+       "n": [
+        "Cô mời đến cùng các bạn.",
+        "Cô mời lần sau lại đến."
+       ],
+       "g": "下次 = lần sau. 跟…来 = đến cùng ai."
+      }
+     },
+     {
+      "id": "b12-k4-c4",
+      "q": "||Vì sao cô Vương mời hai bạn vào ngồi thêm?",
+      "o": [
+       "她 先生 回来 了|tā xiānsheng huílai le",
+       "孩子 出来 了|háizi chūlai le",
+       "五 点 了|wǔ diǎn le"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 5 nói 您先生回来了！, dòng 6 cô mời 你们进去坐一会儿吧.",
+       "n": [
+        "Bài này không nói đến con cô.",
+        "Năm giờ là lý do hai bạn muốn về."
+       ],
+       "g": "一会儿 = một lát. 不了 = thôi ạ (từ chối lịch sự)."
+      }
+     }
     ]
-   }
-  ],
-  "qs": [
-   {
-    "q": "大明 从 哪儿 来？|Dàmíng cóng nǎr lái?|Đại Minh từ đâu đến?",
-    "o": [
-     "他 哥哥 那儿|tā gēge nàr",
-     "王 老师 家|Wáng lǎoshī jiā",
-     "学校|xuéxiào"
-    ],
-    "e": [
-     0,
-     1
-    ],
-    "x": {
-     "y": "Dòng 2 Đại Minh nói 我从我哥哥那儿来.",
-     "n": [
-      "Nhà cô Vương là nơi hai bạn sắp đến.",
-      "Bài không nói Đại Minh từ trường đến."
-     ],
-     "g": "从 + nơi chốn + 来 = từ … đến. Người + 那儿 = chỗ của người đó: 我哥哥那儿."
-    }
-   },
-   {
-    "q": "大明 去 过 王 老师 家 吗？|Dàmíng qù guo Wáng lǎoshī jiā ma?|Đại Minh đã từng đến nhà cô Vương chưa?",
-    "o": [
-     "没有 去 过|méiyǒu qù guo",
-     "去 过 一 次|qù guo yí cì",
-     "去 过 两 次|qù guo liǎng cì"
-    ],
-    "e": [
-     0,
-     3
-    ],
-    "x": {
-     "y": "Dòng 4 Đại Minh nói 没有去过 (chưa từng đến).",
-     "n": [
-      "Đại Minh chưa đến lần nào.",
-      "Đại Minh chưa đến lần nào, nên càng không thể là hai lần."
-     ],
-     "g": "过 sau động từ: đã từng. Phủ định: 没有 + động từ + 过: 没有去过."
-    }
-   },
-   {
-    "q": "王 老师 的 先生 去 哪儿 了？|Wáng lǎoshī de xiānsheng qù nǎr le?|Lúc hai bạn đến, chồng cô Vương ở đâu?",
-    "o": [
-     "出去 了|chūqu le",
-     "在 里边|zài lǐbian",
-     "在 学校|zài xuéxiào"
-    ],
-    "e": [
-     1,
-     4
-    ],
-    "x": {
-     "y": "Dòng 5 cô nói 他出去了，一会儿回来.",
-     "n": [
-      "Người ở bên trong là con của cô (dòng 7).",
-      "Bài không nhắc đến trường học."
-     ],
-     "g": "Bổ ngữ xu hướng: 出去 ra ngoài (rời xa người nói), 进来 vào (về phía người nói), 回来 quay về."
-    }
-   },
-   {
-    "q": "谁 从 房间 里 跑 出来？|shéi cóng fángjiān li pǎo chūlai?|Ai từ trong phòng chạy ra?",
-    "o": [
-     "大明 的 妹妹|Dàmíng de mèimei",
-     "王 老师|Wáng lǎoshī",
-     "大明 的 奶奶|Dàmíng de nǎinai"
-    ],
-    "e": [
-     2,
-     5
-    ],
-    "x": {
-     "y": "Câu 6 viết 妹妹从房间里跑出来，说：哥哥，你回来了！",
-     "n": [
-      "Cô Vương bước vào lớp học buổi sáng (câu 3).",
-      "Bà nội ở tầng dưới (câu 7)."
-     ],
-     "g": "Động từ + 出来: chạy ra, đi ra về phía người nói. 从 + nơi chốn + 里 = từ trong…."
-    }
-   },
-   {
-    "q": "小文 怎么 回去？|Xiǎo Wén zěnme huíqu?|Tiểu Văn về bằng cách nào?",
-    "o": [
-     "走路 回去|zǒulù huíqu",
-     "跟 王 老师 回去|gēn Wáng lǎoshī huíqu",
-     "跑 回去|pǎo huíqu"
-    ],
-    "e": [
-     3,
-     2
-    ],
-    "x": {
-     "y": "Dòng 3 Tiểu Văn nói 走路回去。大明回家，我回学校.",
-     "n": [
-      "Cô Vương ở lại nhà, không đi cùng.",
-      "Bài không nói Tiểu Văn chạy về."
-     ],
-     "g": "怎么 + động từ: hỏi cách làm. 回去 về (nơi khác), 回家 về nhà."
-    }
    }
   ]
  },
  "13": {
   "texts": [
    {
+    "id": "b13-k1",
     "t": "Kế hoạch đi Bắc Kinh",
     "hz": "我们去北京吧",
     "lines": [
@@ -1999,9 +4343,102 @@ window.KHOA = {
      "A|我们 星期 五 走， 星期天 回来， 好 吗？|wǒmen xīngqī wǔ zǒu, xīngqītiān huílai, hǎo ma?|Chúng mình thứ Sáu đi, Chủ nhật về, được không?",
      "B|好！ 我们 怎么 去 机场？|hǎo! wǒmen zěnme qù jīchǎng?|Được! Chúng mình ra sân bay bằng gì?",
      "A|我们 打车 去。|wǒmen dǎchē qù.|Chúng mình bắt taxi đi."
+    ],
+    "qs": [
+     {
+      "id": "b13-k1-c1",
+      "q": "坐 飞机 去 北京 要 几 个 小时？|zuò fēijī qù Běijīng yào jǐ ge xiǎoshí?|Đi máy bay đến Bắc Kinh mất mấy tiếng?",
+      "o": [
+       "两 个 小时|liǎng ge xiǎoshí",
+       "十 个 小时|shí ge xiǎoshí",
+       "三 个 小时|sān ge xiǎoshí"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3 nói 坐飞机要两个小时.",
+       "n": [
+        "Mười tiếng là đi tàu hỏa.",
+        "Bài không nhắc đến ba tiếng."
+       ],
+       "g": "坐 + phương tiện: 坐火车, 坐飞机. 要 + thời gian = mất bao lâu."
+      }
+     },
+     {
+      "id": "b13-k1-c2",
+      "q": "||Ai mua vé máy bay?",
+      "o": [
+       "大明|Dàmíng",
+       "小文|Xiǎo Wén",
+       "两 个 人 都 买|liǎng ge rén dōu mǎi"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5 Đại Minh nói 好，我来买机票.",
+       "n": [
+        "Tiểu Văn chỉ chọn đi máy bay.",
+        "Chỉ Đại Minh nhận mua."
+       ],
+       "g": "我来 + động từ = để tôi làm."
+      }
+     },
+     {
+      "id": "b13-k1-c3",
+      "q": "||Bản đồ Trung Quốc ở đâu?",
+      "o": [
+       "在 小文 的 手机 里|zài Xiǎo Wén de shǒujī li",
+       "在 大明 那儿|zài Dàmíng nàr",
+       "没有 地图|méiyǒu dìtú"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 Tiểu Văn nói 有，在我的手机里.",
+       "n": [
+        "Đại Minh là người hỏi có bản đồ không.",
+        "Tiểu Văn có bản đồ."
+       ],
+       "g": "地图 = bản đồ. Danh từ + 里: 手机里."
+      }
+     },
+     {
+      "id": "b13-k1-c4",
+      "q": "||Khi nào đi, khi nào về?",
+      "o": [
+       "星期 五 走， 星期天 回来|xīngqī wǔ zǒu, xīngqītiān huílai",
+       "星期天 走， 星期 五 回来|xīngqītiān zǒu, xīngqī wǔ huílai",
+       "星期 五 走， 星期 六 回来|xīngqī wǔ zǒu, xīngqī liù huílai"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7 nói 我们星期五走，星期天回来.",
+       "n": [
+        "Đảo ngược ngày đi và ngày về.",
+        "Về Chủ nhật, không phải thứ Bảy."
+       ],
+       "g": "走 = đi, rời đi. 回来 = quay về."
+      }
+     },
+     {
+      "id": "b13-k1-c5",
+      "q": "他们 怎么 去 机场？|tāmen zěnme qù jīchǎng?|Hai bạn ra sân bay bằng gì?",
+      "o": [
+       "打车 去|dǎchē qù",
+       "坐 火车 去|zuò huǒchē qù",
+       "走路 去|zǒulù qù"
+      ],
+      "e": 8,
+      "x": {
+       "y": "Dòng 9 nói 我们打车去.",
+       "n": [
+        "Tàu hỏa không phải để ra sân bay.",
+        "Bài không nói đi bộ."
+       ],
+       "g": "打车 = bắt taxi. 机场 = sân bay."
+      }
+     }
     ]
    },
    {
+    "id": "b13-k2",
     "t": "Trên đường ra sân bay",
     "hz": "去机场的路上",
     "lines": [
@@ -2012,9 +4449,84 @@ window.KHOA = {
      "|九 点 半， 我们 在 机场 门口 下车。|jiǔ diǎn bàn, wǒmen zài jīchǎng ménkǒu xiàchē.|Chín rưỡi, chúng mình xuống xe ở cửa sân bay.",
      "|这 是 我 第 一 次 去 北京。|zhè shì wǒ dì yī cì qù Běijīng.|Đây là lần đầu tiên mình đi Bắc Kinh.",
      "|飞机 飞 了 两 个 小时， 下午 一 点 我们 到 了 北京！|fēijī fēi le liǎng ge xiǎoshí, xiàwǔ yī diǎn wǒmen dào le Běijīng!|Máy bay bay hai tiếng, một giờ chiều chúng mình đến Bắc Kinh!"
+    ],
+    "qs": [
+     {
+      "id": "b13-k2-c1",
+      "q": "||Hai bạn lên xe ở đâu?",
+      "o": [
+       "学校 门口|xuéxiào ménkǒu",
+       "机场 门口|jīchǎng ménkǒu",
+       "马路 上|mǎlù shang"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Câu 1 viết 我们上车的地点是学校门口.",
+       "n": [
+        "Cổng sân bay là nơi xuống xe (câu 5).",
+        "Ngoài đường là nơi đông người, không phải chỗ lên xe."
+       ],
+       "g": "上车 lên xe, 下车 xuống xe. 地点 = địa điểm."
+      }
+     },
+     {
+      "id": "b13-k2-c2",
+      "q": "||Bác lái xe là người ở đâu?",
+      "o": [
+       "北京 人|Běijīng rén",
+       "越南 人|Yuènán rén",
+       "学校 的 老师|xuéxiào de lǎoshī"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Câu 3 viết 开车的先生是北京人.",
+       "n": [
+        "Bài không nói bác ấy là người Việt Nam.",
+        "Bác ấy là người lái xe."
+       ],
+       "g": "开车 = lái xe. 开车的先生 = người lái xe."
+      }
+     },
+     {
+      "id": "b13-k2-c3",
+      "q": "他们 的 飞机 是 几 点 的？|tāmen de fēijī shì jǐ diǎn de?|Máy bay của hai bạn bay lúc mấy giờ?",
+      "o": [
+       "十一 点 的|shíyī diǎn de",
+       "九 点 半 的|jiǔ diǎn bàn de",
+       "一 点 的|yī diǎn de"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Câu 4 viết 我们的飞机是十一点的.",
+       "n": [
+        "九点半 là giờ đến sân bay (câu 5).",
+        "一点 là giờ đến Bắc Kinh (câu 7)."
+       ],
+       "g": "Số + 点 + 的 = (chuyến) lúc … giờ."
+      }
+     },
+     {
+      "id": "b13-k2-c4",
+      "q": "||Mấy giờ hai bạn đến Bắc Kinh?",
+      "o": [
+       "下午 一 点|xiàwǔ yī diǎn",
+       "十一 点|shíyī diǎn",
+       "九 点 半|jiǔ diǎn bàn"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Câu 7 viết 飞机飞了两个小时，下午一点我们到了北京！",
+       "n": [
+        "十一点 là giờ máy bay cất cánh.",
+        "九点半 là giờ đến sân bay."
+       ],
+       "g": "到 + nơi chốn = đến nơi. 飞了两个小时 = bay hai tiếng."
+      }
+     }
     ]
    },
    {
+    "id": "b13-k3",
     "t": "Trên máy bay",
     "hz": "你是哪国人",
     "lines": [
@@ -2026,9 +4538,84 @@ window.KHOA = {
      "B|你 去 过 越南 吗？|nǐ qù guo Yuènán ma?|Bạn đến Việt Nam chưa?",
      "A|没有。 我 有 很 多 外国 朋友， 没有 越南 朋友。|méiyǒu. wǒ yǒu hěn duō wàiguó péngyou, méiyǒu Yuènán péngyou.|Chưa. Mình có nhiều bạn nước ngoài, nhưng chưa có bạn Việt Nam nào.",
      "B|现在 你 有 了！|xiànzài nǐ yǒu le!|Bây giờ thì bạn có rồi đấy!"
+    ],
+    "qs": [
+     {
+      "id": "b13-k3-c1",
+      "q": "||Người ngồi cạnh Tiểu Văn là người nước nào?",
+      "o": [
+       "中国 人|Zhōngguó rén",
+       "越南 人|Yuènán rén",
+       "外国 人|wàiguó rén"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3 người đó nói 我是中国人.",
+       "n": [
+        "Người Việt Nam là Tiểu Văn (dòng 2).",
+        "Người đó nói mình là người Trung Quốc."
+       ],
+       "g": "哪国人？ = người nước nào? 国 = nước."
+      }
+     },
+     {
+      "id": "b13-k3-c2",
+      "q": "||Tiểu Văn sang Trung Quốc làm gì?",
+      "o": [
+       "在 大学 学 中文|zài dàxué xué Zhōngwén",
+       "看 朋友|kàn péngyou",
+       "教 越南 话|jiāo Yuènán huà"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 Tiểu Văn nói 是，我在大学学中文.",
+       "n": [
+        "Bài không nói Tiểu Văn sang thăm bạn.",
+        "Bài không nói Tiểu Văn sang dạy tiếng Việt."
+       ],
+       "g": "来 + nơi chốn + động từ: đến đâu để làm gì: 来中国学习."
+      }
+     },
+     {
+      "id": "b13-k3-c3",
+      "q": "||Người đó đã đi bao nhiêu nước?",
+      "o": [
+       "三 个|sān ge",
+       "一 个|yí ge",
+       "没有 去 过|méiyǒu qù guo"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5 nói 去过，我去过三个国家.",
+       "n": [
+        "Ba nước, không phải một.",
+        "Người đó đã từng ra nước ngoài."
+       ],
+       "g": "国外 = nước ngoài. 国家 = quốc gia."
+      }
+     },
+     {
+      "id": "b13-k3-c4",
+      "q": "||Câu cuối 现在你有了 có nghĩa là gì?",
+      "o": [
+       "现在 他 有 越南 朋友 了|xiànzài tā yǒu Yuènán péngyou le",
+       "现在 他 去 过 越南 了|xiànzài tā qù guo Yuènán le",
+       "现在 他 有 中国 朋友 了|xiànzài tā yǒu Zhōngguó péngyou le"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 7 người đó nói 没有越南朋友, dòng 8 Tiểu Văn nói 现在你有了: Tiểu Văn chính là người bạn Việt Nam.",
+       "n": [
+        "Người đó vẫn chưa đến Việt Nam.",
+        "Người đó là người Trung Quốc, câu này nói về bạn Việt Nam."
+       ],
+       "g": "有了 = đã có rồi (thay đổi so với trước)."
+      }
+     }
     ]
    },
    {
+    "id": "b13-k4",
     "t": "Hỏi đường ở Bắc Kinh",
     "hz": "车站在哪儿",
     "lines": [
@@ -2041,95 +4628,88 @@ window.KHOA = {
      "A|进去 要 买 门票 吗？|jìnqu yào mǎi ménpiào ma?|Vào trong có phải mua vé không ạ?",
      "B|要， 一 个 人 十 块。|yào, yí ge rén shí kuài.|Có, mỗi người mười tệ.",
      "A|谢谢 您！|xièxie nín!|Cháu cảm ơn bác!"
+    ],
+    "qs": [
+     {
+      "id": "b13-k4-c1",
+      "q": "||Người hỏi đường muốn làm gì?",
+      "o": [
+       "买 车票|mǎi chēpiào",
+       "买 门票|mǎi ménpiào",
+       "去 公园|qù gōngyuán"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Dòng 1 nói 车站在哪儿？我想买车票.",
+       "n": [
+        "Vé vào cửa là chuyện công viên, hỏi sau.",
+        "Công viên là chỗ người đó tình cờ thấy."
+       ],
+       "g": "车票 vé xe, 门票 vé vào cửa, 机票 vé máy bay."
+      }
+     },
+     {
+      "id": "b13-k4-c2",
+      "q": "车站 在 哪儿？|chēzhàn zài nǎr?|Bến xe ở đâu?",
+      "o": [
+       "路口 的 左边|lùkǒu de zuǒbian",
+       "路口 的 右边|lùkǒu de yòubian",
+       "公园 里|gōngyuán li"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 nói 车站在那边，在路口的左边.",
+       "n": [
+        "Ở bên trái, không phải bên phải.",
+        "Công viên là nơi khác."
+       ],
+       "g": "路口 = ngã tư, đầu đường."
+      }
+     },
+     {
+      "id": "b13-k4-c3",
+      "q": "||Nơi đông người kia là gì?",
+      "o": [
+       "一 个 公园|yí ge gōngyuán",
+       "车站|chēzhàn",
+       "机场|jīchǎng"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 5 hỏi 那是什么地方？, dòng 6 đáp 那是一个公园.",
+       "n": [
+        "Bến xe ở bên trái ngã tư.",
+        "Bài này không nhắc đến sân bay."
+       ],
+       "g": "地方 = nơi, chỗ. 什么地方 = chỗ nào."
+      }
+     },
+     {
+      "id": "b13-k4-c4",
+      "q": "||Vé vào công viên giá bao nhiêu?",
+      "o": [
+       "一 个 人 十 块|yí ge rén shí kuài",
+       "不 要 门票|bú yào ménpiào",
+       "一 个 人 两 块|yí ge rén liǎng kuài"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 7 hỏi có cần vé không, dòng 8 đáp 要，一个人十块.",
+       "n": [
+        "Phải mua vé.",
+        "Bài không nói hai tệ."
+       ],
+       "g": "要 = cần, phải. 一个人十块 = mười tệ một người."
+      }
+     }
     ]
-   }
-  ],
-  "qs": [
-   {
-    "q": "坐 飞机 去 北京 要 几 个 小时？|zuò fēijī qù Běijīng yào jǐ ge xiǎoshí?|Đi máy bay đến Bắc Kinh mất mấy tiếng?",
-    "o": [
-     "两 个 小时|liǎng ge xiǎoshí",
-     "十 个 小时|shí ge xiǎoshí",
-     "十二 个 小时|shí'èr ge xiǎoshí"
-    ],
-    "e": [
-     0,
-     2
-    ],
-    "x": {
-     "y": "Dòng 3 nói 坐飞机要两个小时.",
-     "n": [
-      "十个小时 là thời gian đi tàu hỏa.",
-      "Không có thông tin mười hai tiếng; có thể nhầm cộng hai con số."
-     ],
-     "g": "坐 + phương tiện = đi bằng…: 坐火车, 坐飞机. 要 + thời gian = mất (bao lâu)."
-    }
-   },
-   {
-    "q": "他们 在 哪儿 上车？|tāmen zài nǎr shàngchē?|Hai bạn lên xe taxi ở đâu?",
-    "o": [
-     "学校 门口|xuéxiào ménkǒu",
-     "机场 门口|jīchǎng ménkǒu",
-     "路口|lùkǒu"
-    ],
-    "e": [
-     1,
-     0
-    ],
-    "x": {
-     "y": "Câu 1 viết 我们上车的地点是学校门口.",
-     "n": [
-      "Cửa sân bay là chỗ xuống xe (câu 5).",
-      "Ngã tư xuất hiện ở bài khóa khác (hỏi đường ở Bắc Kinh)."
-     ],
-     "g": "Định ngữ đứng trước danh từ: 我们上车的地点 = địa điểm (mà) chúng mình lên xe. 上车 lên xe, 下车 xuống xe."
-    }
-   },
-   {
-    "q": "那 个 中国 人 去 过 几 个 国家？|nà ge Zhōngguó rén qù guo jǐ ge guójiā?|Người Trung Quốc trên máy bay đã đến mấy nước?",
-    "o": [
-     "三 个|sān ge",
-     "一 个|yí ge",
-     "没有 去 过|méiyǒu qù guo"
-    ],
-    "e": [
-     2,
-     4
-    ],
-    "x": {
-     "y": "Dòng 5 người đó nói 我去过三个国家.",
-     "n": [
-      "Người đó nói rõ là ba nước.",
-      "Người đó đã từng ra nước ngoài (去过), chỉ chưa đến Việt Nam."
-     ],
-     "g": "去过 = đã từng đi. Phủ định: 没有去过. 国家 đất nước, 国外 nước ngoài, 外国朋友 bạn nước ngoài."
-    }
-   },
-   {
-    "q": "进 公园 要 多少 钱？|jìn gōngyuán yào duōshao qián?|Vào công viên mất bao nhiêu tiền?",
-    "o": [
-     "一 个 人 十 块|yí ge rén shí kuài",
-     "不 要 钱|bú yào qián",
-     "一 个 人 一 块|yí ge rén yí kuài"
-    ],
-    "e": [
-     3,
-     7
-    ],
-    "x": {
-     "y": "Dòng 8 người kia nói 要，一个人十块.",
-     "n": [
-      "Người kia nói phải mua vé (要).",
-      "Giá là mười tệ, không phải một tệ."
-     ],
-     "g": "门票 vé vào cửa, 车票 vé xe, 机票 vé máy bay. 要 ở đây là “cần, phải”."
-    }
    }
   ]
  },
  "14": {
   "texts": [
    {
+    "id": "b14-k1",
     "t": "Mua hoa quả",
     "hz": "这个水果多少钱",
     "lines": [
@@ -2142,9 +4722,84 @@ window.KHOA = {
      "A|给 您 二十 块。|gěi nín èrshí kuài.|Cháu gửi bác hai mươi tệ.",
      "B|找 你 两 块。 这 是 你 的 水果， 拿 好！|zhǎo nǐ liǎng kuài. zhè shì nǐ de shuǐguǒ, ná hǎo!|Bác trả lại cháu hai tệ. Hoa quả của cháu đây, cầm cẩn thận nhé!",
      "A|谢谢！|xièxie!|Cháu cảm ơn bác!"
+    ],
+    "qs": [
+     {
+      "id": "b14-k1-c1",
+      "q": "||Vì sao người mua không lấy loại quả đầu tiên?",
+      "o": [
+       "太 贵 了|tài guì le",
+       "不 好吃|bù hǎochī",
+       "没有 了|méiyǒu le"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 2 nói một quả 五块五毛, dòng 3 người mua nói 太贵了！",
+       "n": [
+        "Bài không nói quả không ngon.",
+        "Quả vẫn còn, chỉ là đắt."
+       ],
+       "g": "贵 = đắt. 别的 = cái khác."
+      }
+     },
+     {
+      "id": "b14-k1-c2",
+      "q": "那 个 水果 一 个 多少 钱？|nà ge shuǐguǒ yí ge duōshao qián?|Loại quả kia bao nhiêu tiền một quả?",
+      "o": [
+       "三 块|sān kuài",
+       "五 块 五 毛|wǔ kuài wǔ máo",
+       "六 块|liù kuài"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 nói 那个一个三块.",
+       "n": [
+        "Đó là giá loại quả đầu tiên.",
+        "六 là số quả người mua lấy."
+       ],
+       "g": "块 = đồng (khẩu ngữ), 毛 = hào: 五块五毛."
+      }
+     },
+     {
+      "id": "b14-k1-c3",
+      "q": "||Người mua lấy mấy quả, hết bao nhiêu?",
+      "o": [
+       "六 个， 十八 块|liù ge, shíbā kuài",
+       "三 个， 十八 块|sān ge, shíbā kuài",
+       "六 个， 二十 块|liù ge, èrshí kuài"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 5 người mua lấy 六个, dòng 6 người bán nói 十八块 (6 × 3).",
+       "n": [
+        "Người mua lấy sáu quả.",
+        "二十块 là số tiền đưa, không phải giá."
+       ],
+       "g": "多少钱？ hỏi giá. 我要… = tôi lấy …."
+      }
+     },
+     {
+      "id": "b14-k1-c4",
+      "q": "||Người bán trả lại bao nhiêu?",
+      "o": [
+       "两 块|liǎng kuài",
+       "二十 块|èrshí kuài",
+       "五 毛|wǔ máo"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Đưa 20 tệ (dòng 7), giá 18 tệ, dòng 8 nói 找你两块.",
+       "n": [
+        "二十块 là số tiền người mua đưa.",
+        "Bài không nói trả lại năm hào."
+       ],
+       "g": "找 + người + tiền = trả lại tiền thừa. 给您… = gửi cô / chú …."
+      }
+     }
     ]
    },
    {
+    "id": "b14-k2",
     "t": "Tìm túi",
     "hz": "我的包呢",
     "lines": [
@@ -2156,9 +4811,84 @@ window.KHOA = {
      "B|是！ 我 找到 了！ 谢谢 你！|shì! wǒ zhǎodào le! xièxie nǐ!|Đúng rồi! Mình tìm thấy rồi! Cảm ơn cậu!",
      "A|不客气。 我 能 用 你 的 手机 吗？ 我 的 没有 电 了。|búkèqi. wǒ néng yòng nǐ de shǒujī ma? wǒ de méiyǒu diàn le.|Không có gì. Mình dùng điện thoại của cậu được không? Điện thoại mình hết pin rồi.",
      "B|能， 给 你。|néng, gěi nǐ.|Được, đây."
+    ],
+    "qs": [
+     {
+      "id": "b14-k2-c1",
+      "q": "大明 在 找 什么？|Dàmíng zài zhǎo shénme?|Đại Minh đang tìm gì?",
+      "o": [
+       "他 的 包|tā de bāo",
+       "他 的 手机|tā de shǒujī",
+       "他 的 书|tā de shū"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 nói 我找我的包.",
+       "n": [
+        "Điện thoại là thứ người bạn mượn (dòng 7).",
+        "Bài không nói Đại Minh tìm sách."
+       ],
+       "g": "找 = tìm; 找到 = tìm thấy."
+      }
+     },
+     {
+      "id": "b14-k2-c2",
+      "q": "||Đại Minh đã đi những đâu?",
+      "o": [
+       "商店 和 书店|shāngdiàn hé shūdiàn",
+       "商场 和 医院|shāngchǎng hé yīyuàn",
+       "书店 和 图书馆|shūdiàn hé túshūguǎn"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 nói 我去了商店和书店.",
+       "n": [
+        "Bài không nhắc đến trung tâm mua sắm hay bệnh viện.",
+        "Bài không nhắc đến thư viện."
+       ],
+       "g": "哪些 = những … nào (số nhiều)."
+      }
+     },
+     {
+      "id": "b14-k2-c3",
+      "q": "||Cái túi ở đâu?",
+      "o": [
+       "地上|dìshang",
+       "书店 里|shūdiàn li",
+       "商店 里|shāngdiàn li"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5 nói 地上的包是不是你的？, dòng 6 Đại Minh nói 是！我找到了！",
+       "n": [
+        "Đại Minh đã đến hiệu sách nhưng túi không ở đó.",
+        "Túi nằm dưới đất ngay đây."
+       ],
+       "g": "地上 = dưới đất. 是不是 + câu hỏi xác nhận."
+      }
+     },
+     {
+      "id": "b14-k2-c4",
+      "q": "||Vì sao người bạn mượn điện thoại của Đại Minh?",
+      "o": [
+       "手机 没有 电 了|shǒujī méiyǒu diàn le",
+       "没有 手机|méiyǒu shǒujī",
+       "想 给 大明 打电话|xiǎng gěi Dàmíng dǎdiànhuà"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7 nói 我能用你的手机吗？我的没有电了.",
+       "n": [
+        "Người bạn có điện thoại, chỉ là hết pin.",
+        "Không cần gọi cho Đại Minh vì Đại Minh ở ngay đó."
+       ],
+       "g": "能 + động từ + 吗？ xin phép: 我能用…吗？ 给你 = đưa cậu này."
+      }
+     }
     ]
    },
    {
+    "id": "b14-k3",
     "t": "Quà cho mẹ",
     "hz": "送妈妈的包",
     "lines": [
@@ -2169,9 +4899,84 @@ window.KHOA = {
      "|商场 的 东西 很 贵， 别的 东西 我 都 没有 买。|shāngchǎng de dōngxi hěn guì, biéde dōngxi wǒ dōu méiyǒu mǎi.|Đồ ở trung tâm thương mại đắt lắm, những thứ khác mình đều không mua.",
      "|我 的 东西 很 多， 大明 来 了， 他 给 我 拿 东西。|wǒ de dōngxi hěn duō, Dàmíng lái le, tā gěi wǒ ná dōngxi.|Đồ của mình nhiều quá, Đại Minh đến, cậu ấy cầm đồ giúp mình.",
      "|最后 我们 去 饭店 吃 晚饭。|zuìhòu wǒmen qù fàndiàn chī wǎnfàn.|Cuối cùng chúng mình đến nhà hàng ăn tối."
+    ],
+    "qs": [
+     {
+      "id": "b14-k3-c1",
+      "q": "||Chiếc túi giá bao nhiêu?",
+      "o": [
+       "一百二十 元|yìbǎi'èrshí yuán",
+       "一百 元|yìbǎi yuán",
+       "二十 元|èrshí yuán"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Câu 2 viết 我买了一个包，花了一百二十元.",
+       "n": [
+        "Một trăm hai mươi, không phải một trăm.",
+        "Bài không nói hai mươi tệ."
+       ],
+       "g": "花 = tiêu (tiền). 元 = đồng (văn viết), 块 = đồng (văn nói)."
+      }
+     },
+     {
+      "id": "b14-k3-c2",
+      "q": "||Chiếc túi là quà cho ai?",
+      "o": [
+       "妈妈|māma",
+       "大明 的 妹妹|Dàmíng de mèimei",
+       "大明|Dàmíng"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Câu 4 viết 包是送给我妈妈的.",
+       "n": [
+        "Em gái Đại Minh được tặng quyển sách.",
+        "Đại Minh chỉ đến giúp xách đồ."
+       ],
+       "g": "送给 + người = tặng cho ai."
+      }
+     },
+     {
+      "id": "b14-k3-c3",
+      "q": "||Vì sao không mua thêm đồ khác?",
+      "o": [
+       "商场 的 东西 很 贵|shāngchǎng de dōngxi hěn guì",
+       "商场 的 东西 很 少|shāngchǎng de dōngxi hěn shǎo",
+       "没有 钱 了|méiyǒu qián le"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Câu 5 viết 商场的东西很贵，别的东西我都没有买.",
+       "n": [
+        "Bài không nói đồ ít.",
+        "Bài không nói hết tiền."
+       ],
+       "g": "别的东西 = những thứ khác. 都没有 = đều không."
+      }
+     },
+     {
+      "id": "b14-k3-c4",
+      "q": "||Đại Minh đến giúp việc gì?",
+      "o": [
+       "拿 东西|ná dōngxi",
+       "买 包|mǎi bāo",
+       "找 书|zhǎo shū"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Câu 6 viết 大明来了，他给我拿东西.",
+       "n": [
+        "Túi đã mua rồi.",
+        "Sách cũng đã mua rồi."
+       ],
+       "g": "给 + người + động từ = làm giúp ai: 给我拿东西."
+      }
+     }
     ]
    },
    {
+    "id": "b14-k4",
     "t": "Thư viện ở đâu?",
     "hz": "图书馆在哪儿",
     "lines": [
@@ -2183,115 +4988,88 @@ window.KHOA = {
      "B|不 远， 走路 去 吧。 你 去 图书馆 找 书 吗？|bù yuǎn, zǒulù qù ba. nǐ qù túshūguǎn zhǎo shū ma?|Không xa, cháu đi bộ đi. Cháu đến thư viện tìm sách à?",
      "A|是， 我 要 找 一 本 中文 书， 书店 没有。|shì, wǒ yào zhǎo yì běn Zhōngwén shū, shūdiàn méiyǒu.|Vâng, cháu cần tìm một quyển sách tiếng Trung, hiệu sách không có.",
      "B|图书馆 的 书 很 多， 你 能 找到！|túshūguǎn de shū hěn duō, nǐ néng zhǎodào!|Thư viện nhiều sách lắm, cháu sẽ tìm thấy thôi!"
+    ],
+    "qs": [
+     {
+      "id": "b14-k4-c1",
+      "q": "图书馆 在 哪儿？|túshūguǎn zài nǎr?|Thư viện ở đâu?",
+      "o": [
+       "医院 的 后边|yīyuàn de hòubian",
+       "医院 的 旁边|yīyuàn de pángbiān",
+       "电影院 的 前边|diànyǐngyuàn de qiánbian"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 nói 在医院的后边.",
+       "n": [
+        "Bên cạnh là rạp chiếu phim với bệnh viện (dòng 4).",
+        "Rạp chiếu phim ở phía trước người hỏi."
+       ],
+       "g": "Danh từ + 的 + 后边 / 旁边 / 前边."
+      }
+     },
+     {
+      "id": "b14-k4-c2",
+      "q": "||Bên cạnh rạp chiếu phim là gì?",
+      "o": [
+       "医院|yīyuàn",
+       "图书馆|túshūguǎn",
+       "书店|shūdiàn"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 nói 电影院的旁边是医院.",
+       "n": [
+        "Thư viện ở sau bệnh viện.",
+        "Bài này không nói hiệu sách ở đó."
+       ],
+       "g": "电影院 = rạp chiếu phim."
+      }
+     },
+     {
+      "id": "b14-k4-c3",
+      "q": "||Người kia khuyên đi thế nào?",
+      "o": [
+       "走路 去|zǒulù qù",
+       "打车 去|dǎchē qù",
+       "不 要 去|bú yào qù"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 nói 不远，走路去吧.",
+       "n": [
+        "Không xa nên không cần bắt taxi.",
+        "Người kia chỉ đường giúp."
+       ],
+       "g": "远 = xa. Động từ + 去吧: hãy đi bằng cách đó."
+      }
+     },
+     {
+      "id": "b14-k4-c4",
+      "q": "||Vì sao người hỏi phải đến thư viện?",
+      "o": [
+       "书店 没有 这 本 中文 书|shūdiàn méiyǒu zhè běn Zhōngwén shū",
+       "他 想 去 医院|tā xiǎng qù yīyuàn",
+       "图书馆 的 书 很 少|túshūguǎn de shū hěn shǎo"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7 nói 我要找一本中文书，书店没有.",
+       "n": [
+        "Bệnh viện chỉ dùng để chỉ đường.",
+        "Dòng 8 nói thư viện 书很多."
+       ],
+       "g": "找到 = tìm thấy. 能找到 = có thể tìm thấy."
+      }
+     }
     ]
-   }
-  ],
-  "qs": [
-   {
-    "q": "||Người mua lấy mấy quả?",
-    "o": [
-     "六 个|liù ge",
-     "三 个|sān ge",
-     "五 个|wǔ ge"
-    ],
-    "e": [
-     0,
-     4
-    ],
-    "x": {
-     "y": "Dòng 5 người mua nói 好，我要六个.",
-     "n": [
-      "三块 là giá một quả loại rẻ, không phải số quả.",
-      "五块五毛 là giá một quả loại đắt."
-     ],
-     "g": "要 + số + lượng từ: 我要六个. Đắt quá: 太贵了."
-    }
-   },
-   {
-    "q": "||Người bán trả lại bao nhiêu tiền?",
-    "o": [
-     "两 块|liǎng kuài",
-     "十八 块|shíbā kuài",
-     "二十 块|èrshí kuài"
-    ],
-    "e": [
-     0,
-     7
-    ],
-    "x": {
-     "y": "Sáu quả giá 十八块, người mua đưa 二十块, nên dòng 8 người bán nói 找你两块.",
-     "n": [
-      "十八块 là số tiền phải trả.",
-      "二十块 là số tiền người mua đưa."
-     ],
-     "g": "给 + người + tiền: 给您二十块. 找 + người + tiền = trả lại tiền thừa. 块 (nói) = 元 (viết), 毛 = hào."
-    }
-   },
-   {
-    "q": "大明 的 包 在 哪儿？|Dàmíng de bāo zài nǎr?|Túi của Đại Minh ở đâu?",
-    "o": [
-     "地上|dìshang",
-     "商店|shāngdiàn",
-     "书店|shūdiàn"
-    ],
-    "e": [
-     1,
-     4
-    ],
-    "x": {
-     "y": "Dòng 5 Tiểu Văn chỉ 地上的包, dòng 6 Đại Minh nói 我找到了.",
-     "n": [
-      "Cửa hàng là nơi Đại Minh đã đi qua, túi không ở đó.",
-      "Hiệu sách cũng chỉ là nơi Đại Minh đã đi qua."
-     ],
-     "g": "找 tìm, 找到 tìm thấy (có kết quả). 地上的包 = cái túi ở dưới đất (định ngữ trước danh từ)."
-    }
-   },
-   {
-    "q": "包 是 送 给 谁 的？|bāo shì sòng gěi shéi de?|Cái túi là quà tặng ai?",
-    "o": [
-     "小文 的 妈妈|Xiǎo Wén de māma",
-     "大明 的 妹妹|Dàmíng de mèimei",
-     "大明|Dàmíng"
-    ],
-    "e": [
-     2,
-     3
-    ],
-    "x": {
-     "y": "Câu 4 viết 包是送给我妈妈的 (cái túi là để tặng mẹ mình — mẹ của Tiểu Văn).",
-     "n": [
-      "Quyển sách mới là cho em gái Đại Minh.",
-      "Đại Minh chỉ đến cầm đồ giúp."
-     ],
-     "g": "送给 + người = tặng cho ai. 是…的 nhấn mạnh đối tượng: 包是送给我妈妈的."
-    }
-   },
-   {
-    "q": "图书馆 在 哪儿？|túshūguǎn zài nǎr?|Thư viện ở đâu?",
-    "o": [
-     "医院 的 后边|yīyuàn de hòubian",
-     "电影院 的 旁边|diànyǐngyuàn de pángbiān",
-     "医院 的 前边|yīyuàn de qiánbian"
-    ],
-    "e": [
-     3,
-     1
-    ],
-    "x": {
-     "y": "Dòng 2 nói 在医院的后边.",
-     "n": [
-      "Bên cạnh rạp chiếu phim là bệnh viện, không phải thư viện.",
-      "Thư viện ở phía sau, không phải phía trước bệnh viện."
-     ],
-     "g": "Nơi chốn + 的 + 后边 / 旁边 / 前边. Câu 是 chỉ vị trí: 电影院的旁边是医院."
-    }
    }
   ]
  },
  "15": {
   "texts": [
    {
+    "id": "b15-k1",
     "t": "Sở thích của cậu là gì?",
     "hz": "你的爱好是什么",
     "lines": [
@@ -2304,9 +5082,84 @@ window.KHOA = {
      "A|好！ 几 点 的 电影？|hǎo! jǐ diǎn de diànyǐng?|Được! Phim mấy giờ?",
      "B|下午 三 点 的。 看 了 电影， 我们 去 打球！|xiàwǔ sān diǎn de. kàn le diànyǐng, wǒmen qù dǎqiú!|Phim ba giờ chiều. Xem phim xong, chúng mình đi chơi bóng!",
      "A|我 不 会 打球， 你 教 我 吧！|wǒ bú huì dǎqiú, nǐ jiāo wǒ ba!|Mình không biết chơi bóng, cậu dạy mình nhé!"
+    ],
+    "qs": [
+     {
+      "id": "b15-k1-c1",
+      "q": "大明 的 爱好 是 什么？|Dàmíng de àihào shì shénme?|Sở thích của Đại Minh là gì?",
+      "o": [
+       "打球|dǎqiú",
+       "唱歌|chànggē",
+       "看 电影|kàn diànyǐng"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 nói 我爱打球.",
+       "n": [
+        "Hát là sở thích của Tiểu Văn.",
+        "Xem phim cũng là sở thích của Tiểu Văn."
+       ],
+       "g": "爱好 = sở thích. 爱 + động từ = rất thích."
+      }
+     },
+     {
+      "id": "b15-k1-c2",
+      "q": "||Tiểu Văn đã xem phim Trung Quốc mấy lần?",
+      "o": [
+       "一 次|yí cì",
+       "没有 看 过|méiyǒu kàn guo",
+       "三 次|sān cì"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5 nói 看过一次，很好看！",
+       "n": [
+        "Tiểu Văn đã xem rồi.",
+        "Một lần, không phải ba."
+       ],
+       "g": "Động từ + 过 = đã từng: 看过. 次 = lần."
+      }
+     },
+     {
+      "id": "b15-k1-c3",
+      "q": "电影 是 几 点 的？|diànyǐng shì jǐ diǎn de?|Phim chiếu lúc mấy giờ?",
+      "o": [
+       "下午 三 点|xiàwǔ sān diǎn",
+       "明天 上午|míngtiān shàngwǔ",
+       "晚上 三 点|wǎnshang sān diǎn"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8 nói 下午三点的.",
+       "n": [
+        "Xem vào buổi chiều.",
+        "Ba giờ chiều, không phải buổi tối."
+       ],
+       "g": "几点的电影？ = phim suất mấy giờ?"
+      }
+     },
+     {
+      "id": "b15-k1-c4",
+      "q": "||Xem phim xong, Tiểu Văn nhờ Đại Minh việc gì?",
+      "o": [
+       "教 她 打球|jiāo tā dǎqiú",
+       "教 她 唱歌|jiāo tā chànggē",
+       "买 电影 票|mǎi diànyǐng piào"
+      ],
+      "e": 8,
+      "x": {
+       "y": "Dòng 8 rủ đi chơi bóng, dòng 9 Tiểu Văn nói 我不会打球，你教我吧！",
+       "n": [
+        "Tiểu Văn đã biết hát.",
+        "Bài không nói đến vé."
+       ],
+       "g": "不会 = không biết (làm). 教 + người = dạy ai."
+      }
+     }
     ]
    },
    {
+    "id": "b15-k2",
     "t": "Chỉ đùa thôi!",
     "hz": "我开玩笑呢",
     "lines": [
@@ -2319,9 +5172,84 @@ window.KHOA = {
      "A|是 吗？|shì ma?|Thật à?",
      "B|我 开玩笑 呢！|wǒ kāiwánxiào ne!|Mình đùa thôi!",
      "A|你！ 我 打 你！|nǐ! wǒ dǎ nǐ!|Cậu này! Mình đánh cậu bây giờ!"
+    ],
+    "qs": [
+     {
+      "id": "b15-k2-c1",
+      "q": "||Tiểu Văn học bài hát này ở đâu?",
+      "o": [
+       "网上|wǎngshang",
+       "电视 上|diànshì shang",
+       "学校|xuéxiào"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 nói 这个歌是我在网上学的.",
+       "n": [
+        "Ti vi là câu đùa của Tiểu Văn.",
+        "Bài không nói học ở trường."
+       ],
+       "g": "是…的 nhấn mạnh nơi chốn: 是在网上学的."
+      }
+     },
+     {
+      "id": "b15-k2-c2",
+      "q": "||Đại Minh nhờ Tiểu Văn làm gì?",
+      "o": [
+       "教 他 唱歌|jiāo tā chànggē",
+       "唱 一 次|chàng yí cì",
+       "去 电视 上 唱|qù diànshì shang chàng"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3 hỏi 你能教我唱吗？",
+       "n": [
+        "Hát một lần là việc Tiểu Văn bảo Đại Minh làm.",
+        "Lên ti vi là câu đùa."
+       ],
+       "g": "能 + động từ + 吗？ = có thể … không?"
+      }
+     },
+     {
+      "id": "b15-k2-c3",
+      "q": "||Vì sao Tiểu Văn nói 我开玩笑呢？",
+      "o": [
+       "她 说 大明 能 去 电视 上 唱|tā shuō Dàmíng néng qù diànshì shang chàng",
+       "大明 唱 的 歌 不 好听|Dàmíng chàng de gē bù hǎotīng",
+       "她 不 会 唱歌|tā bú huì chànggē"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 Tiểu Văn bảo Đại Minh có thể lên ti vi hát, dòng 7 Đại Minh hỏi lại 是吗？, dòng 8 Tiểu Văn nói chỉ là đùa.",
+       "n": [
+        "Tiểu Văn nói Đại Minh hát hay (dòng 6), chỉ việc lên ti vi là đùa.",
+        "Tiểu Văn hát hay (dòng 1)."
+       ],
+       "g": "开玩笑 = nói đùa. 呢 cuối câu: nhấn mạnh tình trạng."
+      }
+     },
+     {
+      "id": "b15-k2-c4",
+      "q": "||Biết mình bị đùa, Đại Minh nói gì?",
+      "o": [
+       "我 打 你！|wǒ dǎ nǐ!",
+       "谢谢！|xièxie!",
+       "是 吗？|shì ma?"
+      ],
+      "e": 8,
+      "x": {
+       "y": "Dòng 9 Đại Minh nói 你！我打你！ (đùa lại).",
+       "n": [
+        "Đại Minh không cảm ơn.",
+        "是吗？ là câu Đại Minh hỏi trước khi biết bị đùa (dòng 7)."
+       ],
+       "g": "打 = đánh. Ở đây là câu đùa giữa bạn bè."
+      }
+     }
     ]
    },
    {
+    "id": "b15-k3",
     "t": "Ngày nghỉ",
     "hz": "放假了",
     "lines": [
@@ -2332,115 +5260,88 @@ window.KHOA = {
      "|晚上 妹妹 唱歌， 她 唱 的 歌 很 好玩儿， 我们 都 笑 了。|wǎnshang mèimei chànggē, tā chàng de gē hěn hǎowánr, wǒmen dōu xiào le.|Buổi tối em gái hát, bài em hát rất buồn cười, cả nhà đều cười.",
      "|十 点 妹妹 睡 了， 十一 点 我 也 去 睡觉。|shí diǎn mèimei shuì le, shíyī diǎn wǒ yě qù shuìjiào.|Mười giờ em gái ngủ, mười một giờ mình cũng đi ngủ.",
      "|放假 能 玩儿， 我 爱 放假！|fàngjià néng wánr, wǒ ài fàngjià!|Ngày nghỉ được đi chơi, mình mê ngày nghỉ!"
+    ],
+    "qs": [
+     {
+      "id": "b15-k3-c1",
+      "q": "||Buổi sáng Đại Minh làm gì?",
+      "o": [
+       "在 家里 上网|zài jiālǐ shàngwǎng",
+       "去 学校|qù xuéxiào",
+       "看 电影|kàn diànyǐng"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Câu 2 viết 上午我在家里上网.",
+       "n": [
+        "Hôm nay được nghỉ, không đến trường (câu 1).",
+        "Xem phim là buổi chiều."
+       ],
+       "g": "上网 = lên mạng."
+      }
+     },
+     {
+      "id": "b15-k3-c2",
+      "q": "||Xem phim xong, hai bạn làm gì?",
+      "o": [
+       "去 打球|qù dǎqiú",
+       "去 唱歌|qù chànggē",
+       "回家 睡觉|huíjiā shuìjiào"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Câu 4 viết 看了电影，我们去打球.",
+       "n": [
+        "Người hát là em gái, vào buổi tối.",
+        "Đại Minh đi ngủ lúc 11 giờ đêm."
+       ],
+       "g": "Động từ + 了 + …, … : làm xong việc này rồi làm việc kia."
+      }
+     },
+     {
+      "id": "b15-k3-c3",
+      "q": "||Vì sao mọi người cười?",
+      "o": [
+       "妹妹 唱 的 歌 很 好玩儿|mèimei chàng de gē hěn hǎowánr",
+       "电影 很 好看|diànyǐng hěn hǎokàn",
+       "打球 很 好玩儿|dǎqiú hěn hǎowánr"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Câu 5 viết 她唱的歌很好玩儿，我们都笑了.",
+       "n": [
+        "Phim hay nhưng không phải lý do mọi người cười.",
+        "Chơi bóng vui là chuyện buổi chiều."
+       ],
+       "g": "好玩儿 = vui, thú vị. 笑 = cười."
+      }
+     },
+     {
+      "id": "b15-k3-c4",
+      "q": "妹妹 几 点 睡？|mèimei jǐ diǎn shuì?|Em gái đi ngủ lúc mấy giờ?",
+      "o": [
+       "十 点|shí diǎn",
+       "十一 点|shíyī diǎn",
+       "九 点|jiǔ diǎn"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Câu 6 viết 十点妹妹睡了.",
+       "n": [
+        "十一点 là giờ Đại Minh ngủ.",
+        "Bài không nhắc đến chín giờ."
+       ],
+       "g": "睡 / 睡觉 = ngủ."
+      }
+     }
     ]
-   }
-  ],
-  "qs": [
-   {
-    "q": "大明 的 爱好 是 什么？|Dàmíng de àihào shì shénme?|Sở thích của Đại Minh là gì?",
-    "o": [
-     "打球|dǎqiú",
-     "唱歌|chànggē",
-     "看 电影|kàn diànyǐng"
-    ],
-    "e": [
-     0,
-     1
-    ],
-    "x": {
-     "y": "Dòng 2 Đại Minh nói 我爱打球.",
-     "n": [
-      "Hát là sở thích của Tiểu Văn (dòng 3).",
-      "Xem phim cũng là sở thích Tiểu Văn nói ở dòng 3."
-     ],
-     "g": "爱 / 喜欢 + động từ: thích làm gì. 爱 mạnh hơn 喜欢. 爱好 = sở thích."
-    }
-   },
-   {
-    "q": "电影 是 几 点 的？|diànyǐng shì jǐ diǎn de?|Phim chiếu lúc mấy giờ?",
-    "o": [
-     "下午 三 点|xiàwǔ sān diǎn",
-     "明天 上午|míngtiān shàngwǔ",
-     "晚上 三 点|wǎnshang sān diǎn"
-    ],
-    "e": [
-     0,
-     7
-    ],
-    "x": {
-     "y": "Dòng 8 Đại Minh nói 下午三点的.",
-     "n": [
-      "Bài chỉ nói mai được nghỉ, không nói phim buổi sáng.",
-      "三点 là buổi chiều (下午), không phải buổi tối."
-     ],
-     "g": "几点的电影？ = phim lúc mấy giờ? 的 thay cho danh từ: 下午三点的 (电影)."
-    }
-   },
-   {
-    "q": "小文 是 在 哪儿 学 的 这 个 歌？|Xiǎo Wén shì zài nǎr xué de zhè ge gē?|Tiểu Văn học bài hát này ở đâu?",
-    "o": [
-     "网上|wǎngshang",
-     "电视 上|diànshì shang",
-     "学校|xuéxiào"
-    ],
-    "e": [
-     1,
-     1
-    ],
-    "x": {
-     "y": "Dòng 2 Tiểu Văn nói 这个歌是我在网上学的.",
-     "n": [
-      "Ti vi chỉ xuất hiện trong câu nói đùa của Tiểu Văn (dòng 6).",
-      "Bài không nói học ở trường."
-     ],
-     "g": "是…的 nhấn mạnh nơi chốn của việc đã làm: 是我在网上学的. 网上 trên mạng, 上网 lên mạng."
-    }
-   },
-   {
-    "q": "妹妹 几 点 睡？|mèimei jǐ diǎn shuì?|Em gái Đại Minh đi ngủ lúc mấy giờ?",
-    "o": [
-     "十 点|shí diǎn",
-     "十一 点|shíyī diǎn",
-     "九 点|jiǔ diǎn"
-    ],
-    "e": [
-     2,
-     5
-    ],
-    "x": {
-     "y": "Câu 6 viết 十点妹妹睡了.",
-     "n": [
-      "十一点 là giờ Đại Minh đi ngủ.",
-      "Bài không nhắc đến chín giờ."
-     ],
-     "g": "睡 / 睡觉 = ngủ. Giờ + chủ ngữ + động từ: 十点妹妹睡了, 十一点我也去睡觉."
-    }
-   },
-   {
-    "q": "||Vì sao Tiểu Văn nói 我开玩笑呢？",
-    "o": [
-     "她 说 大明 能 去 电视 上 唱|tā shuō Dàmíng néng qù diànshì shang chàng",
-     "大明 唱 的 歌 不 好听|Dàmíng chàng de gē bù hǎotīng",
-     "她 不 会 唱歌|tā bú huì chànggē"
-    ],
-    "e": [
-     1,
-     5
-    ],
-    "x": {
-     "y": "Dòng 6 Tiểu Văn nói Đại Minh có thể lên ti vi hát, rồi dòng 8 mới nói đó chỉ là đùa.",
-     "n": [
-      "Tiểu Văn khen 很好听, không chê Đại Minh hát dở.",
-      "Tiểu Văn hát hay (dòng 1) và còn dạy Đại Minh hát."
-     ],
-     "g": "开玩笑 = nói đùa; …呢 cuối câu làm câu nói nhẹ nhàng: 我开玩笑呢！"
-    }
    }
   ]
  },
  "16": {
   "texts": [
    {
+    "id": "b16-k1",
     "t": "Bố ơi, mai bố mấy giờ dậy?",
     "hz": "你明天几点起床",
     "lines": [
@@ -2453,9 +5354,84 @@ window.KHOA = {
      "A|六 点 半？ 太 早 了！|liù diǎn bàn? tài zǎo le!|Sáu rưỡi á? Sớm quá!",
      "B|那 你 打车 去 吧！|nà nǐ dǎchē qù ba!|Thế thì con bắt taxi mà đi!",
      "A|不， 不！ 我 六 点 起床！|bù, bù! wǒ liù diǎn qǐchuáng!|Thôi, thôi! Con sáu giờ dậy!"
+    ],
+    "qs": [
+     {
+      "id": "b16-k1-c1",
+      "q": "爸爸 明天 几 点 起床？|bàba míngtiān jǐ diǎn qǐchuáng?|Mai bố Đại Minh mấy giờ dậy?",
+      "o": [
+       "六 点|liù diǎn",
+       "七 点|qī diǎn",
+       "六 点 半|liù diǎn bàn"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 bố nói 六点起床，七点上班.",
+       "n": [
+        "七点 là giờ bố đi làm.",
+        "六点半 là giờ hai bố con xuất phát (dòng 6)."
+       ],
+       "g": "起床 thức dậy, 上班 đi làm."
+      }
+     },
+     {
+      "id": "b16-k1-c2",
+      "q": "||Đại Minh ra ga làm gì?",
+      "o": [
+       "和 小文 等 小文 的 朋友|hé Xiǎo Wén děng Xiǎo Wén de péngyou",
+       "去 北京|qù Běijīng",
+       "送 爸爸 上班|sòng bàba shàngbān"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5 nói 小文的朋友从北京来，我和小文等她.",
+       "n": [
+        "Người bạn từ Bắc Kinh đến, Đại Minh không đi Bắc Kinh.",
+        "Bố đưa Đại Minh, không phải ngược lại."
+       ],
+       "g": "等 + người = đợi ai. 从…来 = từ … đến."
+      }
+     },
+     {
+      "id": "b16-k1-c3",
+      "q": "||Vì sao bố phải đi sớm?",
+      "o": [
+       "上午 要 开会， 不 能 请假|shàngwǔ yào kāihuì, bù néng qǐngjià",
+       "他 要 去 北京|tā yào qù Běijīng",
+       "他 六 点 上班|tā liù diǎn shàngbān"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 bố nói 明天上午我要开会，不能请假.",
+       "n": [
+        "Bố không đi Bắc Kinh.",
+        "Bố đi làm lúc bảy giờ."
+       ],
+       "g": "开会 họp, 请假 xin nghỉ."
+      }
+     },
+     {
+      "id": "b16-k1-c4",
+      "q": "||Cuối cùng Đại Minh quyết định thế nào?",
+      "o": [
+       "六 点 起床|liù diǎn qǐchuáng",
+       "打车 去|dǎchē qù",
+       "不 去 车站|bú qù chēzhàn"
+      ],
+      "e": 8,
+      "x": {
+       "y": "Dòng 8 bố bảo đi taxi, dòng 9 Đại Minh nói 不，不！我六点起床！",
+       "n": [
+        "Đại Minh không muốn bắt taxi.",
+        "Đại Minh vẫn ra ga."
+       ],
+       "g": "那 đầu câu = vậy thì: 那你打车去吧."
+      }
+     }
     ]
    },
    {
+    "id": "b16-k2",
     "t": "Chuẩn bị buổi họp lớp",
     "hz": "准备开会",
     "lines": [
@@ -2467,9 +5443,84 @@ window.KHOA = {
      "B|没有 事， 我们 在 这儿 等 同学。|méiyǒu shì, wǒmen zài zhèr děng tóngxué.|Không có việc gì ạ, chúng em ở đây đợi các bạn.",
      "A|电视 开 着， 你们 去 关 电视 吧。|diànshì kāi zhe, nǐmen qù guān diànshì ba.|Ti vi đang bật, các em ra tắt ti vi đi.",
      "B|好。 老师， 同学 都 来 了！|hǎo. lǎoshī, tóngxué dōu lái le!|Vâng. Cô ơi, các bạn đến cả rồi!"
+    ],
+    "qs": [
+     {
+      "id": "b16-k2-c1",
+      "q": "||Mấy giờ họp?",
+      "o": [
+       "下午 两 点|xiàwǔ liǎng diǎn",
+       "上午 两 点|shàngwǔ liǎng diǎn",
+       "下午 三 点|xiàwǔ sān diǎn"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Dòng 1 cô nói 下午两点开会.",
+       "n": [
+        "Họp buổi chiều.",
+        "Bài không nhắc đến ba giờ."
+       ],
+       "g": "帮忙 = giúp đỡ. 能来帮忙吗？ = đến giúp được không?"
+      }
+     },
+     {
+      "id": "b16-k2-c2",
+      "q": "||Cô nhờ Đại Minh làm gì?",
+      "o": [
+       "关上 门|guānshang mén",
+       "打开 电脑|dǎkāi diànnǎo",
+       "开 电视|kāi diànshì"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3 cô nói 大明，请你关上门.",
+       "n": [
+        "Mở máy tính là việc của Tiểu Văn.",
+        "Ti vi đang bật, cô bảo tắt đi."
+       ],
+       "g": "打开 mở, 关上 đóng. 请你 + động từ: nhờ lịch sự."
+      }
+     },
+     {
+      "id": "b16-k2-c3",
+      "q": "这些 书 放 在 哪儿？|zhèxiē shū fàng zài nǎr?|Những quyển sách để ở đâu?",
+      "o": [
+       "桌子 上|zhuōzi shang",
+       "地上|dìshang",
+       "包 里|bāo li"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5 cô nói 放在桌子上吧.",
+       "n": [
+        "Bài không nói để dưới đất.",
+        "Bài không nói để trong túi."
+       ],
+       "g": "放在 + nơi chốn = đặt ở đâu."
+      }
+     },
+     {
+      "id": "b16-k2-c4",
+      "q": "||Vì sao hai bạn ở lại lớp?",
+      "o": [
+       "在 这儿 等 同学|zài zhèr děng tóngxué",
+       "他们 有 事|tāmen yǒu shì",
+       "他们 要 看 电视|tāmen yào kàn diànshì"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 nói 没有事，我们在这儿等同学.",
+       "n": [
+        "Hai bạn nói không có việc gì.",
+        "Cô bảo tắt ti vi."
+       ],
+       "g": "Động từ + 着: trạng thái kéo dài: 电视开着 (ti vi đang bật)."
+      }
+     }
     ]
    },
    {
+    "id": "b16-k3",
     "t": "Giúp mẹ",
     "hz": "帮妈妈",
     "lines": [
@@ -2480,9 +5531,84 @@ window.KHOA = {
      "|七 点 半， 妈妈 开 门 进来 了。|qī diǎn bàn, māma kāi mén jìnlai le.|Bảy rưỡi, mẹ mở cửa bước vào.",
      "|她 说： 太 好 了， 谢谢 你们！|tā shuō: tài hǎo le, xièxie nǐmen!|Mẹ nói: Tuyệt quá, cảm ơn các con!",
      "|晚上 爷爷 教 我们 几 个 动作， 他 说： 吃 了 饭 要 动 动。|wǎnshang yéye jiāo wǒmen jǐ ge dòngzuò, tā shuō: chī le fàn yào dòng dong.|Buổi tối ông dạy chúng mình mấy động tác, ông nói: Ăn xong phải vận động một chút."
+    ],
+    "qs": [
+     {
+      "id": "b16-k3-c1",
+      "q": "妈妈 几 点 下班？|māma jǐ diǎn xiàbān?|Mẹ tan làm lúc mấy giờ?",
+      "o": [
+       "晚上 七 点|wǎnshang qī diǎn",
+       "七 点 半|qī diǎn bàn",
+       "下午 五 点|xiàwǔ wǔ diǎn"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Câu 1 viết 晚上七点下班.",
+       "n": [
+        "七点半 là giờ mẹ về đến nhà (câu 5).",
+        "Bài không nhắc đến năm giờ."
+       ],
+       "g": "下班 = tan làm. 要 + động từ = phải."
+      }
+     },
+     {
+      "id": "b16-k3-c2",
+      "q": "妹妹 帮 妈妈 做 什么？|mèimei bāng māma zuò shénme?|Em gái giúp mẹ việc gì?",
+      "o": [
+       "洗 水果|xǐ shuǐguǒ",
+       "做 饭|zuò fàn",
+       "开 门|kāi mén"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Câu 3 viết 她洗水果.",
+       "n": [
+        "Nấu cơm là việc của Đại Minh.",
+        "Mẹ là người mở cửa (câu 5)."
+       ],
+       "g": "帮 + người + động từ = giúp ai làm gì."
+      }
+     },
+     {
+      "id": "b16-k3-c3",
+      "q": "||Mẹ về thấy gì và nói gì?",
+      "o": [
+       "饭 做 好 了， 妈妈 说 谢谢|fàn zuò hǎo le, māma shuō xièxie",
+       "饭 没有 做 好|fàn méiyǒu zuò hǎo",
+       "妈妈 说： 你们 去 做 饭|māma shuō: nǐmen qù zuò fàn"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Câu 4 viết 饭做好了, câu 6 mẹ nói 太好了，谢谢你们！",
+       "n": [
+        "Cơm đã nấu xong trước khi mẹ về.",
+        "Mẹ cảm ơn, không sai các con nấu cơm."
+       ],
+       "g": "Động từ + 好 = làm xong xuôi: 做好了."
+      }
+     },
+     {
+      "id": "b16-k3-c4",
+      "q": "||Ông dặn gì?",
+      "o": [
+       "吃 了 饭 要 动 动|chī le fàn yào dòng dong",
+       "吃 了 饭 要 睡觉|chī le fàn yào shuìjiào",
+       "吃 了 饭 要 学习|chī le fàn yào xuéxí"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Câu 7 viết 他说：吃了饭要动动.",
+       "n": [
+        "Ông không bảo đi ngủ.",
+        "Ông không bảo học bài."
+       ],
+       "g": "Động từ lặp lại: 动动 = vận động một chút."
+      }
+     }
     ]
    },
    {
+    "id": "b16-k4",
     "t": "Dậy đi con!",
     "hz": "你起来吧",
     "lines": [
@@ -2494,115 +5620,88 @@ window.KHOA = {
      "B|好， 我 去 关 电脑， 衣服 我 一会儿 洗。|hǎo, wǒ qù guān diànnǎo, yīfu wǒ yíhuìr xǐ.|Vâng, con đi tắt máy tính, quần áo lát nữa con giặt.",
      "A|小文 来 我们 家 干什么？|Xiǎo Wén lái wǒmen jiā gànshénme?|Tiểu Văn đến nhà mình làm gì?",
      "B|她 教 我 越南 话。|tā jiāo wǒ Yuènán huà.|Bạn ấy dạy con tiếng Việt."
+    ],
+    "qs": [
+     {
+      "id": "b16-k4-c1",
+      "q": "||Vì sao mẹ gọi Đại Minh dậy?",
+      "o": [
+       "小文 十 点 来|Xiǎo Wén shí diǎn lái",
+       "他 要 上学|tā yào shàngxué",
+       "他 要 上班|tā yào shàngbān"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3 mẹ nói 小文十点来，你忘了吗？",
+       "n": [
+        "Hôm nay là Chủ nhật, không đi học.",
+        "Đại Minh là sinh viên, không đi làm."
+       ],
+       "g": "怎么不…？ = sao không …?"
+      }
+     },
+     {
+      "id": "b16-k4-c2",
+      "q": "||Đại Minh có quên Tiểu Văn sẽ đến không?",
+      "o": [
+       "没有 忘|méiyǒu wàng",
+       "忘 了|wàng le",
+       "不 记得|bú jìde"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 nói 我没有忘！我马上起来！",
+       "n": [
+        "Đại Minh nói mình không quên.",
+        "Đại Minh vẫn nhớ."
+       ],
+       "g": "没有 + động từ: phủ định việc đã qua: 没有忘."
+      }
+     },
+     {
+      "id": "b16-k4-c3",
+      "q": "||Đại Minh sẽ làm gì với quần áo?",
+      "o": [
+       "一会儿 洗|yíhuìr xǐ",
+       "马上 穿|mǎshàng chuān",
+       "放 在 床 上|fàng zài chuáng shang"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 nói 衣服我一会儿洗.",
+       "n": [
+        "Bài không nói mặc ngay.",
+        "Quần áo đang để trên giường rồi (dòng 5)."
+       ],
+       "g": "一会儿 = lát nữa; 马上 = ngay."
+      }
+     },
+     {
+      "id": "b16-k4-c4",
+      "q": "小文 来 大明 家 干什么？|Xiǎo Wén lái Dàmíng jiā gànshénme?|Tiểu Văn đến nhà Đại Minh làm gì?",
+      "o": [
+       "教 大明 越南 话|jiāo Dàmíng Yuènán huà",
+       "吃 早饭|chī zǎofàn",
+       "帮 大明 洗 衣服|bāng Dàmíng xǐ yīfu"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8 nói 她教我越南话.",
+       "n": [
+        "Bài không nói Tiểu Văn đến ăn sáng.",
+        "Quần áo Đại Minh tự giặt."
+       ],
+       "g": "干什么 = làm gì (khẩu ngữ)."
+      }
+     }
     ]
-   }
-  ],
-  "qs": [
-   {
-    "q": "大明 的 爸爸 明天 几 点 起床？|Dàmíng de bàba míngtiān jǐ diǎn qǐchuáng?|Mai bố Đại Minh mấy giờ dậy?",
-    "o": [
-     "六 点|liù diǎn",
-     "七 点|qī diǎn",
-     "六 点 半|liù diǎn bàn"
-    ],
-    "e": [
-     0,
-     1
-    ],
-    "x": {
-     "y": "Dòng 2 bố nói 六点起床，七点上班.",
-     "n": [
-      "七点 là giờ bố đi làm.",
-      "六点半 là giờ hai bố con định xuất phát (dòng 6)."
-     ],
-     "g": "起床 thức dậy, 上班 đi làm, 下班 tan làm. Thời gian đứng trước động từ."
-    }
-   },
-   {
-    "q": "爸爸 明天 上午 要 做 什么？|bàba míngtiān shàngwǔ yào zuò shénme?|Sáng mai bố Đại Minh phải làm gì?",
-    "o": [
-     "开会|kāihuì",
-     "请假|qǐngjià",
-     "下班|xiàbān"
-    ],
-    "e": [
-     0,
-     5
-    ],
-    "x": {
-     "y": "Dòng 6 bố nói 明天上午我要开会，不能请假.",
-     "n": [
-      "Bố nói 不能请假 (không xin nghỉ được).",
-      "Buổi sáng bố đi làm, không phải tan làm."
-     ],
-     "g": "要 + động từ = phải, sẽ (việc đã định). 不能 = không thể."
-    }
-   },
-   {
-    "q": "这些 书 放 在 哪儿？|zhèxiē shū fàng zài nǎr?|Những quyển sách để ở đâu?",
-    "o": [
-     "桌子 上|zhuōzi shang",
-     "地上|dìshang",
-     "包 里|bāo li"
-    ],
-    "e": [
-     1,
-     4
-    ],
-    "x": {
-     "y": "Dòng 5 cô Vương nói 放在桌子上吧.",
-     "n": [
-      "Bài không nói để dưới đất.",
-      "Bài không nhắc đến cái túi."
-     ],
-     "g": "Động từ + 在 + nơi chốn: 放在桌子上. 着 chỉ trạng thái đang tiếp diễn: 电视开着."
-    }
-   },
-   {
-    "q": "妹妹 帮 妈妈 做 什么？|mèimei bāng māma zuò shénme?|Em gái giúp mẹ việc gì?",
-    "o": [
-     "洗 水果|xǐ shuǐguǒ",
-     "做 饭|zuò fàn",
-     "开 门|kāi mén"
-    ],
-    "e": [
-     2,
-     2
-    ],
-    "x": {
-     "y": "Câu 3 viết 妹妹也来帮忙，她洗水果.",
-     "n": [
-      "Người giúp mẹ chuẩn bị bữa tối là Đại Minh (câu 2).",
-      "Người mở cửa là mẹ (câu 5)."
-     ],
-     "g": "帮 + người + động từ: 帮妈妈准备晚饭. 帮忙 = giúp đỡ (không có tân ngữ ngay sau)."
-    }
-   },
-   {
-    "q": "小文 来 大明 家 干什么？|Xiǎo Wén lái Dàmíng jiā gànshénme?|Tiểu Văn đến nhà Đại Minh làm gì?",
-    "o": [
-     "教 大明 越南 话|jiāo Dàmíng Yuènán huà",
-     "吃 早饭|chī zǎofàn",
-     "帮 大明 洗 衣服|bāng Dàmíng xǐ yīfu"
-    ],
-    "e": [
-     3,
-     7
-    ],
-    "x": {
-     "y": "Dòng 8 Đại Minh nói 她教我越南话.",
-     "n": [
-      "Bài không nói Tiểu Văn đến ăn sáng.",
-      "Đại Minh tự nói lát nữa sẽ giặt quần áo (dòng 6)."
-     ],
-     "g": "干什么 = làm gì (khẩu ngữ, giống 做什么). 教 + người + nội dung: 教我越南话."
-    }
    }
   ]
  },
  "17": {
   "texts": [
    {
+    "id": "b17-k1",
     "t": "Mình muốn làm quen",
     "hz": "她叫什么名字",
     "lines": [
@@ -2615,9 +5714,84 @@ window.KHOA = {
      "A|你 能 给 我 介绍 介绍 吗？|nǐ néng gěi wǒ jièshào jieshao ma?|Cậu giới thiệu giúp mình được không?",
      "B|好。 明天 下午 我们 三 个 人 在 图书馆 门口 见面 吧。|hǎo. míngtiān xiàwǔ wǒmen sān ge rén zài túshūguǎn ménkǒu jiànmiàn ba.|Được. Chiều mai ba chúng mình gặp nhau ở cổng thư viện nhé.",
      "A|太 好 了！ 明天 见！|tài hǎo le! míngtiān jiàn!|Tuyệt quá! Mai gặp nhé!"
+    ],
+    "qs": [
+     {
+      "id": "b17-k1-c1",
+      "q": "||Vì sao Đại Minh không biết tên người bạn đó?",
+      "o": [
+       "他 没有 听见|tā méiyǒu tīngjiàn",
+       "小文 不 告诉 他|Xiǎo Wén bú gàosu tā",
+       "她 没有 名字|tā méiyǒu míngzi"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Dòng 1 Đại Minh nói 我没有听见: lúc ở bến xe cậu ấy không nghe thấy tên.",
+       "n": [
+        "Tiểu Văn sau đó còn kể về bạn mình (dòng 6).",
+        "Ai cũng có tên, chỉ là Đại Minh không nghe thấy."
+       ],
+       "g": "叫什么名字？ = tên là gì? 听见 = nghe thấy."
+      }
+     },
+     {
+      "id": "b17-k1-c2",
+      "q": "||Đại Minh hỏi về người bạn đó để làm gì?",
+      "o": [
+       "他 想 认识 她|tā xiǎng rènshi tā",
+       "他 想 学习 外语|tā xiǎng xuéxí wàiyǔ",
+       "他 想 去 北京|tā xiǎng qù Běijīng"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3 nói 我觉得她很好，我想认识她.",
+       "n": [
+        "Học ngoại ngữ là việc của cô gái.",
+        "Cô gái học ở Bắc Kinh, Đại Minh không nói muốn đi."
+       ],
+       "g": "觉得 = cảm thấy. 认识 = quen biết."
+      }
+     },
+     {
+      "id": "b17-k1-c3",
+      "q": "她 是 做 什么 的？|tā shì zuò shénme de?|Cô gái đó làm gì?",
+      "o": [
+       "大学生， 在 北京 学习 外语|dàxuéshēng, zài Běijīng xuéxí wàiyǔ",
+       "医生|yīshēng",
+       "老师|lǎoshī"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 nói 她是大学生，在北京学习外语.",
+       "n": [
+        "Bài không nói cô ấy là bác sĩ.",
+        "Bài không nói cô ấy là giáo viên."
+       ],
+       "g": "知道 = biết (thông tin). 告诉 + người = nói cho ai biết."
+      }
+     },
+     {
+      "id": "b17-k1-c4",
+      "q": "||Ba người hẹn gặp ở đâu, khi nào?",
+      "o": [
+       "明天 下午， 图书馆 门口|míngtiān xiàwǔ, túshūguǎn ménkǒu",
+       "今天 下午， 车站|jīntiān xiàwǔ, chēzhàn",
+       "明天 早上， 图书馆 门口|míngtiān zǎoshang, túshūguǎn ménkǒu"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8 nói 明天下午我们三个人在图书馆门口见面吧.",
+       "n": [
+        "Bến xe là nơi Đại Minh thấy cô gái sáng nay.",
+        "Hẹn buổi chiều, không phải buổi sáng."
+       ],
+       "g": "见面 = gặp mặt. 介绍 = giới thiệu."
+      }
+     }
     ]
    },
    {
+    "id": "b17-k2",
     "t": "Đi khám bệnh",
     "hz": "我想去看病",
     "lines": [
@@ -2628,9 +5802,84 @@ window.KHOA = {
      "A|你 先 喝 水， 我 打车 送 你 去。|nǐ xiān hē shuǐ, wǒ dǎchē sòng nǐ qù.|Cậu uống chút nước đã, mình bắt taxi đưa cậu đi.",
      "B|谢谢 你！ 你 能 告诉 我 爸爸 吗？|xièxie nǐ! nǐ néng gàosu wǒ bàba ma?|Cảm ơn cậu! Cậu báo cho bố mình được không?",
      "A|能， 我 马上 打电话。|néng, wǒ mǎshàng dǎdiànhuà.|Được, mình gọi điện ngay."
+    ],
+    "qs": [
+     {
+      "id": "b17-k2-c1",
+      "q": "||Vì sao Đại Minh không trả lời khi Tiểu Văn gọi?",
+      "o": [
+       "他 没有 听到|tā méiyǒu tīngdào",
+       "他 不 认识 小文|tā bú rènshi Xiǎo Wén",
+       "他 不 想 说话|tā bù xiǎng shuōhuà"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 nói 对不起，我没有听到.",
+       "n": [
+        "Hai người là bạn.",
+        "Đại Minh xin lỗi vì không nghe thấy."
+       ],
+       "g": "叫 = gọi. 听到 = nghe thấy."
+      }
+     },
+     {
+      "id": "b17-k2-c2",
+      "q": "医院 在 哪儿？|yīyuàn zài nǎr?|Bệnh viện ở đâu?",
+      "o": [
+       "书店 的 旁边|shūdiàn de pángbiān",
+       "图书馆 的 旁边|túshūguǎn de pángbiān",
+       "车站 的 旁边|chēzhàn de pángbiān"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 nói 在书店的旁边.",
+       "n": [
+        "Bài không nhắc đến thư viện.",
+        "Bài không nhắc đến bến xe."
+       ],
+       "g": "你知道…吗？ = cậu có biết … không?"
+      }
+     },
+     {
+      "id": "b17-k2-c3",
+      "q": "||Ai làm việc ở bệnh viện đó?",
+      "o": [
+       "大明 的 爸爸|Dàmíng de bàba",
+       "小文 的 爸爸|Xiǎo Wén de bàba",
+       "大明 的 妈妈|Dàmíng de māma"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 nói 我爸爸在那儿工作.",
+       "n": [
+        "Người nói là Đại Minh, nên là bố của Đại Minh.",
+        "Bài không nhắc đến mẹ Đại Minh."
+       ],
+       "g": "在 + nơi chốn + 工作 = làm việc ở đâu."
+      }
+     },
+     {
+      "id": "b17-k2-c4",
+      "q": "||Tiểu Văn giúp Đại Minh thế nào?",
+      "o": [
+       "打车 送 他 去 医院|dǎchē sòng tā qù yīyuàn",
+       "给 他 买 水|gěi tā mǎi shuǐ",
+       "跟 他 去 书店|gēn tā qù shūdiàn"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5 nói 你先喝水，我打车送你去, dòng 7 Tiểu Văn còn gọi điện cho bố Đại Minh.",
+       "n": [
+        "Tiểu Văn chỉ bảo uống nước, không nói đi mua.",
+        "Hiệu sách chỉ để chỉ chỗ bệnh viện."
+       ],
+       "g": "送 + người + 去 = đưa ai đi."
+      }
+     }
     ]
    },
    {
+    "id": "b17-k3",
     "t": "Gặp lại bạn cũ",
     "hz": "我的小学同学",
     "lines": [
@@ -2641,95 +5890,88 @@ window.KHOA = {
      "|她 得到 了 一 个 好 工作， 现在 在 这 个 医院 上班。|tā dédào le yí ge hǎo gōngzuò, xiànzài zài zhè ge yīyuàn shàngbān.|Bạn ấy có được một công việc tốt, bây giờ làm ở bệnh viện này.",
      "|她 告诉 我， 她 认识 我 爸爸！|tā gàosu wǒ, tā rènshi wǒ bàba!|Bạn ấy nói với mình là bạn ấy quen bố mình!",
      "|我们 星期天 去 吃饭。|wǒmen xīngqītiān qù chīfàn.|Chủ nhật chúng mình đi ăn với nhau."
+    ],
+    "qs": [
+     {
+      "id": "b17-k3-c1",
+      "q": "||Đại Minh gặp cô gái ở đâu?",
+      "o": [
+       "医院|yīyuàn",
+       "车站|chēzhàn",
+       "小学|xiǎoxué"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Câu 1 viết 昨天我在医院看到了一个女生.",
+       "n": [
+        "Bài này không nhắc đến bến xe.",
+        "Tiểu học là nơi hai người từng học."
+       ],
+       "g": "看到 / 看见 = nhìn thấy."
+      }
+     },
+     {
+      "id": "b17-k3-c2",
+      "q": "||Lúc đầu Đại Minh có nhớ tên cô ấy không?",
+      "o": [
+       "不 记得|bú jìde",
+       "记得|jìde",
+       "不 认识 她|bú rènshi tā"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Câu 2 viết 我觉得我认识她，不记得她的名字.",
+       "n": [
+        "Câu 2 nói không nhớ.",
+        "Đại Minh thấy mình quen cô ấy."
+       ],
+       "g": "记得 = nhớ; 不记得 = không nhớ."
+      }
+     },
+     {
+      "id": "b17-k3-c3",
+      "q": "||Hai người quen nhau thế nào?",
+      "o": [
+       "小学 同学|xiǎoxué tóngxué",
+       "大学 同学|dàxué tóngxué",
+       "网友|wǎngyǒu"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Câu 3 cô gái nói 我们是小学同学！",
+       "n": [
+        "Hai người học cùng tiểu học.",
+        "Bài không nói là bạn trên mạng."
+       ],
+       "g": "同学 = bạn học. 你是大明吧？ = cậu là Đại Minh phải không?"
+      }
+     },
+     {
+      "id": "b17-k3-c4",
+      "q": "||Bây giờ cô gái làm gì?",
+      "o": [
+       "在 这 个 医院 上班|zài zhè ge yīyuàn shàngbān",
+       "在 小学 上学|zài xiǎoxué shàngxué",
+       "在 北京 学习|zài Běijīng xuéxí"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Câu 5 viết 她得到了一个好工作，现在在这个医院上班.",
+       "n": [
+        "Học tiểu học là chuyện ngày trước.",
+        "Bài không nhắc đến Bắc Kinh."
+       ],
+       "g": "得到 = có được. 上班 = đi làm."
+      }
+     }
     ]
-   }
-  ],
-  "qs": [
-   {
-    "q": "大明 想 做 什么？|Dàmíng xiǎng zuò shénme?|Đại Minh muốn làm gì?",
-    "o": [
-     "认识 小文 的 朋友|rènshi Xiǎo Wén de péngyou",
-     "去 北京 学习|qù Běijīng xuéxí",
-     "去 看病|qù kànbìng"
-    ],
-    "e": [
-     0,
-     2
-    ],
-    "x": {
-     "y": "Dòng 3 Đại Minh nói 我觉得她很好，我想认识她.",
-     "n": [
-      "Người học ở Bắc Kinh là bạn của Tiểu Văn (dòng 6).",
-      "Đi khám bệnh là chuyện ở bài khóa 2."
-     ],
-     "g": "认识 = quen biết, làm quen. 觉得 = cảm thấy, nghĩ rằng: 我觉得她很好."
-    }
-   },
-   {
-    "q": "小文 的 朋友 是 做 什么 的？|Xiǎo Wén de péngyou shì zuò shénme de?|Bạn của Tiểu Văn làm gì?",
-    "o": [
-     "大学生|dàxuéshēng",
-     "医生|yīshēng",
-     "老师|lǎoshī"
-    ],
-    "e": [
-     0,
-     5
-    ],
-    "x": {
-     "y": "Dòng 6 Tiểu Văn nói 她是大学生，在北京学习外语.",
-     "n": [
-      "Bài khóa này không nói ai là bác sĩ.",
-      "Bài khóa này không nói ai là giáo viên."
-     ],
-     "g": "知道 = biết (một thông tin); 告诉 + người = nói cho ai biết: 你告诉我吧."
-    }
-   },
-   {
-    "q": "医院 在 哪儿？|yīyuàn zài nǎr?|Bệnh viện ở đâu?",
-    "o": [
-     "书店 的 旁边|shūdiàn de pángbiān",
-     "学校 的 旁边|xuéxiào de pángbiān",
-     "图书馆 的 后边|túshūguǎn de hòubian"
-    ],
-    "e": [
-     1,
-     3
-    ],
-    "x": {
-     "y": "Dòng 4 Đại Minh nói 在书店的旁边.",
-     "n": [
-      "Bài không nói bệnh viện ở cạnh trường.",
-      "Bài không nhắc đến thư viện."
-     ],
-     "g": "你知道…吗？ = cậu có biết… không? 听到 / 听见 = nghe thấy (có kết quả); 听 = nghe."
-    }
-   },
-   {
-    "q": "那 个 女生 在 哪儿 上班？|nà ge nǚshēng zài nǎr shàngbān?|Bạn nữ đó làm việc ở đâu?",
-    "o": [
-     "医院|yīyuàn",
-     "学校|xuéxiào",
-     "书店|shūdiàn"
-    ],
-    "e": [
-     2,
-     4
-    ],
-    "x": {
-     "y": "Câu 5 viết 现在在这个医院上班 (bây giờ làm ở bệnh viện này).",
-     "n": [
-      "Trường tiểu học là nơi hai người từng học chung.",
-      "Bài không nhắc đến hiệu sách."
-     ],
-     "g": "看到 / 看见 = nhìn thấy. 得到 = có được, nhận được: 得到了一个好工作."
-    }
    }
   ]
  },
  "18": {
   "texts": [
    {
+    "id": "b18-k1",
     "t": "Nhà mới của anh trai",
     "hz": "新房子",
     "lines": [
@@ -2742,9 +5984,84 @@ window.KHOA = {
      "A|远 不 远？|yuǎn bu yuǎn?|Có xa không?",
      "B|不 远， 没有 北京 远！|bù yuǎn, méiyǒu Běijīng yuǎn!|Không xa, không xa bằng Bắc Kinh đâu!",
      "A|行， 星期天 去！|xíng, xīngqītiān qù!|Được, Chủ nhật đi!"
+    ],
+    "qs": [
+     {
+      "id": "b18-k1-c1",
+      "q": "新 房子 大 吗？|xīn fángzi dà ma?|Nhà mới có rộng không?",
+      "o": [
+       "不 太 大， 很 干净|bú tài dà, hěn gānjìng",
+       "很 大|hěn dà",
+       "很 小， 不 干净|hěn xiǎo, bù gānjìng"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 nói 不太大，很干净.",
+       "n": [
+        "Nhà không rộng lắm.",
+        "Nhà rất sạch."
+       ],
+       "g": "多 + tính từ hỏi mức độ: 多大？ = rộng bao nhiêu?"
+      }
+     },
+     {
+      "id": "b18-k1-c2",
+      "q": "新 房子 贵 吗？|xīn fángzi guì ma?|Nhà mới có đắt không?",
+      "o": [
+       "比 老 房子 贵 多 了|bǐ lǎo fángzi guì duō le",
+       "没有 老 房子 贵|méiyǒu lǎo fángzi guì",
+       "和 老 房子 一样 贵|hé lǎo fángzi yíyàng guì"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 3 hỏi nhà mới có đắt hơn không, dòng 4 đáp 贵多了 (đắt hơn nhiều).",
+       "n": [
+        "没有老房子贵 nghĩa là không đắt bằng nhà cũ, ngược với bài.",
+        "一样贵 là đắt như nhau, bài nói đắt hơn nhiều."
+       ],
+       "g": "A 比 B + tính từ (+ 多了). Không bằng: A 没有 B + tính từ."
+      }
+     },
+     {
+      "id": "b18-k1-c3",
+      "q": "||Nhà anh trai có xa không?",
+      "o": [
+       "不 远， 没有 北京 远|bù yuǎn, méiyǒu Běijīng yuǎn",
+       "很 远|hěn yuǎn",
+       "比 北京 远|bǐ Běijīng yuǎn"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8 nói 不远，没有北京远！",
+       "n": [
+        "Đại Minh nói không xa.",
+        "没有北京远 nghĩa là không xa bằng Bắc Kinh."
+       ],
+       "g": "远不远？ câu hỏi chính phản. 没有 + B + tính từ = không … bằng B."
+      }
+     },
+     {
+      "id": "b18-k1-c4",
+      "q": "||Hai bạn định khi nào đến nhà anh trai?",
+      "o": [
+       "星期天|xīngqītiān",
+       "星期 六|xīngqī liù",
+       "明天|míngtiān"
+      ],
+      "e": 8,
+      "x": {
+       "y": "Dòng 6 rủ 星期天我们去他家玩儿吧, dòng 9 đồng ý 行，星期天去！",
+       "n": [
+        "Bài không nói thứ Bảy.",
+        "Bài không nói ngày mai."
+       ],
+       "g": "行 = được. 去 + nơi chốn + 玩儿 = đi đâu chơi."
+      }
+     }
     ]
    },
    {
+    "id": "b18-k2",
     "t": "Máy tính hỏng rồi",
     "hz": "电脑坏了",
     "lines": [
@@ -2756,9 +6073,84 @@ window.KHOA = {
      "B|不对， 你 看 错 了， 这 两 个 一样 贵。|búduì, nǐ kàn cuò le, zhè liǎng ge yíyàng guì.|Không đúng, cậu nhìn nhầm rồi, hai cái này đắt như nhau.",
      "A|是 吗？ 那 我 买 这 个 白 的。|shì ma? nà wǒ mǎi zhè ge bái de.|Thế à? Vậy mình mua cái màu trắng này.",
      "B|对！ 白 的 比 那 个 好！|duì! bái de bǐ nà ge hǎo!|Đúng rồi! Cái trắng tốt hơn cái kia!"
+    ],
+    "qs": [
+     {
+      "id": "b18-k2-c1",
+      "q": "||Vì sao người nói cần máy tính mới?",
+      "o": [
+       "电脑 坏 了， 太 慢 了|diànnǎo huài le, tài màn le",
+       "电脑 太 重|diànnǎo tài zhòng",
+       "电脑 太 贵|diànnǎo tài guì"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Dòng 1 nói 我的电脑坏了，太慢了.",
+       "n": [
+        "Nặng hay không là câu hỏi về máy mới.",
+        "Bài không nói máy cũ đắt."
+       ],
+       "g": "坏 = hỏng. 慢 chậm, 快 nhanh."
+      }
+     },
+     {
+      "id": "b18-k2-c2",
+      "q": "||Chiếc máy màu trắng thế nào?",
+      "o": [
+       "不 重， 很 小|bú zhòng, hěn xiǎo",
+       "很 重|hěn zhòng",
+       "很 大|hěn dà"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 3 hỏi 重吗？, dòng 4 đáp 不重，很小.",
+       "n": [
+        "Máy không nặng.",
+        "Máy nhỏ."
+       ],
+       "g": "重 nặng, 小 nhỏ, 白的 = cái màu trắng."
+      }
+     },
+     {
+      "id": "b18-k2-c3",
+      "q": "两 个 电脑 哪 个 贵？|liǎng ge diànnǎo nǎ ge guì?|Hai máy tính, cái nào đắt hơn?",
+      "o": [
+       "一样 贵|yíyàng guì",
+       "白 的 贵|bái de guì",
+       "那 个 贵|nà ge guì"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 nói 不对，你看错了，这两个一样贵.",
+       "n": [
+        "Người mua tưởng cái này đắt hơn nhưng nhìn nhầm.",
+        "Hai cái giá như nhau."
+       ],
+       "g": "一样 + tính từ = … như nhau. 看错 = nhìn nhầm."
+      }
+     },
+     {
+      "id": "b18-k2-c4",
+      "q": "||Cuối cùng người nói mua máy nào?",
+      "o": [
+       "白 的|bái de",
+       "那 个|nà ge",
+       "不 买|bù mǎi"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7 nói 那我买这个白的.",
+       "n": [
+        "Cái kia không tốt bằng cái trắng (dòng 8).",
+        "Người nói có mua."
+       ],
+       "g": "那 đầu câu = vậy thì."
+      }
+     }
     ]
    },
    {
+    "id": "b18-k3",
     "t": "Ai bận hơn?",
     "hz": "你比我忙",
     "lines": [
@@ -2769,9 +6161,84 @@ window.KHOA = {
      "A|我 没有 你 忙。 我 想 去 看 电影。|wǒ méiyǒu nǐ máng. wǒ xiǎng qù kàn diànyǐng.|Mình không bận bằng cậu. Mình định đi xem phim.",
      "B|你 去 吧， 我 要 学习。 那 个 电影 有名 吗？|nǐ qù ba, wǒ yào xuéxí. nà ge diànyǐng yǒumíng ma?|Cậu đi đi, mình phải học. Bộ phim đó có nổi tiếng không?",
      "A|很 有名。 你 考 了 试， 我们 去 看 吧！|hěn yǒumíng. nǐ kǎo le shì, wǒmen qù kàn ba!|Nổi tiếng lắm. Cậu thi xong, chúng mình đi xem nhé!"
+    ],
+    "qs": [
+     {
+      "id": "b18-k3-c1",
+      "q": "||Vì sao Tiểu Văn bận?",
+      "o": [
+       "明天 有 很 重要 的 考试|míngtiān yǒu hěn zhòngyào de kǎoshì",
+       "她 要 去 看 电影|tā yào qù kàn diànyǐng",
+       "她 要 工作|tā yào gōngzuò"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 nói 明天有一个很重要的考试.",
+       "n": [
+        "Người định xem phim là Đại Minh.",
+        "Tiểu Văn là sinh viên, bài nói về bài thi."
+       ],
+       "g": "忙 bận, 累 mệt. 很 + tính từ + 的 + danh từ: 很重要的考试."
+      }
+     },
+     {
+      "id": "b18-k3-c2",
+      "q": "||Bài thi lần này thế nào?",
+      "o": [
+       "比 上次 难|bǐ shàngcì nán",
+       "没有 上次 难|méiyǒu shàngcì nán",
+       "和 上次 一样|hé shàngcì yíyàng"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 nói 很难，比上次的考试难.",
+       "n": [
+        "Ngược với bài: khó hơn lần trước.",
+        "Bài nói khó hơn, không phải như nhau."
+       ],
+       "g": "上次 = lần trước. 难 = khó."
+      }
+     },
+     {
+      "id": "b18-k3-c3",
+      "q": "大明 忙 吗？|Dàmíng máng ma?|Đại Minh có bận không?",
+      "o": [
+       "没有 小文 忙|méiyǒu Xiǎo Wén máng",
+       "比 小文 忙|bǐ Xiǎo Wén máng",
+       "和 小文 一样 忙|hé Xiǎo Wén yíyàng máng"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5 nói 我没有你忙 (mình không bận bằng cậu).",
+       "n": [
+        "Ngược lại: Tiểu Văn bận hơn.",
+        "Hai người không bận như nhau."
+       ],
+       "g": "A 没有 B + tính từ = A không … bằng B."
+      }
+     },
+     {
+      "id": "b18-k3-c4",
+      "q": "||Đại Minh hẹn gì?",
+      "o": [
+       "考 了 试， 两 个 人 去 看 电影|kǎo le shì, liǎng ge rén qù kàn diànyǐng",
+       "今天 两 个 人 去 看 电影|jīntiān liǎng ge rén qù kàn diànyǐng",
+       "大明 不 去 看 电影|Dàmíng bú qù kàn diànyǐng"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7 nói 你考了试，我们去看吧！",
+       "n": [
+        "Hôm nay Tiểu Văn phải học.",
+        "Đại Minh muốn đi xem."
+       ],
+       "g": "Động từ + 了 + …, …: làm xong việc này thì làm việc kia. 有名 = nổi tiếng."
+      }
+     }
     ]
    },
    {
+    "id": "b18-k4",
     "t": "Đại Minh và gia đình",
     "hz": "大明比妹妹大十三岁",
     "lines": [
@@ -2782,115 +6249,88 @@ window.KHOA = {
      "|大明 的 越南 话 很 差， 他 说 越南 话 很 慢。|Dàmíng de Yuènán huà hěn chà, tā shuō Yuènán huà hěn màn.|Tiếng Việt của Đại Minh còn kém, cậu ấy nói tiếng Việt rất chậm.",
      "|他 说 的 越南 话 有时 对， 有时 不对。|tā shuō de Yuènán huà yǒushí duì, yǒushí búduì.|Tiếng Việt cậu ấy nói có lúc đúng, có lúc sai.",
      "|他 学习 很 认真， 真 是 一 个 好 学生！|tā xuéxí hěn rènzhēn, zhēn shì yí ge hǎo xuésheng!|Cậu ấy học rất chăm, thật là một học trò giỏi!"
+    ],
+    "qs": [
+     {
+      "id": "b18-k4-c1",
+      "q": "大明 比 妹妹 大 几 岁？|Dàmíng bǐ mèimei dà jǐ suì?|Đại Minh hơn em gái mấy tuổi?",
+      "o": [
+       "十三 岁|shísān suì",
+       "八 岁|bā suì",
+       "二十一 岁|èrshíyī suì"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Câu 1 viết 大明比妹妹大十三岁 (21 − 8 = 13).",
+       "n": [
+        "八岁 là tuổi của em gái.",
+        "二十一岁 là tuổi của Đại Minh."
+       ],
+       "g": "A 比 B + tính từ + số lượng: 大十三岁."
+      }
+     },
+     {
+      "id": "b18-k4-c2",
+      "q": "||Trong ba người, ai cao nhất?",
+      "o": [
+       "大明|Dàmíng",
+       "大明 的 爸爸|Dàmíng de bàba",
+       "大明 的 哥哥|Dàmíng de gēge"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Câu 2 nói Đại Minh cao hơn bố, câu 3 nói anh trai không cao bằng Đại Minh.",
+       "n": [
+        "Đại Minh cao hơn bố (câu 2).",
+        "Anh trai không cao bằng Đại Minh (câu 3)."
+       ],
+       "g": "比 cao hơn; 没有 … 高 không cao bằng."
+      }
+     },
+     {
+      "id": "b18-k4-c3",
+      "q": "||Đại Minh và anh trai giống nhau ở điểm nào?",
+      "o": [
+       "都 喜欢 打球|dōu xǐhuan dǎqiú",
+       "一样 高|yíyàng gāo",
+       "都 会 说 越南 话|dōu huì shuō Yuènán huà"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Câu 4 viết 大明和他哥哥的爱好一样，都喜欢打球.",
+       "n": [
+        "Anh trai không cao bằng Đại Minh.",
+        "Bài không nói anh trai biết tiếng Việt."
+       ],
+       "g": "A 和 B 一样 = A và B giống nhau."
+      }
+     },
+     {
+      "id": "b18-k4-c4",
+      "q": "||Tiếng Việt của Đại Minh thế nào?",
+      "o": [
+       "很 差， 说 越南 话 很 慢|hěn chà, shuō Yuènán huà hěn màn",
+       "很 好|hěn hǎo",
+       "说 越南 话 很 快|shuō Yuènán huà hěn kuài"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Câu 5 viết 大明的越南话很差，他说越南话很慢.",
+       "n": [
+        "Bài nói còn kém.",
+        "Đại Minh nói chậm."
+       ],
+       "g": "差 = kém. 有时对，有时不对 = có lúc đúng, có lúc sai."
+      }
+     }
     ]
-   }
-  ],
-  "qs": [
-   {
-    "q": "新 房子 贵 吗？|xīn fángzi guì ma?|Nhà mới của anh trai Đại Minh có đắt không?",
-    "o": [
-     "比 老 房子 贵 多 了|bǐ lǎo fángzi guì duō le",
-     "没有 老 房子 贵|méiyǒu lǎo fángzi guì",
-     "和 老 房子 一样 贵|hé lǎo fángzi yíyàng guì"
-    ],
-    "e": [
-     0,
-     3
-    ],
-    "x": {
-     "y": "Dòng 3 hỏi nhà mới có đắt hơn không, dòng 4 trả lời 贵多了 (đắt hơn nhiều).",
-     "n": [
-      "没有老房子贵 nghĩa là “không đắt bằng nhà cũ”, ngược với bài.",
-      "一样贵 (đắt như nhau) là chuyện hai cái máy tính ở bài khóa 2."
-     ],
-     "g": "So sánh: A 比 B + tính từ (+ 多了): 新房子比老房子贵多了. Không bằng: A 没有 B + tính từ."
-    }
-   },
-   {
-    "q": "哪 个 电脑 快？|nǎ ge diànnǎo kuài?|Máy tính nào nhanh hơn?",
-    "o": [
-     "白 的|bái de",
-     "坏 了 的|huài le de",
-     "两 个 一样 快|liǎng ge yíyàng kuài"
-    ],
-    "e": [
-     1,
-     1
-    ],
-    "x": {
-     "y": "Dòng 2 nói 这个白的很好，比你的快多了.",
-     "n": [
-      "Máy tính hỏng rất chậm (dòng 1).",
-      "一样 ở dòng 6 nói về giá, không phải tốc độ."
-     ],
-     "g": "的 thay cho danh từ: 白的 = cái màu trắng. 一样 + tính từ = … như nhau: 一样贵."
-    }
-   },
-   {
-    "q": "小文 明天 有 什么？|Xiǎo Wén míngtiān yǒu shénme?|Mai Tiểu Văn có việc gì?",
-    "o": [
-     "一 个 重要 的 考试|yí ge zhòngyào de kǎoshì",
-     "一 个 电影|yí ge diànyǐng",
-     "很 多 工作|hěn duō gōngzuò"
-    ],
-    "e": [
-     2,
-     1
-    ],
-    "x": {
-     "y": "Dòng 2 Tiểu Văn nói 明天有一个很重要的考试.",
-     "n": [
-      "Người định đi xem phim là Đại Minh.",
-      "Tiểu Văn là sinh viên, bài nói về bài thi chứ không phải công việc."
-     ],
-     "g": "很 + tính từ + 的 + danh từ: 很重要的考试. 重要 quan trọng, 难 khó."
-    }
-   },
-   {
-    "q": "大明 忙 吗？|Dàmíng máng ma?|Hôm nay Đại Minh có bận không?",
-    "o": [
-     "没有 小文 忙|méiyǒu Xiǎo Wén máng",
-     "比 小文 忙|bǐ Xiǎo Wén máng",
-     "和 小文 一样 忙|hé Xiǎo Wén yíyàng máng"
-    ],
-    "e": [
-     2,
-     4
-    ],
-    "x": {
-     "y": "Dòng 5 Đại Minh nói 我没有你忙 (mình không bận bằng cậu).",
-     "n": [
-      "Ngược lại: Tiểu Văn mới là người bận hơn.",
-      "Hai người không bận như nhau."
-     ],
-     "g": "A 没有 B + tính từ = A không … bằng B: 我没有你忙."
-    }
-   },
-   {
-    "q": "大明 比 妹妹 大 几 岁？|Dàmíng bǐ mèimei dà jǐ suì?|Đại Minh hơn em gái mấy tuổi?",
-    "o": [
-     "十三 岁|shísān suì",
-     "八 岁|bā suì",
-     "二十一 岁|èrshíyī suì"
-    ],
-    "e": [
-     3,
-     0
-    ],
-    "x": {
-     "y": "Câu 1 viết 大明比妹妹大十三岁 (21 − 8 = 13).",
-     "n": [
-      "八岁 là tuổi của em gái.",
-      "二十一岁 là tuổi của Đại Minh."
-     ],
-     "g": "A 比 B + tính từ + số lượng: 大明比妹妹大十三岁 (số lượng đứng sau tính từ)."
-    }
    }
   ]
  },
  "19": {
   "texts": [
    {
+    "id": "b19-k1",
     "t": "Mình bị ốm rồi",
     "hz": "我生病了",
     "lines": [
@@ -2902,9 +6342,84 @@ window.KHOA = {
      "B|谢谢 你！ 你 能 告诉 王 老师 吗？|xièxie nǐ! nǐ néng gàosu Wáng lǎoshī ma?|Cảm ơn cậu! Cậu báo với cô Vương được không?",
      "A|能。 你 想 吃 什么？ 我 给 你 买。|néng. nǐ xiǎng chī shénme? wǒ gěi nǐ mǎi.|Được. Cậu muốn ăn gì? Mình mua cho.",
      "B|我 想 吃 面条儿。|wǒ xiǎng chī miàntiáor.|Mình muốn ăn mì."
+    ],
+    "qs": [
+     {
+      "id": "b19-k1-c1",
+      "q": "小文 怎么 了？|Xiǎo Wén zěnme le?|Tiểu Văn bị sao?",
+      "o": [
+       "她 生病 了|tā shēngbìng le",
+       "她 很 忙|tā hěn máng",
+       "她 不 想 上课|tā bù xiǎng shàngkè"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 nói 不太好，我生病了.",
+       "n": [
+        "Bài không nói Tiểu Văn bận.",
+        "Đại Minh khuyên nghỉ vì Tiểu Văn ốm."
+       ],
+       "g": "身体 = sức khỏe, cơ thể. 生病 = bị ốm."
+      }
+     },
+     {
+      "id": "b19-k1-c2",
+      "q": "医生 说 要 做 什么？|yīshēng shuō yào zuò shénme?|Bác sĩ bảo phải làm gì?",
+      "o": [
+       "多 喝 水， 多 休息|duō hē shuǐ, duō xiūxi",
+       "多 吃饭|duō chīfàn",
+       "去 上课|qù shàngkè"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 nói 医生说要多喝水，多休息.",
+       "n": [
+        "Bác sĩ không bảo ăn nhiều.",
+        "Đại Minh còn khuyên đừng đi học."
+       ],
+       "g": "多 + động từ = làm nhiều hơn: 多喝水."
+      }
+     },
+     {
+      "id": "b19-k1-c3",
+      "q": "||Đại Minh giúp Tiểu Văn việc gì?",
+      "o": [
+       "帮 她 请假|bāng tā qǐngjià",
+       "跟 她 去 医院|gēn tā qù yīyuàn",
+       "帮 她 上课|bāng tā shàngkè"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5 nói 别去上课了，我帮你请假.",
+       "n": [
+        "Tiểu Văn đã đi bệnh viện rồi (dòng 4).",
+        "Đại Minh xin nghỉ giúp, không học thay."
+       ],
+       "g": "别 + động từ + 了 = đừng … nữa. 帮 + người + động từ = giúp ai."
+      }
+     },
+     {
+      "id": "b19-k1-c4",
+      "q": "小文 想 吃 什么？|Xiǎo Wén xiǎng chī shénme?|Tiểu Văn muốn ăn gì?",
+      "o": [
+       "面条儿|miàntiáor",
+       "包子|bāozi",
+       "米饭|mǐfàn"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8 nói 我想吃面条儿.",
+       "n": [
+        "Bài không nhắc đến bánh bao.",
+        "Bài không nhắc đến cơm."
+       ],
+       "g": "给 + người + động từ: 我给你买 = mình mua cho cậu."
+      }
+     }
     ]
    },
    {
+    "id": "b19-k2",
     "t": "Đừng giận nữa",
     "hz": "别生气",
     "lines": [
@@ -2916,9 +6431,84 @@ window.KHOA = {
      "B|谢谢！ 我 不 生气 了！|xièxie! wǒ bù shēngqì le!|Cảm ơn! Mình hết giận rồi!",
      "A|你 妹妹 呢？|nǐ mèimei ne?|Em gái cậu đâu?",
      "B|她 在 房间 里， 不 高兴。 我 去 告诉 她， 我 不 生气 了。|tā zài fángjiān li, bù gāoxìng. wǒ qù gàosu tā, wǒ bù shēngqì le.|Em ở trong phòng, không vui. Mình đi nói với em là mình hết giận rồi."
+    ],
+    "qs": [
+     {
+      "id": "b19-k2-c1",
+      "q": "||Vì sao Đại Minh giận?",
+      "o": [
+       "妹妹 用 他 的 手机， 手机 坏 了|mèimei yòng tā de shǒujī, shǒujī huài le",
+       "他 没有 钱|tā méiyǒu qián",
+       "妹妹 不 高兴|mèimei bù gāoxìng"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 nói 我妹妹用我的手机，手机坏了.",
+       "n": [
+        "Không có tiền là lý do không mua được máy mới.",
+        "Em gái buồn là chuyện sau đó."
+       ],
+       "g": "生气 = tức giận. 坏了 = hỏng rồi."
+      }
+     },
+     {
+      "id": "b19-k2-c2",
+      "q": "||Vì sao Đại Minh không mua điện thoại mới?",
+      "o": [
+       "身上 没有 钱|shēnshang méiyǒu qián",
+       "新 的 不 好|xīn de bù hǎo",
+       "他 不 想 买|tā bù xiǎng mǎi"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 nói 我身上没有钱，不能买新的.",
+       "n": [
+        "Bài không nói máy mới không tốt.",
+        "Không phải không muốn, mà không có tiền."
+       ],
+       "g": "身上 = trên người (đang mang theo). 不能 = không thể."
+      }
+     },
+     {
+      "id": "b19-k2-c3",
+      "q": "||Tiểu Văn giúp Đại Minh thế nào?",
+      "o": [
+       "给 他 一 个 老 手机 用|gěi tā yí ge lǎo shǒujī yòng",
+       "给 他 买 新 手机|gěi tā mǎi xīn shǒujī",
+       "给 他 钱|gěi tā qián"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5 nói 我有一个老手机，给你用吧.",
+       "n": [
+        "Tiểu Văn không mua máy mới.",
+        "Tiểu Văn không đưa tiền."
+       ],
+       "g": "老 = cũ (đồ vật). 给你用 = cho cậu dùng."
+      }
+     },
+     {
+      "id": "b19-k2-c4",
+      "q": "||Cuối cùng Đại Minh định làm gì?",
+      "o": [
+       "去 告诉 妹妹 他 不 生气 了|qù gàosu mèimei tā bù shēngqì le",
+       "去 买 手机|qù mǎi shǒujī",
+       "去 房间 休息|qù fángjiān xiūxi"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8 nói 我去告诉她，我不生气了.",
+       "n": [
+        "Đại Minh đã có máy cũ để dùng.",
+        "Người ở trong phòng là em gái."
+       ],
+       "g": "不…了 = không … nữa: 不生气了."
+      }
+     }
     ]
    },
    {
+    "id": "b19-k3",
     "t": "Ngày mưa",
     "hz": "下雨天",
     "lines": [
@@ -2929,9 +6519,84 @@ window.KHOA = {
      "|妹妹 高兴 地 笑 了。|mèimei gāoxìng de xiào le.|Em gái vui vẻ cười.",
      "|晚上 没有 雨 了。|wǎnshang méiyǒu yǔ le.|Buổi tối hết mưa.",
      "|明天 天气 很 好， 我们 去 山 上 玩儿。|míngtiān tiānqì hěn hǎo, wǒmen qù shān shang wánr.|Ngày mai thời tiết đẹp, chúng mình lên núi chơi."
+    ],
+    "qs": [
+     {
+      "id": "b19-k3-c1",
+      "q": "||Thời tiết hôm nay thế nào?",
+      "o": [
+       "风 很 大， 下午 下雨|fēng hěn dà, xiàwǔ xiàyǔ",
+       "天气 很 好|tiānqì hěn hǎo",
+       "很 热|hěn rè"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Câu 1 viết 今天天气不好，风很大，下午下雨了.",
+       "n": [
+        "Trời đẹp là ngày mai (câu 7).",
+        "Bài không nói nóng."
+       ],
+       "g": "天气 thời tiết, 风 gió, 下雨 mưa."
+      }
+     },
+     {
+      "id": "b19-k3-c2",
+      "q": "||Vì sao em gái không vui?",
+      "o": [
+       "妈妈 说 别 出去|māma shuō bié chūqu",
+       "她 生病 了|tā shēngbìng le",
+       "爸爸 生气 了|bàba shēngqì le"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Câu 2 viết em muốn ra ngoài chơi, mẹ nói 外边下雨，别出去.",
+       "n": [
+        "Bài không nói em ốm.",
+        "Bố khuyên em đừng giận, bố không giận."
+       ],
+       "g": "别 + động từ = đừng. Câu không chủ ngữ: 下雨了."
+      }
+     },
+     {
+      "id": "b19-k3-c3",
+      "q": "||Bố làm gì để em vui?",
+      "o": [
+       "在 家里 看 电影|zài jiālǐ kàn diànyǐng",
+       "出去 玩儿|chūqu wánr",
+       "去 山 上 玩儿|qù shān shang wánr"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Câu 4 bố nói 我们在家里看电影吧！, câu 5 em vui vẻ cười.",
+       "n": [
+        "Trời mưa nên không ra ngoài.",
+        "Lên núi là kế hoạch ngày mai."
+       ],
+       "g": "Tính từ + 地 + động từ: 高兴地笑了."
+      }
+     },
+     {
+      "id": "b19-k3-c4",
+      "q": "||Ngày mai cả nhà định làm gì?",
+      "o": [
+       "去 山 上 玩儿|qù shān shang wánr",
+       "在 家里 看 电影|zài jiālǐ kàn diànyǐng",
+       "去 上学|qù shàngxué"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Câu 7 viết 明天天气很好，我们去山上玩儿.",
+       "n": [
+        "Xem phim ở nhà là chuyện hôm nay.",
+        "Bài không nói đi học."
+       ],
+       "g": "山上 = trên núi."
+      }
+     }
     ]
    },
    {
+    "id": "b19-k4",
     "t": "Lên núi chơi",
     "hz": "去山上玩儿",
     "lines": [
@@ -2942,95 +6607,88 @@ window.KHOA = {
      "A|好 了。 今天 天气 很 好， 我 很 高兴。|hǎo le. jīntiān tiānqì hěn hǎo, wǒ hěn gāoxìng.|Khỏi rồi. Hôm nay trời đẹp, mình vui lắm.",
      "B|我们 去 洗 手， 准备 吃饭 吧。|wǒmen qù xǐ shǒu, zhǔnbèi chīfàn ba.|Chúng mình đi rửa tay, chuẩn bị ăn thôi.",
      "A|好， 我 饿 了！|hǎo, wǒ è le!|Được, mình đói rồi!"
+    ],
+    "qs": [
+     {
+      "id": "b19-k4-c1",
+      "q": "||Trên núi có nhiều gì?",
+      "o": [
+       "树|shù",
+       "花|huā",
+       "人|rén"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Dòng 1 nói 山上的树真多！",
+       "n": [
+        "Hoa thì đẹp (dòng 2), bài không nói nhiều.",
+        "Bài không nói đông người."
+       ],
+       "g": "真 + tính từ = … thật."
+      }
+     },
+     {
+      "id": "b19-k4-c2",
+      "q": "||Vì sao người kia nói 别拿！?",
+      "o": [
+       "看 花 行， 拿 花 不 行|kàn huā xíng, ná huā bù xíng",
+       "花 不 好看|huā bù hǎokàn",
+       "花 是 他 的|huā shì tā de"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3 nói 别拿！看花行，拿花不行.",
+       "n": [
+        "Dòng 2 nói hoa rất đẹp.",
+        "Bài không nói hoa là của ai."
+       ],
+       "g": "行 = được, 不行 = không được."
+      }
+     },
+     {
+      "id": "b19-k4-c3",
+      "q": "||Bệnh của người kia thế nào rồi?",
+      "o": [
+       "好 了|hǎo le",
+       "没有 好|méiyǒu hǎo",
+       "很 不 好|hěn bù hǎo"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 4 hỏi 你的病好了吗？, dòng 5 đáp 好了.",
+       "n": [
+        "Đã khỏi rồi.",
+        "Người đó còn nói 我很高兴."
+       ],
+       "g": "病 = bệnh. 好了 = khỏi rồi."
+      }
+     },
+     {
+      "id": "b19-k4-c4",
+      "q": "||Cuối cùng hai người định làm gì?",
+      "o": [
+       "洗 手， 准备 吃饭|xǐ shǒu, zhǔnbèi chīfàn",
+       "拿 花 回家|ná huā huíjiā",
+       "回家 休息|huíjiā xiūxi"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 nói 我们去洗手，准备吃饭吧, dòng 7 nói 我饿了！",
+       "n": [
+        "Không được hái hoa.",
+        "Bài không nói về nhà."
+       ],
+       "g": "准备 = chuẩn bị. 饿 = đói."
+      }
+     }
     ]
-   }
-  ],
-  "qs": [
-   {
-    "q": "医生 说 要 做 什么？|yīshēng shuō yào zuò shénme?|Bác sĩ bảo Tiểu Văn phải làm gì?",
-    "o": [
-     "多 喝 水， 多 休息|duō hē shuǐ, duō xiūxi",
-     "多 吃饭|duō chīfàn",
-     "去 上课|qù shàngkè"
-    ],
-    "e": [
-     0,
-     3
-    ],
-    "x": {
-     "y": "Dòng 4 nói 医生说要多喝水，多休息.",
-     "n": [
-      "Bác sĩ không bảo ăn nhiều.",
-      "Đại Minh còn khuyên 别去上课了 (đừng đi học nữa)."
-     ],
-     "g": "多 + động từ = làm nhiều hơn: 多喝水, 多休息. 别 + động từ (+ 了) = đừng (làm nữa)."
-    }
-   },
-   {
-    "q": "谁 用 了 大明 的 手机？|shéi yòng le Dàmíng de shǒujī?|Ai đã dùng điện thoại của Đại Minh?",
-    "o": [
-     "他 妹妹|tā mèimei",
-     "小文|Xiǎo Wén",
-     "他 妈妈|tā māma"
-    ],
-    "e": [
-     1,
-     1
-    ],
-    "x": {
-     "y": "Dòng 2 Đại Minh nói 我妹妹用我的手机，手机坏了.",
-     "n": [
-      "Tiểu Văn là người cho Đại Minh mượn điện thoại cũ.",
-      "Bài không nhắc đến mẹ Đại Minh."
-     ],
-     "g": "生气 = tức giận. 别生气 = đừng giận. 身上没有钱 = trên người không mang tiền."
-    }
-   },
-   {
-    "q": "||Vì sao mẹ bảo em gái đừng ra ngoài?",
-    "o": [
-     "外边 下雨|wàibian xiàyǔ",
-     "妹妹 生病 了|mèimei shēngbìng le",
-     "外边 很 热|wàibian hěn rè"
-    ],
-    "e": [
-     2,
-     1
-    ],
-    "x": {
-     "y": "Câu 2 mẹ nói 外边下雨，别出去.",
-     "n": [
-      "Bài không nói em gái bị ốm.",
-      "Trời mưa, gió to, không phải trời nóng."
-     ],
-     "g": "Câu không có chủ ngữ nói về thời tiết: 下雨了. 别 + động từ: lời khuyên, lời cấm."
-    }
-   },
-   {
-    "q": "他们 去 洗 什么？|tāmen qù xǐ shénme?|Hai bạn đi rửa gì?",
-    "o": [
-     "手|shǒu",
-     "花|huā",
-     "水果|shuǐguǒ"
-    ],
-    "e": [
-     3,
-     5
-    ],
-    "x": {
-     "y": "Dòng 6 nói 我们去洗手，准备吃饭吧.",
-     "n": [
-      "Hoa là thứ không được hái (dòng 3), không phải để rửa.",
-      "Bài không nhắc đến hoa quả."
-     ],
-     "g": "洗手 = rửa tay. 行 / 不行 = được / không được: 看花行，拿花不行."
-    }
    }
   ]
  },
  "20": {
   "texts": [
    {
+    "id": "b20-k1",
     "t": "Cậu đang làm gì thế?",
     "hz": "你正在干什么",
     "lines": [
@@ -3041,9 +6699,84 @@ window.KHOA = {
      "A|不 远， 走路 去 就 行。|bù yuǎn, zǒulù qù jiù xíng.|Không xa, đi bộ là được.",
      "B|好。 我 常 忘记 手机 在 哪儿。|hǎo. wǒ cháng wàngjì shǒujī zài nǎr.|Được. Mình hay quên điện thoại để ở đâu.",
      "A|是， 你 常常 找 手机！|shì, nǐ chángcháng zhǎo shǒujī!|Đúng thế, cậu suốt ngày tìm điện thoại!"
+    ],
+    "qs": [
+     {
+      "id": "b20-k1-c1",
+      "q": "||Lúc bạn hỏi, người kia đang làm gì?",
+      "o": [
+       "正 找 手机|zhèng zhǎo shǒujī",
+       "正 打车|zhèng dǎchē",
+       "正 吃饭|zhèng chīfàn"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 nói 我正找手机呢，还没找到.",
+       "n": [
+        "Đi taxi là câu hỏi sau đó.",
+        "Bài không nói đang ăn."
+       ],
+       "g": "正 / 正在 + động từ (+ 呢) = đang. 还没 + động từ = vẫn chưa."
+      }
+     },
+     {
+      "id": "b20-k1-c2",
+      "q": "手机 在 哪儿？|shǒujī zài nǎr?|Điện thoại ở đâu?",
+      "o": [
+       "书包 里|shūbāo li",
+       "床 上|chuáng shang",
+       "桌子 上|zhuōzi shang"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 nói 找到了，在书包里！",
+       "n": [
+        "Bài không nói trên giường.",
+        "Bài không nói trên bàn."
+       ],
+       "g": "找到 = tìm thấy. 再 + động từ = làm lại: 再找一次."
+      }
+     },
+     {
+      "id": "b20-k1-c3",
+      "q": "他们 怎么 去？|tāmen zěnme qù?|Hai người đi bằng cách nào?",
+      "o": [
+       "走路 去|zǒulù qù",
+       "打车 去|dǎchē qù",
+       "坐 火车 去|zuò huǒchē qù"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5 nói 不远，走路去就行.",
+       "n": [
+        "Có hỏi bắt taxi nhưng không cần vì không xa.",
+        "Bài không nhắc đến tàu hỏa."
+       ],
+       "g": "就行 = là được."
+      }
+     },
+     {
+      "id": "b20-k1-c4",
+      "q": "||Người kia có thói quen gì?",
+      "o": [
+       "常 忘记 手机 在 哪儿|cháng wàngjì shǒujī zài nǎr",
+       "常 打车|cháng dǎchē",
+       "常 很 晚 回家|cháng hěn wǎn huíjiā"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 nói 我常忘记手机在哪儿, dòng 7 bạn nói 你常常找手机！",
+       "n": [
+        "Bài không nói hay đi taxi.",
+        "Bài không nói về nhà muộn."
+       ],
+       "g": "常 / 常常 = thường, hay."
+      }
+     }
     ]
    },
    {
+    "id": "b20-k2",
     "t": "Quán quen",
     "hz": "你常来吗",
     "lines": [
@@ -3054,9 +6787,84 @@ window.KHOA = {
      "A|你 还 想 吃 别的 吗？|nǐ hái xiǎng chī biéde ma?|Cậu còn muốn ăn món khác không?",
      "B|我 还 想 吃 面条儿。 你 呢？|wǒ hái xiǎng chī miàntiáor. nǐ ne?|Mình còn muốn ăn mì. Còn cậu?",
      "A|我 不 吃 了。 下次 我们 再 来！|wǒ bù chī le. xiàcì wǒmen zài lái!|Mình không ăn nữa. Lần sau chúng mình lại đến nhé!"
+    ],
+    "qs": [
+     {
+      "id": "b20-k2-c1",
+      "q": "||Người kia có hay đến quán này không, vì sao?",
+      "o": [
+       "常常 来， 包子 很 好吃|chángcháng lái, bāozi hěn hǎochī",
+       "不 常 来|bù cháng lái",
+       "常常 来， 面条儿 很 好吃|chángcháng lái, miàntiáor hěn hǎochī"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 nói 常常来，这儿的包子很好吃.",
+       "n": [
+        "Người đó nói hay đến.",
+        "Bánh bao mới là món được khen."
+       ],
+       "g": "你常来…吗？ = cậu có hay đến … không?"
+      }
+     },
+     {
+      "id": "b20-k2-c2",
+      "q": "||Vì sao hôm qua người đó không đến?",
+      "o": [
+       "太 忙 了|tài máng le",
+       "生病 了|shēngbìng le",
+       "下雨 了|xiàyǔ le"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 nói 昨天没来，我太忙了.",
+       "n": [
+        "Bài không nói bị ốm.",
+        "Bài không nói đến thời tiết."
+       ],
+       "g": "没 + động từ: đã không (việc đã qua). 不 dùng cho ý muốn: 我不吃了."
+      }
+     },
+     {
+      "id": "b20-k2-c3",
+      "q": "||Người đó còn muốn ăn gì?",
+      "o": [
+       "面条儿|miàntiáor",
+       "米饭|mǐfàn",
+       "鸡蛋|jīdàn"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 nói 我还想吃面条儿.",
+       "n": [
+        "Bài không nhắc đến cơm.",
+        "Bài không nhắc đến trứng."
+       ],
+       "g": "还 = còn, thêm nữa. 别的 = cái khác."
+      }
+     },
+     {
+      "id": "b20-k2-c4",
+      "q": "||Cuối bài hai người hẹn gì?",
+      "o": [
+       "下次 再 来|xiàcì zài lái",
+       "明天 不 来|míngtiān bù lái",
+       "不 来 了|bù lái le"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7 nói 下次我们再来！",
+       "n": [
+        "Bài không nói chuyện ngày mai.",
+        "Hai người hẹn lại đến."
+       ],
+       "g": "再 = lại, lần nữa (việc chưa xảy ra)."
+      }
+     }
     ]
    },
    {
+    "id": "b20-k3",
     "t": "Anh trai của Đại Minh",
     "hz": "大明的哥哥",
     "lines": [
@@ -3067,95 +6875,88 @@ window.KHOA = {
      "|昨天 我 和 大明 去 他 那儿 的 时候， 他 正在 洗 衣服。|zuótiān wǒ hé Dàmíng qù tā nàr de shíhou, tā zhèngzài xǐ yīfu.|Hôm qua lúc mình và Đại Minh đến chỗ anh, anh đang giặt quần áo.",
      "|他 笑 着 说： 你们 来 了！ 我们 一边 吃饭， 一边 说话。|tā xiào zhe shuō: nǐmen lái le! wǒmen yìbiān chīfàn, yìbiān shuōhuà.|Anh cười nói: Các em đến rồi à! Chúng mình vừa ăn cơm vừa trò chuyện.",
      "|回家 的 时候， 他 说： 下次 再 来！|huíjiā de shíhou, tā shuō: xiàcì zài lái!|Lúc về, anh nói: Lần sau lại đến nhé!"
+    ],
+    "qs": [
+     {
+      "id": "b20-k3-c1",
+      "q": "大明 的 哥哥 是 做 什么 的？|Dàmíng de gēge shì zuò shénme de?|Anh trai Đại Minh làm nghề gì?",
+      "o": [
+       "工人|gōngrén",
+       "医生|yīshēng",
+       "老师|lǎoshī"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Câu 1 viết 他是工人.",
+       "n": [
+        "Bài không nói anh ấy là bác sĩ.",
+        "Bài không nói anh ấy là giáo viên."
+       ],
+       "g": "比 + người + 大 + số tuổi: 比大明大十岁."
+      }
+     },
+     {
+      "id": "b20-k3-c2",
+      "q": "||Chủ nhật anh trai làm gì?",
+      "o": [
+       "跟 孩子 去 玩儿|gēn háizi qù wánr",
+       "上班|shàngbān",
+       "很 晚 回家|hěn wǎn huíjiā"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Câu 3 viết 星期天他不上班，就跟孩子去玩儿.",
+       "n": [
+        "Chủ nhật anh không đi làm.",
+        "Về muộn là chuyện từ thứ Hai đến thứ Sáu."
+       ],
+       "g": "就 = thì (nối hai việc)."
+      }
+     },
+     {
+      "id": "b20-k3-c3",
+      "q": "||Lúc hai bạn đến, anh trai đang làm gì?",
+      "o": [
+       "洗 衣服|xǐ yīfu",
+       "工作|gōngzuò",
+       "吃饭|chīfàn"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Câu 5 viết 他正在洗衣服.",
+       "n": [
+        "Hôm đó anh ở nhà, không đi làm.",
+        "Mọi người ăn cơm sau khi hai bạn đến (câu 6)."
+       ],
+       "g": "…的时候，… 正在 + động từ = lúc …, ai đó đang làm gì."
+      }
+     },
+     {
+      "id": "b20-k3-c4",
+      "q": "||Anh trai đón hai bạn thế nào?",
+      "o": [
+       "笑 着 说： 你们 来 了！|xiào zhe shuō: nǐmen lái le!",
+       "很 不 高兴|hěn bù gāoxìng",
+       "说： 别 来 了！|shuō: bié lái le!"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Câu 6 viết 他笑着说：你们来了！",
+       "n": [
+        "Anh cười, vui vẻ.",
+        "Lúc về anh còn nói 下次再来！ (câu 7)."
+       ],
+       "g": "Động từ + 着: làm gì trong lúc làm việc khác: 笑着说."
+      }
+     }
     ]
-   }
-  ],
-  "qs": [
-   {
-    "q": "手机 在 哪儿？|shǒujī zài nǎr?|Điện thoại ở đâu?",
-    "o": [
-     "书包 里|shūbāo li",
-     "床 上|chuáng shang",
-     "桌子 上|zhuōzi shang"
-    ],
-    "e": [
-     0,
-     3
-    ],
-    "x": {
-     "y": "Dòng 4 nói 找到了，在书包里！",
-     "n": [
-      "Bài không nói điện thoại ở trên giường.",
-      "Bài không nhắc đến cái bàn."
-     ],
-     "g": "正 / 正在 + động từ (+ 呢) = đang: 我正找手机呢. 还没 + động từ = vẫn chưa: 还没找到."
-    }
-   },
-   {
-    "q": "他们 怎么 去？|tāmen zěnme qù?|Hai bạn đi bằng cách nào?",
-    "o": [
-     "走路 去|zǒulù qù",
-     "打车 去|dǎchē qù",
-     "坐 火车 去|zuò huǒchē qù"
-    ],
-    "e": [
-     0,
-     4
-    ],
-    "x": {
-     "y": "Dòng 5 nói 不远，走路去就行.",
-     "n": [
-      "Có hỏi bắt taxi (dòng 4) nhưng không cần vì không xa.",
-      "Bài không nhắc đến tàu hỏa."
-     ],
-     "g": "就 + 行 = … là được: 走路去就行. 再 + động từ = làm lại, làm thêm lần nữa: 再找一次."
-    }
-   },
-   {
-    "q": "||Vì sao hôm qua bạn ấy không đến quán?",
-    "o": [
-     "太 忙 了|tài máng le",
-     "生病 了|shēngbìng le",
-     "下雨 了|xiàyǔ le"
-    ],
-    "e": [
-     1,
-     3
-    ],
-    "x": {
-     "y": "Dòng 4 nói 昨天没来，我太忙了.",
-     "n": [
-      "Bài không nói bạn ấy bị ốm.",
-      "Bài không nói đến thời tiết."
-     ],
-     "g": "没 + động từ = đã không, chưa (việc trong quá khứ): 昨天没来. 不 dùng cho thói quen, ý muốn: 我不吃了."
-    }
-   },
-   {
-    "q": "昨天 他们 去 的 时候， 哥哥 正在 做 什么？|zuótiān tāmen qù de shíhou, gēge zhèngzài zuò shénme?|Hôm qua lúc hai bạn đến, anh trai Đại Minh đang làm gì?",
-    "o": [
-     "洗 衣服|xǐ yīfu",
-     "工作|gōngzuò",
-     "吃饭|chīfàn"
-    ],
-    "e": [
-     2,
-     4
-    ],
-    "x": {
-     "y": "Câu 5 viết 他正在洗衣服.",
-     "n": [
-      "Hôm đó anh trai ở nhà, không đi làm.",
-      "Mọi người ăn cơm sau khi hai bạn đến (câu 6)."
-     ],
-     "g": "…的时候，Chủ ngữ + 正在 + động từ = lúc …, ai đó đang làm gì. 常常 / 常 = thường xuyên."
-    }
    }
   ]
  },
  "21": {
   "texts": [
    {
+    "id": "b21-k1",
     "t": "Món nào ngon nhất?",
     "hz": "什么最好吃",
     "lines": [
@@ -3167,9 +6968,84 @@ window.KHOA = {
      "B|是， 最好 早 一点儿 来。|shì, zuìhǎo zǎo yìdiǎnr lái.|Đúng thế, tốt nhất là đến sớm một chút.",
      "A|有的 人 等 了 一 个 小时！|yǒude rén děng le yí ge xiǎoshí!|Có người đợi cả tiếng đồng hồ!",
      "B|我们 今天 很 早， 十一 点 就 来 了。|wǒmen jīntiān hěn zǎo, shíyī diǎn jiù lái le.|Hôm nay chúng mình đến sớm, mười một giờ đã đến rồi."
+    ],
+    "qs": [
+     {
+      "id": "b21-k1-c1",
+      "q": "||Người kia muốn uống gì?",
+      "o": [
+       "一点儿 茶|yìdiǎnr chá",
+       "一点儿 水|yìdiǎnr shuǐ",
+       "牛奶|niúnǎi"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 nói 我想喝一点儿茶.",
+       "n": [
+        "Bài không nhắc đến nước.",
+        "Bài không nhắc đến sữa."
+       ],
+       "g": "一点儿 + danh từ = một chút."
+      }
+     },
+     {
+      "id": "b21-k1-c2",
+      "q": "这 个 饭店 什么 最 好吃？|zhè ge fàndiàn shénme zuì hǎochī?|Quán này món gì ngon nhất?",
+      "o": [
+       "包子|bāozi",
+       "面条儿|miàntiáor",
+       "茶|chá"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 nói 包子最好吃，面条儿也非常好吃.",
+       "n": [
+        "Mì cũng rất ngon nhưng không phải ngon nhất.",
+        "Trà là đồ uống."
+       ],
+       "g": "最 + tính từ = … nhất. 非常 = vô cùng."
+      }
+     },
+     {
+      "id": "b21-k1-c3",
+      "q": "||Vì sao nên đến sớm?",
+      "o": [
+       "人 真 多， 有的 人 等 了 一 个 小时|rén zhēn duō, yǒude rén děng le yí ge xiǎoshí",
+       "饭店 很 早 关 门|fàndiàn hěn zǎo guān mén",
+       "包子 很 少|bāozi hěn shǎo"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 5 nói 人真多, dòng 7 nói 有的人等了一个小时！",
+       "n": [
+        "Bài không nói quán đóng cửa sớm.",
+        "Bài không nói bánh bao ít."
+       ],
+       "g": "最好 + động từ = tốt nhất là. 有的人 = có người."
+      }
+     },
+     {
+      "id": "b21-k1-c4",
+      "q": "他们 几 点 来 的？|tāmen jǐ diǎn lái de?|Hôm nay hai người đến quán lúc mấy giờ?",
+      "o": [
+       "十一 点|shíyī diǎn",
+       "十二 点|shí'èr diǎn",
+       "一 点|yī diǎn"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8 nói 十一点就来了.",
+       "n": [
+        "Bài không nhắc đến mười hai giờ.",
+        "Một tiếng (一个小时) là thời gian có người phải đợi."
+       ],
+       "g": "就 + động từ + 了: đã … (sớm hơn mong đợi)."
+      }
+     }
     ]
    },
    {
+    "id": "b21-k2",
     "t": "Đi Bắc Kinh tháng nào đẹp nhất?",
     "hz": "北京十月最好看",
     "lines": [
@@ -3180,9 +7056,84 @@ window.KHOA = {
      "A|十 月 冷 不 冷？|shí yuè lěng bu lěng?|Tháng Mười có lạnh không ạ?",
      "B|不 冷 也 不 热。|bù lěng yě bú rè.|Không lạnh cũng không nóng.",
      "A|那 我们 明年 十 月 再 去！|nà wǒmen míngnián shí yuè zài qù!|Vậy tháng Mười năm sau chúng em lại đi!"
+    ],
+    "qs": [
+     {
+      "id": "b21-k2-c1",
+      "q": "王 老师 去 过 北京 吗？|Wáng lǎoshī qù guo Běijīng ma?|Cô Vương đã từng đến Bắc Kinh chưa?",
+      "o": [
+       "去 过 很 多 次|qù guo hěn duō cì",
+       "没有 去 过|méiyǒu qù guo",
+       "去 过 一 次|qù guo yí cì"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 nói 去过很多次.",
+       "n": [
+        "Cô đã đi rồi.",
+        "Cô đi nhiều lần."
+       ],
+       "g": "Động từ + 过 = đã từng."
+      }
+     },
+     {
+      "id": "b21-k2-c2",
+      "q": "||Các bạn thấy Bắc Kinh thế nào?",
+      "o": [
+       "非常 好， 有些 地方 人 太 多|fēicháng hǎo, yǒuxiē dìfang rén tài duō",
+       "不 好|bù hǎo",
+       "人 很 少|rén hěn shǎo"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3 nói 北京非常好，有些地方人太多了.",
+       "n": [
+        "Bài nói rất đẹp.",
+        "Có chỗ đông người quá."
+       ],
+       "g": "有些 = có một số."
+      }
+     },
+     {
+      "id": "b21-k2-c3",
+      "q": "||Cô Vương khuyên đi vào tháng nào?",
+      "o": [
+       "十 月|shí yuè",
+       "上 个 月|shàng ge yuè",
+       "明年 一 月|míngnián yī yuè"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 nói 你们最好十月去，十月的北京最好看.",
+       "n": [
+        "上个月 là lúc các bạn đã đi (dòng 2).",
+        "Bài không nhắc đến tháng Một."
+       ],
+       "g": "最好 + động từ = nên. 上个月 tháng trước, 下个月 tháng sau."
+      }
+     },
+     {
+      "id": "b21-k2-c4",
+      "q": "||Cuối cùng các bạn quyết định thế nào?",
+      "o": [
+       "明年 十 月 再 去|míngnián shí yuè zài qù",
+       "今年 不 去 了|jīnnián bú qù le",
+       "下 个 月 再 去|xià ge yuè zài qù"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7 nói 那我们明年十月再去！",
+       "n": [
+        "Các bạn muốn đi lại.",
+        "Hẹn tháng Mười năm sau, không phải tháng sau."
+       ],
+       "g": "再 = lại (việc sẽ làm)."
+      }
+     }
     ]
    },
    {
+    "id": "b21-k3",
     "t": "Lớp của chúng tôi",
     "hz": "我们班",
     "lines": [
@@ -3193,95 +7144,88 @@ window.KHOA = {
      "|有的 字 很 难， 有的 字 不 难。|yǒude zì hěn nán, yǒude zì bù nán.|Có chữ rất khó, có chữ không khó.",
      "|王 老师 说： 最好 常常 写， 常常 读。|Wáng lǎoshī shuō: zuìhǎo chángcháng xiě, chángcháng dú.|Cô Vương nói: Tốt nhất là viết thường xuyên, đọc thường xuyên.",
      "|现在 我 会 写 五百 多 个 汉字 了！|xiànzài wǒ huì xiě wǔbǎi duō ge hànzì le!|Bây giờ mình viết được hơn năm trăm chữ Hán rồi!"
+    ],
+    "qs": [
+     {
+      "id": "b21-k3-c1",
+      "q": "||Tan lớp các bạn làm gì?",
+      "o": [
+       "有的 回家， 有的 去 图书馆|yǒude huíjiā, yǒude qù túshūguǎn",
+       "都 回家|dōu huíjiā",
+       "都 去 图书馆|dōu qù túshūguǎn"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Câu 1 viết 我们班的同学有的回家，有的去图书馆.",
+       "n": [
+        "Có bạn đến thư viện.",
+        "Có bạn về nhà."
+       ],
+       "g": "有的…，有的… = người thì …, người thì …."
+      }
+     },
+     {
+      "id": "b21-k3-c2",
+      "q": "||Vì sao Tiểu Văn thích thư viện nhất?",
+      "o": [
+       "那儿 没有 人 说话|nàr méiyǒu rén shuōhuà",
+       "那儿 有 大明|nàr yǒu Dàmíng",
+       "那儿 有 王 老师|nàr yǒu Wáng lǎoshī"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Câu 2 viết 我最喜欢去图书馆，那儿没有人说话.",
+       "n": [
+        "Bài không nói Đại Minh ở thư viện.",
+        "Bài không nói cô Vương ở đó."
+       ],
+       "g": "最 + động từ: 最喜欢 = thích nhất."
+      }
+     },
+     {
+      "id": "b21-k3-c3",
+      "q": "||Ai dạy Tiểu Văn những chữ chưa biết viết?",
+      "o": [
+       "大明|Dàmíng",
+       "王 老师|Wáng lǎoshī",
+       "图书馆 的 人|túshūguǎn de rén"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Câu 4 viết 我问大明，他非常认真地教了我一些.",
+       "n": [
+        "Cô Vương chỉ khuyên viết và đọc thường xuyên.",
+        "Bài không nói người ở thư viện dạy."
+       ],
+       "g": "Tính từ + 地 + động từ: 认真地教."
+      }
+     },
+     {
+      "id": "b21-k3-c4",
+      "q": "||Bây giờ Tiểu Văn viết được bao nhiêu chữ Hán?",
+      "o": [
+       "五百 多 个|wǔbǎi duō ge",
+       "三百 个|sānbǎi ge",
+       "一些|yìxiē"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Câu 7 viết 现在我会写五百多个汉字了！",
+       "n": [
+        "Bài này không nhắc đến ba trăm.",
+        "一些 là số chữ Đại Minh dạy hôm qua."
+       ],
+       "g": "Số + 多 + lượng từ = hơn: 五百多个."
+      }
+     }
     ]
-   }
-  ],
-  "qs": [
-   {
-    "q": "这 个 饭店 什么 最 好吃？|zhè ge fàndiàn shénme zuì hǎochī?|Quán này món gì ngon nhất?",
-    "o": [
-     "包子|bāozi",
-     "面条儿|miàntiáor",
-     "茶|chá"
-    ],
-    "e": [
-     0,
-     3
-    ],
-    "x": {
-     "y": "Dòng 4 nói 包子最好吃，面条儿也非常好吃.",
-     "n": [
-      "Mì cũng rất ngon (非常好吃) nhưng không phải ngon nhất.",
-      "Trà là đồ uống, bài không nói trà ngon nhất."
-     ],
-     "g": "最 + tính từ = … nhất; 非常 + tính từ = vô cùng, rất. 一点儿 = một chút: 喝一点儿茶, 早一点儿."
-    }
-   },
-   {
-    "q": "他们 几 点 来 的？|tāmen jǐ diǎn lái de?|Hôm nay hai bạn đến quán lúc mấy giờ?",
-    "o": [
-     "十一 点|shíyī diǎn",
-     "十二 点|shí'èr diǎn",
-     "一 点|yī diǎn"
-    ],
-    "e": [
-     0,
-     7
-    ],
-    "x": {
-     "y": "Dòng 8 nói 十一点就来了.",
-     "n": [
-      "Bài không nhắc đến mười hai giờ.",
-      "“Một tiếng” (一个小时) là thời gian có người phải đợi, không phải giờ đến."
-     ],
-     "g": "就 + động từ + 了 = đã … (sớm hơn mong đợi): 十一点就来了. 有的人 = có người."
-    }
-   },
-   {
-    "q": "王 老师 说 什么 时候 去 北京 最好？|Wáng lǎoshī shuō shénme shíhou qù Běijīng zuìhǎo?|Cô Vương nói nên đi Bắc Kinh lúc nào?",
-    "o": [
-     "十 月|shí yuè",
-     "上 个 月|shàng ge yuè",
-     "明年 一 月|míngnián yī yuè"
-    ],
-    "e": [
-     1,
-     3
-    ],
-    "x": {
-     "y": "Dòng 4 cô nói 你们最好十月去，十月的北京最好看.",
-     "n": [
-      "上个月 là lúc các bạn đã đi (dòng 2).",
-      "Bài không nhắc đến tháng Một."
-     ],
-     "g": "最好 + động từ = tốt nhất là, nên: 最好十月去. 有些 = có một số: 有些地方人太多了."
-    }
-   },
-   {
-    "q": "小文 现在 会 写 多少 汉字？|Xiǎo Wén xiànzài huì xiě duōshao hànzì?|Bây giờ Tiểu Văn viết được bao nhiêu chữ Hán?",
-    "o": [
-     "五百 多 个|wǔbǎi duō ge",
-     "三百 个|sānbǎi ge",
-     "一些|yìxiē"
-    ],
-    "e": [
-     2,
-     6
-    ],
-    "x": {
-     "y": "Câu 7 viết 现在我会写五百多个汉字了.",
-     "n": [
-      "三百个 là số chữ Tiểu Văn biết ở bài 9, bây giờ đã nhiều hơn.",
-      "一些 là số chữ Đại Minh dạy Tiểu Văn hôm qua."
-     ],
-     "g": "Số + 多 + lượng từ = hơn…: 五百多个. 有的…，有的… = có cái thì…, có cái thì…."
-    }
    }
   ]
  },
  "22": {
   "texts": [
    {
+    "id": "b22-k1",
     "t": "Trà hay nước?",
     "hz": "茶还是水",
     "lines": [
@@ -3291,9 +7235,66 @@ window.KHOA = {
      "B|真的 吗？ 我 正 想 吃 呢！|zhēnde ma? wǒ zhèng xiǎng chī ne!|Thật ạ? Cháu đang muốn ăn đây!",
      "A|你 等 一下儿， 我 去 拿。|nǐ děng yíxiàr, wǒ qù ná.|Cháu đợi một chút, bà đi lấy.",
      "B|不用， 奶奶， 我 跟 您 一起 去 拿。|búyòng, nǎinai, wǒ gēn nín yìqǐ qù ná.|Không cần đâu bà, cháu đi lấy cùng bà."
+    ],
+    "qs": [
+     {
+      "id": "b22-k1-c1",
+      "q": "小文 喝 什么？|Xiǎo Wén hē shénme?|Tiểu Văn uống gì?",
+      "o": [
+       "茶|chá",
+       "水|shuǐ",
+       "牛奶|niúnǎi"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Bà hỏi 喝茶还是喝水？, dòng 2 Tiểu Văn chọn 喝茶吧.",
+       "n": [
+        "Tiểu Văn không chọn nước.",
+        "Bài không nhắc đến sữa."
+       ],
+       "g": "Câu hỏi lựa chọn: A 还是 B？ Không thêm 吗."
+      }
+     },
+     {
+      "id": "b22-k1-c2",
+      "q": "||Bà mời Tiểu Văn ăn gì?",
+      "o": [
+       "包子|bāozi",
+       "面条儿|miàntiáor",
+       "水果|shuǐguǒ"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3 nói 家里还有包子，你要吗？",
+       "n": [
+        "Bài không nhắc đến mì.",
+        "Bài không nhắc đến hoa quả."
+       ],
+       "g": "还有 = vẫn còn. 真的吗？ = thật ạ?"
+      }
+     },
+     {
+      "id": "b22-k1-c3",
+      "q": "||Cuối cùng Tiểu Văn làm gì?",
+      "o": [
+       "跟 奶奶 一起 去 拿|gēn nǎinai yìqǐ qù ná",
+       "等 一下儿|děng yíxiàr",
+       "不 吃 包子|bù chī bāozi"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 nói 不用，奶奶，我跟您一起去拿.",
+       "n": [
+        "Bà bảo đợi, nhưng Tiểu Văn không muốn bà đi một mình.",
+        "Tiểu Văn đang muốn ăn (dòng 4)."
+       ],
+       "g": "跟 + người + 一起 + động từ = cùng ai làm gì. 不用 = không cần."
+      }
+     }
     ]
    },
    {
+    "id": "b22-k2",
     "t": "Cùng đi xem phim",
     "hz": "一块儿去看电影",
     "lines": [
@@ -3303,9 +7304,66 @@ window.KHOA = {
      "B|要 买 票 吗？|yào mǎi piào ma?|Có phải mua vé không?",
      "A|不用， 我 有 票。|búyòng, wǒ yǒu piào.|Không cần, mình có vé rồi.",
      "B|太 好 了！ 我 上午 休息 一下儿， 下午 跟 你 去。|tài hǎo le! wǒ shàngwǔ xiūxi yíxiàr, xiàwǔ gēn nǐ qù.|Tuyệt quá! Buổi sáng mình nghỉ một chút, buổi chiều đi với cậu."
+    ],
+    "qs": [
+     {
+      "id": "b22-k2-c1",
+      "q": "||Vì sao người kia không muốn ra ngoài lắm?",
+      "o": [
+       "这 个 星期 很 累|zhè ge xīngqī hěn lèi",
+       "没有 票|méiyǒu piào",
+       "要 学习|yào xuéxí"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 nói 这个星期很累，我不大想出去.",
+       "n": [
+        "Bạn đã có vé (dòng 5).",
+        "Bài không nói phải học."
+       ],
+       "g": "不大 = không … lắm: 不大想."
+      }
+     },
+     {
+      "id": "b22-k2-c2",
+      "q": "||Có cần mua vé không?",
+      "o": [
+       "不用 买|búyòng mǎi",
+       "要 买 票|yào mǎi piào",
+       "票 很 贵|piào hěn guì"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 4 hỏi 要买票吗？, dòng 5 đáp 不用，我有票.",
+       "n": [
+        "Bạn đã có vé.",
+        "Bài không nói giá vé."
+       ],
+       "g": "要…吗？ = có cần … không? 不用 = không cần."
+      }
+     },
+     {
+      "id": "b22-k2-c3",
+      "q": "||Ngày Chủ nhật người kia sắp xếp thế nào?",
+      "o": [
+       "上午 休息， 下午 去 看 电影|shàngwǔ xiūxi, xiàwǔ qù kàn diànyǐng",
+       "上午 看 电影， 下午 休息|shàngwǔ kàn diànyǐng, xiàwǔ xiūxi",
+       "在家 休息 一 天|zàijiā xiūxi yì tiān"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6 nói 我上午休息一下儿，下午跟你去.",
+       "n": [
+        "Phim chiếu hai giờ chiều.",
+        "Buổi chiều người đó đi xem phim."
+       ],
+       "g": "一块儿 = cùng nhau. Động từ + 一下儿 = … một chút."
+      }
+     }
     ]
    },
    {
+    "id": "b22-k3",
     "t": "Nghỉ hè cậu đi đâu?",
     "hz": "你回越南还是在这儿",
     "lines": [
@@ -3317,9 +7375,84 @@ window.KHOA = {
      "B|真的 吗？ 太 好 了！ 我们 一块儿 去！|zhēnde ma? tài hǎo le! wǒmen yíkuàir qù!|Thật à? Tuyệt quá! Chúng mình cùng đi!",
      "A|我 的 越南 话 不大 好， 你 要 多 教 我！|wǒ de Yuènán huà búdà hǎo, nǐ yào duō jiāo wǒ!|Tiếng Việt của mình chưa tốt lắm, cậu phải dạy mình nhiều vào!",
      "B|没关系， 我 教 你。 我们 是 好 朋友！|méiguānxi, wǒ jiāo nǐ. wǒmen shì hǎo péngyou!|Không sao, mình dạy cậu. Chúng mình là bạn thân mà!"
+    ],
+    "qs": [
+     {
+      "id": "b22-k3-c1",
+      "q": "||Vì sao Tiểu Văn về Việt Nam?",
+      "o": [
+       "她 想 她 的 家人 了|tā xiǎng tā de jiārén le",
+       "她 不 喜欢 这儿|tā bù xǐhuan zhèr",
+       "她 要 工作|tā yào gōngzuò"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2 nói 我回越南，我想我的家人了.",
+       "n": [
+        "Bài không nói Tiểu Văn không thích ở đây.",
+        "Bài không nói về công việc."
+       ],
+       "g": "想 + người = nhớ ai. 还是 dùng trong câu hỏi lựa chọn."
+      }
+     },
+     {
+      "id": "b22-k3-c2",
+      "q": "小文 什么 时候 回来？|Xiǎo Wén shénme shíhou huílai?|Khi nào Tiểu Văn quay lại?",
+      "o": [
+       "下 个 月|xià ge yuè",
+       "明年|míngnián",
+       "下 个 星期|xià ge xīngqī"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4 nói 下个月回来.",
+       "n": [
+        "Bài không nói năm sau.",
+        "Tháng sau, không phải tuần sau."
+       ],
+       "g": "回来 = quay lại. 下个月 = tháng sau."
+      }
+     },
+     {
+      "id": "b22-k3-c3",
+      "q": "||Đại Minh xin điều gì?",
+      "o": [
+       "跟 小文 一起 去 越南|gēn Xiǎo Wén yìqǐ qù Yuènán",
+       "小文 在 这儿|Xiǎo Wén zài zhèr",
+       "小文 教 他 中文|Xiǎo Wén jiāo tā Zhōngwén"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5 nói 我能跟你一起去越南吗？, dòng 6 Tiểu Văn đồng ý.",
+       "n": [
+        "Tiểu Văn đã quyết định về Việt Nam.",
+        "Đại Minh muốn học tiếng Việt, không phải tiếng Trung."
+       ],
+       "g": "能…吗？ xin phép, hỏi có thể không."
+      }
+     },
+     {
+      "id": "b22-k3-c4",
+      "q": "||Đại Minh nhờ Tiểu Văn việc gì cho chuyến đi?",
+      "o": [
+       "多 教 他 越南 话|duō jiāo tā Yuènán huà",
+       "给 他 买 票|gěi tā mǎi piào",
+       "跟 他 去 北京|gēn tā qù Běijīng"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7 nói 我的越南话不大好，你要多教我！",
+       "n": [
+        "Bài không nhắc đến vé.",
+        "Hai bạn đi Việt Nam, không phải Bắc Kinh."
+       ],
+       "g": "要 + động từ = phải. 多 + động từ = làm nhiều."
+      }
+     }
     ]
    },
    {
+    "id": "b22-k4",
     "t": "Nửa năm ở Trung Quốc",
     "hz": "我在中国的半年",
     "lines": [
@@ -3330,109 +7463,81 @@ window.KHOA = {
      "|有的 时候 我 想 家， 我 就 给 妈妈 打电话。|yǒude shíhou wǒ xiǎng jiā, wǒ jiù gěi māma dǎdiànhuà.|Có những lúc mình nhớ nhà, mình liền gọi điện cho mẹ.",
      "|下 个 月 我 回 越南， 大明 也 跟 我 一块儿 去。|xià ge yuè wǒ huí Yuènán, Dàmíng yě gēn wǒ yíkuàir qù.|Tháng sau mình về Việt Nam, Đại Minh cũng đi cùng mình.",
      "|我 真的 很 高兴！|wǒ zhēnde hěn gāoxìng!|Mình thật sự rất vui!"
+    ],
+    "qs": [
+     {
+      "id": "b22-k4-c1",
+      "q": "||Tiểu Văn sang Trung Quốc được bao lâu?",
+      "o": [
+       "半年 多|bànnián duō",
+       "一 年|yì nián",
+       "两 年|liǎng nián"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Câu 1 viết 我来中国半年多了.",
+       "n": [
+        "Hơn nửa năm, chưa đến một năm.",
+        "Bài không nói hai năm."
+       ],
+       "g": "Thời gian + 多 = hơn: 半年多."
+      }
+     },
+     {
+      "id": "b22-k4-c2",
+      "q": "||Những ai là bạn của Tiểu Văn ở đây?",
+      "o": [
+       "大明、 王 老师 和 大明 的 家人|Dàmíng, Wáng lǎoshī hé Dàmíng de jiārén",
+       "大明 和 她 的 网友|Dàmíng hé tā de wǎngyǒu",
+       "王 老师 的 孩子|Wáng lǎoshī de háizi"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Câu 2 viết 大明、王老师，还有大明的家人.",
+       "n": [
+        "Bài này không nhắc đến bạn trên mạng.",
+        "Bài không nhắc đến con cô Vương."
+       ],
+       "g": "还有 = còn có."
+      }
+     },
+     {
+      "id": "b22-k4-c3",
+      "q": "||Lúc nhớ nhà Tiểu Văn làm gì?",
+      "o": [
+       "给 妈妈 打电话|gěi māma dǎdiànhuà",
+       "跟 大明 吃饭|gēn Dàmíng chīfàn",
+       "去 图书馆|qù túshūguǎn"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Câu 5 viết 有的时候我想家，我就给妈妈打电话.",
+       "n": [
+        "Ăn cơm với Đại Minh là việc Tiểu Văn thường làm, không phải lúc nhớ nhà.",
+        "Bài này không nhắc đến thư viện."
+       ],
+       "g": "想家 = nhớ nhà. 就 = liền, thì."
+      }
+     },
+     {
+      "id": "b22-k4-c4",
+      "q": "||Tháng sau chuyện gì xảy ra?",
+      "o": [
+       "小文 回 越南， 大明 也 去|Xiǎo Wén huí Yuènán, Dàmíng yě qù",
+       "大明 回 越南|Dàmíng huí Yuènán",
+       "小文 的 妈妈 来 中国|Xiǎo Wén de māma lái Zhōngguó"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Câu 6 viết 下个月我回越南，大明也跟我一块儿去.",
+       "n": [
+        "Đại Minh là người Trung Quốc, cậu ấy đi cùng chứ không phải về.",
+        "Bài không nói mẹ sang."
+       ],
+       "g": "跟 + người + 一块儿 + động từ = cùng ai làm gì."
+      }
+     }
     ]
-   }
-  ],
-  "qs": [
-   {
-    "q": "小文 喝 什么？|Xiǎo Wén hē shénme?|Tiểu Văn uống gì?",
-    "o": [
-     "茶|chá",
-     "水|shuǐ",
-     "牛奶|niúnǎi"
-    ],
-    "e": [
-     0,
-     1
-    ],
-    "x": {
-     "y": "Bà hỏi 喝茶还是喝水？, dòng 2 Tiểu Văn chọn 喝茶吧.",
-     "n": [
-      "Nước là lựa chọn Tiểu Văn không chọn.",
-      "Bài không nhắc đến sữa."
-     ],
-     "g": "Câu hỏi lựa chọn: A 还是 B？ Trả lời bằng một bên, không thêm 吗."
-    }
-   },
-   {
-    "q": "电影 是 几 点 的？|diànyǐng shì jǐ diǎn de?|Phim chiếu lúc mấy giờ?",
-    "o": [
-     "下午 两 点|xiàwǔ liǎng diǎn",
-     "上午|shàngwǔ",
-     "晚上 两 点|wǎnshang liǎng diǎn"
-    ],
-    "e": [
-     1,
-     2
-    ],
-    "x": {
-     "y": "Dòng 3 nói 下午两点的.",
-     "n": [
-      "Buổi sáng bạn ấy định nghỉ ngơi (dòng 6).",
-      "两点 là buổi chiều, không phải buổi tối."
-     ],
-     "g": "一块儿 / 一起 + động từ = cùng làm: 我们一块儿去看电影吧. 不用 = không cần."
-    }
-   },
-   {
-    "q": "放假 了， 小文 去 哪儿？|fàngjià le, Xiǎo Wén qù nǎr?|Kỳ nghỉ, Tiểu Văn đi đâu?",
-    "o": [
-     "回 越南|huí Yuènán",
-     "在 这儿|zài zhèr",
-     "去 北京|qù Běijīng"
-    ],
-    "e": [
-     2,
-     1
-    ],
-    "x": {
-     "y": "Dòng 2 Tiểu Văn nói 我回越南，我想我的家人了.",
-     "n": [
-      "在这儿 là phương án Đại Minh hỏi nhưng Tiểu Văn không chọn.",
-      "Bài không nhắc đến Bắc Kinh."
-     ],
-     "g": "想 + người = nhớ ai: 我想我的家人了. 还是 dùng trong câu hỏi lựa chọn."
-    }
-   },
-   {
-    "q": "谁 跟 小文 一起 去 越南？|shéi gēn Xiǎo Wén yìqǐ qù Yuènán?|Ai đi Việt Nam cùng Tiểu Văn?",
-    "o": [
-     "大明|Dàmíng",
-     "王 老师|Wáng lǎoshī",
-     "奶奶|nǎinai"
-    ],
-    "e": [
-     2,
-     5
-    ],
-    "x": {
-     "y": "Dòng 5 Đại Minh hỏi 我能跟你一起去越南吗？, dòng 6 Tiểu Văn đồng ý 我们一块儿去！",
-     "n": [
-      "Bài không nói cô Vương đi cùng.",
-      "Bài không nói bà nội đi cùng."
-     ],
-     "g": "跟 + người + 一起 + động từ = cùng ai làm gì. 真的吗？ = thật à?"
-    }
-   },
-   {
-    "q": "小文 想 家 的 时候 做 什么？|Xiǎo Wén xiǎng jiā de shíhou zuò shénme?|Lúc nhớ nhà, Tiểu Văn làm gì?",
-    "o": [
-     "给 妈妈 打电话|gěi māma dǎdiànhuà",
-     "跟 大明 吃饭|gēn Dàmíng chīfàn",
-     "去 图书馆|qù túshūguǎn"
-    ],
-    "e": [
-     3,
-     4
-    ],
-    "x": {
-     "y": "Câu 5 viết 有的时候我想家，我就给妈妈打电话.",
-     "n": [
-      "Ăn cơm cùng Đại Minh là việc Tiểu Văn thường làm, không phải lúc nhớ nhà.",
-      "Bài khóa này không nhắc đến thư viện."
-     ],
-     "g": "想家 = nhớ nhà. 就 nối hai việc: khi… thì liền…. 给 + người + 打电话 = gọi điện cho ai."
-    }
    }
   ]
  }

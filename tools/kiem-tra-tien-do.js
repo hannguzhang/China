@@ -27,7 +27,7 @@ function device(cloud,state,dev){
   W.FIREBASE_CONFIG=cloud?{}:null; W.firebase=firebase;
   new Function('window','Date',SRC['data-hsk1'])(W,FakeDate);
   var UNITS=W.HSK1_RAW.map(function(r,i){return {n:i+1,t:r[0],hz:r[1],words:r[2].trim().split('\n').map(function(l){var c=l.split('|');return {h:c[0],p:c[1],m:c[2],U:i+1}}),sents:[]}});
-  UNITS.forEach(function(u){W.KHOA[u.n]={texts:[1],qs:[1]}});
+  UNITS.forEach(function(u){W.KHOA[u.n]={texts:[{id:'b'+u.n+'-k1',qs:[1]}]}});
   var A=W.App={S:S,UNITS:UNITS,ALLWORDS:[].concat.apply([],UNITS.map(function(u){return u.words})),ALLSENTS:[],save:function(){W.App.saved=JSON.parse(JSON.stringify(S));if(W.onAppSave)W.onAppSave()},
     $:function(){return null},$$:function(){return []},esc:String,ICON:{},toast:function(m){W.toasted=m},gram:{forUnit:function(n){return n===2?[]:[{g:{t:'g1',q:[1]}},{g:{t:'g2',q:[1]}}]}},ago:String,KEY:'k',dayStr:function(d){return d.toISOString().slice(0,10)},renderStats:function(){},route:function(){},register:function(k,f){W.routes=W.routes||{};W.routes[k]=f},setMain:function(){},addTimer:function(t){return t},
     cleanup:function(){},onCleanup:function(){},srs:null};

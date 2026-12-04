@@ -33,6 +33,28 @@ async function p1(){
   ok('9 Bấm "Đưa từ này vào ôn tập": 3 từ vào hàng ôn / học lại, khoảng ôn và mức nhớ không đổi',S.review[h[0]].interval===8&&S.review[h[1]].state==='mastered'&&S.review[h[0]].dueAt<=Date.now()&&S.review[h[2]].state==='learning',S.review);
   ok('9 Số liệu trên màn hình đổi đúng',b0==='0'&&$('#lvsrs b').textContent==='2'&&/3/.test(document.querySelectorAll('.rstats b')[2].textContent)&&document.querySelectorAll('.rstats b')[3].textContent==='0');
   await go('#hoc'); ok('9 Hàng ôn có đủ 2 từ, không trùng',A.srs.queue('all').items.filter(x=>h.slice(0,2).includes(x.w.h)).length===2);
+  /* 11–14: mỗi bài khóa có bộ câu hỏi riêng (js/khoa.js, js/lesson-study.js) */
+  const KD=A.khoa.data, qtext=()=>[...document.querySelectorAll('#kqs .qtext')].map(x=>(x.querySelector('.hz')||x).textContent.trim()), mine=(n,t)=>KD[n].texts[t].qs.map(q=>(q.q.h||q.q.m).trim());
+  const answerAll=async(n,t,right=true)=>{const Q=KD[n].texts[t].qs;for(const [i,el] of [...document.querySelectorAll('#kqs .qitem')].entries()){const b=[...el.querySelectorAll('.opt')].find(o=>(o.querySelector('.hz').textContent===Q[i].o[0].h)===right);await click(b)}};
+  await reset({lesson:JSON.parse(JSON.stringify(vdone))}); S.tab='khoa'; S.unit=3; await go('#hoc');
+  ok('11 Trang Bài khóa: bài khóa 1 chỉ hiện câu hỏi của bài khóa 1',JSON.stringify(qtext())===JSON.stringify(mine(3,0)),[qtext(),mine(3,0)]);
+  await click(document.querySelector('#kqs .opt')); await click('#kt [data-v="1"]');
+  ok('11 Chuyển sang bài khóa 2: câu hỏi đổi hoàn toàn, không giữ đáp án cũ',JSON.stringify(qtext())===JSON.stringify(mine(3,1))&&!qtext().some(x=>mine(3,0).includes(x))&&!document.querySelector('#kqs .opt:disabled'),qtext());
+  await click('#kt [data-v="0"]'); ok('11 Quay lại bài khóa 1: đúng bộ câu hỏi của bài khóa 1',JSON.stringify(qtext())===JSON.stringify(mine(3,0)));
+  await click('#kt [data-v="2"]'); await click(document.querySelector('#kq0 .opt')); ok('11 Chọn đáp án: giải thích nói đúng bài khóa 3',/Bài khóa 3, câu \d+/.test($('#kx0').textContent)&&/Vì sao đúng/.test($('#kx0').textContent),$('#kx0').textContent.slice(0,80));
+  const T1=KD[1].texts.length;
+  await reset({lesson:{1:{...vdone[1],st:'khoa',ti:0,ks:0}}}); await go('#baihoc'); ok('12 Luồng học: mở bài khóa 1',/Bài khóa 1\//.test(where()),where());
+  await click('#knx'); ok('12 Đọc xong bài khóa 1: câu hỏi riêng của bài khóa 1',/Câu hỏi bài khóa 1\//.test(where())&&JSON.stringify(qtext())===JSON.stringify(mine(1,0)),[where(),qtext()]);
+  const x0=S.xp; await answerAll(1,0); ok('12 Làm xong bài khóa 1: ghi riêng khoa-1-1, cộng XP, chưa tính xong cả bài',S.done['khoa-1-1']===1&&S.best['khoa-1-1']===100&&S.xp===x0+1+KD[1].texts[0].qs.length&&!(S.done['khoa-1']>0)&&!$('#knx').disabled,[S.done,S.xp-x0]);
+  await click('#knx'); ok('12 Sang bài khóa 2 (đọc), không dính câu hỏi cũ',/Bài khóa 2\//.test(where())&&!document.querySelector('#kqs .qitem'),where());
+  await click('#knx'); ok('12 Câu hỏi bài khóa 2 khác bài khóa 1',JSON.stringify(qtext())===JSON.stringify(mine(1,1)));
+  for(let t=1;t<T1;t++){if(t>1){await click('#knx');await click('#knx')} await answerAll(1,t,t!==1)}
+  ok('13 Làm xong bài khóa cuối: cả bài khóa hoàn thành, nút sang xếp câu',S.done['khoa-1']===1&&/Câu hỏi bài khóa \d+\//.test(where())&&/xếp câu/.test($('#knx').textContent)&&L.stages(1)[1].st==='done',[S.done,where()]);
+  ok('13 Kết quả từng bài khóa tách riêng (bài khóa 2 làm sai hết)',S.best['khoa-1-2']===0&&S.best['khoa-1-1']===100&&S.best['khoa-1']===Math.round((100*(T1-1))/T1),S.best);
+  const x1=S.xp; S.tab='khoa'; S.unit=1; A.cleanup(); await go('#hoc'); await click('#kt [data-v="0"]'); await answerAll(1,0);
+  ok('13 Làm lại bài khóa 1: không cộng XP lần hai, số lần tăng, điểm cũ giữ nguyên',S.xp===x1&&S.done['khoa-1-1']===2&&S.best['khoa-1-2']===0&&S.done['khoa-1']===1,[S.xp-x1,S.done]);
+  await reset({lesson:JSON.parse(JSON.stringify(vdone)),done:{'khoa-1':3},best:{'khoa-1':80}}); ok('14 Dữ liệu cũ (chỉ có khoa-1): vẫn tính bài khóa đã hoàn thành',L.stages(1)[1].st==='done'&&S.best['khoa-1']===80);
+  await reset({lesson:{1:{...vdone[1],st:'khoa',ti:2,ks:1}}}); await go('#baihoc'); ok('14 Mở lại khi đang làm câu hỏi bài khóa 3: đúng câu hỏi bài khóa 3',/Câu hỏi bài khóa 3\//.test(where())&&JSON.stringify(qtext())===JSON.stringify(mine(1,2)),where());
   await reset(); await go('#baihoc'); for(let i=0;i<4;i++)await click('#lvnext'); sessionStorage.kt=where();
   return done('Phần 1');
 }

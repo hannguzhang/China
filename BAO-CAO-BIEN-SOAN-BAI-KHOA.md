@@ -1,6 +1,6 @@
 # Báo cáo biên soạn lại bài khóa Hán Ngữ 3.0 (HSK 3.0 cấp 1, 22 bài)
 
-Ngày làm: 03/12/2026. Chưa commit, chưa push, chưa deploy (chờ lệnh "Đưa lên GitHub").
+Ngày làm: 03/12/2026. Chưa commit, chưa push, chưa deploy (chờ lệnh "Đưa lên GitHub"). Phần câu hỏi đã được làm lại: xem `BAO-CAO-CAU-HOI-RIENG.md` (85 bộ câu hỏi riêng, 334 câu).
 
 ## 1. Tóm tắt
 

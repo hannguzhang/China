@@ -6,8 +6,19 @@
   nghĩa, hiện gạch chấm khi bấm và không vào SRS; muốn dùng từ ngoài 506 từ thì phải khai ở đó trước (và qua
   tools/kiem-tra-tu-mo-rong.py), nếu không vẫn báo lỗi. Cuối báo cáo in số lần dùng từng từ mở rộng để theo dõi.
 - Mọi từ mới của bài xuất hiện trong ít nhất một bài khóa của bài (chữ đơn như 们, 奶 được tính nếu nằm trong từ ghép).
-- Đúng định dạng: dòng có 4 phần, vai A/B/trống, pinyin đủ số âm tiết; câu hỏi có 3 lựa chọn khác nhau, e trỏ đúng dòng có thật.
-- Mỗi câu hỏi có giải thích x = {y: vì sao đúng, n: [vì sao lựa chọn 2 sai, vì sao lựa chọn 3 sai], g: từ vựng, ngữ pháp}.
+- Đúng định dạng: dòng có 4 phần, vai A/B/trống, pinyin đủ số âm tiết.
+- Mỗi bài khóa là một đơn vị độc lập có bộ câu hỏi riêng (texts[t].qs), không còn mảng câu hỏi chung của bài:
+  1. mỗi bài khóa có id riêng, duy nhất, đúng dạng b01-k1 (bài 01, bài khóa 1);
+  2. mỗi bài khóa có ít nhất một câu hỏi; bài học không còn khóa qs chung;
+  3. mỗi câu hỏi có id riêng, duy nhất;
+  4. 3–4 lựa chọn, không trùng nhau;
+  5. đáp án đúng là lựa chọn đầu tiên (khi hiện thì xáo), nên luôn nằm trong phạm vi lựa chọn;
+  6. câu hỏi không rỗng (có chữ Hán hoặc có nghĩa tiếng Việt), có nghĩa tiếng Việt;
+  7. giải thích x = {y: vì sao đúng, n: [vì sao từng lựa chọn sai], g: từ vựng, ngữ pháp} không rỗng;
+  8. không có hai bài khóa dùng chung một câu hỏi (cùng câu hỏi và cùng các lựa chọn);
+  9. id câu hỏi bắt đầu bằng id của chính bài khóa chứa nó (b01-k1-c1), nên không có câu hỏi thuộc bài khóa khác;
+  10. e là số dòng chứa bằng chứng, phải trỏ tới một dòng có thật trong chính bài khóa đó.
+  Việc câu hỏi có thật sự đúng nội dung bài khóa hay không vẫn phải rà soát bằng tay.
 
 Chạy: python3 tools/kiem-tra-bai-khoa.py   (thoát với mã 1 nếu có lỗi)
 """
@@ -28,7 +39,8 @@ K = json.loads(raw[raw.index('window.KHOA = ') + len('window.KHOA = '):].rstrip(
 
 DIGITS = '零一二三四五六七八九十百'
 VOWEL = re.compile('[aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]+', re.I)
-errors, ntext, nq = [], 0, 0
+errors, ntext, nq, nset = [], 0, 0, 0
+tids, qids, seen = set(), set(), {}
 toks = lambda s: re.sub(r'[，。？！、：]', ' ', s).split()
 
 def check(n, s, where):
@@ -66,25 +78,44 @@ for n in range(1, len(units) + 1):
     used = set(used)
     missing = [w for w, u in first.items() if u == n and w not in used and not (len(w) == 1 and any(w in t for t in used))]
     if missing: errors.append(f'Bài {n}: từ mới chưa có trong bài khóa nào: ' + ' '.join(missing))
-    for qi, q in enumerate(k['qs']):
-        nq += 1; where = f'câu hỏi {qi + 1}'
-        zh, py, vi = (q['q'].split('|') + ['', ''])[:3]
-        check(n, zh, where)
-        if zh: pinyin(n, zh, py, where)
-        if not vi.strip(): errors.append(f'Bài {n} ({where}): thiếu nghĩa')
-        opts = [o.split('|') for o in q['o']]
-        if len(opts) != 3 or len({o[0] for o in opts}) != 3: errors.append(f'Bài {n} ({where}): cần 3 lựa chọn khác nhau')
-        for o in opts: check(n, o[0], where); pinyin(n, o[0], o[1], where)
-        x = q.get('x') or {}
-        if not (isinstance(x.get('y'), str) and x['y'].strip() and isinstance(x.get('g'), str) and x['g'].strip()
-                and isinstance(x.get('n'), list) and len(x['n']) == 2 and all(isinstance(t, str) and t.strip() for t in x['n'])):
-            errors.append(f'Bài {n} ({where}): thiếu giải thích x (y, n gồm 2 ý, g)')
-        a, b = q['e']
-        if not (0 <= a < len(k['texts']) and 0 <= b < len(k['texts'][a]['lines'])):
-            errors.append(f'Bài {n} ({where}): e = {q["e"]} không trỏ tới dòng nào')
+    if 'qs' in k: errors.append(f'Bài {n}: còn mảng câu hỏi chung "qs" của cả bài (mỗi bài khóa phải có bộ câu hỏi riêng)')
+    for ti, t in enumerate(k['texts']):
+        tid = t.get('id'); want = f'b{n:02d}-k{ti + 1}'
+        if tid != want: errors.append(f'Bài {n} bài khóa {ti + 1}: id = {tid!r}, cần {want!r}')
+        if tid in tids: errors.append(f'Bài {n}: id bài khóa trùng {tid}')
+        tids.add(tid)
+        qs = t.get('qs')
+        if not isinstance(qs, list) or not qs:
+            errors.append(f'Bài {n} {tid}: bài khóa chưa có câu hỏi riêng'); continue
+        nset += 1
+        for qi, q in enumerate(qs):
+            nq += 1; qid = q.get('id'); where = f'{qid or tid + " câu " + str(qi + 1)}'
+            if not qid: errors.append(f'Bài {n} ({where}): câu hỏi thiếu id')
+            elif qid in qids: errors.append(f'Bài {n} ({where}): id câu hỏi trùng')
+            elif not qid.startswith(f'{tid}-c'): errors.append(f'Bài {n} ({where}): id câu hỏi không thuộc bài khóa {tid}')
+            qids.add(qid)
+            zh, py, vi = (q.get('q', '').split('|') + ['', ''])[:3]
+            if not (zh.strip() or vi.strip()): errors.append(f'Bài {n} ({where}): câu hỏi rỗng')
+            check(n, zh, where)
+            if zh: pinyin(n, zh, py, where)
+            if not vi.strip(): errors.append(f'Bài {n} ({where}): thiếu nghĩa')
+            opts = [o.split('|') for o in q.get('o', [])]
+            if not 3 <= len(opts) <= 4 or len({o[0] for o in opts}) != len(opts) or not all(o[0].strip() for o in opts):
+                errors.append(f'Bài {n} ({where}): cần 3–4 lựa chọn khác nhau, không rỗng')
+            for o in opts: check(n, o[0], where); pinyin(n, o[0], o[1] if len(o) > 1 else '', where)
+            x = q.get('x') or {}
+            if not (isinstance(x.get('y'), str) and x['y'].strip() and isinstance(x.get('g'), str) and x['g'].strip()
+                    and isinstance(x.get('n'), list) and len(x['n']) == len(opts) - 1 and all(isinstance(z, str) and z.strip() for z in x['n'])):
+                errors.append(f'Bài {n} ({where}): thiếu giải thích x (y, n đủ ý cho từng lựa chọn sai, g)')
+            e = q.get('e')
+            if not (isinstance(e, int) and 0 <= e < len(t['lines'])):
+                errors.append(f'Bài {n} ({where}): e = {e!r} không trỏ tới dòng nào của bài khóa {tid}')
+            sig = q.get('q', '') + '#' + '#'.join(q.get('o', []))
+            if sig in seen and seen[sig] != tid: errors.append(f'Bài {n} ({where}): trùng câu hỏi của bài khóa {seen[sig]}')
+            seen.setdefault(sig, tid)
 
-print(f'{len(units)} bài, {ntext} bài khóa, {nq} câu hỏi')
+print(f'{len(units)} bài, {ntext} bài khóa, {nset} bộ câu hỏi riêng, {nq} câu hỏi')
 if ext_used: print('Từ mở rộng (EXT_WORDS) đã dùng: ' + ', '.join(f'{w} ×{c}' for w, c in sorted(ext_used.items(), key=lambda a: -a[1])))
 for e in errors: print('LỖI', e)
 if errors: sys.exit(1)
-print('OK: bài khóa và câu hỏi chỉ dùng từ đã học hoặc từ mở rộng đã khai, mọi từ mới đều có trong bài khóa của bài, mọi câu hỏi có giải thích.')
+print('OK: bài khóa và câu hỏi chỉ dùng từ đã học hoặc từ mở rộng đã khai, mọi từ mới đều có trong bài khóa của bài; mỗi bài khóa có id và bộ câu hỏi riêng, id không trùng, e trỏ đúng dòng của chính bài khóa, mọi câu hỏi có giải thích.')
