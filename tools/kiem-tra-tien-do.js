@@ -26,11 +26,16 @@ function device(cloud,state,dev){
   var REF={get:function(){return net.on?Promise.resolve({exists:!!cloud.doc,data:function(){return JSON.parse(JSON.stringify(cloud.doc))}}):Promise.reject({code:'network'})}};
   W.FIREBASE_CONFIG=cloud?{}:null; W.firebase=firebase;
   new Function('window','Date',SRC['data-hsk1'])(W,FakeDate);
-  var UNITS=W.HSK1_RAW.map(function(r,i){return {n:i+1,t:r[0],hz:r[1],words:r[2].trim().split('\n').map(function(l){var c=l.split('|');return {h:c[0],p:c[1],m:c[2],U:i+1}}),sents:[]}});
+  var UNITS=W.HSK1_RAW.map(function(r,i){return {n:i+1,k:i+1,L:1,t:r[0],hz:r[1],words:r[2].trim().split('\n').map(function(l){var c=l.split('|');return {h:c[0],p:c[1],m:c[2],U:i+1}}),sents:[]}});
   UNITS.forEach(function(u){W.KHOA[u.n]={texts:[{id:'b'+u.n+'-k1',qs:[1]}]}});
   var A=W.App={S:S,UNITS:UNITS,ALLWORDS:[].concat.apply([],UNITS.map(function(u){return u.words})),ALLSENTS:[],save:function(){W.App.saved=JSON.parse(JSON.stringify(S));if(W.onAppSave)W.onAppSave()},
     $:function(){return null},$$:function(){return []},esc:String,ICON:{},toast:function(m){W.toasted=m},gram:{forUnit:function(n){return n===2?[]:[{g:{t:'g1',q:[1]}},{g:{t:'g2',q:[1]}}]}},ago:String,KEY:'k',dayStr:function(d){return d.toISOString().slice(0,10)},renderStats:function(){},route:function(){},register:function(k,f){W.routes=W.routes||{};W.routes[k]=f},setMain:function(){},addTimer:function(t){return t},
     cleanup:function(){},onCleanup:function(){},srs:null};
+  /* các hàm cấp độ của core.js (bước 1a của HSK 2), ở đây chỉ có HSK 1: bài 1–22 */
+  var inL=function(n){return +n>=1&&+n<=UNITS.length};
+  Object.assign(A,{LEVEL:1,ALL_UNITS:UNITS,ALL_WORDS:A.ALLWORDS,KNOWN_WORDS:A.ALLWORDS,FIRST:1,LASTN:UNITS.length,
+    uOf:function(n){return UNITS[+n-1]},inLevel:inL,clampU:function(n){return inL(n)?+n:1},bn:function(n){return n},
+    bTag:function(n){return 'Bài '+n},hasLevel:function(L){return L===1},levelName:function(L){return 'HSK '+L}});
   var onvis=[]; var doc={createElement:function(){return {classList:{toggle:function(){}},remove:function(){}}},addEventListener:function(k,f){if(k==='visibilitychange')onvis.push(f)},body:{classList:el.classList},documentElement:{classList:el.classList},visibilityState:'visible'}, nav={platform:'test',onLine:true}, loc={hash:'#bai'}, timers=[];
   var run=function(k){new Function('window','document','navigator','location','firebase','Date','localStorage','setTimeout','clearTimeout',SRC[k])(W,doc,nav,loc,firebase,FakeDate,W.localStorage,function(f,ms){timers.push(f);return timers.length},function(i){if(i)timers[i-1]=null})};
   ['srs','lesson','lesson-vocab','sync'].forEach(run);

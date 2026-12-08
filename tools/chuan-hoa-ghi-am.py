@@ -2,7 +2,9 @@
 """Chuẩn hóa ghi âm từ vựng (audio-cmn, 64k/hsk) thành audio/tu/: cắt khoảng lặng đầu, cuối và cân âm lượng. Chỉ chạy trên macOS (afconvert).
 
 Không mã hóa lại: bỏ bớt khung MP3 (26 ms mỗi khung) và chỉnh trường global_gain (bước 1,5 dB), nên chất lượng giữ nguyên.
-Chạy: python3 tools/chuan-hoa-ghi-am.py <thư mục nguồn, tên file là chữ Hán>.mp3
+Chạy: python3 tools/chuan-hoa-ghi-am.py <thư mục nguồn, tên file là chữ Hán>.mp3 [--theo-hien-co]
+--theo-hien-co: thêm vài file vào bộ đã có: lấy mức âm lượng giữa của các file MP3 đang có trong audio/tu làm đích
+(thay vì mức giữa của riêng thư mục nguồn) và không ghi đè file đã có.
 Tên file đích: mã Unicode của từng chữ, nối bằng dấu gạch (手机 → 624b-673a.mp3).
 """
 import sys, os, wave, struct, math, subprocess, tempfile, pathlib
@@ -33,7 +35,12 @@ def info(f):
     v = x[a:b + 1]; return a / sr, (len(x) - b) / sr, pk, math.sqrt(sum(y * y for y in v) / len(v))
 
 files = sorted(src.glob('*.mp3')); I = {f: info(f) for f in files}
-target = sorted(r for *_, r in I.values())[len(files) // 2]
+THEM = '--theo-hien-co' in sys.argv
+if THEM:
+    co = sorted(dst.glob('*.mp3')); target = sorted(info(f)[3] for f in co)[len(co) // 2]
+    files = [f for f in files if not (dst / ('-'.join('%x' % ord(c) for c in f.stem) + '.mp3')).exists()]
+else:
+    target = sorted(r for *_, r in I.values())[len(files) // 2]
 dst.mkdir(parents=True, exist_ok=True)
 tot = 0
 # thư mục đích có thể đã có file của nguồn khác (.m4a): không đụng tới

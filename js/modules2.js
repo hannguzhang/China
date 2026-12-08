@@ -7,15 +7,18 @@ const A=window.App, {UNITS,ALLWORDS,ALLSENTS,S,save,$,$$,box,esc,pyHTML,pyPlain,
    ================================================================= */
 A.register('thi',root=>{A.setMain(root);examHome(root)});
 function examHome(root){
+  /* ở HSK 2 trang này do js/exam-hsk2.js vẽ (bước 6 HSK 2); HSK 1 giữ nguyên như dưới */
+  if(A.LEVEL===2&&A.examHome2)return A.examHome2(root);
   A.cleanup();
-  const hist=(S.exams||[]).slice(-8).reverse();
-  root.innerHTML=`<h2 class="sect">Kiểm tra tổng hợp cấp 1 – GF0025-2021</h2>
-  <p class="lead">Đề luyện tập nội bộ, mỗi lần làm sẽ ra đề mới từ ${A.ALLWORDS.length} từ của danh sách cấp 1 (GF0025-2021). <b>Đây không phải đề thi HSK chính thức.</b> Có hai chế độ: đề mô phỏng theo dạng câu của đề HSK 1 mới, và kiểm tra nhanh từ vựng.</p>
+  const hist=(S.exams||[]).filter(h=>!h.lv||h.lv===1).slice(-8).reverse();
+  root.innerHTML=`<h2 class="sect">Kiểm tra tổng hợp cấp 1</h2>
+  <p class="lead">Đề luyện tập nội bộ, mỗi lần làm sẽ ra đề mới từ ${A.ALLWORDS.length} thẻ từ của web. <b>Đây không phải đề thi HSK chính thức.</b> Có hai chế độ: đề mô phỏng theo dạng câu của đề HSK 1 mới, và kiểm tra nhanh từ vựng.</p>
+  <label class="thitoggle exthi" title="Chỉ ra câu hỏi dùng 300 từ HSK 1 của đề cương thi HSK 2025. Lựa chọn lưu trên máy này, dùng chung với ô cùng tên ở Flashcard."><input type="checkbox" id="exthi" ${A.thiOnly&&A.thiOnly()?'checked':''}> Chỉ từ thi HSK 1 <span class="meta">(${A.ALLWORDS.filter(w=>w.thi).length} thẻ thi; tắt thì đề dùng cả từ mở rộng)</span></label>
   <details class="curmore"><summary>Phân biệt bốn thứ dễ nhầm</summary><ul>
-    <li><b>Danh sách 506 từ GF0025-2021 cấp 1:</b> nền tảng từ vựng của web, đối chiếu qua bộ dữ liệu cộng đồng.</li>
+    <li><b>Danh sách từ của web:</b> 506 thẻ soạn từ danh sách cấp 1 của tiêu chuẩn GF0025-2021, cộng 34 thẻ thêm ngày 04/12/2026 để có đủ 300 từ HSK 1 của đề cương thi. Thẻ có nhãn “HSK 1 thi” thuộc 300 từ HSK 1 của đề cương thi HSK 2025, các thẻ khác là từ mở rộng.</li>
     <li><b>Nội dung bài học:</b> câu mẫu, bài khóa, hội thoại, ngữ pháp do web biên soạn, chưa có giáo viên bản ngữ duyệt.</li>
     <li><b>Bài luyện ở trang này:</b> web tự sinh. Dạng câu dựa theo tài liệu cấu trúc đề và câu mẫu HSK mới của 汉考国际; số câu, thời gian, thang điểm là của bài luyện.</li>
-    <li><b>Đề thi HSK chính thức:</b> do 汉考国际 tổ chức. Đề cương thi mới có thể có danh sách từ khác 506 từ ở đây. Xem thông tin chính thức tại <a href="https://www.chinesetest.cn" target="_blank" rel="noopener">chinesetest.cn</a>.</li></ul></details>
+    <li><b>Đề thi HSK chính thức:</b> do 汉考国际 tổ chức. Đề cương thi 2025 có 300 từ HSK 1; web đã đối chiếu và gắn nhãn. Bật ô “Chỉ từ thi HSK 1” thì đề luyện ở trang này chỉ dùng các từ đó; tắt thì đề dùng cả từ mở rộng. Xem thông tin chính thức tại <a href="https://www.chinesetest.cn" target="_blank" rel="noopener">chinesetest.cn</a>.</li></ul></details>
   ${A.voicePicker()}
   <div class="exmodes">
     <div class="tcard exmode"><span class="pill">Mô phỏng dạng HSK</span><b>Đề mô phỏng dạng HSK 1 (mới)</b>
@@ -32,11 +35,16 @@ function examHome(root){
       <div class="row l"><button class="btn" id="estart">Kiểm tra nhanh</button></div></div>
   </div>
   ${hist.length?`<div class="sec"><h3>Lịch sử làm bài</h3><div class="hist">${hist.map(h=>{const hk=h.mode==='hsk',max=h.max||100,pass=h.pass||(hk?HSK_PASS:60);
-    return `<div><span>${esc(h.d)} · ${hk?'Mô phỏng HSK':'Kiểm tra nhanh'}</span><span>Nghe ${h.l}/20 · Đọc ${h.r}/20</span><b style="color:${h.s>=pass?'var(--ok)':'var(--cinnabar)'}">${h.s}/${max} điểm</b></div>`}).join('')}</div></div>`:''}`;
-  $('#estart').onclick=()=>examRun(root); $('#hstart').onclick=()=>hskRun(root); A.bindPicker();
+    return `<div><span>${esc(h.d)} · ${hk?'Mô phỏng HSK':'Kiểm tra nhanh'}${h.thi?' · từ thi':''}</span><span>Nghe ${h.l}/20 · Đọc ${h.r}/20</span><b style="color:${h.s>=pass?'var(--ok)':'var(--cinnabar)'}">${h.s}/${max} điểm</b></div>`}).join('')}</div></div>`:''}`;
+  const thi=()=>!!$('#exthi').checked; $('#exthi').onchange=e=>A.setThiOnly&&A.setThiOnly(e.target.checked);
+  $('#estart').onclick=()=>examRun(root,thi()); $('#hstart').onclick=()=>hskRun(root,thi()); A.bindPicker();
 }
-function buildExam(){
-  const Q=[], words=ALLWORDS, used=new Set();
+/* thi=true: chỉ từ thi HSK 1 và câu mẫu toàn từ thi (số đếm ghép như 十二 vẫn được) */
+const THI_H=new Set(ALLWORDS.filter(w=>w.thi).map(w=>w.h));
+const thiSent=s=>s.tokens.every(t=>THI_H.has(t)||/^[零一二三四五六七八九十百千两]+$/.test(t));
+function buildExam(thi){
+  const words=thi?ALLWORDS.filter(w=>w.thi):ALLWORDS, ALLSENTS=thi?A.ALLSENTS.filter(thiSent):A.ALLSENTS;
+  const Q=[], used=new Set();
   const pickW=f=>{const c=shuffle(words.filter(w=>!used.has(w.h)&&(!f||f(w))));const w=c[0];used.add(w.h);return w};
   for(let i=0;i<10;i++){const w=pickW();Q.push({part:'l',type:'Nghe từ, chọn chữ Hán đúng',word:w.h,audio:w.h,
     xw:w,opts:shuffle([w,...distract(w,3,'h',words)]).map(x=>({w:x,html:`<span class="hz">${x.h}</span>`,ok:x.h===w.h})),exp:`${w.h} · ${pyPlain(w.p)} · ${w.m}`})}
@@ -72,9 +80,9 @@ function quickExp(q,k,ok){
     return E.word(q.xw,{ok,pick:pick&&pick.w,opts:q.opts.map(o=>o.w)});
   }catch(e){return ' · '+esc(q.exp)}
 }
-function examRun(root){
+function examRun(root,thi){
   A.cleanup();
-  const Q=buildExam(), ans=new Array(Q.length).fill(-1), dur=30*60; let left=dur, done=false;
+  const Q=buildExam(thi), ans=new Array(Q.length).fill(-1), dur=30*60; let left=dur, done=false;
   const qhtml=(q,i)=>`<div class="qitem" id="q${i}"><span class="qnum">Câu ${i+1} · ${q.type}</span>
     ${q.audio?`<div class="row l"><button class="btn sm" data-a="${i}">${ICON.spk} Nghe</button><button class="btn sm" data-as="${i}">Nghe chậm</button></div>`:''}
     ${q.q?`<div class="qtext">${q.q}</div>`:''}
@@ -105,7 +113,7 @@ function examRun(root){
       $('#x'+i).innerHTML=`${ok?'<b style="color:var(--ok)">Đúng</b>':ans[i]<0?'<b style="color:var(--cinnabar)">Bỏ trống</b>':'<b style="color:var(--cinnabar)">Sai</b>'}${quickExp(q,ans[i],ok)}`;
     });
     const s=Math.round((l+r)*2.5);
-    S.exams=(S.exams||[]).concat({d:new Date().toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'}),l,r,s,mode:'quick',max:100,pass:60}).slice(-30); save();
+    S.exams=(S.exams||[]).concat({d:new Date().toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'}),l,r,s,mode:'quick',max:100,pass:60,...(thi?{thi:1}:{}),...(A.LEVEL===2?{lv:2}:{})}).slice(-30); save();
     A.addXP(10+(l+r),"Kiểm tra nhanh từ vựng",`${s} điểm · Nghe ${l}/20 · Đọc ${r}/20`);
     const pass=s>=60;
     $('#eres').innerHTML=`<div class="result" style="margin-top:24px"><div class="seal ${pass?'':'long'}">${pass?'良':'加油'}</div>
@@ -113,7 +121,7 @@ function examRun(root){
       <div class="rstats"><div><b>${l}/20</b><small>Nghe</small></div><div><b>${r}/20</b><small>Đọc</small></div></div>
       <div class="row"><button class="btn primary" id="eagain">Làm đề mới</button><button class="btn" id="ehome">Xem lịch sử</button></div></div>`;
     $('#esub').disabled=true; $('#esub2').hidden=true;
-    $('#eagain').onclick=()=>examRun(root); $('#ehome').onclick=()=>examHome(root);
+    $('#eagain').onclick=()=>examRun(root,thi); $('#ehome').onclick=()=>examHome(root);
     window.scrollTo({top:0});
     A.toast(`Bạn được ${s} điểm. Kéo xuống để xem câu sai.`);
   }
@@ -129,33 +137,10 @@ function examRun(root){
    Đề mới chưa công bố thang điểm: tạm dùng thang đề HSK 1 cũ (Nghe 100 + Đọc 100, đạt 120/200).
    ================================================================= */
 const HSK_MAX=200, HSK_PASS=120, HSK_MIN=32, LET='ABCDEF';
-const WMAP=new Map(ALLWORDS.map(w=>[w.h,w]));
-const words=s=>s.split(' ').map(h=>WMAP.get(h)).filter(Boolean);
 const share=(a,b)=>[...a].some(c=>b.includes(c));
-/* từ cụ thể có hình rõ nghĩa; mỗi hình chỉ thuộc một từ, bỏ các cặp hình dễ nhầm (书/本子, 汽车/打车, 飞机/机场…) */
-const PICT=(()=>{const seen=new Set();return words('爷爷 奶奶 老师 学生 医生 工人 米饭 菜 肉 鸡蛋 面包 面条儿 包子 水果 水 茶 牛奶 学校 书 书包 门 床 衣服 钱 钱包 手机 电话 电脑 电视 洗手间 房子 汽车 火车 飞机 地图 商店 医院 电影 球 唱歌 睡觉 笑 跑 看 听 下雨 风 树 山 花 冷 热 生日 洗 买 中国')
-  .filter(w=>{const e=(A.EMOJI[w.h]||[]).join('');if(!e||seen.has(e))return false;seen.add(e);return true})})();
-/* động từ có hình chỉ dùng cho nghe phần 1; các phần nối hình chỉ dùng danh từ / hiện tượng làm hình */
-const VERBISH=new Set(['看','听','买','洗','笑','跑']);
-const PSET=new Set(PICT.filter(w=>!VERBISH.has(w.h)).map(w=>w.h)), PKEY=PICT.filter(w=>PSET.has(w.h));
-/* nhóm từ cho câu hỏi "说话人…" (nghe P4, đọc P4) */
-const CATS=[
-  {k:'place',q:'说话人说到了哪个地方？',qp:'Shuōhuàrén shuō dào le nǎ ge dìfang?',qv:'Người nói nhắc đến nơi nào?',w:words('学校 医院 商店 商场 书店 饭店 电影院 图书馆 机场 车站 北京 中国 洗手间')},
-  {k:'time',q:'说话人说的是什么时候？',qp:'Shuōhuàrén shuō de shì shénme shíhou?',qv:'Người nói nói về lúc nào?',w:words('今天 明天 昨天 早上 上午 中午 下午 晚上 今年 明年 去年')},
-  {k:'who',q:'说话人说到了谁？',qp:'Shuōhuàrén shuō dào le shéi?',qv:'Người nói nhắc đến ai?',w:words('爸爸 妈妈 哥哥 姐姐 弟弟 妹妹 爷爷 奶奶 老师 医生 学生 朋友 同学 儿子 女儿')},
-  {k:'thing',q:'说话人说到了什么东西？',qp:'Shuōhuàrén shuō dào le shénme dōngxi?',qv:'Người nói nhắc đến vật gì?',w:words('米饭 菜 肉 鸡蛋 面包 面条儿 包子 水果 茶 牛奶 手机 电脑 电视 衣服 书包 钱包 杯子 本子')}];
-/* từ điền chỗ trống: chia theo vai trò trong câu; 6 từ của một bộ đề thuộc 6 nhóm khác nhau để mỗi chỗ trống chỉ có một từ hợp */
-const FILL=[
-  /* danh từ chỉ nơi chốn, người, đồ vật gộp một nhóm: nhiều chỗ trống nhận cả ba */
-  ['noun','学校 医院 商店 北京 中国 饭店 书店 机场 车站 图书馆 老师 医生 学生 朋友 爸爸 妈妈 哥哥 姐姐 同学 米饭 茶 水 牛奶 水果 面包 菜 书 手机 电脑 电视 衣服 钱'],['verb','去 来 回 吃 喝 看 听 买 学习 写 读 坐 住'],
-  ['adj','好 大 小 冷 热 忙 贵 多'],['measure','个 本 杯 块 岁 口'],['time','今天 明天 昨天 上午 下午 晚上'],
-  ['number','一 二 三 四 五 六 七 八 九 十 两'],['qword','几 多少 怎么']].map(([k,s])=>({k,w:words(s)}));
 const NUMSLOT=new Set(['点','岁','月','号','个','口','块','本','杯','次','分','年','天','页']);
 const PRON=new Set(['我','你','他','她','您','我们','你们','他们','她们']);
-const FILLCAT=new Map(FILL.flatMap(c=>c.w.map(w=>[w.h,c.k])));
-/* chỗ trống đứng sau / trước các từ này thì nhiều loại từ cùng hợp, nên bỏ */
 const OPEN_PREV=new Set(['是','的','有','买','这','那','要','喜欢','爱','和','也','都','很','叫','在','给','了','好','大','小','新']), OPEN_NEXT=new Set(['和','、','的','也','都']);
-
 const tok=h=>h.replace(/[。？！，、：；]/g,' ').trim().split(/\s+/).filter(Boolean);
 /* tách câu nhiều vế thành từng câu (theo 。？！) kèm pinyin nếu số vế khớp */
 function segs(raw,p){
@@ -164,37 +149,72 @@ function segs(raw,p){
 }
 function qfam(h){if(/什么时候|几点|哪天|星期几|几月|几号/.test(h))return 'time';if(/哪儿|哪里/.test(h))return 'place';if(/谁/.test(h))return 'who';if(/几|多少|多大/.test(h))return 'num';if(/还是/.test(h))return 'choice';if(/什么/.test(h))return 'what';if(/哪/.test(h))return 'which';return 'state'}
 const ln=(who,x)=>{const [s,p,m]=x.split('|');return {who,raw:s,h:s.replace(/\s+/g,''),tokens:tok(s),p:p.trim(),m:m.trim()}};
-const DLGS=[...(window.DIALOGS||[]).map(d=>d.lines.map(([who,s,p,m])=>({who,raw:s,h:s.replace(/\s+/g,''),tokens:tok(s),p,m}))),
-  ...(window.EXAM_DLG||[]).map(([a,b])=>[ln('A',a),ln('B',b)])];
-/* chỉ dùng câu hội thoại có toàn từ trong danh sách cấp 1 (phần Hội thoại có vài từ ngoài danh sách như 但是, 有意思) */
-const okL=l=>!!l&&l.tokens.every(t=>WMAP.has(t)||/^[零一二三四五六七八九十百两]+$/.test(t));
-/* cặp hỏi – đáp lấy từ các bài hội thoại: câu hỏi cuối lượt của người này, vế đầu lượt của người kia */
-const QA=(()=>{const out=[],seen=new Set();
-  DLGS.forEach(L=>L.forEach((l,i)=>{const n=L[i+1];if(!n||n.who===l.who)return;
-    const qs=segs(l.raw,l.p),q=qs[qs.length-1];if(!q||!/？$/.test(q.h)||q.h.length<4||/^(你|您)呢？$/.test(q.h))return;
-    const a=segs(n.raw,n.p)[0];if(!a||/？$/.test(a.h)||seen.has(q.h)||!okL(q)||!okL(a))return;seen.add(q.h);
-    out.push({q,a,fam:qfam(q.h),m:l.m+' → '+n.m})}));
-  (window.EXAM_QA||[]).forEach(([x,y])=>{const q=ln('A',x),a=ln('B',y);if(seen.has(q.h))return;seen.add(q.h);out.push({q,a,fam:qfam(q.h),m:q.m+' → '+a.m})});
-  return out})();
-/* câu trả lời nhiễu không được hợp với câu hỏi: "他是谁？" ↔ "他是医生", câu hỏi có/không ↔ câu trả lời giờ giấc, "茶还是水？" ↔ "我想喝牛奶" */
-const WHO_W=new Set(CATS.find(c=>c.k==='who').w.map(w=>w.h).concat(['工人']));
-const personAns=a=>/是/.test(a.h)&&a.tokens.some(t=>WHO_W.has(t));
-const FOODV=/吃|喝|要|买/;
-const clash=(x,y)=>x.fam===y.fam||x.a.h===y.a.h||(x.fam==='who'&&personAns(y.a))||(y.fam==='who'&&personAns(x.a))
-  ||(x.fam==='what'&&/工作|做什么/.test(x.q.h)&&personAns(y.a))||(y.fam==='what'&&/工作|做什么/.test(y.q.h)&&personAns(x.a))
-  /* hỏi có/không về ăn, uống, mua thì câu trả lời "tôi muốn …" cũng hợp: 你喝牛奶吗？ ↔ 我要一杯茶 */
-  ||(x.fam==='state'&&FOODV.test(x.q.h)&&FOODV.test(y.a.h))||(y.fam==='state'&&FOODV.test(y.q.h)&&FOODV.test(x.a.h))
-  ||([x.fam,y.fam].includes('state')&&[x.fam,y.fam].includes('time'))||([x.fam,y.fam].includes('choice')&&[x.fam,y.fam].includes('what'));
-const pictIn=t=>[...new Set(t.filter(x=>PSET.has(x)))];
-/* hội thoại 2 lượt và câu đơn có đúng một từ có hình */
-const DPAIRS=DLGS.flatMap(L=>L.slice(0,-1).map((l,i)=>[l,L[i+1]]).filter(([a,b])=>a.who!==b.who&&okL(a)&&okL(b)))
-  .map(([a,b])=>({a,b,h:a.h+b.h,key:pictIn([...a.tokens,...b.tokens])})).filter(x=>x.key.length===1).map(x=>({...x,key:x.key[0]}));
-const SENTS=[...ALLSENTS.map(s=>({h:s.h,tokens:s.tokens,p:s.p,m:s.m})),...DLGS.flat().filter(okL).map(l=>({h:l.h,tokens:l.tokens,p:l.p,m:l.m})),
-  ...(window.EXAM_SENT||[]).map(x=>{const l=ln('',x);return {h:l.h,tokens:l.tokens,p:l.p,m:l.m}})]
-  .filter((s,i,a)=>a.findIndex(x=>x.h===s.h)===i);
-const SPIC=SENTS.map(s=>({...s,key:pictIn(s.tokens)})).filter(s=>s.key.length===1).map(s=>({...s,key:s.key[0]}));
-/* câu trần thuật đứng được một mình (bỏ câu trả lời cụt như "没有，…", "在前边…") */
-const STATE=SENTS.filter(s=>!/？/.test(s.h)&&!/^(没有|不|是|对|好|有|在|嗯|那|去过)/.test(s.h)).flatMap(s=>CATS.map(c=>{const hit=[...new Set(s.tokens.filter(t=>c.w.some(w=>w.h===t)))];return hit.length===1?{s,c,key:WMAP.get(hit[0])}:null}).filter(Boolean));
+/* kho câu của đề mô phỏng. thi=true: chỉ giữ từ và câu thuộc 300 từ HSK 1 của đề cương thi (thẻ có w.thi; số đếm ghép như 十二 vẫn được)
+   — chế độ "Chỉ từ HSK 1 thi" (giai đoạn B5). Mỗi bộ kho dựng một lần rồi giữ lại. */
+function mkPools(thi){
+  const WMAP=new Map((thi?ALLWORDS.filter(w=>w.thi):ALLWORDS).map(w=>[w.h,w]));
+  const words=s=>s.split(' ').map(h=>WMAP.get(h)).filter(Boolean);
+  /* từ cụ thể có hình rõ nghĩa; mỗi hình chỉ thuộc một từ, bỏ các cặp hình dễ nhầm (书/本子, 汽车/打车, 飞机/机场…) */
+  const PICT=(()=>{const seen=new Set();return words('爷爷 奶奶 老师 学生 医生 工人 米饭 菜 肉 鸡蛋 面包 面条儿 包子 水果 水 茶 牛奶 学校 书 书包 门 床 衣服 钱 钱包 手机 电话 电脑 电视 洗手间 房子 汽车 火车 飞机 地图 商店 医院 电影 球 唱歌 睡觉 笑 跑 看 听 下雨 风 树 山 花 冷 热 生日 洗 买 中国 狗 猫 椅子 出租车 雪')
+    .filter(w=>{const e=(A.EMOJI[w.h]||[]).join('');if(!e||seen.has(e))return false;seen.add(e);return true})})();
+  /* động từ có hình chỉ dùng cho nghe phần 1; các phần nối hình chỉ dùng danh từ / hiện tượng làm hình */
+  const VERBISH=new Set(['看','听','买','洗','笑','跑']);
+  const PSET=new Set(PICT.filter(w=>!VERBISH.has(w.h)).map(w=>w.h)), PKEY=PICT.filter(w=>PSET.has(w.h));
+  /* nhóm từ cho câu hỏi "说话人…" (nghe P4, đọc P4) */
+  const CATS=[
+    {k:'place',q:'说话人说到了哪个地方？',qp:'Shuōhuàrén shuō dào le nǎ ge dìfang?',qv:'Người nói nhắc đến nơi nào?',w:words('学校 医院 商店 商场 书店 饭店 电影院 图书馆 机场 车站 北京 中国 洗手间 超市 公司')},
+    {k:'time',q:'说话人说的是什么时候？',qp:'Shuōhuàrén shuō de shì shénme shíhou?',qv:'Người nói nói về lúc nào?',w:words('今天 明天 昨天 早上 上午 中午 下午 晚上 今年 明年 去年')},
+    {k:'who',q:'说话人说到了谁？',qp:'Shuōhuàrén shuō dào le shéi?',qv:'Người nói nhắc đến ai?',w:words('爸爸 妈妈 哥哥 姐姐 弟弟 妹妹 爷爷 奶奶 老师 医生 学生 朋友 同学 儿子 女儿')},
+    {k:'thing',q:'说话人说到了什么东西？',qp:'Shuōhuàrén shuō dào le shénme dōngxi?',qv:'Người nói nhắc đến vật gì?',w:words('米饭 菜 肉 鸡蛋 面包 面条儿 包子 水果 茶 牛奶 手机 电脑 电视 衣服 书包 钱包 杯子 本子 苹果 饺子 椅子')}];
+  /* từ điền chỗ trống: chia theo vai trò trong câu; 6 từ của một bộ đề thuộc 6 nhóm khác nhau để mỗi chỗ trống chỉ có một từ hợp */
+  const FILL=[
+    /* danh từ chỉ nơi chốn, người, đồ vật gộp một nhóm: nhiều chỗ trống nhận cả ba */
+    ['noun','学校 医院 商店 北京 中国 饭店 书店 机场 车站 图书馆 老师 医生 学生 朋友 爸爸 妈妈 哥哥 姐姐 同学 米饭 茶 水 牛奶 水果 面包 菜 书 手机 电脑 电视 衣服 钱 超市 苹果'],['verb','去 来 回 吃 喝 看 听 买 学习 写 读 坐 住'],
+    ['adj','好 大 小 冷 热 忙 贵 多'],['measure','个 本 杯 块 岁 口'],['time','今天 明天 昨天 上午 下午 晚上'],
+    ['number','一 二 三 四 五 六 七 八 九 十 两'],['qword','几 多少 怎么']].map(([k,s])=>({k,w:words(s)}));
+  const FILLCAT=new Map(FILL.flatMap(c=>c.w.map(w=>[w.h,c.k])));
+  /* chỗ trống đứng sau / trước các từ này thì nhiều loại từ cùng hợp, nên bỏ */
+  
+  const DLGS=[...(window.DIALOGS||[]).map(d=>d.lines.map(([who,s,p,m])=>({who,raw:s,h:s.replace(/\s+/g,''),tokens:tok(s),p,m}))),
+    ...(window.EXAM_DLG||[]).map(([a,b])=>[ln('A',a),ln('B',b)])];
+  /* chỉ dùng câu hội thoại có toàn từ trong danh sách cấp 1 (phần Hội thoại có vài từ ngoài danh sách như 但是, 有意思) */
+  const okL=l=>!!l&&l.tokens.every(t=>WMAP.has(t)||/^[零一二三四五六七八九十百千两]+$/.test(t));
+  /* cặp hỏi – đáp lấy từ các bài hội thoại: câu hỏi cuối lượt của người này, vế đầu lượt của người kia */
+  const QA=(()=>{const out=[],seen=new Set();
+    DLGS.forEach(L=>L.forEach((l,i)=>{const n=L[i+1];if(!n||n.who===l.who)return;
+      const qs=segs(l.raw,l.p),q=qs[qs.length-1];if(!q||!/？$/.test(q.h)||q.h.length<4||/^(你|您)呢？$/.test(q.h))return;
+      const a=segs(n.raw,n.p)[0];if(!a||/？$/.test(a.h)||seen.has(q.h)||!okL(q)||!okL(a))return;seen.add(q.h);
+      out.push({q,a,fam:qfam(q.h),m:l.m+' → '+n.m})}));
+    (window.EXAM_QA||[]).forEach(([x,y])=>{const q=ln('A',x),a=ln('B',y);if(seen.has(q.h)||(thi&&!(okL(q)&&okL(a))))return;seen.add(q.h);out.push({q,a,fam:qfam(q.h),m:q.m+' → '+a.m})});
+    return out})();
+  /* câu trả lời nhiễu không được hợp với câu hỏi: "他是谁？" ↔ "他是医生", câu hỏi có/không ↔ câu trả lời giờ giấc, "茶还是水？" ↔ "我想喝牛奶" */
+  const WHO_W=new Set(CATS.find(c=>c.k==='who').w.map(w=>w.h).concat(['工人']));
+  const personAns=a=>/是/.test(a.h)&&a.tokens.some(t=>WHO_W.has(t));
+  const FOODV=/吃|喝|要|买/;
+  const clash=(x,y)=>x.fam===y.fam||x.a.h===y.a.h||(x.fam==='who'&&personAns(y.a))||(y.fam==='who'&&personAns(x.a))
+    ||(x.fam==='what'&&/工作|做什么/.test(x.q.h)&&personAns(y.a))||(y.fam==='what'&&/工作|做什么/.test(y.q.h)&&personAns(x.a))
+    /* hỏi có/không về ăn, uống, mua thì câu trả lời "tôi muốn …" cũng hợp: 你喝牛奶吗？ ↔ 我要一杯茶 */
+    ||(x.fam==='state'&&FOODV.test(x.q.h)&&FOODV.test(y.a.h))||(y.fam==='state'&&FOODV.test(y.q.h)&&FOODV.test(x.a.h))
+    ||([x.fam,y.fam].includes('state')&&[x.fam,y.fam].includes('time'))||([x.fam,y.fam].includes('choice')&&[x.fam,y.fam].includes('what'));
+  const pictIn=t=>[...new Set(t.filter(x=>PSET.has(x)))];
+  /* hội thoại 2 lượt và câu đơn có đúng một từ có hình */
+  const DPAIRS=DLGS.flatMap(L=>L.slice(0,-1).map((l,i)=>[l,L[i+1]]).filter(([a,b])=>a.who!==b.who&&okL(a)&&okL(b)))
+    .map(([a,b])=>({a,b,h:a.h+b.h,key:pictIn([...a.tokens,...b.tokens])})).filter(x=>x.key.length===1).map(x=>({...x,key:x.key[0]}));
+  const SENTS=[...ALLSENTS.map(s=>({h:s.h,tokens:s.tokens,p:s.p,m:s.m})),...DLGS.flat().filter(okL).map(l=>({h:l.h,tokens:l.tokens,p:l.p,m:l.m})),
+    ...(window.EXAM_SENT||[]).map(x=>{const l=ln('',x);return {h:l.h,tokens:l.tokens,p:l.p,m:l.m}})]
+    .filter((s,i,a)=>a.findIndex(x=>x.h===s.h)===i&&(!thi||okL(s)));
+  /* câu mẫu dùng cho phần điền từ (Đọc P3) */
+  const FSENTS=thi?ALLSENTS.filter(okL):ALLSENTS;
+  const SPIC=SENTS.map(s=>({...s,key:pictIn(s.tokens)})).filter(s=>s.key.length===1).map(s=>({...s,key:s.key[0]}));
+  /* câu trần thuật đứng được một mình (bỏ câu trả lời cụt như "没有，…", "在前边…") */
+  const STATE=SENTS.filter(s=>!/？/.test(s.h)&&!/^(没有|不|是|对|好|有|在|嗯|那|去过)/.test(s.h)).flatMap(s=>CATS.map(c=>{const hit=[...new Set(s.tokens.filter(t=>c.w.some(w=>w.h===t)))];return hit.length===1?{s,c,key:WMAP.get(hit[0])}:null}).filter(Boolean));
+  return {WMAP,words,PICT,VERBISH,PSET,PKEY,CATS,FILL,FILLCAT,DLGS,okL,QA,WHO_W,personAns,FOODV,clash,pictIn,DPAIRS,SENTS,FSENTS,SPIC,STATE};
+}
+const POOLS={}, WALL=new Map(ALLWORDS.map(w=>[w.h,w]));
+/* buildHsk và các hàm phụ đọc kho qua các biến dưới đây; usePools(thi) đổi sang kho của chế độ đang làm */
+let WMAP,words,PICT,VERBISH,PSET,PKEY,CATS,FILL,FILLCAT,DLGS,okL,QA,WHO_W,personAns,FOODV,clash,pictIn,DPAIRS,SENTS,FSENTS,SPIC,STATE;
+function usePools(thi){thi=!!thi;const P=POOLS[thi]||(POOLS[thi]=mkPools(thi));({WMAP,words,PICT,VERBISH,PSET,PKEY,CATS,FILL,FILLCAT,DLGS,okL,QA,WHO_W,personAns,FOODV,clash,pictIn,DPAIRS,SENTS,FSENTS,SPIC,STATE}=P);return P}
+usePools(false);
 
 function pickDis(ans,pool,n,bad){const out=[];
   for(const x of shuffle([...pool])){if(out.length>=n)break;
@@ -219,7 +239,8 @@ function bankPart(pool,used,avoid){
   return null;
 }
 const hopt=s=>({h:s.h,p:s.p||''});
-function buildHsk(){
+function buildHsk(thi){
+  usePools(thi);
   const Q=[],used=new Set(),usedW=new Set();
   const push=(sec,part,type,o)=>Q.push({sec,part,type,...o});
   /* Nghe P1: nghe một từ, chọn 1 trong 3 hình */
@@ -257,7 +278,7 @@ function buildHsk(){
   /* Đọc P3: chọn từ điền vào chỗ trống, 6 từ A–F thuộc 6 nhóm khác nhau */
   for(let t=0;t<300;t++){
     const items=[],cats=new Set();
-    for(const s of shuffle(ALLSENTS.filter(s=>!used.has(s.h)))){
+    for(const s of shuffle(FSENTS.filter(s=>!used.has(s.h)))){
       if(items.length>=5)break;
       const cand=s.tokens.map((x,i)=>[x,i]).filter(([x,i])=>FILLCAT.has(x)&&!cats.has(FILLCAT.get(x))&&s.tokens.filter(y=>y===x).length===1
         &&i>0&&!OPEN_PREV.has(s.tokens[i-1])&&!OPEN_NEXT.has(s.tokens[i+1])
@@ -306,25 +327,25 @@ function checkHsk(Q){
   ['l3','r1','r2','r3'].forEach(k=>{const qs=Q.filter(q=>q.sec+q.part===k),a=qs.map(q=>q.opts.findIndex(o=>o.ok));if(new Set(a).size!==a.length)err.push(`Phần ${k}: hai câu cùng một đáp án`)});
   return err;
 }
-A.hskBuild=buildHsk; A.hskCheck=checkHsk; A.hskPools={QA,DPAIRS,SPIC,STATE,PICT,clash};
+A.examBuild=buildExam; A.examRun=examRun; A.hskBuild=buildHsk; A.hskCheck=checkHsk; A.hskPools=POOLS[false]; A.hskPoolsFor=usePools; /* modules3.js (trò chơi) đọc A.hskPools: kho đầy đủ như trước */
 
 const PNAME={l1:'Nghe · Phần 1',l2:'Nghe · Phần 2',l3:'Nghe · Phần 3',l4:'Nghe · Phần 4',r1:'Đọc · Phần 1',r2:'Đọc · Phần 2',r3:'Đọc · Phần 3',r4:'Đọc · Phần 4'};
 const PDESC={l1:'Nghe, chọn hình đúng (A, B hoặc C).',l2:'Nghe câu hỏi, chọn câu trả lời đúng.',l3:'Nghe hội thoại, chọn hình phù hợp trong các hình A–F.',l4:'Nghe một đoạn và câu hỏi, chọn đáp án đúng.',
   r1:'Đọc câu, chọn hình phù hợp trong các hình A–F.',r2:'Chọn câu trả lời phù hợp (A–F) cho mỗi câu hỏi.',r3:'Chọn từ (A–F) điền vào chỗ trống.',r4:'Đọc câu, trả lời câu hỏi ★.'};
 function hskExp(q,k,ok){
-  const E=A.explain, pick=k>=0?q.opts[k]:null, pw=pick&&WMAP.get(pick.pic||pick.h);
+  const E=A.explain, pick=k>=0?q.opts[k]:null, pw=pick&&WALL.get(pick.pic||pick.h);
   try{
     if(q.qa)return E.qa(q.qa,{ok,pick});
     if(q.stem)return E.word(q.stem.key,{ok,sent:q.stem.s,brief:true,why:`${esc(q.stem.c.qv)} Trong câu có <span class="hz">${q.stem.key.h}</span> (${esc(q.stem.key.m)}).${pw&&!ok?` <span class="hz">${pw.h}</span> không có trong câu.`:''}`});
-    if(q.blank)return E.word(WMAP.get(q.word),{ok,sent:q.blank.s,pick:pw,brief:true});
+    if(q.blank)return E.word(WALL.get(q.word),{ok,sent:q.blank.s,pick:pw,brief:true});
     if(q.dlg)return E.frame(ok,E.line(q.dlg.a.h,q.dlg.a.p,q.dlg.a.m)+E.line(q.dlg.b.h,q.dlg.b.p,q.dlg.b.m),E.row('Vì sao đúng',`Hội thoại nhắc đến <span class="hz">${q.xw.h}</span> ${esc(pyPlain(q.xw.p))} (${esc(q.xw.m)}).`)+(pw&&!ok?E.row('Bạn chọn',`<span class="hz">${pw.h}</span> ${esc(pyPlain(pw.p))} (${esc(pw.m)}), không có trong hội thoại.`):'')+E.row('Ghi nhớ',E.wordNote(q.xw.h))+E.row('Cấu trúc',E.pointRow(q.dlg.a.raw||q.dlg.a.h)));
     if(q.xs)return E.word(q.xw,{ok,sent:q.xs,brief:true,why:`Câu nhắc đến <span class="hz">${q.xw.h}</span> (${esc(q.xw.m)}).${pw&&!ok?` Hình bạn chọn là <span class="hz">${pw.h}</span> (${esc(pw.m)}), không có trong câu.`:''}`});
-    return E.word(q.xw,{ok,pick:pw,opts:q.opts.map(o=>WMAP.get(o.pic||o.h)).filter(Boolean)});
+    return E.word(q.xw,{ok,pick:pw,opts:q.opts.map(o=>WALL.get(o.pic||o.h)).filter(Boolean)});
   }catch(e){return ' · '+esc(q.exp)}
 }
-function hskRun(root){
+function hskRun(root,thi){
   A.cleanup();
-  let Q=buildHsk(),tries=0; while(checkHsk(Q).length&&tries++<20)Q=buildHsk();
+  let Q=buildHsk(thi),tries=0; while(checkHsk(Q).length&&tries++<20)Q=buildHsk(thi);
   const ans=new Array(Q.length).fill(-1),plays=new Array(Q.length).fill(2),dur=HSK_MIN*60; let left=dur,done=false;
   const txt=o=>`<span class="htx"><span class="hz">${esc(o.h)}</span>${o.p?`<small>${esc(o.p)}</small>`:''}</span>`;
   const bankHTML=q=>q.kind==='bank'?`<div class="pbank">${q.bank.map((w,k)=>`<div class="pb"><kbd>${LET[k]}</kbd>${A.pic(w.h,52)}</div>`).join('')}</div>`
@@ -337,7 +358,7 @@ function hskRun(root){
     <div class="opts ${q.kind==='pic3'?'pics':bank?'letters':'one'}">${q.opts.map((o,k)=>`<button class="opt" data-q="${i}" data-k="${k}" aria-label="${LET[k]}"><kbd>${LET[k]}</kbd>${bank?'':`<span>${o.pic?A.pic(o.pic,64):txt(o)}</span>`}</button>`).join('')}</div>
     <div class="qexp" id="x${i}"></div></div>`};
   const parts=['l1','l2','l3','l4','r1','r2','r3','r4'];
-  root.innerHTML=`<div class="exhead"><b>Đề mô phỏng dạng HSK 1</b><span class="meta" id="eprog">Đã làm 0/40</span><span class="clock" id="eclock">${HSK_MIN}:00</span><button class="btn primary sm" id="esub">Nộp bài</button></div>
+  root.innerHTML=`<div class="exhead"><b>Đề mô phỏng dạng HSK 1${thi?' · chỉ từ thi':''}</b><span class="meta" id="eprog">Đã làm 0/40</span><span class="clock" id="eclock">${HSK_MIN}:00</span><button class="btn primary sm" id="esub">Nộp bài</button></div>
     <p class="meta" style="margin:6px 0 0">Đề luyện tập nội bộ mô phỏng dạng câu của đề HSK 1 mới, không phải đề thi chính thức.</p>
     ${parts.map((k,pi)=>{const qs=Q.map((q,i)=>[q,i]).filter(([q])=>q.sec+q.part===k);if(!qs.length)return '';
       return `${pi===0?'<h3 class="sect2">一、听力 · Nghe</h3>':pi===4?'<h3 class="sect2">二、阅读 · Đọc</h3>':''}
@@ -368,7 +389,7 @@ function hskRun(root){
       $('#x'+i).innerHTML=`${ok?'<b style="color:var(--ok)">Đúng</b>':ans[i]<0?'<b style="color:var(--cinnabar)">Bỏ trống</b>':'<b style="color:var(--cinnabar)">Sai</b>'} · Đáp án ${LET[q.opts.findIndex(o=>o.ok)]}${hskExp(q,ans[i],ok)}`;
     });
     const s=(l+r)*5,pass=s>=HSK_PASS;
-    S.exams=(S.exams||[]).concat({d:new Date().toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'}),l,r,s,mode:'hsk',max:HSK_MAX,pass:HSK_PASS,parts:parts.map(k=>pc[k]||0)}).slice(-30); save();
+    S.exams=(S.exams||[]).concat({d:new Date().toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'}),l,r,s,mode:'hsk',max:HSK_MAX,pass:HSK_PASS,parts:parts.map(k=>pc[k]||0),...(thi?{thi:1}:{})}).slice(-30); save();
     A.addXP(10+(l+r),'Đề mô phỏng dạng HSK 1',`${s}/${HSK_MAX} điểm · Nghe ${l*5}/100 · Đọc ${r*5}/100`);
     $('#eres').innerHTML=`<div class="result" style="margin-top:24px"><div class="seal ${pass?'':'long'}">${pass?'良':'加油'}</div>
       <h2>${s} / ${HSK_MAX} điểm</h2><p class="gloss">${timeout?'Hết giờ, bài đã được nộp. ':''}${pass?'Qua mốc tham khảo 120 điểm':'Chưa tới mốc tham khảo 120 điểm, cố lên nhé'}</p>
@@ -377,7 +398,7 @@ function hskRun(root){
       <p class="meta">Thang điểm và mốc 120 do web đặt để bạn tự so sánh giữa các lần làm, không phải tiêu chuẩn chính thức. Đây là bài luyện tập tham khảo, không phải đề thi chính thức.</p>
       <div class="row"><button class="btn primary" id="eagain">Làm đề mới</button><button class="btn" id="ehome">Xem lịch sử</button></div></div>`;
     $('#esub').disabled=true; $('#esub2').hidden=true;
-    $('#eagain').onclick=()=>hskRun(root); $('#ehome').onclick=()=>examHome(root);
+    $('#eagain').onclick=()=>hskRun(root,thi); $('#ehome').onclick=()=>examHome(root);
     $('#eres').scrollIntoView({block:'start'});
     A.toast(`Bạn được ${s}/${HSK_MAX} điểm. Kéo xuống để xem từng câu.`);
   }
@@ -491,24 +512,26 @@ A.register('nguphap',root=>{gramView(root,S.gTab||'g')});
 function gramView(root,tab){
   A.cleanup(); S.gTab=tab; save();
   root.innerHTML=`<h2 class="sect">Lượng từ & ngữ pháp</h2>
-  <p class="lead">Các điểm ngữ pháp cấp 1 (GF0025-2021), vài thẻ bổ sung và những lượng từ hay gặp. Giải thích do web biên soạn, chưa có giáo viên bản ngữ duyệt. Mỗi phần đều có bài tập ngắn.</p>
+  <p class="lead">${A.LEVEL===2?'Các điểm ngữ pháp HSK 2 theo phần ngữ pháp của đề cương thi HSK 2025, kèm phần ôn lại các thẻ HSK 1 có liên quan và những lượng từ hay gặp':'Các điểm ngữ pháp cấp 1 (GF0025-2021), vài thẻ bổ sung và những lượng từ hay gặp'}. Giải thích do web biên soạn, chưa có giáo viên bản ngữ duyệt. Mỗi phần đều có bài tập ngắn.</p>
   <nav class="tabs" id="gtabs">${[['g','Ngữ pháp'],['m','Lượng từ'],['q','Bài tập']].map(([k,l])=>`<button class="tab ${k===tab?'on':''}" data-t="${k}">${l}</button>`).join('')}</nav><div id="gmain"></div>`;
   $('#gtabs').onclick=e=>{const b=e.target.closest('.tab');if(b)gramView(root,b.dataset.t)};
   const M=$('#gmain'); A.setMain(M);
   if(tab==='g'){
     /* "học ở Bài N": bài được gán tự động trong js/grammar.js, bấm để mở tab Ngữ pháp của bài đó */
     const gu=gramView.u||0, gl=A.gram.list.filter(x=>!gu||x.unit===gu), gus=[...new Set(A.gram.list.map(x=>x.unit))].sort((a,b)=>a-b);
-    M.innerHTML=`<div class="ctrl kctrl"><label>Học ở <select id="gfu"><option value="0">Tất cả (${A.gram.list.length} thẻ)</option>${gus.map(n=>`<option value="${n}" ${n===gu?'selected':''}>Bài ${n} (${A.gram.forUnit(n).length} thẻ)</option>`).join('')}</select></label></div>
-      <div class="gpoints">${gl.map(x=>A.gram.card(x,{num:x.i+1,unitLink:true})).join('')}</div>`;
+    M.innerHTML=`<div class="ctrl kctrl"><label>Học ở <select id="gfu"><option value="0">Tất cả (${A.gram.list.length} thẻ)</option>${gus.map(n=>`<option value="${n}" ${n===gu?'selected':''}>Bài ${A.bn(n)} (${A.gram.forUnit(n).length} thẻ)</option>`).join('')}</select></label></div>
+      <div class="gpoints">${gl.map(x=>A.gram.card(x,{num:A.LEVEL===2?A.gram.list.indexOf(x)+1:x.i+1,unitLink:true})).join('')}</div>
+      ${!gu&&A.gram.review&&A.gram.review.length?`<h3 class="sect" style="margin-top:22px">Ôn lại từ HSK 1 (${A.gram.review.length} thẻ)</h3><p class="meta">Các thẻ này đã học ở HSK 1. Đề cương thi xếp toàn bộ hoặc một phần của chúng vào HSK 2, nên cần nắm chắc khi học HSK 2.</p>
+      <div class="gpoints">${A.gram.review.map(x=>A.gram.card(x,{from1:true})).join('')}</div>`:''}`;
     $('#gfu').onchange=e=>{gramView.u=+e.target.value;gramView(root,'g')};
   } else if(tab==='m'){
     M.innerHTML=`<div class="tscroll"><table class="mtable"><thead><tr><th>Lượng từ</th><th>Dùng cho</th><th>Ví dụ</th></tr></thead><tbody>
       ${window.MEASURE.map(([h,p,u,ex])=>`<tr><td><button class="btn sm" data-h="${h}"><span class="hz" style="font-size:20px">${h}</span> ${p}</button></td><td>${esc(u)}</td><td>${ex.split(' · ').map(e=>`<span class="hz" style="font-size:17px;font-weight:700">${A.tap(e)}</span> <button class="say xsay" style="display:inline-grid;width:28px;height:28px;vertical-align:middle" data-say="${esc(e)}" aria-label="Nghe ${esc(e)}">${ICON.spk}</button><br><span class="meta">${esc((window.MEASURE_X[e]||[''])[0])}</span>`).join('<br>')}</td></tr>`).join('')}
     </tbody></table></div>
-    <div class="gp" style="margin-top:14px"><p><b>Công thức:</b> Số từ + Lượng từ + Danh từ, ví dụ <span class="hz">三本书</span> (ba quyển sách). Với số 2 dùng <span class="hz">两</span>: <span class="hz">两个人</span>, không nói 二个人. Lượng từ được chọn theo loại danh từ (cột “Dùng cho”), nên hãy học lượng từ kèm danh từ. Từ có gạch chấm nằm ngoài 506 từ. Với <span class="hz">这 / 那 / 哪</span> cũng cần lượng từ: <span class="hz">这个</span>, <span class="hz">那本书</span>.</p></div>`;
+    <div class="gp" style="margin-top:14px"><p><b>Công thức:</b> Số từ + Lượng từ + Danh từ, ví dụ <span class="hz">三本书</span> (ba quyển sách). Với số 2 dùng <span class="hz">两</span>: <span class="hz">两个人</span>, không nói 二个人. Lượng từ được chọn theo loại danh từ (cột “Dùng cho”), nên hãy học lượng từ kèm danh từ. Từ có gạch chấm không phải thẻ học. Với <span class="hz">这 / 那 / 哪</span> cũng cần lượng từ: <span class="hz">这个</span>, <span class="hz">那本书</span>.</p></div>`;
   } else {
     A.menu(M,[
-      {k:'gq',hz:'语法',name:'Bài tập ngữ pháp',d:'Chọn từ đúng điền vào chỗ trống, 12 câu từ các điểm ngữ pháp cấp 1.',run:gQuiz},
+      {k:'gq',hz:'语法',name:'Bài tập ngữ pháp',d:`Chọn từ đúng điền vào chỗ trống, 12 câu từ các điểm ngữ pháp ${A.LEVEL===2?'HSK 2':'cấp 1'}.`,run:gQuiz},
       {k:'mq',hz:'量词',name:'Chọn lượng từ',d:'Điền lượng từ phù hợp cho cụm danh từ, 10 câu.',run:mQuiz},
       {k:'oq',hz:'造句',name:'Sắp xếp câu',d:'Xếp các từ thành câu đúng trật tự, nhìn nghĩa tiếng Việt.',run:oQuiz}
     ]);
@@ -516,7 +539,7 @@ function gramView(root,tab){
   $$('[data-h]',M).forEach(b=>b.onclick=()=>speak(b.dataset.h,false,b.classList.contains('btn')?b:null));
   const back=()=>gramView(root,'q');
   function gQuiz(){
-    const all=window.GRAMMAR.flatMap(g=>g.q.map(q=>({g,q})));
+    const all=A.gram.list.map(x=>x.g).flatMap(g=>g.q.map(q=>({g,q})));   /* chỉ thẻ của cấp đang học */
     const rounds=A.gram.rounds(sample(all,12));
     A.runMC({key:'gq',title:'Bài tập ngữ pháp',rounds,replay:gQuiz,back});
   }

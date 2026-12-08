@@ -2,7 +2,7 @@
    Chỉ ghi số liệu luyện tập và XP, không đổi mức nhớ SRS. Kết quả: S.best['doc-<id>'] phần trăm cao nhất, S.done['doc-<id>'] số lần làm. */
 (function(){
 const A=window.App, {ALLWORDS,S,save,$,$$,esc,shuffle,ICON,speak}=A;
-const WMAP=new Map(ALLWORDS.map(w=>[w.h,w]));
+const WMAP=new Map((A.KNOWN_WORDS||ALLWORDS).map(w=>[w.h,w]));
 const cut=x=>{const [h,p,m]=x.split('|');return {raw:h,h:h.replace(/\s+/g,''),p:p||'',m:m||''}};
 const R=(window.READINGS||[]).map(r=>({...r,lines:r.lines.map(cut),qs:r.qs.map(q=>({q:cut(q.q),o:q.o.map(cut),e:q.e}))}));
 A.readings=R;

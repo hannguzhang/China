@@ -1,9 +1,9 @@
 /* ================= Kho từ · Mini quiz · Chép chính tả · Sơ đồ từ ghép =================
-   Dùng hoàn toàn dữ liệu sẵn có của web (506 từ, câu mẫu, 214 bộ thủ, hội thoại). Không có dữ liệu từ bên ngoài.
+   Dùng hoàn toàn dữ liệu sẵn có của web (thẻ từ vựng, câu mẫu, 214 bộ thủ, hội thoại). Không có dữ liệu từ bên ngoài.
    Các bài ở đây chỉ ghi số liệu luyện tập và XP; không đổi mức nhớ SRS (sai một từ đã học thì từ đó vào hàng ôn). */
 (function(){
 const A=window.App, {UNITS,ALLWORDS,ALLSENTS,S,save,$,$$,esc,pyHTML,pyPlain,shuffle,sample,rand,ICON,speak,pic}=A;
-const WMAP=new Map(ALLWORDS.map(w=>[w.h,w]));
+const WMAP=new Map((A.KNOWN_WORDS||ALLWORDS).map(w=>[w.h,w]));
 const HAN=/[㐀-鿿]/;
 const bare=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();   // bỏ dấu
 const squash=s=>bare(s).replace(/[^a-z]/g,'');
@@ -11,9 +11,9 @@ const toneless=s=>String(s).toLowerCase().replace(/[üǖǘǚǜ]/g,'v').normalize
 const go=r=>{if(location.hash==='#'+r)A.route();else location.hash=r};
 
 /* =================================================================
-   KHO TỪ: tra cứu 506 từ
+   KHO TỪ: tra cứu mọi thẻ từ vựng
    ================================================================= */
-const K={q:'',unit:0,st:'',len:0,sel:null,back:null};
+const K={q:'',unit:0,st:'',len:0,sel:null,back:null,thi:null};
 const ST={new:'Chưa học',learning:'Đang học',mastered:'Nhớ dài hạn'};
 const stOf=h=>{const s=A.srs.status(h);const c=(S.review||{})[h];return s==='new'?'new':c&&c.state==='mastered'?'mastered':'learning'};
 /* điểm khớp: chữ Hán > pinyin > nghĩa; 0 là không khớp */
@@ -35,26 +35,28 @@ function match(w,q){
 }
 function kFind(){
   return ALLWORDS.map((w,i)=>({w,i,s:match(w,K.q)})).filter(x=>x.s>0&&(!K.unit||x.w.U===K.unit)&&(!K.st||stOf(x.w.h)===K.st)
-    &&(!K.len||(K.len===3?[...x.w.h].length>=3:[...x.w.h].length===K.len))).sort((a,b)=>b.s-a.s||a.i-b.i).map(x=>x.w);
+    &&(!K.len||(K.len===3?[...x.w.h].length>=3:[...x.w.h].length===K.len))&&(!K.thi||(K.thi==='thi')===A.isThi(x.w))).sort((a,b)=>b.s-a.s||a.i-b.i).map(x=>x.w);
 }
 /* mở thẳng trang một từ từ phần khác: A.openWord('茶', 'sodo') */
 A.openWord=(h,back)=>{if(!WMAP.has(h))return;K.sel=h;K.back=back||null;K.keep=1;go('tukho')};
 A.register('tukho',root=>{A.setMain(root);if(!K.keep)K.sel=null;K.keep=0;K.sel?kDetail(root):kList(root)});
 function kList(root){
-  A.cleanup(); K.sel=null; K.back=null;
+  A.cleanup(); K.sel=null; K.back=null; if(K.thi===null)K.thi=A.thiOnly()?'thi':'';
+  const nThi=ALLWORDS.filter(A.isThi).length;
   root.innerHTML=`<h2 class="sect">Kho từ</h2>
-  <p class="lead">Tra ${ALLWORDS.length} từ HSK 3.0 cấp 1 (GF0025-2021). Gõ chữ Hán, pinyin (không dấu, có dấu hoặc số thanh như ma3) hay nghĩa tiếng Việt.</p>
+  <p class="lead">Tra ${ALLWORDS.length} từ ${A.thiName}: ${nThi} từ thi theo đề cương thi HSK 2025 và ${ALLWORDS.length-nThi} từ mở rộng. Gõ chữ Hán, pinyin (không dấu, có dấu hoặc số thanh như ma3) hay nghĩa tiếng Việt.</p>
   <div class="ksearch"><input id="kq" type="search" class="kinput" placeholder="Ví dụ: 茶 · cha · cha2 · trà" aria-label="Tìm từ" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(K.q)}"></div>
   <div class="ctrl kctrl"><label>Bài <select id="ku"><option value="0">Tất cả</option>${UNITS.map(u=>`<option value="${u.n}" ${K.unit===u.n?'selected':''}>${u.n}. ${esc(u.t)}</option>`).join('')}</select></label>
     <div class="seg" id="kst">${[['','Tất cả'],['new',ST.new],['learning',ST.learning],['mastered',ST.mastered]].map(([k,l])=>`<button data-v="${k}" class="${K.st===k?'on':''}">${l}</button>`).join('')}</div>
+    <div class="seg" id="kthi">${[['','Mọi từ'],['thi','Từ thi '+A.thiName],['mr','Từ mở rộng']].map(([k,l])=>`<button data-v="${k}" class="${K.thi===k?'on':''}">${l}</button>`).join('')}</div>
     <div class="seg" id="kln">${[[0,'Mọi độ dài'],[1,'1 chữ'],[2,'2 chữ'],[3,'3 chữ trở lên']].map(([k,l])=>`<button data-v="${k}" class="${K.len===k?'on':''}">${l}</button>`).join('')}</div></div>
   <p class="eyebrow" id="kn" aria-live="polite"></p><div class="wgrid" id="kres"></div>`;
   const draw=()=>{const L=kFind(); $('#kn').textContent=`${L.length} từ`;
-    $('#kres').innerHTML=L.length?L.map(w=>`<button class="wcard kcard" data-w="${w.h}">${pic(w.h,34)}<span class="hz">${w.h}</span>${pyHTML(w.p)}<span class="mn">${esc(w.m)}</span><span class="kst st-${stOf(w.h)}">Bài ${w.U} · ${ST[stOf(w.h)]}</span></button>`).join(''):'<p class="note">Không có từ nào khớp. Thử gõ pinyin không dấu hoặc bỏ bớt bộ lọc.</p>'};
+    $('#kres').innerHTML=L.length?L.map(w=>`<button class="wcard kcard" data-w="${w.h}">${pic(w.h,34)}<span class="hz">${w.h}</span>${pyHTML(w.p)}<span class="mn">${esc(w.m)}</span><span class="kst st-${stOf(w.h)}">Bài ${A.bn(w.U)} · ${ST[stOf(w.h)]}</span>${A.capTag(w)}</button>`).join(''):'<p class="note">Không có từ nào khớp. Thử gõ pinyin không dấu hoặc bỏ bớt bộ lọc.</p>'};
   let t=0; $('#kq').oninput=e=>{K.q=e.target.value;clearTimeout(t);t=setTimeout(draw,120)};
   $('#ku').onchange=e=>{K.unit=+e.target.value;draw()};
   const seg=(id,k,num)=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;K[k]=num?+b.dataset.v:b.dataset.v;$$('button',$(id)).forEach(x=>x.classList.toggle('on',x===b));draw()};
-  seg('#kst','st'); seg('#kln','len',true);
+  seg('#kst','st'); seg('#kln','len',true); seg('#kthi','thi');
   $('#kres').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;K.y=window.scrollY;K.sel=b.dataset.w;kDetail(root)};
   draw();
 }
@@ -67,8 +69,8 @@ function kDetail(root){
   const back=K.back;
   root.innerHTML=`<button class="back" id="kback">← ${{sodo:'Sơ đồ từ ghép',dochieu:'Đọc hiểu',pinyin:'Bảng ghép âm',hoc:'Bài khóa'}[back]||'Kho từ'}</button>
   <div class="kdet"><div class="khead">${pic(w.h,72)}<div><div class="kbig hz">${w.h}</div>${pyHTML(w.p)}<div class="kmean">${esc(w.m)}</div>
-      <p class="meta">Bài ${w.U}: ${esc(UNITS[w.U-1].t)} · ${ST[stOf(w.h)]}${due?' · '+due:''}</p></div></div>
-    <div class="row l"><button class="btn sm" id="ks">${ICON.spk} Nghe</button><button class="btn sm" id="kslow">Nghe chậm</button><button class="btn sm" id="kw">Luyện viết</button><button class="btn sm" id="kl">Mở bài ${w.U}</button></div></div>
+      <p class="meta">Bài ${A.bn(w.U)}: ${esc(A.uOf(w.U).t)} · ${ST[stOf(w.h)]}${due?' · '+due:''}</p><p class="kcap">${A.capTag(w)} <span class="meta">${esc(A.capTitle(w))}</span></p></div></div>
+    <div class="row l"><button class="btn sm" id="ks">${ICON.spk} Nghe</button><button class="btn sm" id="kslow">Nghe chậm</button><button class="btn sm" id="kw">Luyện viết</button><button class="btn sm" id="kl">Mở bài ${A.bn(w.U)}</button></div></div>
   <div class="sec"><h3>Chữ Hán trong từ</h3><div class="kchars">${chars.map(x=>{const r=A.radInfo&&A.radInfo(x), more=ALLWORDS.filter(v=>v.h!==w.h&&v.h.includes(x)).slice(0,8);
     return `<div class="kchar"><div class="kstroke" data-c="${x}"><span class="hz">${x}</span></div><div class="kctext"><div><b class="hz">${x}</b> ${A.charPinyin(x)?pyHTML(A.charPinyin(x)):''}</div>
       ${r&&r.rad?`<p class="meta">Bộ ${esc(r.rad.name)} <span class="hz">${r.part}</span> · ${esc(r.rad.mean)}</p>`:''}
@@ -157,7 +159,7 @@ function quizHome(root){
   A.cleanup();
   const us=A.unitSelect(()=>quizHome(root)), cnt=zWords().length;
   root.innerHTML=`<h2 class="sect">Mini quiz</h2><p class="lead">Chọn phạm vi, dạng bài và số câu. Trả lời ở đây chỉ để luyện: không đổi mức nhớ, trả lời sai một từ đã học thì từ đó được đưa vào hàng ôn.</p>
-  <div class="ctrl"><span>Phạm vi</span><div class="seg" id="zs">${[['unit','Theo bài'],['all','Cả 506 từ'],['seen','Từ đã học và hay sai']].map(([k,l])=>`<button data-v="${k}" class="${Z.scope===k?'on':''}">${l}</button>`).join('')}</div></div>
+  <div class="ctrl"><span>Phạm vi</span><div class="seg" id="zs">${[['unit','Theo bài'],['all',`Cả ${ALLWORDS.length} từ`],['seen','Từ đã học và hay sai']].map(([k,l])=>`<button data-v="${k}" class="${Z.scope===k?'on':''}">${l}</button>`).join('')}</div></div>
   ${Z.scope==='unit'?us.html:''}
   <div class="ctrl"><span>Số câu</span><div class="seg" id="zn">${[5,10,20,50].map(k=>`<button data-v="${k}" class="${Z.n===k?'on':''}">${k}</button>`).join('')}</div></div>
   <div class="ztypes" id="zt">${TYPES.map(([k,l,d])=>`<button class="ztype ${Z.type===k?'on':''}" data-v="${k}" aria-pressed="${Z.type===k}"><b>${l}</b><small>${d}</small></button>`).join('')}</div>
@@ -250,7 +252,7 @@ const H={c:null};
 A.register('sodo',root=>{A.setMain(root);const h=HUBS.find(x=>x.c===H.c);h?hubView(root,h):hubList(root)});
 function hubList(root){
   A.cleanup(); H.c=null;
-  root.innerHTML=`<h2 class="sect">Sơ đồ từ ghép</h2><p class="lead">Một chữ Hán có mặt trong nhiều từ. Chọn một chữ để xem các từ chứa nó, rồi làm bài điền chữ còn thiếu. Có ${HUBS.length} chữ xuất hiện trong ít nhất 4 từ cấp 1.</p>
+  root.innerHTML=`<h2 class="sect">Sơ đồ từ ghép</h2><p class="lead">Một chữ Hán có mặt trong nhiều từ. Chọn một chữ để xem các từ chứa nó, rồi làm bài điền chữ còn thiếu. Có ${HUBS.length} chữ xuất hiện trong ít nhất 4 từ ${A.LEVEL===2?'của các bài HSK 2':'cấp 1'}.</p>
   <div class="hubs">${HUBS.map(h=>`<button class="hub" data-c="${h.c}"><span class="hz">${h.c}</span><span>${A.charPinyin(h.c)?esc(A.charPinyin(h.c)):''}</span><small>${h.ws.length} từ</small></button>`).join('')}</div>`;
   $$('.hub',root).forEach(b=>b.onclick=()=>{hubView(root,HUBS.find(h=>h.c===b.dataset.c));window.scrollTo(0,0)});
 }

@@ -87,7 +87,7 @@ function playSyllable(p,btn,{h,slow,noTTS}={}){
    audio/tu/<mã Unicode từng chữ, nối bằng gạch>.mp3 (hoặc .m4a với từ trong WORD_AUDIO_M4A). Người đọc, nguồn, giấy phép từng file: audio/tu/KIEM-KE.csv.
    Không có trong danh sách (window.WORD_AUDIO, js/data-am.js) thì: từ một âm tiết dùng ghi âm Pinyin, còn lại dùng giọng máy. Không ghép từng âm. */
 const WORDS=new Set((W.WORD_AUDIO||'').trim().split(/\s+/)), M4A=new Set((W.WORD_AUDIO_M4A||'').trim().split(/\s+/)), WDIR='audio/tu/', WCACHE='hanngu-tu-audio-v1';
-const WP=new Map(A.ALLWORDS.map(w=>[w.h,w.p.trim()]));
+const WP=new Map((A.ALL_WORDS||A.ALLWORDS).map(w=>[w.h,w.p.trim()]));
 const wfile=h=>[...h].map(c=>c.codePointAt(0).toString(16)).join('-')+(M4A.has(h)?'.m4a':'.mp3');
 /* nguồn phát của một từ: 'word' ghi âm cả từ · 'syl' ghi âm âm tiết · 'tts' giọng máy */
 function kind(h){if(WORDS.has(h))return 'word';const p=WP.get(h);return p&&!p.includes(' ')&&A.toneOf(p)>0&&has(p)?'syl':'tts'}

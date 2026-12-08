@@ -16,3 +16,13 @@ Bảng đầy đủ từng từ: `KIEM-KE.csv`. File `.m4a` là nguồn bổ sun
 - Thay đổi: đổi tên file (mã Unicode từng chữ, 手机 → 624b-673a), cắt khoảng lặng đầu và cuối, chỉnh âm lượng theo bước 1,5 dB; không mã hóa lại (tools/chuan-hoa-ghi-am.py).
 - Nguồn có 433 từ khớp danh sách 506. Không dùng 14 từ: 你 哪 来 跟 高 多 那 (đo cao độ thấy lệch thanh rõ), 的 了 着 地 还 都 行 (chữ nhiều âm đọc hoặc thanh nhẹ); 14 từ này nay dùng bản của Wei Gao. Bản lưu gói gốc ghi 还 = huàn, nên việc loại là đúng.
 - Ngày tải: 01/12/2026. Cao độ được đo tự động; chưa có người nghe lại từng file.
+
+## HSK 2 (bước 5, 07/12/2026)
+
+- **90 file `.mp3` của Yue Tan**, cùng nguồn audio-cmn `64k/hsk/`, cùng giấy phép và cách xử lý (`tools/chuan-hoa-ghi-am.py --theo-hien-co`: âm lượng theo mức giữa của bộ đang có, không ghi đè file cũ).
+- audio-cmn có 93/104 từ HSK 2. Không dùng 3 từ, theo quy tắc chữ nhiều âm đọc hoặc thanh nhẹ ở trên:
+  - 得 (de) và 啊 (a): thanh nhẹ. Dùng giọng máy.
+  - 长: hai âm đọc, cháng / zhǎng. Dùng ghi âm âm tiết cháng của Chen Wang.
+- **红色, 绿茶: Luilui6666** (Lingua Libre, CC-BY-SA 4.0), file `.m4a`. Chi tiết trong `nguon.json`.
+- 9 từ không tìm thấy ở audio-cmn, Shtooka Congcong và Lingua Libre, nên dùng giọng máy: 小时候 白色 黑色 绿色 奶茶 公交车 出国 药店 快要.
+- Ngày tải: 07/12/2026. Chưa có người nghe lại; danh sách cần nghe ở `CAN-NGHE.md`.

@@ -7,10 +7,10 @@
 const A=window.App, {UNITS,ALLSENTS,S,save,$,$$,esc,pyHTML,pyPlain,ICON,speak}=A, L=A.lesson, R=()=>A.srs;
 let fresh=0, asked=0;                                     // số từ mới xem trong phiên, để nhắc nghỉ
 A.register('baihoc',root=>{
-  A.setMain(root); const n=Math.min(UNITS.length,Math.max(1,S.unit||1)), v=A.lessonView; A.lessonView='';
+  A.setMain(root); const n=A.clampU(S.unit), v=A.lessonView; A.lessonView='';
   if(v==='sum')return summary(root,n);
   const st=L.guard(n,L.get(n).st); if(['khoa','gram','prac','end'].includes(st))return L.study[st](root,n);
-  const l=L.get(n), ws=UNITS[n-1].words; let i=Math.min(l.vi||0,ws.length-1);
+  const l=L.get(n), ws=A.uOf(n).words; let i=Math.min(l.vi||0,ws.length-1);
   /* chưa từng mở luồng này nhưng đã học một phần bằng flashcard: bắt đầu từ từ mới đầu tiên */
   if(!(S.lesson||{})[n]||(!l.vi&&!Object.keys(l.seen).length)){const j=ws.findIndex(w=>R().status(w.h)==='new');if(j>0)i=j}
   /* thoát khi từ đang mở đã đánh dấu thì mở từ kế tiếp */
@@ -69,7 +69,7 @@ L.mark=mark;
 /* ---------- màn học ---------- */
 /* deck: danh sách từ; sub=true khi luyện lại từ chưa nhớ (không đổi vị trí của bài) */
 function play(root,n,deck,i,sub){
-  const u=UNITS[n-1];
+  const u=A.uOf(n);
   const leave=()=>{A.cleanup();hush();L.goto('#bai')};
   const see=w=>{const l=L.get(n);if(!l.seen[w.h]){fresh++;L.put(n,{seen:{...l.seen,[w.h]:1}})}};
   function show(dir){
@@ -77,10 +77,10 @@ function play(root,n,deck,i,sub){
     if(!sub)L.put(n,{st:'vocab',vi:i});
     root.innerHTML=`<div class="lv ${dir||''}">
       <header class="lvtop"><button class="btn sm" id="lvx" type="button" aria-label="Thoát, lưu vị trí đang học">✕ Thoát</button>
-        <div class="lvpg"><span>${sub?'Luyện lại':`Bài ${n}`} · Từ <b>${i+1}</b>/${deck.length}</span><div class="lvbar" role="progressbar" aria-valuenow="${i+1}" aria-valuemin="1" aria-valuemax="${deck.length}"><i style="width:${(i+1)/deck.length*100}%"></i></div></div>
+        <div class="lvpg"><span>${sub?'Luyện lại':`Bài ${A.bn(n)}`} · Từ <b>${i+1}</b>/${deck.length}</span><div class="lvbar" role="progressbar" aria-valuenow="${i+1}" aria-valuemin="1" aria-valuemax="${deck.length}"><i style="width:${(i+1)/deck.length*100}%"></i></div></div>
         <details class="lvopt"><summary aria-label="Tùy chọn">⋯</summary><div><label><input type="checkbox" id="lvt" ${test?'checked':''}> Tự kiểm tra (ẩn nghĩa)</label><label><input type="checkbox" id="lva" ${S.lvMute?'':'checked'}> Tự phát âm khi mở từ</label>${sub?'':'<button class="linkbtn" id="lvskip" type="button">Tôi đã biết các từ này, bỏ qua</button>'}</div></details></header>
       <main class="lvmain">
-        <section class="lvword ${imgUrl(w.h)||(A.EMOJI[w.h]||[]).length?'has':''}"><div class="lvhz hz">${w.h}</div><div class="lvpy">${pyHTML(w.p)}</div>${imgHTML(w,test)}
+        <section class="lvword ${imgUrl(w.h)||(A.EMOJI[w.h]||[]).length?'has':''}"><div class="lvhz hz">${w.h}</div><div class="lvpy">${pyHTML(w.p)}</div><div class="lvcap">${A.capTag(w)}</div>${imgHTML(w,test)}
           <div class="lvmean ${test?'lvhid':''}" id="lvmean">${esc(w.m)}</div>${test?'<button class="btn sm" id="lvshow" type="button">Hiện nghĩa</button>':''}
           <div class="lvsays"><button class="lvsay" id="lvsay" type="button">${ICON.spk} Nghe <kbd>Space</kbd></button><button class="lvsay slow" id="lvslow" type="button" aria-label="Nghe chậm">Chậm</button></div><small class="lvsrc" id="lvsrc" aria-live="polite">${srcText(w)}</small></section>
         <section class="lvside">
@@ -126,7 +126,7 @@ function play(root,n,deck,i,sub){
   function finish(){
     const l=L.get(n), ws=u.words, left=ws.filter(w=>!l.seen[w.h]&&R().status(w.h)==='new').length;
     /* hoàn thành khi từ nào cũng đã xem (hoặc đã có trong SRS), không chỉ vì tới từ cuối */
-    if(!left&&!l.vdone){L.put(n,{vdone:Date.now(),vi:0});A.addXP(5,'Học từ vựng',`Bài ${n} · xem hết ${ws.length} từ`)}
+    if(!left&&!l.vdone){L.put(n,{vdone:Date.now(),vi:0});A.addXP(5,'Học từ vựng',`Bài ${A.bn(n)} · xem hết ${ws.length} từ`)}
     else if(!left){if(!sub)L.put(n,{vi:0})}
     else A.toast(`Còn ${left} từ chưa xem`);
     summary(root,n)}
@@ -135,21 +135,26 @@ function play(root,n,deck,i,sub){
 
 /* ---------- tổng kết từ vựng ---------- */
 function summary(root,n){
-  enter(); const u=UNITS[n-1], v=L.vocabStat(n), l=L.get(n), by=k=>u.words.filter(w=>l.mark[w.h]===k), none=u.words.filter(w=>l.seen[w.h]&&!l.mark[w.h]), un=u.words.filter(w=>!l.seen[w.h]), c=R().counts(u.words), wait=by(2).filter(w=>['review','mastered'].includes(R().status(w.h)));
+  enter(); const u=A.uOf(n), v=L.vocabStat(n), l=L.get(n), by=k=>u.words.filter(w=>l.mark[w.h]===k), none=u.words.filter(w=>l.seen[w.h]&&!l.mark[w.h]), un=u.words.filter(w=>!l.seen[w.h]), c=R().counts(u.words), wait=by(2).filter(w=>['review','mastered'].includes(R().status(w.h)));
   const chips=(ws,cls)=>`<div class="lvchips">${ws.map(w=>`<button type="button" class="lvchip ${cls}" data-w="${w.h}"><span class="hz">${w.h}</span> ${esc(pyPlain(w.p))}</button>`).join('')}</div>`;
   const box=(t,ws,cls,extra='')=>ws.length?`<div class="lvblock"><h3>${t} (${ws.length})</h3>${chips(ws,cls)}${extra}</div>`:'';
-  root.innerHTML=`<div class="lv"><header class="lvtop"><button class="btn sm" id="lvx" type="button">✕ Thoát</button><div class="lvpg"><span>Bài ${n} · Tổng kết từ vựng</span></div></header>
+  root.innerHTML=`<div class="lv"><header class="lvtop"><button class="btn sm" id="lvx" type="button">✕ Thoát</button><div class="lvpg"><span>Bài ${A.bn(n)} · Tổng kết từ vựng</span></div></header>
     <main class="lvmain one"><section class="lvword"><h2 class="sect"><span class="hz">${u.hz}</span> ${esc(u.t)}</h2>
       <div class="rstats"><div><b>${v.seen}/${v.total}</b><small>đã xem</small></div><div><b>${v.known}</b><small>đã nhớ</small></div><div><b>${v.need}</b><small>cần ôn lại</small></div><div><b>${v.none}</b><small>chưa đánh giá</small></div></div>
       <p class="meta">“Đã xem” chưa phải là đã nhớ. Web chỉ hẹn ôn những từ bạn đánh dấu, và mức nhớ chỉ tăng khi bạn ôn đúng hạn. Học lại ở đây không đổi lịch ôn trừ khi bạn bấm đánh giá.</p>
       <p class="meta" id="lvsrs">Theo lịch ôn lúc này: <b>${c.dueTotal}</b> từ đang chờ ôn, <b>${c.learning}</b> từ đang học, <b>${c.review+c.mastered}</b> từ đã hẹn ngày ôn, <b>${c.new}</b> từ chưa vào lịch.</p></section>
       ${box('Cần ôn lại',by(2),'need',wait.length?`<div class="row l"><button class="btn sm" id="lvwait" type="button">Đưa ${wait.length} từ chưa đến hạn vào hàng ôn</button></div>`:'')}
       ${box('Chưa đánh giá',none,'',`<div class="row l"><button class="btn sm" id="lvnone" type="button">Học và đánh giá ${none.length} từ này</button><button class="btn sm" id="lvadd" type="button">Đưa ${none.length} từ này vào ôn tập</button></div>`)}
+      ${(u.on||[]).length?`<div class="lvblock lvon"><h3>Ôn lại từ HSK 1 trong đề cương HSK 2 (${u.on.length})</h3><p class="meta">Đã học ở HSK 1, nay cũng thuộc đề cương HSK 2. Chạm để nghe. Lịch ôn vẫn là của thẻ HSK 1.</p>${chips(u.on,'rv')}<div class="row l"><button class="btn sm" id="lvon" type="button">Đưa các từ này vào hàng ôn</button></div></div>`:''}
       ${box('Đã nhớ',by(1),'ok')}${box('Chưa xem',un,'',un.length?`<div class="row l"><button class="btn sm" id="lvun" type="button">Học ${un.length} từ chưa xem</button></div>`:'')}</main>
-    <footer class="lvnav"><div class="lvgo">${by(2).length?`<button class="btn" id="lvre" type="button">Học lại ${by(2).length} từ cần ôn</button>`:''}<button class="btn" id="lvall" type="button">Học lại toàn bộ</button><button class="btn primary" id="lvkhoa" type="button">Tiếp tục học bài khóa →</button></div></footer></div>`;
+    <footer class="lvnav"><div class="lvgo">${by(2).length?`<button class="btn" id="lvre" type="button">Học lại ${by(2).length} từ cần ôn</button>`:''}<button class="btn" id="lvall" type="button">Học lại toàn bộ</button><button class="btn primary" id="lvkhoa" type="button">${!A.khoa||A.khoa.has(n)?'Tiếp tục học bài khóa →':'Tiếp tục →'}</button></div></footer></div>`;
   window.scrollTo(0,0);
   $('#lvx').onclick=()=>{A.cleanup();L.goto('#bai')};
-  $$('[data-w]',root).forEach(b=>b.onclick=()=>{const w=u.words.find(x=>x.h===b.dataset.w);sayWord(w,b)});
+  $$('[data-w]',root).forEach(b=>b.onclick=()=>{const w=u.words.concat(u.on||[]).find(x=>x.h===b.dataset.w);sayWord(w,b)});
+  /* từ ôn lại: chỉ đổi lịch ôn SRS (như addReview), không ghi đánh dấu vào bài HSK 2 vì thẻ thuộc bài HSK 1 */
+  const on=$('#lvon'); if(on)on.onclick=()=>{const r={learn:0,learning:0,queued:0,due:0};
+    u.on.forEach(w=>{const st=R().status(w.h);if(st==='new'){if(R().rate(w.h,'again'))r.learn++}else if(st==='learning')r.learning++;else if(R().isDue(st))r.due++;else if(R().flag(w.h))r.queued++});
+    save();A.renderStats();A.toast(addText(r)||'Không có thay đổi')};
   const add=ws=>{const r=addReview(n,ws);A.renderStats();A.toast(addText(r)||'Không có thay đổi');summary(root,n)};
   const ad=$('#lvadd'); if(ad)ad.onclick=()=>add(none); const wt=$('#lvwait'); if(wt)wt.onclick=()=>add(wait);
   const ub=$('#lvun'); if(ub)ub.onclick=()=>play(root,n,un,0,true);

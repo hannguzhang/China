@@ -7,7 +7,7 @@
 const A=window.App, {UNITS,S,save,$,$$,esc,shuffle,ICON,speak}=A, L=A.lesson;
 /* khung chung: tiêu đề, thanh tiến độ, vùng nội dung, hàng nút */
 function frame(root,{n,label,pct,foot}){
-  root.innerHTML=`<div class="lv"><header class="lvtop"><button class="btn sm" id="lvx" type="button" aria-label="Thoát, lưu vị trí đang học">✕ Thoát</button><div class="lvpg"><span>Bài ${n} · ${label}</span>${pct!=null?`<div class="lvbar" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>`:''}</div></header>
+  root.innerHTML=`<div class="lv"><header class="lvtop"><button class="btn sm" id="lvx" type="button" aria-label="Thoát, lưu vị trí đang học">✕ Thoát</button><div class="lvpg"><span>Bài ${A.bn(n)} · ${label}</span>${pct!=null?`<div class="lvbar" role="progressbar" aria-valuenow="${Math.round(pct)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>`:''}</div></header>
     <div class="lvbody" id="lvbody"></div>${foot?`<footer class="lvnav"><div class="lvgo">${foot}</div></footer>`:''}</div>`;
   window.scrollTo(0,0); if('speechSynthesis' in window)speechSynthesis.cancel(); if(A.stopSyllable)A.stopSyllable(); L.shell(true);
   $('#lvx').onclick=()=>{A.cleanup();L.goto('#bai')};
@@ -60,7 +60,7 @@ function gram(root,n){
   const E=A.explain, sec=(t,h)=>h?`<div class="lvblock"><h3>${t}</h3>${h}</div>`:'';
   const M=frame(root,{n,label:`Ngữ pháp ${gi+1}/${G.length}`,pct:(gi+(did?1:.4))/G.length*100,
     foot:`<button class="btn" id="gpv" type="button">← <span>${gi?'Điểm trước':'Bài khóa'}</span></button><button class="btn" id="gskip" type="button">${gi<G.length-1?'Để sau':did?'Xong':'Bỏ qua'}</button><button class="btn primary" id="gq" type="button">${did?'Làm lại':'Luyện'} ${g.q.length} câu →</button>`});
-  M.innerHTML=`<article class="lvgram"><div class="lvgl"><h2 class="sect">${esc(g.t)}${g.mo?' <span class="xtag k-mo">Mở rộng</span>':''}</h2><div class="lvform">${esc(g.f)}</div><p class="lvexp">${esc(g.d)}</p>
+  M.innerHTML=`<article class="lvgram"><div class="lvgl"><h2 class="sect">${esc(g.t)}${A.gramTag?A.gramTag(g):''}</h2><div class="lvform">${esc(g.f)}</div><p class="lvexp">${esc(g.d)}</p>${A.gramMr?A.gramMr(g):''}
     ${sec('Ví dụ',g.ex.map(([h,m])=>E.line(h,'',m)).join(''))}</div><div class="lvgl">
     ${d.l&&d.l.length?sec('Lỗi người Việt hay mắc',`<ul class="gerr">${d.l.map(([a,b,w])=>`<li><span class="no hz">${esc(a)}</span> → <span class="yes hz">${A.tap(b)}</span><br><span class="xp">${esc(E.pyOf(b))}</span><br>${esc(w)}</li>`).join('')}</ul>`):''}
     ${d.k?`<details class="lvblock"><summary><b>Cách dùng chi tiết</b></summary><dl class="lvdl"><dt>Vị trí trong câu</dt><dd>${esc(d.v)}</dd><dt>Khi nào dùng</dt><dd>${esc(d.k)}</dd><dt>Khi nào không dùng</dt><dd>${esc(d.x)}</dd><dt>Dễ nhầm với</dt><dd>${esc(d.s)}</dd></dl></details>`:''}</div></article>`;
@@ -82,10 +82,10 @@ function gram(root,n){
 function after(root,n,k){A.cleanup();if(k==='khoa'&&A.gram.forUnit(n).length)return L.openStage(n,'gram');L.openStage(n,'prac')}
 /* kết thúc phần bắt buộc */
 function end(root,n){
-  A.cleanup(); const all=L.completed(n); if(all&&!L.get(n).fin){L.put(n,{fin:Date.now()});A.addXP(10,'Hoàn thành bài học',`Bài ${n}`)}
-  const u=UNITS[n-1], v=L.vocabStat(n), sg=L.stages(n).filter(s=>!s.last), due=A.srs.counts(u.words).dueTotal;
-  const M=frame(root,{n,label:'Kết thúc bài',pct:100,foot:`<button class="btn" id="epath" type="button">Xem lộ trình bài</button>${n<UNITS.length?`<button class="btn primary" id="enx" type="button">Sang bài ${n+1} →</button>`:''}`});
-  M.innerHTML=`<section class="lvword"><div class="lvhz hz" style="font-size:80px">${all?'优':'好'}</div><h2 class="sect">Bài ${n}: ${esc(u.t)}</h2><p>${all?'Bạn đã hoàn thành phần chính của bài.':`Bạn đã đi hết bài nhưng bỏ qua: ${L.required(n).filter(s=>s.st==='skip').map(s=>s.t).join(', ')}. Bài chưa tính là hoàn thành; học lại phần đó lúc nào cũng được.`}</p>
+  A.cleanup(); const all=L.completed(n); if(all&&!L.get(n).fin){L.put(n,{fin:Date.now()});A.addXP(10,'Hoàn thành bài học',`Bài ${A.bn(n)}`)}
+  const u=A.uOf(n), v=L.vocabStat(n), sg=L.stages(n).filter(s=>!s.last), due=A.srs.counts(u.words).dueTotal;
+  const M=frame(root,{n,label:'Kết thúc bài',pct:100,foot:`<button class="btn" id="epath" type="button">Xem lộ trình bài</button>${n<A.LASTN?`<button class="btn primary" id="enx" type="button">Sang bài ${A.bn(n)+1} →</button>`:''}`});
+  M.innerHTML=`<section class="lvword"><div class="lvhz hz" style="font-size:80px">${all?'优':'好'}</div><h2 class="sect">Bài ${A.bn(n)}: ${esc(u.t)}</h2><p>${all?'Bạn đã hoàn thành phần chính của bài.':`Bạn đã đi hết bài nhưng bỏ qua: ${L.required(n).filter(s=>s.st==='skip').map(s=>s.t).join(', ')}. Bài chưa tính là hoàn thành; học lại phần đó lúc nào cũng được.`}</p>
     <ul class="lvend">${sg.map(s=>`<li class="st-${s.st}"><b>${s.t}</b> <span>${s.opt&&s.st==='none'?'Tùy chọn':esc(L.STX[s.st])}</span></li>`).join('')}</ul>
     <p class="meta">Đã nhớ ${v.known}, cần ôn ${v.need} trên ${v.total} từ.${due?` Có ${due} từ của bài đang đến hạn ôn, nên ôn trước khi sang bài mới.`:v.none?` Còn ${v.none} từ chưa đánh dấu, mở Tổng kết từ vựng để đưa vào ôn tập.`:' Web sẽ nhắc ôn khi đến hạn.'}</p>
     <div class="row">${due?'<button class="btn" id="esrs" type="button">Ôn từ đến hạn</button>':''}<button class="btn" id="evoc" type="button">Tổng kết từ vựng</button><button class="btn" id="egame" type="button">Luyện tập thêm (tùy chọn)</button></div></section>`;

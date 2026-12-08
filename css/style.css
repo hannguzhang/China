@@ -749,6 +749,17 @@ select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid 
 .opt .htx .hz{font-size:19px}
 .hsk-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:4px auto 12px;text-align:left;width:100%;max-width:520px}
 .hsk-parts div{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13.5px;background:var(--surface)}
+/* đề HSK 2: Viết P1 (ghép bộ phận) và Viết P2 (gõ chữ) */
+.cbank .pb .hz{font-size:26px;line-height:1.2}
+.cword{display:inline-flex;gap:6px;align-items:flex-end}
+.cw{display:flex;flex-direction:column;align-items:center;gap:2px}
+.cw small{color:var(--muted);font-size:12.5px}
+.cw .hz{font-size:26px;font-weight:600;line-height:1.2}
+.cbox{display:inline-flex;align-items:center;justify-content:center;gap:1px;min-width:40px;height:40px;padding:0 4px;border:1.5px dashed var(--jade);border-radius:6px;font-size:22px;line-height:1}
+.cbox.cB{flex-direction:column;font-size:17px;height:auto;padding:2px 6px}
+.cbox small{font-size:12px;color:var(--muted)}
+.w2q{font-style:normal;color:var(--cinnabar);font-weight:700}
+.w2in input{max-width:180px;font-size:20px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
 @media (max-width:600px){
   .pbank{grid-template-columns:repeat(3,minmax(0,1fr))}
   .tbank{grid-template-columns:1fr}
@@ -1141,3 +1152,23 @@ h2.sect{font-weight:700;color:var(--ink);font-size:clamp(22px,2.8vw,28px);letter
 @media (min-width:768px){a.ngbtn.on,.ng.on>.ngbtn{background:#fff;box-shadow:0 2px 10px rgba(180,90,70,.12);border-radius:999px;padding:9px 16px} .ng.on>.ngbtn .navl,a.ngbtn.on .navl{text-decoration:none} .ngbtn{border-radius:999px} .ngbtn[aria-expanded="true"]{border-radius:999px}}
 /* QA: nút "Đổi tên" trên banner chỉ cao ~13px, khó chạm trên điện thoại. Nới vùng chạm bằng padding và margin âm bằng nhau, chữ không dịch chỗ */
 @media (pointer:coarse){.hhi .linkbtn{padding:12px 8px;margin:-12px -8px -12px -2px}}
+
+/* nhãn cấp theo đề cương thi HSK 2025 (B2) */
+.ctag{display:inline-block;font-size:11px;line-height:1.5;border:1px solid var(--line);border-radius:999px;padding:0 8px;color:var(--muted);white-space:nowrap;font-weight:500;letter-spacing:0}
+.ctag.c-thi{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.wcard .ctag{margin-top:4px}
+.fcap,.lvcap{margin:6px 0 2px;text-align:center}
+.kcap{margin:6px 0 0}
+.kcard .ctag{margin-top:4px}
+.gp h3 .ctag,.lvgram .sect .ctag{vertical-align:middle;margin-left:4px}
+.gmr{font-size:13px;color:var(--muted);margin:4px 0 0}
+.thitoggle{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;white-space:nowrap;flex-shrink:0}
+.thitoggle.exthi{display:flex;white-space:normal;flex-wrap:wrap;margin:6px 0 14px}
+/* chọn cấp HSK 1 / HSK 2 ở đầu trang (bước 1a; chỉ hiện khi có từ hai cấp có dữ liệu) */
+.lvsw{display:inline-flex;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--surface);gap:2px;flex-shrink:0}
+.lvsw[hidden]{display:none}
+.lvsw button{border:0;background:none;padding:5px 10px;border-radius:7px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
+.lvsw button.on{background:var(--jade-soft);color:var(--jade)}
+.lvnote{max-width:640px}
+/* bước 1b HSK 2: điện thoại khi nút chọn cấp hiện. Nút xuống một dòng riêng dưới logo, các ô số liệu giữ một hàng (trước đó xếp thành ba dòng). */
+@media (max-width:560px){.topin:has(.lvsw:not([hidden])){flex-wrap:wrap;row-gap:6px} .topin:has(.lvsw:not([hidden])) .lvsw{order:3;flex-basis:100%;justify-content:center} .topin:has(.lvsw:not([hidden])) .lvsw button{flex:1} .topin:has(.lvsw:not([hidden])) .stats{flex-wrap:nowrap;margin-left:auto}}

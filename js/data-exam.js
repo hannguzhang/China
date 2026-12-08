@@ -1,5 +1,5 @@
 /* Dữ liệu bổ sung cho "Đề mô phỏng dạng HSK 1" (js/modules2.js).
-   Chỉ dùng từ trong danh sách cấp 1 (GF0025-2021); mỗi dòng: chữ (các từ cách nhau bằng dấu cách)|pinyin|nghĩa.
+   Chỉ dùng từ có thẻ trong 22 bài HSK 1 của web; các dòng thêm ở B5 chỉ dùng từ HSK 1 thi. Mỗi dòng: chữ (các từ cách nhau bằng dấu cách)|pinyin|nghĩa.
    EXAM_QA: cặp câu hỏi – câu trả lời (nghe phần 2, đọc phần 2).
    EXAM_DLG: hội thoại 2 lượt, mỗi hội thoại có đúng một từ vẽ được bằng hình (nghe phần 3).
    EXAM_SENT: câu đơn có đúng một từ vẽ được bằng hình (đọc phần 1); cũng dùng cho câu hỏi "说话人…" (phần 4). */
@@ -33,7 +33,25 @@ window.EXAM_QA = [
   ['你 喜欢 唱歌 吗？|nǐ xǐhuan chànggē ma?|Bạn có thích hát không?', '很 喜欢。|hěn xǐhuan.|Rất thích.'],
   ['明天 你 有 时间 吗？|míngtiān nǐ yǒu shíjiān ma?|Mai bạn có thời gian không?', '有，下午 没事儿。|yǒu, xiàwǔ méishìr.|Có, buổi chiều mình rảnh.'],
   ['这 个 菜 好吃 吗？|zhè ge cài hǎochī ma?|Món này có ngon không?', '很 好吃！|hěn hǎochī!|Rất ngon!'],
-  ['外边 冷 不 冷？|wàibian lěng bu lěng?|Bên ngoài có lạnh không?', '很 冷，下雨 了。|hěn lěng, xià yǔ le.|Rất lạnh, trời mưa rồi.']
+  ['外边 冷 不 冷？|wàibian lěng bu lěng?|Bên ngoài có lạnh không?', '很 冷，下雨 了。|hěn lěng, xià yǔ le.|Rất lạnh, trời mưa rồi.'],
+  /* B5 (04/12/2026): chỉ dùng từ HSK 1 thi (đề cương thi HSK 2025), cho chế độ "Chỉ từ thi HSK 1" */
+  ['你 去 哪儿？|nǐ qù nǎr?|Bạn đi đâu?', '我 去 超市 买 东西。|wǒ qù chāoshì mǎi dōngxi.|Tôi đi siêu thị mua đồ.'],
+  ['你 哥哥 在 哪里？|nǐ gēge zài nǎlǐ?|Anh trai bạn ở đâu?', '他 在 公司 上班。|tā zài gōngsī shàngbān.|Anh ấy đang làm ở công ty.'],
+  ['我们 在 哪儿 吃 饭？|wǒmen zài nǎr chī fàn?|Chúng ta ăn cơm ở đâu?', '去 那个 饭店 吧。|qù nà ge fàndiàn ba.|Đến nhà hàng kia đi.'],
+  ['猫 在 哪儿？|māo zài nǎr?|Con mèo ở đâu?', '它 在 椅子 上。|tā zài yǐzi shang.|Nó ở trên ghế.'],
+  ['你 住 在 哪里？|nǐ zhù zài nǎlǐ?|Bạn sống ở đâu?', '我 住 在 学校 里。|wǒ zhù zài xuéxiào li.|Tôi sống trong trường.'],
+  ['医院 在 哪儿？|yīyuàn zài nǎr?|Bệnh viện ở đâu?', '在 那边。|zài nàbiān.|Ở phía kia.'],
+  ['你 要 哪个 杯子？|nǐ yào nǎ ge bēizi?|Bạn muốn cái cốc nào?', '我 要 小 的。|wǒ yào xiǎo de.|Tôi muốn cái nhỏ.'],
+  ['你 是 哪 国 人？|nǐ shì nǎ guó rén?|Bạn là người nước nào?', '我 是 中国 人。|wǒ shì Zhōngguó rén.|Tôi là người Trung Quốc.'],
+  ['你 想 买 哪 件 衣服？|nǐ xiǎng mǎi nǎ jiàn yīfu?|Bạn muốn mua cái áo nào?', '那 件 大 的。|nà jiàn dà de.|Cái to kia.'],
+  ['你 什么 时候 去 中国？|nǐ shénme shíhou qù Zhōngguó?|Khi nào bạn đi Trung Quốc?', '明年 去。|míngnián qù.|Sang năm.'],
+  ['今天 几 号？|jīntiān jǐ hào?|Hôm nay ngày mấy?', '十二 号。|shí\'èr hào.|Ngày mười hai.'],
+  ['你 几 点 起床？|nǐ jǐ diǎn qǐchuáng?|Bạn dậy lúc mấy giờ?', '早上 七 点。|zǎoshang qī diǎn.|Bảy giờ sáng.'],
+  ['今天 星期 几？|jīntiān xīngqī jǐ?|Hôm nay thứ mấy?', '今天 星期 五。|jīntiān xīngqīwǔ.|Hôm nay thứ Sáu.'],
+  ['你们 什么 时候 下课？|nǐmen shénme shíhou xiàkè?|Khi nào các bạn tan học?', '中午 十二 点。|zhōngwǔ shí\'èr diǎn.|Mười hai giờ trưa.'],
+  ['你 女儿 几 岁 了？|nǐ nǚ\'ér jǐ suì le?|Con gái bạn mấy tuổi rồi?', '她 六 岁 了。|tā liù suì le.|Cháu sáu tuổi rồi.'],
+  ['这个 苹果 多少 钱？|zhè ge píngguǒ duōshao qián?|Quả táo này bao nhiêu tiền?', '三 块 钱。|sān kuài qián.|Ba đồng.'],
+  ['你 和 谁 去 看 电影？|nǐ hé shéi qù kàn diànyǐng?|Bạn đi xem phim với ai?', '和 我 的 同学。|hé wǒ de tóngxué.|Với bạn học của tôi.']
 ];
 window.EXAM_DLG = [
   ['你 喜欢 吃 什么？|nǐ xǐhuan chī shénme?|Bạn thích ăn gì?', '我 喜欢 吃 包子。|wǒ xǐhuan chī bāozi.|Mình thích ăn bánh bao.'],
@@ -69,7 +87,21 @@ window.EXAM_DLG = [
   ['你 家 的 房子 大 吗？|nǐ jiā de fángzi dà ma?|Nhà bạn có to không?', '不 大。|bú dà.|Không to.'],
   ['你 喝 牛奶 吗？|nǐ hē niúnǎi ma?|Bạn uống sữa không?', '喝，谢谢！|hē, xièxie!|Có, cảm ơn!'],
   ['洗手间 在 哪儿？|xǐshǒujiān zài nǎr?|Nhà vệ sinh ở đâu?', '在 那边。|zài nàbian.|Ở đằng kia.'],
-  ['菜 好吃 吗？|cài hǎochī ma?|Đồ ăn có ngon không?', '很 好吃！|hěn hǎochī!|Ngon lắm!']
+  ['菜 好吃 吗？|cài hǎochī ma?|Đồ ăn có ngon không?', '很 好吃！|hěn hǎochī!|Ngon lắm!'],
+  /* B5 (04/12/2026): chỉ dùng từ HSK 1 thi (đề cương thi HSK 2025), cho chế độ "Chỉ từ thi HSK 1" */
+  ['你 家 有 狗 吗？|nǐ jiā yǒu gǒu ma?|Nhà bạn có chó không?', '有，我 家 有 一 只 狗。|yǒu, wǒ jiā yǒu yì zhī gǒu.|Có, nhà tôi có một con chó.'],
+  ['你 喜欢 猫 吗？|nǐ xǐhuan māo ma?|Bạn có thích mèo không?', '很 喜欢，我 有 两 只 猫。|hěn xǐhuan, wǒ yǒu liǎng zhī māo.|Rất thích, tôi có hai con mèo.'],
+  ['我 坐 哪儿？|wǒ zuò nǎr?|Tôi ngồi đâu?', '请 坐 这个 椅子。|qǐng zuò zhè ge yǐzi.|Mời ngồi cái ghế này.'],
+  ['我们 怎么 去？|wǒmen zěnme qù?|Chúng ta đi bằng gì?', '坐 出租车 去 吧。|zuò chūzūchē qù ba.|Đi taxi đi.'],
+  ['今天 天气 怎么样？|jīntiān tiānqì zěnmeyàng?|Hôm nay thời tiết thế nào?', '外边 下 雪 了。|wàibian xià xuě le.|Bên ngoài tuyết rơi rồi.'],
+  ['你 早上 吃 什么？|nǐ zǎoshang chī shénme?|Buổi sáng bạn ăn gì?', '我 吃 面包。|wǒ chī miànbāo.|Tôi ăn bánh mì.'],
+  ['你 在 做 什么？|nǐ zài zuò shénme?|Bạn đang làm gì?', '我 在 看 书。|wǒ zài kàn shū.|Tôi đang đọc sách.'],
+  ['你 的 电话！|nǐ de diànhuà!|Điện thoại của bạn kìa!', '好，谢谢！|hǎo, xièxie!|Ừ, cảm ơn!'],
+  ['晚上 你 做 什么 了？|wǎnshang nǐ zuò shénme le?|Buổi tối bạn đã làm gì?', '我 在 家 看 电视 了。|wǒ zài jiā kàn diànshì le.|Tôi ở nhà xem ti vi.'],
+  ['你 妈妈 呢？|nǐ māma ne?|Mẹ bạn đâu?', '她 去 商店 了。|tā qù shāngdiàn le.|Mẹ đi cửa hàng rồi.'],
+  ['你 爸爸 今天 上班 吗？|nǐ bàba jīntiān shàngbān ma?|Hôm nay bố bạn có đi làm không?', '不 上班，他 生病 了，在 医院。|bú shàngbān, tā shēngbìng le, zài yīyuàn.|Không, bố bị ốm, đang ở bệnh viện.'],
+  ['请 给 我 一 杯 水。|qǐng gěi wǒ yì bēi shuǐ.|Cho tôi một cốc nước.', '好 的。|hǎo de.|Vâng.'],
+  ['他们 是 谁？|tāmen shì shéi?|Họ là ai?', '他们 是 我 的 学生。|tāmen shì wǒ de xuésheng.|Họ là học sinh của tôi.']
 ];
 window.EXAM_SENT = [
   '我 爸爸 是 医生。|wǒ bàba shì yīshēng.|Bố tôi là bác sĩ.',
@@ -101,5 +133,15 @@ window.EXAM_SENT = [
   '天气 太 热 了。|tiānqì tài rè le.|Trời nóng quá.',
   '我 爱 中国。|wǒ ài Zhōngguó.|Tôi yêu Trung Quốc.',
   '我 早上 喝 牛奶。|wǒ zǎoshang hē niúnǎi.|Buổi sáng tôi uống sữa.',
-  '你 要 鸡蛋 吗？|nǐ yào jīdàn ma?|Bạn có muốn ăn trứng không?'
+  '你 要 鸡蛋 吗？|nǐ yào jīdàn ma?|Bạn có muốn ăn trứng không?',
+  /* B5 (04/12/2026): chỉ dùng từ HSK 1 thi (đề cương thi HSK 2025), cho chế độ "Chỉ từ thi HSK 1" */
+  '我 坐 出租车 去 公司。|wǒ zuò chūzūchē qù gōngsī.|Tôi đi taxi đến công ty.',
+  '昨天 下 雪 了，很 漂亮。|zuótiān xià xuě le, hěn piàoliang.|Hôm qua tuyết rơi, rất đẹp.',
+  '我 妹妹 在 超市 买 了 很 多 苹果。|wǒ mèimei zài chāoshì mǎi le hěn duō píngguǒ.|Em gái tôi mua rất nhiều táo ở siêu thị.',
+  '哥哥 明天 坐 火车 回 家。|gēge míngtiān zuò huǒchē huí jiā.|Ngày mai anh trai đi tàu hỏa về nhà.',
+  '我们 下午 在 电影院 看 电影。|wǒmen xiàwǔ zài diànyǐngyuàn kàn diànyǐng.|Buổi chiều chúng tôi xem phim ở rạp.',
+  '晚上 我 和 妈妈 在 家 看 电视。|wǎnshang wǒ hé māma zài jiā kàn diànshì.|Buổi tối tôi và mẹ xem ti vi ở nhà.',
+  '姐姐 在 书店 买 了 一 本 书。|jiějie zài shūdiàn mǎi le yì běn shū.|Chị gái mua một quyển sách ở hiệu sách.',
+  '这个 饭店 的 包子 很 好吃。|zhè ge fàndiàn de bāozi hěn hǎochī.|Bánh bao của nhà hàng này rất ngon.',
+  '中午 我 在 公司 吃 米饭。|zhōngwǔ wǒ zài gōngsī chī mǐfàn.|Buổi trưa tôi ăn cơm ở công ty.'
 ];

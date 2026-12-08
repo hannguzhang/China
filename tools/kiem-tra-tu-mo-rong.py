@@ -1,36 +1,47 @@
 #!/usr/bin/env python3
-"""Kiểm tra từ ngoài danh sách 506 từ (js/data-mo-rong.js).
+"""Kiểm tra từ ngoài danh sách thẻ học (js/data-mo-rong.js).
 
 - Mọi chữ Hán trong Hội thoại, Shadowing, Lượng từ, Ngữ pháp (kể cả phần chi tiết), dữ liệu đề, Đọc hiểu, Bài khóa tách được thành:
-  từ trong 506 từ, chữ số, hoặc từ đã khai trong EXT_WORDS.
-- EXT_WORDS không trùng với 506 từ, đủ 5 cột, pinyin đủ số âm tiết.
-- WORD_NOTES chỉ ghi cho từ trong 506 từ.
+  thẻ học, chữ số, hoặc từ đã khai trong EXT_WORDS.
+- EXT_WORDS không trùng với thẻ học HSK 1, đủ 5 cột, pinyin đủ số âm tiết.
+- WORD_NOTES chỉ ghi cho thẻ học.
+- Từ mở rộng đã thành thẻ HSK 2 (js/data-hsk2.js, bước 1b) được giữ trong EXT_WORDS: khi học HSK 1 chúng vẫn là từ mở rộng
+  (gạch chấm), khi học HSK 2 là thẻ. Pinyin của hai nơi phải khớp.
+- Bài khóa HSK 2 (bài 23 trở đi trong data-khoa.js) và câu mẫu của data-hsk2.js được tách từ bằng thẻ HSK 1, thẻ HSK 2
+  và từ mở rộng; mọi phần khác (nội dung HSK 1) chỉ bằng thẻ HSK 1 và từ mở rộng như trước.
 (Phần Pinyin dùng chữ làm mẫu âm nên không tính.)
 
 Chạy: python3 tools/kiem-tra-tu-mo-rong.py   (thoát với mã 1 nếu có lỗi)
 """
-import re, sys, pathlib
+import re, sys, json, pathlib
 
 js = pathlib.Path(__file__).resolve().parent.parent / 'js'
 rd = lambda f: (js / f).read_text(encoding='utf8')
 core = [l.split('|')[0] for u in re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`', rd('data-hsk1.js'), re.S) for l in u.strip().splitlines()]
+core2 = {}
+if (js / 'data-hsk2.js').exists():
+    for u in re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`', rd('data-hsk2.js'), re.S):
+        for l in u.strip().splitlines(): core2[l.split('|')[0]] = l.split('|')
 ext_src = rd('data-mo-rong.js')
 block = lambda n: re.search(n + r' = `\n(.*?)`', ext_src, re.S).group(1).strip().splitlines()
 err, ext = [], {}
 for l in block('EXT_WORDS'):
     c = l.split('|')
     if len(c) != 5 or c[4] not in ('mo', 'bo', 'np'): err.append('sai cột: ' + l); continue
-    if c[0] in core: err.append('trùng 506 từ: ' + c[0])
+    if c[0] in core: err.append('trùng thẻ học: ' + c[0])
     if c[0] in ext: err.append('khai hai lần: ' + c[0])
     if len(c[1].split()) != len(c[0]): err.append('pinyin lệch số âm tiết: ' + l)
+    if c[0] in core2 and c[1].replace(' ', '') != core2[c[0]][1].replace(' ', ''):
+        err.append('pinyin từ mở rộng %s (%s) khác thẻ HSK 2 (%s)' % (c[0], c[1], core2[c[0]][1]))
     ext[c[0]] = c
 for l in block('WORD_NOTES'):
-    if l.split('|')[0] not in core: err.append('ghi chú cho từ ngoài 506: ' + l.split('|')[0])
+    if l.split('|')[0] not in core: err.append('ghi chú cho từ không phải thẻ học: ' + l.split('|')[0])
 known = set(core) | set(ext)
+known2 = known | set(core2)
 DIG = set('零一二三四五六七八九十百')
 used = set()
 
-def seg(t):
+def seg(t, known=known):
     best = [(0, 0, [])] + [None] * len(t)
     for i in range(len(t)):
         if best[i] is None: continue
@@ -41,21 +52,33 @@ def seg(t):
             if best[j] is None or c[:2] < best[j][:2]: best[j] = c
     return best[-1][2]
 
+kraw = rd('data-khoa.js'); K = json.loads(kraw[kraw.index('window.KHOA = ') + 14:].rstrip().rstrip(';'))
+khoa1 = json.dumps({n: k for n, k in K.items() if int(n) <= 22}, ensure_ascii=False)
+khoa2 = json.dumps({n: k for n, k in K.items() if int(n) > 22}, ensure_ascii=False)
+cau2 = '\n'.join(re.findall(r'`,`(.*?)`', rd('data-hsk2.js'), re.S)) if (js / 'data-hsk2.js').exists() else ''
 extra = rd('data-extra.js')
 between = lambda a, b: extra[extra.index(a):extra.index(b)]
 shadow = rd('shadow.js'); shadow = shadow[shadow.index('const PASSAGES'):shadow.index('/* ---------- thư viện bài')]
 parts = {'Lượng từ': between('window.MEASURE', '/* ===== Ngữ pháp'), 'Ngữ pháp': between('window.GRAMMAR', 'window.DIALOGS'), 'Hội thoại': between('window.DIALOGS', 'window.CHAR_RAD'),
          'Ngữ pháp 2': rd('data-gram2.js'), 'Ngữ pháp chi tiết': re.sub(r"'(Câu|Số|Đang|Tính)[^']*':\{", '', rd('data-gram-chitiet.js')), 'Shadowing': shadow,
-         'Đề': rd('data-exam.js'), 'Bài khóa': rd('data-khoa.js'), 'Đọc hiểu': rd('data-read.js'), 'Câu mẫu': '\n'.join(re.findall(r'`,`(.*?)`\]', rd('data-hsk1.js'), re.S)),
+         'Đề': rd('data-exam.js'), 'Bài khóa': khoa1, 'Đọc hiểu': rd('data-read.js'), 'Câu mẫu': '\n'.join(re.findall(r'`,`(.*?)`\]', rd('data-hsk1.js'), re.S)),
          'Ghi chú': re.search(r'WORD_NOTES = `(.*?)`', ext_src, re.S).group(1)}
-for name, txt in parts.items():
+g2 = rd('data-gram-hsk2.js') if (js / 'data-gram-hsk2.js').exists() else ''
+if 'const C2=[' in g2: g2 = g2[g2.index('const C2=['):g2.index('/* cấp theo đề cương')]   # chỉ thẻ và phần chi tiết; cấp và bảng đối chiếu chép nguyên văn đề cương, không phải nội dung học
+# tính từ lặp AABB (高高兴兴, 干干净净) của thẻ AB được tách như thẻ AB
+g2 = re.sub(r'([㐀-鿿])\1([㐀-鿿])\2', lambda m: m.group(1) + m.group(2) if m.group(1) + m.group(2) in known2 else m.group(0), g2)
+parts2 = {'Bài khóa HSK 2': khoa2, 'Câu mẫu HSK 2': cau2, 'Ngữ pháp HSK 2': g2}
+for name, txt in list(parts.items()) + list(parts2.items()):
+    kn = known2 if name in parts2 else known
     for run in re.findall('[㐀-鿿][㐀-鿿 ]*', txt):
-        for w, miss in seg(run.replace(' ', '')):
+        for w, miss in seg(run.replace(' ', ''), kn):
             if miss and w != '儿': err.append(f'{name}: "{w}" chưa phân loại — {run.strip()}')
             elif w in ext: used.add(w)
 print(f'{len(core)} từ cốt lõi, {len(ext)} từ ngoài danh sách, {len(block("WORD_NOTES"))} ghi chú')
 for w in ext:
     if w not in used: err.append('khai nhưng không dùng ở đâu: ' + w)
+len2 = [h for h in ext if h in core2]
+if len2: print(f'{len(len2)} từ mở rộng nay là thẻ HSK 2 (vẫn là từ mở rộng khi học HSK 1): ' + ' '.join(len2))
 for e in dict.fromkeys(err): print('LỖI', e)
 if err: sys.exit(1)
-print('OK: mọi từ xuất hiện đều đã phân loại, không từ mở rộng nào lẫn vào 506 từ.')
+print('OK: mọi từ xuất hiện đều đã phân loại, không từ mở rộng nào lẫn vào thẻ học.')

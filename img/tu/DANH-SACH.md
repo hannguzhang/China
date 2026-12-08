@@ -2,7 +2,7 @@
 
 Nguồn: tác giả web tạo bằng AI (Google Gemini). Tên file: mã Unicode từng chữ.
 
-Đã có **29/506** từ, còn thiếu **477**. Đặt tên hình mới theo cột Số: `<số>_<pinyin>.png`.
+Đã có **29/644** từ, còn thiếu **615**. Đặt tên hình mới theo cột Số: `<số>_<pinyin>.png`. Số 1–540 là HSK 1 (bài 1–22), từ 541 là HSK 2 (bài 23–32).
 
 | Số | Bài | Từ | Pinyin | Nghĩa | Hình |
 |---|---|---|---|---|---|
@@ -88,7 +88,7 @@ Nguồn: tác giả web tạo bằng AI (Google Gemini). Tên file: mã Unicode 
 | 080 | 3 | 儿子 | ér zi | con trai |  |
 | 081 | 3 | 女儿 | nǚ ér | con gái |  |
 | 082 | 3 | 孩子 | hái zi | con, đứa trẻ |  |
-| 083 | 3 | 子 | zǐ | con |  |
+| 083 | 3 | 子 | zi | hậu tố danh từ (儿子, 孩子, 桌子) |  |
 | 084 | 3 | 家人 | jiā rén | người nhà |  |
 | 085 | 3 | 小孩儿 | xiǎo háir | trẻ con |  |
 | 086 | 3 | 小朋友 | xiǎo péng you | bạn nhỏ, em bé |  |
@@ -148,7 +148,7 @@ Nguồn: tác giả web tạo bằng AI (Google Gemini). Tên file: mã Unicode 
 | 140 | 5 | 时候 | shí hou | lúc, khi |  |
 | 141 | 5 | 时间 | shí jiān | thời gian |  |
 | 142 | 5 | 小时 | xiǎo shí | giờ, tiếng đồng hồ |  |
-| 143 | 5 | 点 | diǎn | giờ; chấm |  |
+| 143 | 5 | 点 | diǎn | giờ; chấm; gọi (món) |  |
 | 144 | 5 | 分 | fēn | phút; chia |  |
 | 145 | 5 | 半天 | bàn tiān | nửa ngày; mãi |  |
 | 146 | 5 | 一会儿 | yí huìr | một lát |  |
@@ -512,3 +512,141 @@ Nguồn: tác giả web tạo bằng AI (Google Gemini). Tên file: mã Unicode 
 | 504 | 22 | 真的 | zhēn de | thật sự |  |
 | 505 | 22 | 不用 | bú yòng | không cần |  |
 | 506 | 22 | 不大 | bú dà | không lắm |  |
+| 507 | 1 | 你好 | nǐ hǎo | xin chào |  |
+| 508 | 1 | 喂 | wèi | a lô (nghe điện thoại); này (gọi người) |  |
+| 509 | 2 | 千 | qiān | nghìn |  |
+| 510 | 2 | 这个 | zhè ge | cái này |  |
+| 511 | 2 | 那个 | nà ge | cái kia, cái đó |  |
+| 512 | 2 | 哪个 | nǎ ge | cái nào |  |
+| 513 | 2 | 苹果 | píng guǒ | quả táo |  |
+| 514 | 3 | 狗 | gǒu | con chó |  |
+| 515 | 3 | 猫 | māo | con mèo |  |
+| 516 | 3 | 它 | tā | nó (con vật, đồ vật) |  |
+| 517 | 3 | 它们 | tā men | chúng nó (con vật, đồ vật) |  |
+| 518 | 3 | 只 | zhī | con, chiếc (lượng từ) |  |
+| 519 | 3 | 些 | xiē | một vài, những (đi sau 一, 这, 那, 哪) |  |
+| 520 | 4 | 女士 | nǚ shì | quý bà, bà, cô (lịch sự) |  |
+| 521 | 4 | 大家 | dà jiā | mọi người |  |
+| 522 | 4 | 公司 | gōng sī | công ty |  |
+| 523 | 5 | 分钟 | fēn zhōng | phút (khoảng thời gian) |  |
+| 524 | 7 | 饺子 | jiǎo zi | sủi cảo |  |
+| 525 | 7 | 做饭 | zuò fàn | nấu cơm, nấu ăn |  |
+| 526 | 9 | 问题 | wèn tí | câu hỏi; vấn đề |  |
+| 527 | 10 | 椅子 | yǐ zi | cái ghế |  |
+| 528 | 10 | 件 | jiàn | cái, chiếc (áo); việc (lượng từ) |  |
+| 529 | 11 | 边 | biān | bên, phía |  |
+| 530 | 13 | 出租车 | chū zū chē | xe taxi |  |
+| 531 | 14 | 超市 | chāo shì | siêu thị |  |
+| 532 | 14 | 店 | diàn | cửa hàng, tiệm |  |
+| 533 | 14 | 卖 | mài | bán |  |
+| 534 | 14 | 便宜 | pián yi | rẻ |  |
+| 535 | 18 | 漂亮 | piào liang | đẹp |  |
+| 536 | 18 | 怎么样 | zěn me yàng | thế nào |  |
+| 537 | 19 | 有点儿 | yǒu diǎnr | hơi, có chút |  |
+| 538 | 19 | 雪 | xuě | tuyết |  |
+| 539 | 22 | 可以 | kě yǐ | được, được phép, có thể |  |
+| 540 | 22 | 不要 | bú yào | đừng |  |
+| 541 | 23 | 开学 | kāi xué | khai giảng, vào năm học |  |
+| 542 | 23 | 高中 | gāo zhōng | trung học phổ thông (cấp 3) |  |
+| 543 | 23 | 教室 | jiào shì | phòng học |  |
+| 544 | 23 | 开始 | kāi shǐ | bắt đầu |  |
+| 545 | 23 | 词 | cí | từ, từ ngữ |  |
+| 546 | 23 | 题 | tí | đề, câu hỏi (bài tập, bài thi) |  |
+| 547 | 23 | 笔 | bǐ | bút |  |
+| 548 | 23 | 懂 | dǒng | hiểu |  |
+| 549 | 23 | 意思 | yì si | ý nghĩa, ý |  |
+| 550 | 23 | 有意思 | yǒu yì si | thú vị, hay |  |
+| 551 | 23 | 没意思 | méi yì si | chán, không thú vị |  |
+| 552 | 24 | 姓 | xìng | họ; mang họ |  |
+| 553 | 24 | 姓名 | xìng míng | họ tên |  |
+| 554 | 24 | 名 | míng | tên; (lượng từ chỉ người) |  |
+| 555 | 24 | 位 | wèi | vị (lượng từ lịch sự chỉ người) |  |
+| 556 | 24 | 妻子 | qī zi | vợ |  |
+| 557 | 24 | 丈夫 | zhàng fu | chồng |  |
+| 558 | 24 | 自己 | zì jǐ | tự mình, bản thân |  |
+| 559 | 24 | 小时候 | xiǎo shí hou | hồi nhỏ |  |
+| 560 | 24 | 从小 | cóng xiǎo | từ nhỏ |  |
+| 561 | 24 | 啊 | a | (trợ từ cuối câu: nhé, nhỉ, à) |  |
+| 562 | 25 | 颜色 | yán sè | màu sắc |  |
+| 563 | 25 | 白色 | bái sè | màu trắng |  |
+| 564 | 25 | 黑色 | hēi sè | màu đen |  |
+| 565 | 25 | 红色 | hóng sè | màu đỏ |  |
+| 566 | 25 | 绿色 | lǜ sè | màu xanh lá |  |
+| 567 | 25 | 裤子 | kù zi | quần |  |
+| 568 | 25 | 长 | cháng | dài |  |
+| 569 | 25 | 不错 | bú cuò | khá tốt, không tệ |  |
+| 570 | 25 | 这么 | zhè me | như thế này, thế này |  |
+| 571 | 25 | 那么 | nà me | như thế kia; vậy thì |  |
+| 572 | 26 | 咖啡 | kā fēi | cà phê |  |
+| 573 | 26 | 红茶 | hóng chá | hồng trà (trà đen) |  |
+| 574 | 26 | 绿茶 | lǜ chá | trà xanh |  |
+| 575 | 26 | 奶茶 | nǎi chá | trà sữa |  |
+| 576 | 26 | 鱼 | yú | cá |  |
+| 577 | 26 | 饭馆 | fàn guǎn | quán ăn, tiệm cơm |  |
+| 578 | 26 | 酒店 | jiǔ diàn | khách sạn |  |
+| 579 | 26 | 条 | tiáo | (lượng từ cho vật dài: con cá, cái quần, con đường) |  |
+| 580 | 26 | 这样 | zhè yàng | như thế này |  |
+| 581 | 26 | 那样 | nà yàng | như thế kia |  |
+| 582 | 27 | 前面 | qián miàn | phía trước |  |
+| 583 | 27 | 后面 | hòu miàn | phía sau |  |
+| 584 | 27 | 里面 | lǐ miàn | bên trong |  |
+| 585 | 27 | 外面 | wài miàn | bên ngoài |  |
+| 586 | 27 | 上面 | shàng miàn | phía trên, bên trên |  |
+| 587 | 27 | 下面 | xià miàn | phía dưới, bên dưới |  |
+| 588 | 27 | 面 | miàn | phía, mặt (hậu tố chỉ phương hướng: 前面, 外面) |  |
+| 589 | 27 | 离 | lí | cách (khoảng cách) |  |
+| 590 | 27 | 近 | jìn | gần |  |
+| 591 | 27 | 往 | wǎng | về phía, hướng về |  |
+| 592 | 28 | 地铁 | dì tiě | tàu điện ngầm |  |
+| 593 | 28 | 公交车 | gōng jiāo chē | xe buýt |  |
+| 594 | 28 | 出门 | chū mén | ra khỏi nhà, ra ngoài |  |
+| 595 | 28 | 出国 | chū guó | ra nước ngoài |  |
+| 596 | 28 | 旅游 | lǚ yóu | du lịch |  |
+| 597 | 28 | 上来 | shàng lái | lên (về phía người nói) |  |
+| 598 | 28 | 上去 | shàng qù | lên (ra xa người nói) |  |
+| 599 | 28 | 下来 | xià lái | xuống (về phía người nói) |  |
+| 600 | 28 | 下去 | xià qù | xuống (ra xa người nói) |  |
+| 601 | 28 | 过来 | guò lái | qua đây, lại đây |  |
+| 602 | 28 | 过去 | guò qù | qua đó, sang đó |  |
+| 603 | 29 | 运动 | yùn dòng | thể thao, vận động; tập thể thao |  |
+| 604 | 29 | 篮球 | lán qiú | bóng rổ |  |
+| 605 | 29 | 足球 | zú qiú | bóng đá |  |
+| 606 | 29 | 踢 | tī | đá |  |
+| 607 | 29 | 跑步 | pǎo bù | chạy bộ |  |
+| 608 | 29 | 游泳 | yóu yǒng | bơi |  |
+| 609 | 29 | 游 | yóu | bơi |  |
+| 610 | 29 | 跳舞 | tiào wǔ | nhảy, khiêu vũ |  |
+| 611 | 29 | 画 | huà | vẽ; bức tranh |  |
+| 612 | 29 | 得 | de | (trợ từ nối bổ ngữ trình độ: 说得很好 nói rất giỏi) |  |
+| 613 | 29 | 完 | wán | xong, hết |  |
+| 614 | 30 | 头 | tóu | đầu |  |
+| 615 | 30 | 眼睛 | yǎn jing | mắt |  |
+| 616 | 30 | 个子 | gè zi | vóc dáng, chiều cao |  |
+| 617 | 30 | 疼 | téng | đau |  |
+| 618 | 30 | 药 | yào | thuốc |  |
+| 619 | 30 | 药店 | yào diàn | hiệu thuốc |  |
+| 620 | 30 | 舒服 | shū fu | dễ chịu, khỏe (trong người) |  |
+| 621 | 30 | 因为 | yīn wèi | vì, bởi vì |  |
+| 622 | 30 | 所以 | suǒ yǐ | cho nên, vì vậy |  |
+| 623 | 30 | 为什么 | wèi shén me | tại sao |  |
+| 624 | 31 | 经常 | jīng cháng | thường xuyên |  |
+| 625 | 31 | 已经 | yǐ jīng | đã |  |
+| 626 | 31 | 快要 | kuài yào | sắp |  |
+| 627 | 31 | 每 | měi | mỗi |  |
+| 628 | 31 | 周 | zhōu | tuần |  |
+| 629 | 31 | 时 | shí | lúc, khi (… 时 = … 的时候) |  |
+| 630 | 31 | 过年 | guò nián | ăn Tết, đón năm mới |  |
+| 631 | 31 | 快乐 | kuài lè | vui vẻ |  |
+| 632 | 31 | 万 | wàn | vạn (mười nghìn) |  |
+| 633 | 31 | 手表 | shǒu biǎo | đồng hồ đeo tay |  |
+| 634 | 32 | 晴 | qíng | nắng, quang (trời) |  |
+| 635 | 32 | 阴 | yīn | âm u, nhiều mây |  |
+| 636 | 32 | 鸟 | niǎo | chim |  |
+| 637 | 32 | 希望 | xī wàng | hy vọng, mong |  |
+| 638 | 32 | 可能 | kě néng | có thể, có lẽ |  |
+| 639 | 32 | 让 | ràng | để, bảo, cho (ai làm gì) |  |
+| 640 | 32 | 虽然 | suī rán | tuy, mặc dù |  |
+| 641 | 32 | 但 | dàn | nhưng |  |
+| 642 | 32 | 但是 | dàn shì | nhưng |  |
+| 643 | 32 | 事情 | shì qing | việc, sự việc |  |
+| 644 | 32 | 不好意思 | bù hǎo yì si | ngại quá, xin lỗi |  |

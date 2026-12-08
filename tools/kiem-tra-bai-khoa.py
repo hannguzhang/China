@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Kiểm tra bài khóa và câu hỏi bài khóa trong js/data-khoa.js.
+"""Kiểm tra bài khóa và câu hỏi bài khóa trong js/data-khoa.js: HSK 1 (bài 1–22) và HSK 2 (bài 23 trở đi, js/data-hsk2.js).
 
 - Mọi từ trong bài khóa, câu hỏi và lựa chọn đều đã học đến bài đó (số ghép như 十二, 一百零七 tính theo từng chữ số),
   hoặc là từ mở rộng đã khai trong EXT_WORDS (js/data-mo-rong.js). Đây là danh sách có kiểm soát: mỗi từ ở đó có pinyin,
-  nghĩa, hiện gạch chấm khi bấm và không vào SRS; muốn dùng từ ngoài 506 từ thì phải khai ở đó trước (và qua
+  nghĩa, hiện gạch chấm khi bấm và không vào SRS; muốn dùng từ ngoài thẻ học thì phải khai ở đó trước (và qua
   tools/kiem-tra-tu-mo-rong.py), nếu không vẫn báo lỗi. Cuối báo cáo in số lần dùng từng từ mở rộng để theo dõi.
 - Mọi từ mới của bài xuất hiện trong ít nhất một bài khóa của bài (chữ đơn như 们, 奶 được tính nếu nằm trong từ ghép).
 - Đúng định dạng: dòng có 4 phần, vai A/B/trống, pinyin đủ số âm tiết.
@@ -19,17 +19,29 @@
   9. id câu hỏi bắt đầu bằng id của chính bài khóa chứa nó (b01-k1-c1), nên không có câu hỏi thuộc bài khóa khác;
   10. e là số dòng chứa bằng chứng, phải trỏ tới một dòng có thật trong chính bài khóa đó.
   Việc câu hỏi có thật sự đúng nội dung bài khóa hay không vẫn phải rà soát bằng tay.
+- HSK 2: bài khóa dùng mọi thẻ HSK 1 và thẻ HSK 2 đến bài đó. Ở bài HSK 1, thẻ HSK 2 không tính là đã học: từ mở rộng
+  nay là thẻ HSK 2 (鱼, 舒服…) vẫn là từ mở rộng như trước. Câu hỏi bài khóa HSK 2 soạn ở bước 3: khi chưa có, chỉ báo
+  số bài khóa chưa có câu hỏi; chạy với --du để coi đó là lỗi.
 
 Chạy: python3 tools/kiem-tra-bai-khoa.py   (thoát với mã 1 nếu có lỗi)
 """
 import re, sys, json, pathlib
 
 root = pathlib.Path(__file__).resolve().parent.parent / 'js'
-units = re.findall(r'\["([^"]*)","[^"]*",`(.*?)`,`(.*?)`\]', (root / 'data-hsk1.js').read_text(encoding='utf8'), re.S)
+PAT = r'\["([^"]*)","[^"]*",`(.*?)`,`(.*?)`(?:,"[^"]*")?\]'
+units = re.findall(PAT, (root / 'data-hsk1.js').read_text(encoding='utf8'), re.S)
+N1 = len(units)
+if (root / 'data-hsk2.js').exists():
+    units += re.findall(PAT, (root / 'data-hsk2.js').read_text(encoding='utf8'), re.S)
+DU = '--du' in sys.argv
 first = {}
 for i, (_, words, _) in enumerate(units, 1):
     for line in words.strip().splitlines():
         first.setdefault(line.split('|')[0].strip(), i)
+def known(t, n):
+    """Bài đầu tiên dạy thẻ t, nếu thẻ thuộc cấp mà bài n học được (bài HSK 1 không thấy thẻ HSK 2)."""
+    u = first.get(t)
+    return u if u is not None and (u <= N1 or n > N1) else None
 ext_src = (root / 'data-mo-rong.js').read_text(encoding='utf8')
 ext_block = re.search(r'window\.EXT_WORDS\s*=\s*`(.*?)`', ext_src, re.S).group(1)
 EXT = {l.split('|')[0].strip() for l in ext_block.strip().splitlines() if '|' in l}
@@ -39,22 +51,23 @@ K = json.loads(raw[raw.index('window.KHOA = ') + len('window.KHOA = '):].rstrip(
 
 DIGITS = '零一二三四五六七八九十百'
 VOWEL = re.compile('[aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]+', re.I)
-errors, ntext, nq, nset = [], 0, 0, 0
+errors, ntext, nq, nset, chua_q = [], 0, 0, 0, []
 tids, qids, seen = set(), set(), {}
 toks = lambda s: re.sub(r'[，。？！、：]', ' ', s).split()
 
 def check(n, s, where):
     """Các từ trong chuỗi s phải đã học đến bài n."""
     for t in toks(s):
-        if t not in first and all(c in DIGITS for c in t):
+        u = known(t, n)
+        if u is None and all(c in DIGITS for c in t):
             late = [c for c in t if first[c] > n]
             if late: errors.append(f'Bài {n} ({where}): "{t}" có chữ số học ở bài {first[late[0]]}')
-        elif t not in first and t in EXT:
+        elif u is None and t in EXT:
             ext_used[t] = ext_used.get(t, 0) + 1
-        elif t not in first:
-            errors.append(f'Bài {n} ({where}): "{t}" không có trong danh sách 506 từ — {s}')
-        elif first[t] > n:
-            errors.append(f'Bài {n} ({where}): "{t}" là từ của bài {first[t]} — {s}')
+        elif u is None:
+            errors.append(f'Bài {n} ({where}): "{t}" không có trong danh sách thẻ học — {s}')
+        elif u > n:
+            errors.append(f'Bài {n} ({where}): "{t}" là từ của bài {u} — {s}')
 
 def pinyin(n, han, py, where):
     """Số âm tiết pinyin phải bằng số chữ Hán (儿 viết liền vào âm tiết trước)."""
@@ -86,6 +99,7 @@ for n in range(1, len(units) + 1):
         tids.add(tid)
         qs = t.get('qs')
         if not isinstance(qs, list) or not qs:
+            if n > N1 and not DU and qs == []: chua_q.append(tid); continue
             errors.append(f'Bài {n} {tid}: bài khóa chưa có câu hỏi riêng'); continue
         nset += 1
         for qi, q in enumerate(qs):
@@ -114,7 +128,8 @@ for n in range(1, len(units) + 1):
             if sig in seen and seen[sig] != tid: errors.append(f'Bài {n} ({where}): trùng câu hỏi của bài khóa {seen[sig]}')
             seen.setdefault(sig, tid)
 
-print(f'{len(units)} bài, {ntext} bài khóa, {nset} bộ câu hỏi riêng, {nq} câu hỏi')
+print(f'{len(units)} bài (HSK 1: {N1}, HSK 2: {len(units) - N1}), {ntext} bài khóa, {nset} bộ câu hỏi riêng, {nq} câu hỏi')
+if chua_q: print(f'Bài khóa HSK 2 chưa có câu hỏi (bước 3): {len(chua_q)} — ' + ' '.join(chua_q))
 if ext_used: print('Từ mở rộng (EXT_WORDS) đã dùng: ' + ', '.join(f'{w} ×{c}' for w, c in sorted(ext_used.items(), key=lambda a: -a[1])))
 for e in errors: print('LỖI', e)
 if errors: sys.exit(1)

@@ -1,15 +1,15 @@
 /* ================= Giải thích sau khi trả lời · phân loại từ · chạm từ để xem nghĩa =================
    Chỉ hiển thị, không ghi gì vào tiến độ hay SRS.
-   - A.wordInfo(h): thông tin và nhóm của một từ. Nhóm: core (506 từ) · mo (từ mở rộng) · bo (bổ sung để hiểu câu) · np (kiến thức ngữ pháp) · num (số ghép).
-   - A.tap(câu): câu tiếng Trung thành từng từ chạm được; từ ngoài 506 có gạch chấm.
+   - A.wordInfo(h): thông tin và nhóm của một từ. Nhóm: core (thẻ học trong data-hsk1.js) · mo (từ mở rộng) · bo (bổ sung để hiểu câu) · np (kiến thức ngữ pháp) · num (số ghép).
+   - A.tap(câu): câu tiếng Trung thành từng từ chạm được; từ ngoài thẻ học có gạch chấm.
    - A.explain.*: khối giải thích dùng chung cho các bài tập. */
 (function(){
 const A=window.App, {ALLWORDS,ALLSENTS,S,$,$$,esc,pyHTML,pyPlain,ICON,speak,toneOf}=A;
-const WMAP=new Map(ALLWORDS.map(w=>[w.h,w]));
+const WMAP=new Map((A.KNOWN_WORDS||ALLWORDS).map(w=>[w.h,w]));
 const EXT=new Map((window.EXT_WORDS||'').trim().split('\n').map(l=>{const [h,p,m,pos,k]=l.split('|');return [h,{h,p,m,pos,k}]}));
 const NOTES=new Map((window.WORD_NOTES||'').trim().split('\n').map(l=>{const i=l.indexOf('|');return [l.slice(0,i),l.slice(i+1)]}));
 const DIG={零:'líng',一:'yī',二:'èr',三:'sān',四:'sì',五:'wǔ',六:'liù',七:'qī',八:'bā',九:'jiǔ',十:'shí',百:'bǎi'};
-const KIND={core:'Từ cốt lõi',mo:'Từ mở rộng',bo:'Từ bổ sung để hiểu câu',np:'Từ thuộc kiến thức ngữ pháp',num:'Số ghép'};
+const KIND={core:'Thẻ học',mo:'Từ mở rộng',bo:'Từ bổ sung để hiểu câu',np:'Từ thuộc kiến thức ngữ pháp',num:'Số ghép'};
 /* từ cốt lõi đồng thời là từ ngữ pháp */
 const GRAMW=new Set('是 有 在 不 没 没有 很 的 了 吗 呢 吧 过 着 地 想 要 会 能 几 多少 比 太 都 也 还 和 跟 从 到 别 请 还是 谁 什么 哪 哪儿 哪里 怎么 这 那 这些 那些 们 个 正在 正 再 就 最 非常 真 常 常常 一起 一块儿 先 马上 有时 一边'.split(' '));
 function num(h){let n=0,ok=true;const D='零一二三四五六七八九';let cur=0;for(const c of h){if(c==='百'){n+=(cur||1)*100;cur=0}else if(c==='十'){n+=(cur||1)*10;cur=0}else{const i=D.indexOf(c);if(i<0)ok=false;cur=i}}return ok?n+cur:null}
@@ -41,11 +41,11 @@ function parts(src){
 }
 A.parts=parts;
 const isHan=w=>/[㐀-鿿]/.test(w);
-/* onlyExt: chỉ từ ngoài 506 chạm được (ở nơi chạm cả dòng đã có việc khác, như nghe câu) */
+/* onlyExt: chỉ từ ngoài thẻ học chạm được (ở nơi chạm cả dòng đã có việc khác, như nghe câu) */
 A.tap=(src,onlyExt)=>parts(src).map(w=>{if(!isHan(w))return esc(w);const x=info(w);if(!x||(onlyExt&&(x.kind==='core'||x.kind==='num')))return esc(w);
   return `<span class="xw ${x.kind==='core'||x.kind==='num'?'':'xo'}" role="button" tabindex="0" data-xw="${w}">${w}</span>`}).join('');
 /* từ ngoài danh sách có trong câu */
-A.extNote=list=>{const ws=[...new Set(list.flatMap(A.extIn))];return ws.length?`<p class="extnote">Từ ngoài 506 trong bài này (gạch chấm, chạm để xem nghĩa, không cần học thuộc): ${ws.map(w=>`<span class="xw xo hz" role="button" tabindex="0" data-xw="${w}">${w}</span>`).join(' · ')}</p>`:''};
+A.extNote=list=>{const ws=[...new Set(list.flatMap(A.extIn))];return ws.length?`<p class="extnote">Từ ngoài thẻ học trong bài này (gạch chấm, chạm để xem nghĩa, không cần học thuộc): ${ws.map(w=>`<span class="xw xo hz" role="button" tabindex="0" data-xw="${w}">${w}</span>`).join(' · ')}</p>`:''};
 A.extIn=src=>[...new Set(parts(src).filter(w=>{const x=info(w);return x&&x.kind!=='core'&&x.kind!=='num'}))];
 
 /* ---------- bảng nhỏ khi chạm từ ---------- */
@@ -57,8 +57,8 @@ function openSheet(h){
   sheet=document.createElement('div'); sheet.className='xsheet'; sheet.setAttribute('role','dialog'); sheet.setAttribute('aria-label','Nghĩa của từ '+h);
   sheet.innerHTML=`<div class="xshead"><span class="hz">${h}</span>${pyHTML(x.p)}<button class="say" aria-label="Nghe từ">${ICON.spk}</button><button class="xsx" aria-label="Đóng">×</button></div>
     <div>${esc(x.m)}${x.pos?` <span class="meta">(${esc(x.pos)})</span>`:''}</div>
-    <div class="xtags"><span class="xtag k-${x.kind}">${KIND[x.kind]}</span>${x.gram?'<span class="xtag k-np">từ ngữ pháp</span>':''}${x.U?`<span class="xtag">Bài ${x.U}</span>`:''}</div>
-    ${ext?'<p class="meta">Không thuộc 506 từ của chương trình, không cần học thuộc. Bạn không bỏ sót từ nào trong bài.</p>':''}
+    <div class="xtags"><span class="xtag k-${x.kind}">${KIND[x.kind]}</span>${x.gram?'<span class="xtag k-np">từ ngữ pháp</span>':''}${x.U?`<span class="xtag">Bài ${A.bn(x.U)}</span>`:''}${x.kind==='core'?A.capTag(WMAP.get(h)):''}</div>
+    ${ext?'<p class="meta">Không phải thẻ học của chương trình, không cần học thuộc. Bạn không bỏ sót từ nào trong bài.</p>':''}
     ${NOTES.has(h)?`<p class="xsn">${esc(NOTES.get(h))}</p>`:''}`;
   document.body.appendChild(sheet);
   $('.say',sheet).onclick=e=>speak(h,false,e.currentTarget); $('.xsx',sheet).onclick=closeSheet;
@@ -180,7 +180,7 @@ const line=(h,p,m)=>(p=p||pyOf(h),0)||`<div class="xline">${say(h.replace(/\s+/g
 const wline=w=>line(w.h,pyPlain(w.p),w.m);
 const row=(t,html,cls='')=>html?`<div class="xrow ${cls}"><b>${t}</b><div>${html}</div></div>`:'';
 const gloss=src=>parts(src).filter(isHan).map(w=>{const x=info(w);return x?`<span class="xg ${x.kind==='core'||x.kind==='num'?'':'xo'}"><span class="hz">${w}</span> ${esc(x.m.replace(/\s*\(.*?\)/g,'').split(/[;]/)[0])}</span>`:''}).join('');
-const lateTag=x=>x&&x.unit>Math.max(S.unit||1,1)?` <span class="xtag">học ở bài ${x.unit}</span>`:'';
+const lateTag=x=>x&&x.unit>Math.max(S.unit||1,1)?` <span class="xtag">học ở bài ${A.bn(x.unit)}</span>`:'';
 const pointRow=src=>{const ps=A.gramPoints(src).slice(0,2);return ps.map(x=>`<div class="xpt"><b>${esc(x.g.t)}</b>${lateTag(x)}<br><span class="xf">${esc(x.g.f)}</span><br>${esc(x.g.d)}</div>`).join('')};
 /* khung: trả lời đúng thì thu gọn phần giải thích, trả lời sai thì mở sẵn */
 function frame(ok,head,body){

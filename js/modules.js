@@ -20,7 +20,7 @@ function rainSetup(root){
     <div class="tcard"><b>Đấu trùm</b><p>Hết mỗi cấp xuất hiện một viên trùm màu vàng, phải bắn 2 lần và gõ đúng thanh điệu.</p></div>
     <div class="tcard"><b>Bám đuổi từ yếu</b><p>Từ bạn để rơi sẽ quay lại thường xuyên hơn (viền nét đứt) cho tới khi nhớ.</p></div>
   </div>
-  <div class="row l"><button class="btn primary" id="rstart">${ICON.play} Bắt đầu chơi</button><span class="meta">Kỷ lục bài ${S.unit}: ${S.best['rain-'+S.unit]||'chưa có'}</span></div>
+  <div class="row l"><button class="btn primary" id="rstart">${ICON.play} Bắt đầu chơi</button><span class="meta">Kỷ lục bài ${A.bn(S.unit)}: ${S.best['rain-'+S.unit]||'chưa có'}</span></div>
   ${mode==='audio'?A.voiceWarn():''}`;
   us.bind();
   $$('#rmode button').forEach(b=>b.onclick=()=>{S.rainMode=b.dataset.m;save();rainSetup(root)});

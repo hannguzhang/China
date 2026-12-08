@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
-"""Kiểm tra câu mẫu trong js/data-hsk1.js.
+"""Kiểm tra câu mẫu trong js/data-hsk1.js (bài 1–22) và js/data-hsk2.js (HSK 2, bài 23 trở đi, nếu có).
 
 - Mỗi câu chỉ dùng từ của bài đó và các bài trước (không dùng từ của bài sau, không dùng từ ngoài danh sách).
+  Câu HSK 2 dùng được mọi thẻ HSK 1 (đã học ở cấp trước) và thẻ HSK 2 của bài đó và các bài trước.
 - Từ nào cũng có ít nhất một câu ví dụ (chữ đơn như 们, 爸 được tính nếu nằm trong một từ ghép của câu).
 
 Chạy: python3 tools/kiem-tra-cau-mau.py   (thoát với mã 1 nếu có lỗi)
 """
 import re, sys, pathlib
 
-src = (pathlib.Path(__file__).resolve().parent.parent / 'js' / 'data-hsk1.js').read_text(encoding='utf8')
-units = re.findall(r'\["([^"]*)","[^"]*",`(.*?)`,`(.*?)`\]', src, re.S)
+JS = pathlib.Path(__file__).resolve().parent.parent / 'js'
+PAT = r'\["([^"]*)","[^"]*",`(.*?)`,`(.*?)`(?:,"[^"]*")?\]'
+units = re.findall(PAT, (JS / 'data-hsk1.js').read_text(encoding='utf8'), re.S)
+n1 = len(units)
+if (JS / 'data-hsk2.js').exists():
+    units += re.findall(PAT, (JS / 'data-hsk2.js').read_text(encoding='utf8'), re.S)
 first, errors = {}, []
 for i, (_, words, _) in enumerate(units, 1):
     for line in words.strip().splitlines():
@@ -22,12 +27,12 @@ for i, (title, _, sents) in enumerate(units, 1):
         tokens_all += toks
         for t in toks:
             if t not in first:
-                errors.append(f'Bài {i}: "{t}" không có trong danh sách 506 từ — {s}')
+                errors.append(f'Bài {i}: "{t}" không có trong danh sách thẻ học — {s}')
             elif first[t] > i:
                 errors.append(f'Bài {i}: "{t}" là từ của bài {first[t]} — {s}')
 exact = set(tokens_all)
 missing = [w for w in first if w not in exact and not (len(w) == 1 and any(w in t for t in exact))]
-print(f'{len(units)} bài, {len(first)} từ, {sum(len(u[2].strip().splitlines()) for u in units)} câu mẫu')
+print(f'{len(units)} bài (HSK 1: {n1}, HSK 2: {len(units) - n1}), {len(first)} từ, {sum(len(u[2].strip().splitlines()) for u in units)} câu mẫu')
 for e in errors: print('LỖI', e)
 if missing: print('Từ chưa có câu ví dụ:', ' '.join(missing))
 if errors or missing: sys.exit(1)

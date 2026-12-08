@@ -41,9 +41,9 @@ Web tự học tiếng Trung cho người mới bắt đầu, theo danh sách t�
 - Câu tiếng Trung, giải thích và ví dụ do web biên soạn, **chưa có giáo viên bản ngữ duyệt**. Thang điểm, mốc tự đánh giá của bài kiểm tra do web đặt, không phải tiêu chuẩn chính thức.
 
 - Âm thanh: phần Pinyin và 3 bài luyện nghe thanh điệu dùng ghi âm người thật (xem dưới). Câu và các từ chưa có ghi âm dùng giọng đọc có sẵn của thiết bị (Web Speech API), nên giọng và tốc độ có thể khác nhau giữa máy, hệ điều hành và trình duyệt; Safari trên iPhone/iPad không phải lúc nào cũng cho web dùng các giọng tải thêm trong Cài đặt. Web không bảo đảm có một giọng cụ thể. Luyện nói cần Chrome/Edge (máy tính, Android) hoặc Safari (iPhone) và quyền dùng micro.
-- **Hình minh họa từ vựng:** 29/506 từ (bài 1) trong `img/tu/`, tác giả web tạo bằng AI (Google Gemini); danh sách và số thứ tự ở `img/tu/DANH-SACH.md`, thêm hình bằng `python3 tools/them-hinh.py <thư mục>`. Từ chưa có hình hiện khung chờ.
+- **Hình minh họa từ vựng:** 29/506 từ (bài 1) trong `img/tu/`, tác giả web tạo bằng AI (Google Gemini); danh sách và số thứ tự ở `img/tu/DANH-SACH.md`, thêm hình bằng `python3 tools/them-hinh.py <thư mục>`. Từ chưa có hình hiện khung chờ. Số 541–644 là 104 từ HSK 2 (bước 5 của HSK 2); từ HSK 2 chưa có hình vẽ dùng hình biểu tượng trong `js/data-emoji.js`.
 - **Quản lý hình (chỉ chạy trên máy chủ web):** nháy đúp `tools/quan-ly-hinh/Mo-quan-ly-hinh.command`, trang mở ở `http://127.0.0.1:8770`. Tìm ảnh trên Openverse (CC0, Public Domain Mark, CC BY, CC BY-SA) theo từ khóa soạn sẵn (`tools/quan-ly-hinh/tu-khoa.json`, tạo lại bằng `tao-tu-khoa.py`), chủ web duyệt từng ảnh. Ảnh đã duyệt lưu ở `img/vocab/hsk1-<mã Unicode>.avif`, nguồn ở `img/vocab/nguon.json`, web đọc qua `js/data-hinh-vocab.js`, ghi nguồn ở `nguon-anh.html`, báo cáo ở `tools/quan-ly-hinh/BAO-CAO.md`. Hình Gemini luôn được ưu tiên.
-- **Ghi âm từ vựng:** 455/506 từ có ghi âm người thật cả từ trong `audio/tu/`: Yue Tan 419 (audio-cmn, CC-BY-SA 3.0), Wei Gao 15 và Congcong 7 (Shtooka, CC-BY 2.0 / 3.0, lấy từ bản lưu của web.archive.org), Luilui6666 12 (CC-BY-SA 4.0) và CanonNi 2 (CC0) trên Wikimedia Commons / Lingua Libre. 6 từ một âm tiết (爸 妈 哥 姐 弟 妹) dùng ghi âm Pinyin, **45 từ vẫn dùng giọng máy**, mọi câu dùng giọng máy. Bảng từng từ (file, người đọc, giấy phép, nguồn, thời lượng, âm lượng, ghi chú): `audio/tu/KIEM-KE.csv`; danh sách cần người nghe: `audio/tu/CAN-NGHE.md`, nghe duyệt ở `tools/nghe-duyet.html`. Thêm file: `tools/them-ghi-am.py`; kiểm tra: `tools/kiem-tra-ghi-am.py` (`--ghi` để tạo lại `js/data-am.js` và các bảng).
+- **Ghi âm từ vựng:** 455/506 từ có ghi âm người thật cả từ trong `audio/tu/`: Yue Tan 419 (audio-cmn, CC-BY-SA 3.0), Wei Gao 15 và Congcong 7 (Shtooka, CC-BY 2.0 / 3.0, lấy từ bản lưu của web.archive.org), Luilui6666 12 (CC-BY-SA 4.0) và CanonNi 2 (CC0) trên Wikimedia Commons / Lingua Libre. 6 từ một âm tiết (爸 妈 哥 姐 弟 妹) dùng ghi âm Pinyin, **45 từ vẫn dùng giọng máy**, mọi câu dùng giọng máy. Bảng từng từ (file, người đọc, giấy phép, nguồn, thời lượng, âm lượng, ghi chú): `audio/tu/KIEM-KE.csv`; danh sách cần người nghe: `audio/tu/CAN-NGHE.md`, nghe duyệt ở `tools/nghe-duyet.html`. Thêm file: `tools/them-ghi-am.py`; kiểm tra: `tools/kiem-tra-ghi-am.py` (`--ghi` để tạo lại `js/data-am.js` và các bảng). **HSK 2:** 92/104 từ có ghi âm người thật (Yue Tan 90, Luilui6666 2), 长 dùng âm tiết, 11 từ dùng giọng máy; chi tiết ở mục HSK 2 của `audio/tu/NGUON.md`.
 - **Ghi âm pinyin (phần Pinyin, bảng ghép âm và các bài luyện nghe pinyin):** 408 âm tiết × 4 thanh (1.632 file) ghi âm người thật trong `audio/pinyin/` (tên file là pinyin có số thanh, ü viết là v: `ma3.mp3`, `nv3.mp3`). Nguồn: [audio-cmn](https://github.com/hugolpz/audio-cmn) (`64k/syllabs/`), giọng đọc **Chen Wang**, dự án do Hugo Lopez (PLIDAM, INALCO) quản lý, giấy phép **CC-BY-SA**. File chỉ đổi tên, không chỉnh sửa nội dung, và vẫn theo giấy phép CC-BY-SA. Âm tiết không có file (thanh nhẹ ma, de, le) dùng giọng trình duyệt.
 - Danh sách từ: HSK 3.0 – GF0025-2021, cấp 1. Ngày 25/11/2026 đã đối chiếu với bộ dữ liệu cộng đồng [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary) (`wordlists/exclusive/new/1.json`, commit 7ac65bf, bản số hóa của bên thứ ba): 506/506 thẻ có trong danh sách, 0 trùng, 0 mục bổ sung. 25 từ ghi pinyin theo cách đọc thực tế (biến điệu 一/不, khinh thanh) khác cách ghi thanh gốc của bộ tham chiếu. Chi tiết trong `js/curriculum.js`.
 - Nghĩa tiếng Việt, câu mẫu, hội thoại và bài kiểm tra tổng hợp được biên soạn để tự học, không phải tài liệu chính thức.
@@ -58,13 +58,31 @@ index.html
 css/style.css
 js/lesson.js, lesson-vocab.js, lesson-study.js, lesson-practice.js  luồng học theo bài
 js/data-hsk1.js    506 từ + 480 câu mẫu theo bài
+js/data-hsk2.js    HSK 2: 104 thẻ mới, 10 bài (23–32), thẻ HSK 1 ôn lại của từng bài; tạo bằng tools/tao-hsk2.py, không sửa tay
+js/data-cap30.js   cấp của mọi thẻ (506 + 34 thẻ B3 + 104 thẻ HSK 2) theo đề cương thi HSK 2025 (phương án B); tạo bằng tools/tao-cap30.py, không sửa tay
+tools/tao-cap30.py      sinh js/data-cap30.js từ bảng đối chiếu ../docs/HSK3-0-DOI-CHIEU-506-TU.csv và thẻ của data-hsk2.js
+tools/tao-hsk2.py       sinh js/data-hsk2.js từ ../docs/HSK2-NGUON-THE.txt, đối chiếu bảng ../docs/HSK2-DE-CUONG-200-TU.csv
+tools/tao-bai-khoa-hsk2.py  đưa bài khóa HSK 2 từ ../docs/HSK2-NGUON-BAI-KHOA.txt và câu hỏi từ ../docs/HSK2-NGUON-CAU-HOI.txt vào js/data-khoa.js
+tools/kiem-tra-cap30.py kiểm tra cấp đề cương: mỗi thẻ một cấp, đủ 300 mục HSK 1 thi (python3 tools/kiem-tra-cap30.py)
+js/data-gram-cap.js cấp của từng thẻ ngữ pháp theo 语法大纲 của đề cương thi (B4); ghép theo tên thẻ
+js/data-gram-hsk2.js 33 thẻ ngữ pháp HSK 2 (lv:2, chỉ hiện ở HSK 2, bài 23–32) kèm chi tiết, cấp và bảng GRAM_DC2: mỗi mục ngữ pháp HSK 2 của đề cương dạy ở thẻ nào
+tools/kiem-tra-ngu-phap.py kiểm tra thẻ ngữ pháp: ví dụ, bài tập, phần chi tiết, cấp đề cương, bảng đối chiếu HSK 2 (python3 tools/kiem-tra-ngu-phap.py)
 tools/kiem-tra-cau-mau.py  kiểm tra câu mẫu: chỉ dùng từ đã học, mọi từ có câu ví dụ (python3 tools/kiem-tra-cau-mau.py)
 tools/kiem-tra-tien-do.js  kiểm tra tiến độ, ánh xạ SRS, gộp và đồng bộ hai máy (osascript -l JavaScript tools/kiem-tra-tien-do.js, hoặc node)
 tools/kiem-tra-trinh-duyet.js  kiểm tra luồng học bằng cách bấm nút trên trang thật; chỉ chạy ở 127.0.0.1:8768 vì xóa dữ liệu học của địa chỉ đó
 tools/them-hinh.py         thêm hình minh họa từ một thư mục (macOS)
 tools/kiem-tra-hinh.js     kiểm tra hình (Gemini và ảnh đã duyệt) trên trang thật (chỉ ở 127.0.0.1:8768)
+tools/kiem-tra-de-thi.js   kiểm tra đề luyện ở trang Kiểm tra, cả chế độ "Chỉ từ thi HSK 1" (chỉ ở 127.0.0.1:8768)
+tools/kiem-tra-hoi-quy.js  so chữ hiển thị của 46 trang HSK 1 và số liệu với bản chụp chuẩn (chỉ ở 127.0.0.1:8768)
+tools/kiem-tra-cap-do.js   kiểm tra chuyển cấp HSK 1 / HSK 2, cần bản sao thử có data-hsk2.js (chỉ ở 127.0.0.1:8769)
+js/data-exam-hsk2.js   nội dung soạn riêng của đề mô phỏng dạng HSK 2 (nghe P3, câu ★, ghép bộ phận chữ, viết chữ, điền từ) và 100 书写字 HSK 1–2 của đề cương
+js/exam-hsk2.js        trang Kiểm tra ở HSK 2: đề mô phỏng 60 câu (nghe 25, đọc 25, viết 10), kiểm tra nhanh từ vựng; HSK 1 vẫn ở modules2.js
+tools/kiem-tra-de-hsk2.py  kiểm tra dữ liệu đề HSK 2: từ vựng thi HSK 1–2, 书写字, định dạng (python3 tools/kiem-tra-de-hsk2.py)
+tools/kiem-tra-de-hsk2.js  kiểm tra đề HSK 2 trên trình duyệt, trang ở HSK 2 (chỉ ở 127.0.0.1:8769): await kiemTraDeHsk2()
+tools/kiem-tra-dong-bo-hsk2.js  mô phỏng đồng bộ hai máy với dữ liệu HSK 1 + HSK 2, cả máy chạy bản cũ (osascript -l JavaScript tools/kiem-tra-dong-bo-hsk2.js, hoặc node)
+tools/kiem-tra-hai-cap.js  mở mọi trang, 10 bài HSK 2 và các bài luyện tập ở cấp và khổ màn hình đang mở; báo lỗi JS, trang trống, tràn ngang (chỉ ở 127.0.0.1:8769): await kiemTraHaiCap()
 tools/quan-ly-hinh/        công cụ tìm, duyệt, lưu ảnh từ vựng (chạy trên máy)
-tools/kiem-tra-ghi-am.py   kiểm kê 506 từ theo file thật: định dạng, giải mã, thời lượng, âm lượng, mapping
+tools/kiem-tra-ghi-am.py   kiểm kê mọi từ HSK 1 và HSK 2 theo file thật: định dạng, giải mã, thời lượng, âm lượng, mapping
 tools/them-ghi-am.py       thêm ghi âm (wav, flac, mp3, ogg) thành .m4a, ghi nguồn vào audio/tu/nguon.json
 tools/nghe-duyet.html      trang nghe duyệt từng file, lưu kết quả trên trình duyệt
 tools/kiem-tra-am-thanh.js kiểm tra bộ phát trên trang thật (chỉ ở 127.0.0.1:8768)

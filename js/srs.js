@@ -15,7 +15,8 @@ const A=window.App, {S,save,ALLWORDS,UNITS,dayStr}=A;
 const SCHEMA=2, MIN=60000, DAY=86400000, STEP=10*MIN, RECENT=20*MIN, MASTER_DAYS=21, MAX_DAYS=365, ROUND=n=>Math.round(n*100)/100;
 const INIT={hard:1,good:3,easy:4};
 const RATINGS=['again','hard','good','easy'];
-const WORDSET=new Set(ALLWORDS.map(w=>w.h));
+/* từ hợp lệ để chấm SRS: mọi cấp (khóa là chữ Hán, không trùng giữa các cấp: tools/kiem-tra-cap-do.js) */
+const EVERY=A.ALL_WORDS||ALLWORDS, WORDSET=new Set(EVERY.map(w=>w.h));
 
 const blank=()=>({state:'new',interval:0,ease:2.5,repetitions:0,lapses:0,lastReviewedAt:null,dueAt:null,lastRating:null,totalReviews:0});
 const card=h=>(S.review&&S.review[h])||blank();
@@ -121,7 +122,8 @@ function preview(h,t=Date.now()){
 
 /* ---------- hàng đợi ----------
    scope 'unit': từ của bài đang chọn (hoặc bài 1 → bài hiện tại nếu bật "Ôn cả từ của các bài trước").
-   scope 'all' : ôn mọi từ đến hạn; từ mới chỉ lấy từ bài 1 → bài hiện tại, không lấy bài chưa học.
+   scope 'all' : ôn mọi từ đến hạn của cấp đang học; từ mới chỉ lấy từ bài đầu của cấp → bài hiện tại, không lấy bài chưa học.
+   scope 'every': như 'all' nhưng ôn từ đến hạn của MỌI cấp (HSK 1 + HSK 2); từ mới vẫn chỉ lấy ở cấp đang học.
    Thứ tự: quá hạn (lâu nhất trước) → đến hạn → học lại → từ mới (theo thứ tự trong bài). */
 function weakWords(limit=20){
   return ALLWORDS.filter(w=>{const c=S.review[w.h];return c&&((c.lapses||0)+(c.flagged||0))>0})
@@ -129,21 +131,24 @@ function weakWords(limit=20){
 }
 function scopeWords(scope){
   if(scope==='all')return ALLWORDS;
+  if(scope==='every')return EVERY;
   if(scope==='weak')return weakWords();
   return A.unitWords();
 }
 function newPool(scope){
-  const units=scope==='all'?UNITS.filter(u=>u.n<=S.unit):UNITS.filter(u=>S.prev?u.n<=S.unit:u.n===S.unit);
+  const units=scope==='all'||scope==='every'?UNITS.filter(u=>u.n<=S.unit):UNITS.filter(u=>S.prev?u.n<=S.unit:u.n===S.unit);
   return units.flatMap(u=>u.words).filter(w=>status(w.h)==='new');
 }
+/* bộ lọc "chỉ từ thi HSK 1" (js/curriculum.js): chỉ chọn thẻ hiện ra, không đổi lịch ôn hay giới hạn từ mới */
+const TF=L=>A.thiFilter?A.thiFilter(L):L;
 function queue(scope,opt={}){
-  const t=Date.now(), words=scopeWords(scope);
-  if(scope==='weak'){const ws=weakWords();return {items:ws.map(w=>({w,kind:status(w.h,t)})),dueCount:ws.length,newCount:0,newLeft:newLeft(opt.extraNew||0),weak:true}}
+  const t=Date.now(), words=TF(scopeWords(scope));
+  if(scope==='weak'){const ws=TF(weakWords());return {items:ws.map(w=>({w,kind:status(w.h,t)})),dueCount:ws.length,newCount:0,newLeft:newLeft(opt.extraNew||0),weak:true}}
   const tagged=words.map(w=>({w,s:status(w.h,t),due:(S.review[w.h]||{}).dueAt||0}));
   const order={overdue:0,due:1,'learning-due':2};
   const dueList=tagged.filter(x=>isDue(x.s)).sort((a,b)=>order[a.s]-order[b.s]||a.due-b.due).map(x=>({w:x.w,kind:x.s}));
   const left=newLeft(opt.extraNew||0);
-  const fresh=newPool(scope).slice(0,left).map(w=>({w,kind:'new'}));
+  const fresh=TF(newPool(scope)).slice(0,left).map(w=>({w,kind:'new'}));
   return {items:[...dueList,...fresh],dueCount:dueList.length,newCount:fresh.length,newLeft:left};
 }
 function counts(words=ALLWORDS,t=Date.now()){

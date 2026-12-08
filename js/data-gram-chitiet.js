@@ -143,7 +143,25 @@ window.GRAM_DETAIL = {
  q:[['的 không nói trải nghiệm.','很 không đứng sau động từ 来.'],['Sau 没有 + động từ không dùng 了.','的 không nói trải nghiệm.']]},
 '可以: được, được phép':{v:'可以 + động từ. Hỏi: 可以…吗？ Không cho phép thường nói 不可以 hoặc 不能.',k:'Xin phép, cho phép; gợi ý làm được.',x:'Nói kỹ năng đã học: dùng 会. Không đủ điều kiện, sức khỏe: dùng 不能.',s:'会 = biết làm. 能 = làm được (điều kiện). 可以 = được phép / làm được. Khi xin phép, 能 và 可以 nhiều lúc thay được cho nhau.',
  l:[['我可以说汉语。(ý: tôi biết tiếng Hán)','我会说汉语。','Biết một kỹ năng dùng 会.']],
- q:[['很 đi với tính từ; 坐 là động từ.','是 không dùng để xin phép.'],['太 đi với tính từ.','的 không đứng trước động từ ở đây.']]}
+ q:[['很 đi với tính từ; 坐 là động từ.','是 không dùng để xin phép.'],['太 đi với tính từ.','的 không đứng trước động từ ở đây.']]},
+'Từ ly hợp: 看病, 睡觉, 上课…':{v:'Người + (跟 / 和 + người) + từ ly hợp. Phủ định: 不 / 没 + từ ly hợp: 没上课.',k:'Khi nói các việc khám bệnh, ngủ, nói chuyện, lên lớp, tan học, đi làm, tan làm, bị ốm.',x:'Không đặt tân ngữ thứ hai ngay sau từ: không nói 说话老师, 看病医生.',s:'说话 (nói chuyện, không cần tân ngữ) – 说 + tân ngữ: 说汉语 (nói tiếng Hán).',
+ l:[['我想说话你。','我想跟你说话。','说话 đã có tân ngữ 话; người cùng nói đưa lên trước bằng 跟.'],['他看病医生。','他去医院看病。','看病 đã có tân ngữ 病, không thêm 医生 phía sau.']],
+ q:[['说话 đã có tân ngữ, không thêm 你 sau nó.','跟 phải đứng trước người: 跟你说话.'],['的 không báo việc đã xảy ra; cần 了.','Tính từ, động từ không cần 是 phía trước: 他生病了.']]},
+'Câu hai tân ngữ':{v:'Động từ + người nhận + vật / việc.',k:'Khi cho, tặng, dạy, hỏi, báo cho ai một cái gì.',x:'Không đặt vật trước người: không nói 送一本书我. Không phải động từ nào cũng mang được hai tân ngữ: 买 chỉ mang một (买一本书).',s:'给我一个苹果 (cho tôi một quả táo) – 给我买一个苹果 (mua cho tôi một quả táo, 给 ở đây là giới từ).',
+ l:[['老师教汉语我们。','老师教我们汉语。','Người nhận đứng trước, môn học đứng sau.'],['妈妈给一个苹果我。','妈妈给我一个苹果。','Người nhận (我) đứng ngay sau 给.']],
+ q:[['Vật (一本书) không đứng trước người nhận.','Người nhận đứng sau động từ, không đứng trước.'],['的 không nối động từ với tân ngữ.','是 không đứng giữa 教 và tân ngữ.']]},
+'Hai động từ liền nhau: 去商店买东西':{v:'Động từ 1 (+ tân ngữ) + động từ 2 (+ tân ngữ). Phủ định đặt trước động từ 1: 我不去商店买东西.',k:'Đi / đến đâu để làm gì; làm việc gì bằng phương tiện, cách gì.',x:'Không đảo thứ tự: việc xảy ra trước nói trước. Không chen từ nối như "để".',s:'我坐火车去北京 (đi Bắc Kinh bằng tàu hỏa) – 我在火车上 (tôi ở trên tàu).',
+ l:[['我买东西去商店。','我去商店买东西。','Đến cửa hàng trước, mua đồ sau.'],['我去北京坐飞机。','我坐飞机去北京。','Cách đi (坐飞机) đứng trước 去北京.']],
+ q:[['Phải đến trường trước rồi mới học: 去学校上课.','上课 không mang tân ngữ chỉ nơi chốn phía sau.'],['Động từ 坐 đứng trước phương tiện: 坐火车.','在 chỉ vị trí, không chỉ cách đi.']]},
+'Số lần: Động từ + 一次, 两次':{v:'Động từ + (了 / 过) + số + 次 + (tân ngữ).',k:'Khi nói một việc làm mấy lần.',x:'Không đặt số lần trước động từ: không nói 两次去北京 để chỉ "đã đi hai lần".',s:'次 đếm số lần (去两次) – 个 đếm người, vật (两个人).',
+ l:[['我两次去过北京。','我去过两次北京。','Số lần đứng sau động từ.'],['请你说再一次。','请你再说一次。','再 đứng trước động từ, số lần đứng sau.']],
+ q:[['Số đứng trước 次: 两次.','个 đếm người, vật; số lần dùng 次.'],['Số lần đứng sau động từ: 说一次.','Thiếu số: phải là 一次.']]},
+'小— trước tên và —边 sau từ chỉ hướng':{v:'小 + họ / tên. Từ chỉ hướng + 边, dùng như danh từ chỉ nơi chốn: 在东边, 前边有….',k:'小王: gọi bạn bè, người trẻ hơn. 前边, 东边: nói vị trí.',x:'Không gọi thầy cô, người lớn tuổi bằng 小 + họ: dùng 王老师.',s:'小王 (gọi thân mật) – 小学 (trường tiểu học: 小 = nhỏ). 前边 (phía trước) – 前天 (hôm kia).',
+ l:[['小老师，你好！','王老师，你好！','Với thầy cô dùng họ + 老师.'],['学校边前有商店。','学校前边有商店。','边 đứng sau từ chỉ hướng.']],
+ q:[['的 không tạo từ chỉ phía.','边 đứng sau 前: 前边.'],['边 đứng sau 东: 东边.','东的 không phải từ chỉ nơi chốn.']]},
+'Giới từ 对: với, đối với':{v:'Chủ ngữ + 对 + người / vật + tính từ / động từ.',k:'Nói thái độ với ai (对我很好) hoặc hành động hướng về ai (对我笑).',x:'Khi nghĩa là "đúng" (thẻ 对, 不对 ở bài 18) thì 对 không có người, vật theo sau.',s:'老师对我们很好 (thầy tốt với chúng tôi) – 我们和老师 (chúng tôi và thầy).',
+ l:[['老师很好对我们。','老师对我们很好。','对 + người đứng trước tính từ.']],
+ q:[['是 không nối người với tính từ.','的 không đứng giữa chủ ngữ và người được hướng tới.'],['在 chỉ nơi chốn, không chỉ người được hướng tới.','了 đã có ở cuối câu.']]},
 };
 /* ghép vào thẻ */
 (window.GRAMMAR||[]).forEach(g=>{const d=window.GRAM_DETAIL[g.t]; if(d)g.det=d});

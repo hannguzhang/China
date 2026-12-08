@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kiểm kê và kiểm tra ghi âm của 506 từ, đối chiếu file thật (macOS: giải mã bằng afconvert).
+"""Kiểm kê và kiểm tra ghi âm của mọi thẻ từ vựng, đối chiếu file thật (macOS: giải mã bằng afconvert).
 
 Chạy: python3 tools/kiem-tra-ghi-am.py          kiểm tra, thoát mã 1 nếu có lỗi
       python3 tools/kiem-tra-ghi-am.py --ghi    ghi thêm js/data-am.js, audio/tu/KIEM-KE.csv, audio/tu/CAN-NGHE.md, tools/nghe-duyet.json
@@ -12,6 +12,9 @@ import importlib; T = importlib.import_module('them-ghi-am')
 R = pathlib.Path(__file__).resolve().parent.parent; A = R / 'audio/tu'; GHI = '--ghi' in sys.argv
 units = re.findall(r'\["([^"]*)","[^"]*",`(.*?)`,`(.*?)`\]', (R / 'js/data-hsk1.js').read_text(encoding='utf8'), re.S)
 W = [(u, *[c.strip() for c in l.split('|')[:3]]) for u, (_, w, _) in enumerate(units, 1) for l in w.strip().splitlines()]
+# thẻ HSK 2 (js/data-hsk2.js, bài 23–32) đứng sau thẻ HSK 1
+if (R / 'js/data-hsk2.js').exists():
+    W += [(u, *[c.strip() for c in l.split('|')[:3]]) for u, (w, _) in enumerate(re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`(.*?)`(?:,"[^"]*")?\]', (R / 'js/data-hsk2.js').read_text(encoding='utf8'), re.S), 23) for l in w.strip().splitlines()]
 load = lambda f: json.load(open(f, encoding='utf8')) if f.exists() else {}
 SRC, DUYET, CO = load(A / 'nguon.json'), load(A / 'duyet.json'), load(A / 'co.json')
 TONE = {c: (b, i + 1) for b, s in {'a': 'āáǎà', 'e': 'ēéěè', 'i': 'īíǐì', 'o': 'ōóǒò', 'u': 'ūúǔù', 'v': 'ǖǘǚǜ'}.items() for i, c in enumerate(s)}

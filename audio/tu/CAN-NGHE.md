@@ -2,18 +2,19 @@
 
 Mức 1: file mới, hoặc có dấu hiệu cần xem. Mức 2: biến điệu, thanh nhẹ, âm cuốn lưỡi, âm tiết dùng cho từ. Mức 3: còn lại. Nghe bằng trang `tools/nghe-duyet.html`.
 
-## Mức 1 (72)
+## Mức 1 (76)
 
 - 你 nǐ (Wei Gao): file mới, người đọc khác
 - 他 tā (Yue Tan): đo cao độ chưa khớp thanh 1
 - 不客气 bú kè qi (Congcong): file mới, người đọc khác; biến điệu 不 / 一; có thanh nhẹ
 - 的 de (Wei Gao): file mới, người đọc khác; có thanh nhẹ
+- 你好 nǐ hǎo (Luilui6666): file mới, người đọc khác; hai thanh 3 liền nhau
 - 多 duō (Wei Gao): file mới, người đọc khác
 - 那 nà (Wei Gao): file mới, người đọc khác
 - 哪儿 nǎr (Wei Gao): file mới, người đọc khác; âm cuốn lưỡi
 - 了 le (Wei Gao): file mới, người đọc khác; có thanh nhẹ
 - 哪 nǎ (Wei Gao): file mới, người đọc khác
-- 子 zǐ (Yue Tan): đo cao độ chưa khớp thanh 3
+- 子 zi (Yue Tan): đo cao độ chưa khớp thanh 3; có thanh nhẹ
 - 家人 jiā rén (Luilui6666): file mới, người đọc khác
 - 都 dōu (Wei Gao): file mới, người đọc khác
 - 小姐 xiǎo jie (Yue Tan): đo cao độ lệch (có biến điệu); có thanh nhẹ
@@ -60,6 +61,7 @@ Mức 1: file mới, hoặc có dấu hiệu cần xem. Mức 2: biến điệu,
 - 开车 kāi chē (Congcong): file mới, người đọc khác
 - 北京 Běi jīng (Luilui6666): file mới, người đọc khác
 - 中国 Zhōng guó (Luilui6666): file mới, người đọc khác
+- 出租车 chū zū chē (CanonNi): file mới, người đọc khác
 - 包 bāo (Yue Tan): đo cao độ chưa khớp thanh 1
 - 打球 dǎ qiú (Luilui6666): file mới, người đọc khác
 - 唱歌 chàng gē (Luilui6666): file mới, người đọc khác
@@ -76,8 +78,10 @@ Mức 1: file mới, hoặc có dấu hiệu cần xem. Mức 2: biến điệu,
 - 有的 yǒu de (Yue Tan): đo cao độ lệch nhiều; có thanh nhẹ
 - 还是 hái shi (Yue Tan): nguồn ghi háishì, web ghi thanh nhẹ; có thanh nhẹ
 - 真的 zhēn de (Congcong): file mới, người đọc khác; có thanh nhẹ
+- 红色 hóng sè (Luilui6666): file mới, người đọc khác
+- 绿茶 lǜ chá (Luilui6666): file mới, người đọc khác
 
-## Mức 2 (78)
+## Mức 2 (108)
 
 - 我们 wǒ men (Yue Tan): có thanh nhẹ
 - 你们 nǐ men (Yue Tan): có thanh nhẹ
@@ -94,6 +98,9 @@ Mức 1: file mới, hoặc có dấu hiệu cần xem. Mức 2: biến điệu,
 - 一半 yí bàn (Yue Tan): biến điệu 不 / 一
 - 多少 duō shao (Yue Tan): có thanh nhẹ
 - 什么 shén me (Yue Tan): có thanh nhẹ
+- 这个 zhè ge (Yue Tan): có thanh nhẹ
+- 那个 nà ge (Yue Tan): có thanh nhẹ
+- 哪个 nǎ ge (Yue Tan): có thanh nhẹ
 - 爸 bà (Chen Wang): từ một âm tiết, dùng ghi âm âm tiết
 - 爸爸 bà ba (Yue Tan): có thanh nhẹ
 - 妈 mā (Chen Wang): từ một âm tiết, dùng ghi âm âm tiết
@@ -115,6 +122,7 @@ Mức 1: file mới, hoặc có dấu hiệu cần xem. Mức 2: biến điệu,
 - 小朋友 xiǎo péng you (Yue Tan): có thanh nhẹ
 - 吧 ba (Yue Tan): có thanh nhẹ
 - 怎么 zěn me (Yue Tan): có thanh nhẹ
+- 它们 tā men (Yue Tan): có thanh nhẹ
 - 朋友 péng you (Yue Tan): có thanh nhẹ
 - 学生 xué sheng (Yue Tan): có thanh nhẹ
 - 先生 xiān sheng (Yue Tan): có thanh nhẹ
@@ -127,6 +135,7 @@ Mức 1: file mới, hoặc có dấu hiệu cần xem. Mức 2: biến điệu,
 - 包子 bāo zi (Yue Tan): có thanh nhẹ
 - 杯子 bēi zi (Yue Tan): có thanh nhẹ
 - 喜欢 xǐ huan (Yue Tan): có thanh nhẹ
+- 饺子 jiǎo zi (Yue Tan): có thanh nhẹ
 - 本子 běn zi (Yue Tan): có thanh nhẹ
 - 知识 zhī shi (Yue Tan): có thanh nhẹ
 - 明白 míng bai (Yue Tan): có thanh nhẹ
@@ -135,12 +144,14 @@ Mức 1: file mới, hoặc có dấu hiệu cần xem. Mức 2: biến điệu,
 - 桌子 zhuō zi (Yue Tan): có thanh nhẹ
 - 东西 dōng xi (Yue Tan): có thanh nhẹ
 - 衣服 yī fu (Yue Tan): có thanh nhẹ
+- 椅子 yǐ zi (Yue Tan): có thanh nhẹ
 - 左边 zuǒ bian (Yue Tan): có thanh nhẹ
 - 右边 yòu bian (Yue Tan): có thanh nhẹ
 - 一边 yì biān (Yue Tan): biến điệu 不 / 一
 - 路上 lù shang (Yue Tan): có thanh nhẹ
 - 地方 dì fang (Yue Tan): có thanh nhẹ
 - 别的 bié de (Yue Tan): có thanh nhẹ
+- 便宜 pián yi (Yue Tan): có thanh nhẹ
 - 玩儿 wánr (Yue Tan): âm cuốn lưỡi
 - 好玩儿 hǎo wánr (Yue Tan): âm cuốn lưỡi
 - 休息 xiū xi (Yue Tan): có thanh nhẹ
@@ -149,6 +160,9 @@ Mức 1: file mới, hoặc có dấu hiệu cần xem. Mức 2: biến điệu,
 - 告诉 gào su (Yue Tan): có thanh nhẹ
 - 一样 yí yàng (Yue Tan): biến điệu 不 / 一
 - 不对 bú duì (Yue Tan): biến điệu 不 / 一
+- 漂亮 piào liang (Yue Tan): có thanh nhẹ
+- 怎么样 zěn me yàng (Yue Tan): có thanh nhẹ
+- 有点儿 yǒu diǎnr (Yue Tan): hai thanh 3 liền nhau; âm cuốn lưỡi
 - 一点儿 yì diǎnr (Yue Tan): biến điệu 不 / 一; âm cuốn lưỡi
 - 一些 yì xiē (Yue Tan): biến điệu 不 / 一
 - 有一些 yǒu yì xiē (Yue Tan): biến điệu 不 / 一
@@ -157,8 +171,28 @@ Mức 1: file mới, hoặc có dấu hiệu cần xem. Mức 2: biến điệu,
 - 一下儿 yí xiàr (Yue Tan): biến điệu 不 / 一; âm cuốn lưỡi
 - 不用 bú yòng (Yue Tan): biến điệu 不 / 一
 - 不大 bú dà (Yue Tan): biến điệu 不 / 一
+- 可以 kě yǐ (Yue Tan): hai thanh 3 liền nhau
+- 不要 bú yào (Yue Tan): biến điệu 不 / 一
+- 意思 yì si (Yue Tan): có thanh nhẹ
+- 有意思 yǒu yì si (Yue Tan): có thanh nhẹ
+- 没意思 méi yì si (Yue Tan): có thanh nhẹ
+- 妻子 qī zi (Yue Tan): có thanh nhẹ
+- 丈夫 zhàng fu (Yue Tan): có thanh nhẹ
+- 裤子 kù zi (Yue Tan): có thanh nhẹ
+- 长 cháng (Chen Wang): từ một âm tiết, dùng ghi âm âm tiết
+- 不错 bú cuò (Yue Tan): biến điệu 不 / 一
+- 这么 zhè me (Yue Tan): có thanh nhẹ
+- 那么 nà me (Yue Tan): có thanh nhẹ
+- 眼睛 yǎn jing (Yue Tan): có thanh nhẹ
+- 个子 gè zi (Yue Tan): có thanh nhẹ
+- 舒服 shū fu (Yue Tan): có thanh nhẹ
+- 所以 suǒ yǐ (Yue Tan): hai thanh 3 liền nhau
+- 为什么 wèi shén me (Yue Tan): có thanh nhẹ
+- 手表 shǒu biǎo (Yue Tan): hai thanh 3 liền nhau
+- 事情 shì qing (Yue Tan): có thanh nhẹ
+- 不好意思 bù hǎo yì si (Yue Tan): biến điệu 不 / 一; có thanh nhẹ
 
-## Mức 3 (311)
+## Mức 3 (402)
 
 - 我 wǒ (Yue Tan)
 - 您 nín (Yue Tan)
@@ -172,6 +206,7 @@ Mức 1: file mới, hoặc có dấu hiệu cần xem. Mức 2: biến điệu,
 - 很 hěn (Yue Tan)
 - 也 yě (Yue Tan)
 - 好 hǎo (Yue Tan)
+- 喂 wèi (Yue Tan)
 - 一 yī (Yue Tan)
 - 二 èr (Yue Tan)
 - 三 sān (Yue Tan)
@@ -197,6 +232,8 @@ Mức 1: file mới, hoặc có dấu hiệu cần xem. Mức 2: biến điệu,
 - 这 zhè (Yue Tan)
 - 有 yǒu (Yue Tan)
 - 没有 méi yǒu (Yue Tan)
+- 千 qiān (Yue Tan)
+- 苹果 píng guǒ (Yue Tan)
 - 奶 nǎi (Yue Tan)
 - 在 zài (Yue Tan)
 - 和 hé (Yue Tan)
@@ -204,6 +241,11 @@ Mức 1: file mới, hoặc có dấu hiệu cần xem. Mức 2: biến điệu,
 - 这些 zhè xiē (Yue Tan)
 - 那些 nà xiē (Yue Tan)
 - 哪些 nǎ xiē (Yue Tan)
+- 狗 gǒu (Yue Tan)
+- 猫 māo (Yue Tan)
+- 它 tā (Yue Tan)
+- 只 zhī (Yue Tan)
+- 些 xiē (Yue Tan)
 - 人 rén (Yue Tan)
 - 男 nán (Yue Tan)
 - 女 nǚ (Yue Tan)
@@ -217,6 +259,9 @@ Mức 1: file mới, hoặc có dấu hiệu cần xem. Mức 2: biến điệu,
 - 病人 bìng rén (Yue Tan)
 - 去 qù (Yue Tan)
 - 做 zuò (Yue Tan)
+- 女士 nǚ shì (Yue Tan)
+- 大家 dà jiā (Yue Tan)
+- 公司 gōng sī (Yue Tan)
 - 今天 jīn tiān (Yue Tan)
 - 明天 míng tiān (Yue Tan)
 - 昨天 zuó tiān (Yue Tan)
@@ -234,6 +279,7 @@ Mức 1: file mới, hoặc có dấu hiệu cần xem. Mức 2: biến điệu,
 - 小时 xiǎo shí (Yue Tan)
 - 点 diǎn (Yue Tan)
 - 半天 bàn tiān (Yue Tan)
+- 分钟 fēn zhōng (Yue Tan)
 - 年 nián (Yue Tan)
 - 今年 jīn nián (Yue Tan)
 - 明年 míng nián (Yue Tan)
@@ -313,6 +359,7 @@ Mức 1: file mới, hoặc có dấu hiệu cần xem. Mức 2: biến điệu,
 - 试 shì (Yue Tan)
 - 会 huì (Yue Tan)
 - 能 néng (Yue Tan)
+- 问题 wèn tí (Yue Tan)
 - 住 zhù (Yue Tan)
 - 房间 fáng jiān (Yue Tan)
 - 门 mén (Yue Tan)
@@ -327,6 +374,7 @@ Mức 1: file mới, hoặc có dấu hiệu cần xem. Mức 2: biến điệu,
 - 电 diàn (Yue Tan)
 - 电脑 diàn nǎo (Yue Tan)
 - 电视 diàn shì (Yue Tan)
+- 件 jiàn (Yue Tan)
 - 上 shàng (Yue Tan)
 - 下 xià (Yue Tan)
 - 前 qián (Yue Tan)
@@ -342,6 +390,7 @@ Mức 1: file mới, hoặc có dấu hiệu cần xem. Mức 2: biến điệu,
 - 西 xī (Yue Tan)
 - 南 nán (Yue Tan)
 - 北 běi (Yue Tan)
+- 边 biān (Yue Tan)
 - 到 dào (Yue Tan)
 - 回 huí (Yue Tan)
 - 走 zǒu (Yue Tan)
@@ -386,6 +435,8 @@ Mức 1: file mới, hoặc có dấu hiệu cần xem. Mức 2: biến điệu,
 - 用 yòng (Yue Tan)
 - 有用 yǒu yòng (Yue Tan)
 - 找 zhǎo (Yue Tan)
+- 店 diàn (Yue Tan)
+- 卖 mài (Yue Tan)
 - 爱 ài (Yue Tan)
 - 爱好 ài hào (Yue Tan)
 - 电影 diàn yǐng (Yue Tan)
@@ -461,6 +512,7 @@ Mức 1: file mới, hoặc có dấu hiệu cần xem. Mức 2: biến điệu,
 - 树 shù (Yue Tan)
 - 山 shān (Yue Tan)
 - 别 bié (Yue Tan)
+- 雪 xuě (Yue Tan)
 - 没 méi (Yue Tan)
 - 再 zài (Yue Tan)
 - 就 jiù (Yue Tan)
@@ -471,3 +523,76 @@ Mức 1: file mới, hoặc có dấu hiệu cần xem. Mức 2: biến điệu,
 - 最 zuì (Yue Tan)
 - 最好 zuì hǎo (Yue Tan)
 - 有些 yǒu xiē (Yue Tan)
+- 开学 kāi xué (Yue Tan)
+- 高中 gāo zhōng (Yue Tan)
+- 教室 jiào shì (Yue Tan)
+- 开始 kāi shǐ (Yue Tan)
+- 词 cí (Yue Tan)
+- 题 tí (Yue Tan)
+- 笔 bǐ (Yue Tan)
+- 懂 dǒng (Yue Tan)
+- 姓 xìng (Yue Tan)
+- 姓名 xìng míng (Yue Tan)
+- 名 míng (Yue Tan)
+- 位 wèi (Yue Tan)
+- 自己 zì jǐ (Yue Tan)
+- 从小 cóng xiǎo (Yue Tan)
+- 颜色 yán sè (Yue Tan)
+- 咖啡 kā fēi (Yue Tan)
+- 红茶 hóng chá (Yue Tan)
+- 鱼 yú (Yue Tan)
+- 饭馆 fàn guǎn (Yue Tan)
+- 酒店 jiǔ diàn (Yue Tan)
+- 条 tiáo (Yue Tan)
+- 这样 zhè yàng (Yue Tan)
+- 那样 nà yàng (Yue Tan)
+- 前面 qián miàn (Yue Tan)
+- 后面 hòu miàn (Yue Tan)
+- 里面 lǐ miàn (Yue Tan)
+- 外面 wài miàn (Yue Tan)
+- 上面 shàng miàn (Yue Tan)
+- 下面 xià miàn (Yue Tan)
+- 面 miàn (Yue Tan)
+- 离 lí (Yue Tan)
+- 近 jìn (Yue Tan)
+- 往 wǎng (Yue Tan)
+- 地铁 dì tiě (Yue Tan)
+- 出门 chū mén (Yue Tan)
+- 旅游 lǚ yóu (Yue Tan)
+- 上来 shàng lái (Yue Tan)
+- 上去 shàng qù (Yue Tan)
+- 下来 xià lái (Yue Tan)
+- 下去 xià qù (Yue Tan)
+- 过来 guò lái (Yue Tan)
+- 过去 guò qù (Yue Tan)
+- 运动 yùn dòng (Yue Tan)
+- 篮球 lán qiú (Yue Tan)
+- 足球 zú qiú (Yue Tan)
+- 踢 tī (Yue Tan)
+- 跑步 pǎo bù (Yue Tan)
+- 游泳 yóu yǒng (Yue Tan)
+- 游 yóu (Yue Tan)
+- 跳舞 tiào wǔ (Yue Tan)
+- 画 huà (Yue Tan)
+- 完 wán (Yue Tan)
+- 头 tóu (Yue Tan)
+- 疼 téng (Yue Tan)
+- 药 yào (Yue Tan)
+- 因为 yīn wèi (Yue Tan)
+- 经常 jīng cháng (Yue Tan)
+- 已经 yǐ jīng (Yue Tan)
+- 每 měi (Yue Tan)
+- 周 zhōu (Yue Tan)
+- 时 shí (Yue Tan)
+- 过年 guò nián (Yue Tan)
+- 快乐 kuài lè (Yue Tan)
+- 万 wàn (Yue Tan)
+- 晴 qíng (Yue Tan)
+- 阴 yīn (Yue Tan)
+- 鸟 niǎo (Yue Tan)
+- 希望 xī wàng (Yue Tan)
+- 可能 kě néng (Yue Tan)
+- 让 ràng (Yue Tan)
+- 虽然 suī rán (Yue Tan)
+- 但 dàn (Yue Tan)
+- 但是 dàn shì (Yue Tan)

@@ -7,7 +7,7 @@ A.register('hoc',r=>{root=r; outBack=null; build();});
 
 function build(){
   root.innerHTML=`<div class="layout">
-    <aside><h3 class="eyebrow">22 bài · HSK 1</h3><div class="llist" id="ulist"></div>
+    <aside><h3 class="eyebrow">${UNITS.length} bài · ${A.levelName(A.LEVEL)}</h3><div class="llist" id="ulist"></div>
       <label class="prevt"><input type="checkbox" id="prev"> Ôn cả từ của các bài trước</label></aside>
     <section style="min-width:0"><div class="lhead" id="lhead"></div>
       <nav class="tabs" id="tabs">
@@ -24,12 +24,12 @@ function build(){
 }
 function renderUnits(){
   $('#ulist').innerHTML=UNITS.map(u=>`<button class="li ${u.n===S.unit?'on':''}" data-u="${u.n}">
-    <span class="n">${String(u.n).padStart(2,'0')}</span><span class="t">${esc(u.t)}</span>
+    <span class="n">${String(u.k).padStart(2,'0')}</span><span class="t">${esc(u.t)}</span>
     <span class="v">${u.words.length} từ<span class="mini"><i style="width:${mastery(u)}%"></i></span></span></button>`).join('');
-  const u=unit(), pct=mastery(u);
-  $('#lhead').innerHTML=`<div><div class="lnum">Bài ${u.n} / ${UNITS.length}</div><h1><span class="hz">${u.hz}</span>${esc(u.t)}</h1></div>
-    <div class="meta">${u.words.length} từ · ${u.sents.length} câu mẫu · mức nhớ ${pct}%</div><div class="pbar"><i style="width:${pct}%"></i></div>`;
-  $('#prev').checked=S.prev; $('#prev').disabled=S.unit===1;
+  const u=unit(), pct=mastery(u), cap=A.unitCap(u);
+  $('#lhead').innerHTML=`<div><div class="lnum">Bài ${u.k} / ${UNITS.length}</div><h1><span class="hz">${u.hz}</span>${esc(u.t)}</h1></div>
+    <div class="meta">${u.words.length} từ (<span title="Thuộc ${A.LEVEL===2?200:300} từ ${A.thiName} của đề cương thi HSK 2025">${cap.thi} từ thi ${A.thiName}</span> · ${cap.moRong} mở rộng) · ${u.sents.length} câu mẫu · mức nhớ ${pct}%</div><div class="pbar"><i style="width:${pct}%"></i></div>`;
+  $('#prev').checked=S.prev; $('#prev').disabled=S.unit===A.FIRST;
   A.renderStats();
 }
 const unitGram=()=>A.gram?A.gram.forUnit(S.unit):[];
@@ -48,16 +48,16 @@ const renderKhoa=()=>A.khoa.render(HM,S.unit);
 function renderGram(){
   A.cleanup();
   const list=unitGram(), u=unit(), qs=list.flatMap(x=>x.g.q.map(q=>({g:x.g,q}))), done=(S.done||{})[`gram-${u.n}`]>0;
-  HM.innerHTML=`<p class="lead" style="margin-top:4px">Các điểm ngữ pháp xuất hiện lần đầu trong bài ${u.n}: mọi từ trong công thức và ví dụ đều đã có ở bài này hoặc các bài trước.</p>
+  HM.innerHTML=`<p class="lead" style="margin-top:4px">Các điểm ngữ pháp xuất hiện lần đầu trong bài ${A.bn(u.n)}: mọi từ trong công thức và ví dụ đều đã có ở bài này hoặc các bài trước.</p>
     <div class="gpoints">${list.map(x=>A.gram.card(x)).join('')}</div>
-    <div class="sec"><h3>Bài tập ngữ pháp bài ${u.n}</h3><p class="meta">${qs.length} câu chọn từ điền vào chỗ trống.${done?' Bạn đã làm bài tập này.':''}</p>
+    <div class="sec"><h3>Bài tập ngữ pháp bài ${A.bn(u.n)}</h3><p class="meta">${qs.length} câu chọn từ điền vào chỗ trống.${done?' Bạn đã làm bài tập này.':''}</p>
     <div class="row l"><button class="btn primary" id="gstart">${done?'Làm lại bài tập':'Làm bài tập'}</button><a class="btn" href="#nguphap">Xem toàn bộ ngữ pháp</a></div></div>`;
   $$('[data-h]',HM).forEach(b=>b.onclick=()=>speak(b.dataset.h,false,b));
   $('#gstart').onclick=gramQuiz;
 }
 function gramQuiz(){
   const list=unitGram(), items=shuffle(list.flatMap(x=>x.g.q.map(q=>({g:x.g,q}))));
-  A.runMC({key:'gram',title:`Ngữ pháp bài ${S.unit}`,rounds:A.gram.rounds(items),replay:gramQuiz,back:renderGram,backLabel:'Về tab Ngữ pháp'});
+  A.runMC({key:'gram',title:`Ngữ pháp bài ${A.bn(S.unit)}`,rounds:A.gram.rounds(items),replay:gramQuiz,back:renderGram,backLabel:'Về tab Ngữ pháp'});
 }
 const toTab=t=>()=>{S.tab=t;save();A.cleanup();if('speechSynthesis' in window)speechSynthesis.cancel();renderTab()};
 
@@ -65,7 +65,7 @@ const toTab=t=>()=>{S.tab=t;save();A.cleanup();if('speechSynthesis' in window)sp
 function renderVocab(){
   const u=unit();
   HM.innerHTML=`<div class="legend"><span>Màu thanh điệu:</span><b class="t1">ā thanh 1</b><b class="t2">á thanh 2</b><b class="t3">ǎ thanh 3</b><b class="t4">à thanh 4</b><b class="t0">a thanh nhẹ</b><span>· Chạm vào thẻ để nghe</span></div>
-  <div class="wgrid">${u.words.map((w,i)=>`<button class="wcard" data-i="${i}">${pic(w.h,40)}<span class="hz">${w.h}</span>${pyHTML(w.p)}<span class="mn">${esc(w.m)}</span>
+  <div class="wgrid">${u.words.map((w,i)=>`<button class="wcard" data-i="${i}">${pic(w.h,40)}<span class="hz">${w.h}</span>${pyHTML(w.p)}<span class="mn">${esc(w.m)}</span>${A.capTag(w)}
     <span class="dots" title="Mức ghi nhớ">${[1,2,3,4].map(k=>`<i class="${box(w)>=k?'f':''}"></i>`).join('')}</span></button>`).join('')}</div>
   <div class="sec"><h3>Câu mẫu</h3><div class="slist">${u.sents.map((s,i)=>`<div class="srow"><button class="say" data-s="${i}" aria-label="Nghe câu">${ICON.spk}</button>
     <span class="hz">${A.tap(s.raw)}</span><span class="sp">${esc(s.p)}</span><span class="sm">${esc(s.m)}</span></div>`).join('')}</div>
@@ -80,15 +80,16 @@ function renderVocab(){
 /* ---------- flashcard: ôn tập cách quãng (SRS, xem js/srs.js) ---------- */
 const RLABEL={again:['Quên','Again'],hard:['Khó','Hard'],good:['Tốt','Good'],easy:['Rất dễ','Easy']};
 function exampleFor(w){
-  const inUnit=UNITS[w.U-1]?UNITS[w.U-1].sents:[];
+  const inUnit=A.uOf(w.U)?A.uOf(w.U).sents:[];
   /* ưu tiên câu có đúng từ này; chữ đơn chỉ nằm trong từ ghép (们, 爸, 前…) thì lấy câu có từ ghép đó */
   const hit=s=>s.tokens.includes(w.h), part=s=>[...w.h].length===1&&s.tokens.some(t=>t.includes(w.h));
-  return inUnit.find(hit)||ALLSENTS.find(hit)||inUnit.find(part)||ALLSENTS.find(part)||null;
+  return inUnit.find(hit)||A.KNOWN_SENTS.find(hit)||inUnit.find(part)||A.KNOWN_SENTS.find(part)||null;
 }
 function flashHead(scope){
-  const R=A.srs, c=R.counts(scope==='all'?A.ALLWORDS:scope==='weak'?R.weakWords():A.unitWords());
+  const R=A.srs, c=R.counts(A.thiFilter(scope==='every'?A.ALL_WORDS:scope==='all'?A.ALLWORDS:scope==='weak'?R.weakWords():A.unitWords()));
   return `<div class="frow">
-      <div class="seg" id="fscope"><button data-sc="unit" class="${scope==='unit'?'on':''}">${S.prev&&S.unit>1?`Bài 1–${S.unit}`:`Bài ${S.unit}`}</button><button data-sc="all" class="${scope==='all'?'on':''}">Ôn tổng hợp</button>${R.weakWords().length?`<button data-sc="weak" class="${scope==='weak'?'on':''}">Từ hay quên</button>`:''}</div>
+      <div class="seg" id="fscope"><button data-sc="unit" class="${scope==='unit'?'on':''}">${S.prev&&S.unit>A.FIRST?`Bài 1–${A.bn(S.unit)}`:`Bài ${A.bn(S.unit)}`}</button><button data-sc="all" class="${scope==='all'?'on':''}">Ôn tổng hợp</button>${A.hasLevel(2)?`<button data-sc="every" class="${scope==='every'?'on':''}">Cả HSK 1 + 2</button>`:''}${R.weakWords().length?`<button data-sc="weak" class="${scope==='weak'?'on':''}">Từ hay quên</button>`:''}</div>
+      <label class="thitoggle" title="Chỉ hiện thẻ thuộc ${A.LEVEL===2?200:300} từ ${A.thiName} của đề cương thi HSK 2025. Lựa chọn lưu trên máy này."><input type="checkbox" id="fthi" ${A.thiOnly()?'checked':''}> Chỉ từ thi ${A.thiName}</label>
       <label class="fnew">Từ mới/ngày <input type="number" id="fnpd" min="0" max="50" step="1" value="${R.newPerDay()}" inputmode="numeric"></label></div>
     <div class="srsbar" aria-label="Tình trạng ghi nhớ">
       <span class="sb-over" title="Quá hạn ôn"><b>${c.overdue}</b> quá hạn</span>
@@ -100,11 +101,12 @@ function flashHead(scope){
 }
 function bindFlashHead(){
   $$('#fscope button').forEach(b=>b.onclick=()=>{S.fscope=b.dataset.sc;save();startFlash()});
+  const ft=$('#fthi'); if(ft)ft.onchange=()=>{A.setThiOnly(ft.checked);startFlash()};
   const n=$('#fnpd'); if(n)n.onchange=()=>{S.srsCfg=Object.assign({},S.srsCfg,{newPerDay:Math.max(0,Math.min(50,Math.round(+n.value||0)))});save();startFlash()};
 }
 function startFlash(extraNew){
   A.cleanup();
-  const R=A.srs, scope=['all','weak'].includes(S.fscope)?S.fscope:'unit';
+  const R=A.srs, scope=['all','weak'].includes(S.fscope)||(S.fscope==='every'&&A.hasLevel(2))?S.fscope:'unit';
   const Q=R.queue(scope,{extraNew:extraNew||0});
   if(!Q.items.length)return flashEmpty(scope,Q);
   const q=Q.items.map(x=>({w:x.w,kind:x.kind,again:0}));
@@ -114,10 +116,10 @@ function startFlash(extraNew){
     const it=q[0], w=it.w; flipped=false; busy=false;
     const hv=S.fmode!=='vh', imgF=S.imgFront!==false;
     const st=R.status(w.h), od=st==='overdue'?R.overdueDays(w.h):0;
-    const tag=`${R.STATUS_TEXT[st]||'Từ mới'}${od>0?` ${od} ngày`:''} · Bài ${w.U}`;
+    const tag=`${R.STATUS_TEXT[st]||'Từ mới'}${od>0?` ${od} ngày`:''} · ${A.bTag(w.U)}`;
     const front=(imgF?pic(w.h,76):'')+(hv?`<div class="big">${w.h}</div>`:`<div class="vbig">${esc(w.m)}</div>`);
     const ex=exampleFor(w);
-    const back=`${pic(w.h,56)}<div class="big" style="font-size:56px">${w.h}</div>${pyHTML(w.p)}<div class="vbig" style="font-size:20px;font-weight:500">${esc(w.m)}</div>
+    const back=`${pic(w.h,56)}<div class="big" style="font-size:56px">${w.h}</div>${pyHTML(w.p)}<div class="vbig" style="font-size:20px;font-weight:500">${esc(w.m)}</div><div class="fcap">${A.capTag(w)}</div>
       ${ex?`<div class="fex"><button class="say sm" id="fexsay" aria-label="Nghe câu ví dụ">${ICON.spk}</button><div><span class="hz">${A.tap(ex.raw)}</span><span class="sp">${esc(ex.p)}</span><span class="sm">${esc(ex.m)}</span></div></div>`:''}`;
     const pv=R.preview(w.h);
     HM.innerHTML=`<div class="flash">
@@ -174,11 +176,11 @@ function startFlash(extraNew){
   face();
 }
 function flashEmpty(scope,Q){
-  const R=A.srs, pool=scope==='all'?A.ALLWORDS:scope==='weak'?R.weakWords():A.unitWords(), c=R.counts(pool);
+  const R=A.srs, pool=A.thiFilter(scope==='every'?A.ALL_WORDS:scope==='all'?A.ALLWORDS:scope==='weak'?R.weakWords():A.unitWords()), c=R.counts(pool);
   const nextDue=Object.entries(S.review||{}).filter(([h,x])=>x.dueAt&&x.dueAt>Date.now()&&pool.some(w=>w.h===h)).map(([,x])=>x.dueAt).sort((a,b)=>a-b)[0];
   const remainingNew=c.new;
   HM.innerHTML=`<div class="flash">${flashHead(scope)}
-    <div class="note fempty"><b>Hôm nay đã ôn xong phần này.</b><br>
+    <div class="note fempty"><b>Hôm nay đã ôn xong phần này.</b>${A.thiOnly()?' <span class="meta">(Đang bật “Chỉ từ thi '+A.thiName+'”: chỉ tính thẻ thuộc đề cương thi.)</span>':''}<br>
       ${remainingNew?(R.newPerDay()?`Đã học đủ ${R.newPerDay()} từ mới hôm nay`:`Bạn đang đặt 0 từ mới mỗi ngày`)+` (còn ${remainingNew} từ mới trong phạm vi đang chọn).`:'Không còn từ mới trong phạm vi đang chọn.'}
       ${nextDue?` Lần ôn tiếp theo: <b>${new Date(nextDue).toLocaleString('vi-VN',{weekday:'long',hour:'2-digit',minute:'2-digit',day:'numeric',month:'numeric'})}</b>.`:''}</div>
     <div class="row">${remainingNew?`<button class="btn primary" id="fmore">Học thêm 5 từ mới</button>`:''}
@@ -196,7 +198,7 @@ const GAMES=[
   {k:'speed',hz:'抢答',name:'Thử thách tốc độ',d:'10 câu, mỗi câu 8 giây, 3 mạng. Trả lời đúng liên tiếp để nhân combo.',run:gSpeed},
   {k:'tone',hz:'声调',name:'Bắt thanh điệu',d:'Chọn cách viết pinyin đúng thanh điệu, luyện phân biệt mā má mǎ mà.',run:gTone},
 ];
-function poolNote(){return `<p class="note">Từ dùng: <b>${S.prev&&S.unit>1?`bài 1 đến bài ${S.unit}`:`bài ${S.unit}`}</b> (${A.unitWords().length} từ). Bật “Ôn cả từ của các bài trước” ở cột bên trái để trộn từ cũ. Muốn chơi kiểu gõ pinyin, thử <a href="#mua">Mưa từ vựng</a>.</p>`}
+function poolNote(){return `<p class="note">Từ dùng: <b>${S.prev&&S.unit>A.FIRST?`bài 1 đến bài ${A.bn(S.unit)}`:`bài ${A.bn(S.unit)}`}</b> (${A.unitWords().length} từ). Bật “Ôn cả từ của các bài trước” ở cột bên trái để trộn từ cũ. Muốn chơi kiểu gõ pinyin, thử <a href="#mua">Mưa từ vựng</a>.</p>`}
 function renderGames(){const ar=A.takeAutorun&&A.takeAutorun('game');if(ar){const g=GAMES.find(x=>x.k===ar);if(g)return g.run()}A.menu(HM,GAMES,poolNote())}
 /* trò chơi và bài nghe dùng chung cho luồng học theo bài: chạy trong vùng el, thoát thì gọi back (js/lesson-practice.js) */
 let outBack=null;

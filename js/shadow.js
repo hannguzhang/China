@@ -53,7 +53,7 @@ const mk=(s,p,m,who)=>({who:who||'',...A.mkSent(s,p,m,0)});
 const CATS=[
   {k:'doan',name:'Đoạn văn ngắn',items:PASSAGES.map((d,i)=>({id:'p'+i,t:d.t,hz:d.hz,lines:d.lines.map(l=>mk(...l))}))},
   {k:'hoithoai',name:'Hội thoại',items:(window.DIALOGS||[]).map((d,i)=>({id:'d'+i,t:d.t,hz:d.hz,lines:d.lines.map(([w,s,p,m])=>mk(s,p,m,w))}))},
-  {k:'bai',name:'Câu mẫu theo bài',items:A.UNITS.map(u=>({id:'u'+u.n,t:`Bài ${u.n}: ${u.t}`,hz:u.hz,lines:u.sents.map(s=>({who:'',...s}))}))},
+  {k:'bai',name:'Câu mẫu theo bài',items:A.UNITS.map(u=>({id:'u'+u.n,t:`Bài ${A.bn(u.n)}: ${u.t}`,hz:u.hz,lines:u.sents.map(s=>({who:'',...s}))}))},
 ];
 const find=id=>{for(const c of CATS){const x=c.items.find(i=>i.id===id);if(x)return x}return null};
 

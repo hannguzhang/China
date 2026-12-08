@@ -1,5 +1,5 @@
 /* ================= Chương trình học: phiên bản, nguồn đối chiếu, metadata từ vựng =================
-   File này KHÔNG sửa dữ liệu 506 thẻ trong data-hsk1.js. Nó gắn thêm metadata lên từng từ khi trang tải
+   File này KHÔNG sửa dữ liệu thẻ trong data-hsk1.js (506 thẻ gốc + 34 thẻ thêm ở B3). Nó gắn thêm metadata lên từng từ khi trang tải
    và cung cấp số liệu chương trình được TÍNH từ dữ liệu (không ghi cứng). */
 (function(){
 const A=window.App;
@@ -8,14 +8,23 @@ const A=window.App;
 const VERSIONS={
   'GF0025-2021-L1':{
     id:'GF0025-2021-L1',
-    name:'HSK 3.0 – GF0025-2021',
+    name:'HSK 1 · theo đề cương thi HSK 2025',
     standard:'GF0025-2021 · Chuẩn trình độ tiếng Trung trong giáo dục tiếng Trung quốc tế',
     level:1,
-    goal:'Học từ vựng và kiến thức nền tảng cấp 1',
-    note:'Đây là bộ dữ liệu tham chiếu theo danh sách từ GF0025-2021, không mặc định đồng nhất với đề cương thi HSK mới.'
+    goal:'Học 300 từ HSK 1 của đề cương thi HSK mới cùng các từ mở rộng',
+    note:'Nhãn "HSK 1 thi" theo 《中文水平考试 HSK 考试大纲》 (中外语言交流合作中心, phát hành 11/2025, áp dụng từ 07/2026). 506 thẻ soạn từ danh sách cấp 1 của tiêu chuẩn GF0025-2021 vẫn giữ đủ; ngày 04/12/2026 thêm 34 thẻ để có đủ 300 từ HSK 1 của đề cương thi. Thẻ ngoài HSK 1 của đề cương thi được ghi là từ mở rộng.'
   }
 };
-const CURRENT='GF0025-2021-L1';
+VERSIONS['GF0025-2021-L2']={
+  id:'GF0025-2021-L2',
+  name:'HSK 2 · theo đề cương thi HSK 2025',
+  standard:VERSIONS['GF0025-2021-L1'].standard,
+  level:2,
+  goal:'Học 200 từ HSK 2 của đề cương thi HSK 2025, nối tiếp HSK 1',
+  note:'Đang biên soạn theo kế hoạch B6 (04/12/2026): 10 bài (bài 23–32), 104 thẻ mới và 93 thẻ HSK 2 đã học ở HSK 1 để ôn lại. Danh sách theo 《中文水平考试 HSK 考试大纲》 (phát hành 11/2025), không dùng danh sách GF0025-2021 cấp 2.'
+};
+const BY_LEVEL={1:'GF0025-2021-L1',2:'GF0025-2021-L2'};
+const CURRENT=BY_LEVEL[A.LEVEL||1]||'GF0025-2021-L1';
 
 /* ---------- nguồn đối chiếu ----------
    Danh sách chữ dưới đây lấy từ bộ dữ liệu cộng đồng complete-hsk-vocabulary (drkameleon),
@@ -43,20 +52,34 @@ const PINYIN_NOTES={
 };
 const NOTE_TEXT={'bien-dieu':'Ghi theo biến điệu của 一/不 khi đọc','khinh-thanh':'Ghi khinh thanh như khi nói tự nhiên'};
 
+/* ---------- cấp theo đề cương thi HSK 2025 (js/data-cap30.js, phương án B) ----------
+   w.cap30: 1–6, 7 = 7–9, 0 = không có mục riêng · w.thi: thuộc HSK 1 thi · w.cap30Dang: dạng viết của đề cương ·
+   w.cap30CanCu: căn cứ khi thẻ là HSK 1 theo quyết định (子 没 杯), không phải mục từ của đề cương.
+   w.b3: thẻ HSK 1 thêm ở giai đoạn B3 (CAP30.MOI); dùng để từ mới bổ sung không làm bài đã học xong trở lại "đang học".
+   Chỉ là nhãn: không đổi khóa SRS, tiến độ hay thứ tự bài. */
+const C30=window.CAP30||{LV:'',THIEU:''};
+const CAP30=new Map(C30.LV.trim().split('\n').filter(Boolean).map(l=>{const [h,lv,dg,cc]=l.split('|');return [h,{lv:+lv,dg,cc}]}));
+const CAP30_MOI=new Set((C30.MOI||'').split(/\s+/).filter(Boolean));
+const CAP30_THIEU=C30.THIEU.trim().split('\n').filter(Boolean).map(l=>{const [h,p,n]=l.split('|');return {h,p,n:+n}});
+
 /* ---------- gắn metadata lên từng từ (giữ nguyên h, p, m, U) ---------- */
 const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
-A.UNITS.forEach(u=>{
-  const cat=slug(u.t);
+(A.ALL_UNITS||A.UNITS).forEach(u=>{
+  const cat=slug(u.t), L=u.L||1;
   u.words.forEach(w=>{
-    w.id='gf1_'+w.h;
+    w.id='gf'+L+'_'+w.h;
     w.unit=w.U;
-    w.curriculum=CURRENT;
-    w.level=1;
+    w.curriculum=BY_LEVEL[L];
+    w.level=L;
     w.category=cat;
-    const inRef=REFSET.has(w.h);
+    /* cấp 2: bộ tham chiếu complete-hsk-vocabulary chỉ dùng cho cấp 1, nên từ cấp 2 là "unverified"; cấp HSK 2 thi lấy từ data-cap30.js */
+    const inRef=L===1&&REFSET.has(w.h);
     w.sourceStatus=inRef?'matched-reference':'unverified';
     w.isSupplementary=!inRef;
     if(PINYIN_NOTES[w.h])w.pinyinNote=PINYIN_NOTES[w.h];
+    const c=CAP30.get(w.h);
+    if(c){w.cap30=c.lv; w.thi=c.lv===1; if(c.dg)w.cap30Dang=c.dg; else if(c.cc)w.cap30CanCu=c.cc;}
+    if(CAP30_MOI.has(w.h))w.b3=true;
   });
 });
 
@@ -72,9 +95,40 @@ function stats(){
     refTotal:REFERENCE.words.length,
     refMissing:REFERENCE.words.filter(h=>!ids.has(h)).length,
     pinyinNoted:all.filter(w=>w.pinyinNote).length,
-    units:A.UNITS.length
+    units:A.UNITS.length,
+    cap30:{thi:all.filter(w=>w.thi).length, moRong:all.filter(w=>w.cap30!==undefined&&!w.thi).length,
+      chuaGan:all.filter(w=>w.cap30===undefined).length, thieu:CAP30_THIEU.length,
+      theoQuyetDinh:all.filter(w=>w.thi&&w.cap30CanCu).length, moi:all.filter(w=>w.b3).length,
+      tongThi:new Set(all.filter(w=>w.thi&&!w.cap30CanCu).map(w=>w.cap30Dang||w.h)).size+CAP30_THIEU.length},
+    pending:(A.LEVEL||1)!==1
   };
 }
 
-A.CURRICULUM={VERSIONS,CURRENT,version:VERSIONS[CURRENT],REFERENCE,PINYIN_NOTES,NOTE_TEXT,stats};
+/* ---------- nhãn cấp và bộ lọc "chỉ từ thi HSK 1" (B2) ----------
+   Lựa chọn lọc lưu theo máy ở khóa riêng, không nằm trong S nên không đồng bộ và không ảnh hưởng tiến độ.
+   Bộ lọc chỉ chọn thẻ nào hiện ra; lịch ôn và giới hạn từ mới mỗi ngày không đổi. */
+const THI_KEY='hanngu30-chi-tu-thi';
+const capName=lv=>'HSK '+(lv===7?'7–9':lv);
+/* "từ thi" của cấp đang học (bước 1a của HSK 2): ở HSK 1 là w.thi như B2; ở HSK n là thẻ đề cương xếp ở cấp n.
+   Thẻ HSK 1 thi vẫn giữ nhãn "HSK 1 thi" khi gặp ở HSK 2. */
+const LV=A.LEVEL||1, SO_TU={1:300,2:200};
+const isThi=w=>!!w&&(LV===1?!!w.thi:w.cap30===LV);
+const thiTag=w=>!!w&&(!!w.thi||isThi(w));
+A.isThi=isThi; A.thiName='HSK '+LV;
+function capLabel(w){if(!w||w.cap30===undefined)return ''; return w.thi?'HSK 1 thi':isThi(w)?capName(w.cap30)+' thi':w.cap30?'Mở rộng · '+capName(w.cap30):'Mở rộng'}
+function capTitle(w){
+  if(!w||w.cap30===undefined)return '';
+  if(w.thi)return 'Thuộc 300 từ HSK 1 của đề cương thi HSK 2025'+(w.cap30Dang?` (đề cương ghi ${w.cap30Dang})`:w.cap30CanCu?' (theo phần ngữ pháp và danh sách GF0025)':'');
+  if(isThi(w))return `Thuộc ${SO_TU[LV]||''} từ ${capName(LV)} của đề cương thi HSK 2025`+(w.cap30Dang?` (đề cương ghi ${w.cap30Dang})`:'');
+  return w.cap30?`Ngoài HSK 1 của đề cương thi. Đề cương xếp ở ${capName(w.cap30)}`+(w.cap30Dang?` (ghi ${w.cap30Dang})`:''):'Ngoài HSK 1 của đề cương thi, không có mục riêng trong đề cương';
+}
+A.capLabel=capLabel; A.capTitle=capTitle;
+A.capTag=w=>{const l=capLabel(w);return l?`<span class="ctag ${thiTag(w)?'c-thi':'c-mr'}" title="${capTitle(w)}">${l}</span>`:''};
+A.thiOnly=()=>{try{return localStorage.getItem(THI_KEY)==='1'}catch(e){return false}};
+A.setThiOnly=v=>{try{v?localStorage.setItem(THI_KEY,'1'):localStorage.removeItem(THI_KEY)}catch(e){}};
+A.thiFilter=L=>A.thiOnly()?L.filter(isThi):L;
+A.unitCap=u=>{const t=u.words.filter(isThi).length;return {thi:t,moRong:u.words.length-t}};
+
+const EXAM={ten:C30.ten,coQuan:C30.coQuan,phatHanh:C30.phatHanh,apDung:C30.apDung,url:C30.url,thieu:CAP30_THIEU};
+A.CURRICULUM={VERSIONS,CURRENT,version:VERSIONS[CURRENT],REFERENCE,PINYIN_NOTES,NOTE_TEXT,EXAM,stats};
 })();

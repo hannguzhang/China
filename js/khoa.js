@@ -8,14 +8,14 @@
    S.best['khoa-<bài>'] trung bình phần trăm tốt nhất của các bài khóa. */
 (function(){
 const A=window.App, {ALLWORDS,S,$,$$,esc,shuffle,ICON,speak}=A;
-const WMAP=new Map(ALLWORDS.map(w=>[w.h,w]));
+const WMAP=new Map((A.KNOWN_WORDS||ALLWORDS).map(w=>[w.h,w]));
 const cut=x=>{const [h,p,m]=x.split('|');return {raw:h,h:h.replace(/\s+/g,''),p:p||'',m:m||''}};
 const DATA={}; for(const [n,k] of Object.entries(window.KHOA||{}))DATA[n]={
   texts:k.texts.map(t=>({...t,lines:t.lines.map(x=>{const i=x.indexOf('|');return {who:x.slice(0,i),...cut(x.slice(i+1))}}),
     qs:(t.qs||[]).map(q=>({id:q.id,q:cut(q.q),o:q.o.map(cut),e:q.e,x:q.x}))}))};
 const isDlg=t=>t.lines.some(l=>l.who), kind=t=>isDlg(t)?'Hội thoại':'Đoạn văn';
 const tkey=(n,t)=>`khoa-${n}-${t+1}`;
-A.khoa={data:DATA,has:n=>!!DATA[n],isDlg,tkey,nq:n=>DATA[n].texts.reduce((a,t)=>a+t.qs.length,0),kinds:n=>{const d=DATA[n].texts.filter(isDlg).length,p=DATA[n].texts.length-d;return [d&&`${d} hội thoại`,p&&`${p} đoạn văn`].filter(Boolean).join(', ')}};
+A.khoa={data:DATA,has:n=>!!DATA[n],isDlg,tkey,nq:n=>(DATA[n]||{texts:[]}).texts.reduce((a,t)=>a+t.qs.length,0),kinds:n=>{const T=(DATA[n]||{texts:[]}).texts,d=T.filter(isDlg).length,p=T.length-d;return [d&&`${d} hội thoại`,p&&`${p} đoạn văn`].filter(Boolean).join(', ')}};
 const V={py:true,vi:false,t:0,hide:'',n:0};
 const toks=l=>l.raw.split(/\s+/).map(t=>{const m=t.match(/^(.*?)([，。？！、：]*)$/);return {w:m[1],e:m[2]}});
 const words=(l,n)=>toks(l).map(({w,e})=>`<span class="dwk">${WMAP.has(w)?`<button class="dw ${WMAP.get(w).U===n?'nw':''}" data-w="${w}">${w}</button>`:A.tap(w)}${e}</span>`).join('<wbr>');
@@ -54,7 +54,7 @@ A.khoa.render=(M,n,opt={})=>{
       if(V.hide&&l.who===V.hide)await wait(1500+l.h.length*420);else await speak(l.h);
       if(stop||me!==run)return;await wait(400)}
     if(!stop&&me===run)hl(-1)};
-  const gloss=h=>{const w=WMAP.get(h);$('#kgloss').innerHTML=`<b class="hz">${w.h}</b> ${A.pyHTML(w.p)} · ${esc(w.m)} <span class="meta">(bài ${w.U})</span> <button class="linkbtn" id="kdet">Chi tiết</button>`;$('#kdet').onclick=()=>A.openWord(w.h,'hoc')};
+  const gloss=h=>{const w=WMAP.get(h);$('#kgloss').innerHTML=`<b class="hz">${w.h}</b> ${A.pyHTML(w.p)} · ${esc(w.m)} <span class="meta">(bài ${A.bn(w.U)})</span> <button class="linkbtn" id="kdet">Chi tiết</button>`;$('#kdet').onclick=()=>A.openWord(w.h,'hoc')};
   $$('.dw',box).forEach(b=>b.onclick=e=>{if(b.closest('.khid'))return;e.stopPropagation();run++;hl(-1);speak(b.dataset.w);if(fl)A.openSheet(b.dataset.w);else gloss(b.dataset.w)});
   $$('.kword',M).forEach(b=>b.onclick=()=>{run++;hl(-1);speak(b.dataset.w)});
   $$('[data-kg]',M).forEach(b=>b.onclick=()=>{S.tab='gram';A.save();A.route()});
@@ -77,7 +77,7 @@ A.khoa.render=(M,n,opt={})=>{
         const keys=K.texts.map((t,j)=>t.qs.length?tkey(n,j):null).filter(Boolean);
         if(keys.every(k2=>S.done[k2]>0)){const all='khoa-'+n;S.done[all]=Math.max(S.done[all]||0,Math.min(...keys.map(k2=>S.done[k2])));
           S.best[all]=Math.max(S.best[all]||0,Math.round(keys.reduce((a,k2)=>a+(S.best[k2]||0),0)/keys.length))}
-        if(first)A.addXP(1+c,'Bài khóa',`Bài ${n} · bài khóa ${ti+1} · đúng ${c}/${Q.length}`);else A.save();
+        if(first)A.addXP(1+c,'Bài khóa',`Bài ${A.bn(n)} · bài khóa ${ti+1} · đúng ${c}/${Q.length}`);else A.save();
         $('#kres').innerHTML=`<div class="note" style="margin-top:14px">Đúng <b>${c}/${Q.length}</b>.</div><div class="row l"><button class="btn" id="kag">Làm lại câu hỏi</button></div>`; $('#kag').onclick=()=>quiz(ti); if(opt.onDone)opt.onDone(c,Q.length)}});
   }
 };

@@ -1,49 +1,44 @@
-/* Từ NGOÀI danh sách 506 từ xuất hiện trong hội thoại, Shadowing, lượng từ, ngữ pháp. Không phải thẻ từ vựng, không vào SRS, không tính vào 506.
+/* Từ NGOÀI danh sách thẻ học (data-hsk1.js) xuất hiện trong hội thoại, Shadowing, lượng từ, ngữ pháp. Không phải thẻ từ vựng, không vào SRS, không tính vào số thẻ.
+   04/12/2026 (B3): 12 từ 苹果 猫 分钟 怎么样 公司 便宜 出租车 大家 件 只 些 可以 đã thành thẻ HSK 1 nên bỏ khỏi đây.
    Mỗi dòng: chữ|pinyin (cách âm tiết)|nghĩa|loại từ|nhóm — nhóm: mo = từ mở rộng · bo = từ bổ sung để hiểu câu (tên riêng, từ cảm thán) · np = từ thuộc kiến thức ngữ pháp.
    Kiểm tra: python3 tools/kiem-tra-tu-mo-rong.py */
 window.EXT_WORDS = `
-苹果|píng guǒ|quả táo|danh từ|mo
-猫|māo|con mèo|danh từ|mo
 鱼|yú|con cá|danh từ|mo
 鞋|xié|giày|danh từ|mo
 最近|zuì jìn|dạo này, gần đây|danh từ chỉ thời gian|mo
 一共|yí gòng|tổng cộng|phó từ|mo
-分钟|fēn zhōng|phút (khoảng thời gian)|lượng từ chỉ thời gian|mo
-怎么样|zěn me yàng|thế nào|đại từ để hỏi|mo
 舒服|shū fu|dễ chịu, thoải mái|tính từ|mo
 有意思|yǒu yì si|thú vị|cụm tính từ|mo
 音乐|yīn yuè|âm nhạc|danh từ|mo
-公司|gōng sī|công ty|danh từ|mo
-便宜|pián yi|rẻ|tính từ|mo
 公园|gōng yuán|công viên|danh từ|mo
-出租车|chū zū chē|xe taxi|danh từ|mo
 饭馆|fàn guǎn|quán ăn|danh từ|mo
 服务员|fú wù yuán|người phục vụ|danh từ|mo
 自我|zì wǒ|bản thân, tự mình|đại từ|mo
-大家|dà jiā|mọi người|đại từ|mo
 越南|Yuè nán|Việt Nam|tên riêng|bo
 小文|Xiǎo Wén|Tiểu Văn (tên người)|tên riêng|bo
 大明|Dà Míng|Đại Minh (tên người)|tên riêng|bo
 王|Wáng|Vương (họ)|tên riêng|bo
 啊|a|à, nhé (trợ từ cuối câu)|trợ từ|bo
 张|zhāng|tấm, chiếc (vật mỏng, phẳng)|lượng từ|np
-件|jiàn|cái, chiếc (áo), việc|lượng từ|np
 位|wèi|vị (người, lịch sự)|lượng từ|np
-只|zhī|con, chiếc|lượng từ|np
 条|tiáo|con, sợi, chiếc (vật dài)|lượng từ|np
 辆|liàng|chiếc (xe)|lượng từ|np
 双|shuāng|đôi|lượng từ|np
 碗|wǎn|bát|lượng từ; danh từ|np
 斤|jīn|cân Trung Quốc (nửa kg)|lượng từ|np
-些|xiē|một vài (đi sau 一, 这, 那, 哪)|lượng từ|np
 每天|měi tiān|mỗi ngày|cụm từ|np
 但是|dàn shì|nhưng|liên từ|np
 一下|yí xià|một chút, thử|lượng từ|np
-可以|kě yǐ|được, được phép|động từ năng nguyện|np
 又|yòu|lại (việc đã lặp lại)|phó từ|np
 `;
-/* Ghi chú ngắn cho các từ trong 506 từ mà người mới hay nhầm (hiện ở mục "Ghi nhớ") */
+/* Ghi chú ngắn cho các thẻ học mà người mới hay nhầm (hiện ở mục "Ghi nhớ") */
 window.WORD_NOTES = `
+喂|Đề cương ghi wèi. Khi nghe điện thoại, nhiều người đọc thành wéi.
+只|Lượng từ zhī: 一只狗, 两只猫. Cùng chữ với phó từ 只 zhǐ "chỉ" (học sau).
+边|Chỉ phía, bên: 两边 (hai bên). Hay đi sau từ phương hướng: 左边, 北边, 旁边.
+有点儿|有点儿 + tính từ: hơi (thường điều không như ý): 有点儿冷. Còn 一点儿 đi sau tính từ hoặc trước danh từ: 快一点儿.
+不要|不要 + động từ = đừng, giống 别: 不要走 = 别走.
+可以|Xin phép hoặc được phép: 我可以进来吗？ Khác 会 (biết làm nhờ học) và 能 (có khả năng, điều kiện).
 二|Đếm số, số thứ tự, số ghép dùng 二 (十二, 第二). Trước lượng từ dùng 两.
 两|Dùng trước lượng từ: 两个, 两本; và 两点 (2 giờ).
 不|Phủ định ý muốn, thói quen, hiện tại, tương lai và 是. Phủ định 有 và việc đã không xảy ra thì dùng 没.
@@ -134,7 +129,11 @@ window.WORD_NOTES = `
 常|Phủ định là 不常.
 先|Trước; đứng trước động từ.
 一点儿|Một chút (lượng ít), sau động từ hoặc tính từ.
-一下儿|Một chút (làm thử, làm nhanh), sau động từ.
+一下儿|Một chút (làm thử, làm nhanh), sau động từ. Đề cương thi HSK ghi dạng không có 儿, cùng nghĩa.
+子|Đọc nhẹ zi khi làm hậu tố danh từ: 儿子, 孩子, 桌子, 杯子. Khi là chữ có nghĩa (con, ít dùng một mình) đọc zǐ.
+玩儿|Đề cương thi HSK ghi dạng không có 儿, cùng nghĩa. 儿 hay dùng trong khẩu ngữ phía Bắc.
+没事儿|Đề cương thi HSK ghi dạng không có 儿, cùng nghĩa.
+有时候|Đề cương thi HSK ghi 有时 (cấp 2), cùng nghĩa.
 一会儿|Một lát (thời gian).
 一些|Một vài, một ít.
 一起|Cùng nhau; đứng trước động từ.

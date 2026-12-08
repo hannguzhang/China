@@ -14,14 +14,14 @@ const keyOf=k=>k==='order'?'lorder':k;
 
 /* ---------- khu luyện tập ---------- */
 function prac(root,n){
-  A.cleanup(); S.unit=n; S.prev=false; L.put(n,{st:'prac'}); const u=UNITS[n-1], best=(S.best||{})['final-'+n];
+  A.cleanup(); S.unit=n; S.prev=false; L.put(n,{st:'prac'}); const u=A.uOf(n), best=(S.best||{})['final-'+n];
   const M=L.frame(root,{n,label:'Luyện tập (tùy chọn)',foot:`<button class="btn" id="ppath" type="button">Lộ trình bài</button><button class="btn primary" id="pend" type="button">Tổng kết bài →</button>`});
   const card=(attr,k,a,b,c,done)=>`<button type="button" class="gcard" data-${attr}="${k}"><span class="ghz">${a}</span><b>${b}</b><small>${c}</small>${done?'<em>Đã làm</em>':''}</button>`;
-  M.innerHTML=`<h2 class="sect"><span class="hz">${u.hz}</span> Luyện tập bài ${n}</h2><p class="lead">${L.finished(n)?'Bạn đã qua phần học chính. ':''}Chọn vài bài bạn thích, không cần làm hết.</p>
+  M.innerHTML=`<h2 class="sect"><span class="hz">${u.hz}</span> Luyện tập bài ${A.bn(n)}</h2><p class="lead">${L.finished(n)?'Bạn đã qua phần học chính. ':''}Chọn vài bài bạn thích, không cần làm hết.</p>
     <h3 class="eyebrow">Trò chơi từ vựng</h3><div class="gmenu">${GAMES.map(([k,a,b,c])=>card('g',k,a,b,c,did(keyOf(k),n))).join('')}</div>
     <h3 class="eyebrow">Luyện nghe</h3><div class="gmenu">${LIS.map(([k,a,b,c])=>card('l',k,`<span class="lvl">${a}</span>`,b,c,did(k,n))).join('')}</div>
     <h3 class="eyebrow">Luyện nói</h3><div class="gmenu">${SPK.map(([k,b])=>card('s',k,'说',b,'Nghe mẫu, ghi âm, nghe lại'+(k==='word'?', kiểm tra thanh điệu':''),did('spk'+k,n))).join('')}</div>
-    <h3 class="eyebrow">Kiểm tra cuối bài</h3><div class="gmenu"><button type="button" class="gcard" data-f="1"><span class="ghz">考</span><b>Kiểm tra ngắn</b><small>Từ vựng, ngữ pháp, nghe, đọc của bài ${n}.</small>${best!=null?`<em>Tốt nhất ${best}%</em>`:''}</button></div>`;
+    <h3 class="eyebrow">Kiểm tra cuối bài</h3><div class="gmenu"><button type="button" class="gcard" data-f="1"><span class="ghz">考</span><b>Kiểm tra ngắn</b><small>Từ vựng, ngữ pháp, nghe, đọc của bài ${A.bn(n)}.</small>${best!=null?`<em>Tốt nhất ${best}%</em>`:''}</button></div>`;
   $('#ppath').onclick=()=>{A.cleanup();L.goto('#bai')}; $('#pend').onclick=()=>{L.goStage(n,'end')};
   const open=(label,f)=>{A.cleanup();f(L.frame(root,{n,label}),()=>prac(root,n))};
   $$('[data-g]',M).forEach(b=>b.onclick=()=>{const k=b.dataset.g;open('Trò chơi',(el,back)=>k==='vc'?vc(n,back):k==='mem'?mem(el,n,back):A.hocx.run(keyOf(k),el,back))});
@@ -30,10 +30,10 @@ function prac(root,n){
   $('[data-f]',M).onclick=()=>final(root,n);
 }
 /* nhìn nghĩa đoán chữ */
-function vc(n,back){const ws=UNITS[n-1].words;A.runMC({key:'vc',title:'Nhìn nghĩa đoán chữ',rounds:sample(ws,Math.min(10,ws.length)).map(w=>A.m3.make.vc(w)),replay:()=>vc(n,back),back,backLabel:'Chọn bài khác'})}
+function vc(n,back){const ws=A.uOf(n).words;A.runMC({key:'vc',title:'Nhìn nghĩa đoán chữ',rounds:sample(ws,Math.min(10,ws.length)).map(w=>A.m3.make.vc(w)),replay:()=>vc(n,back),back,backLabel:'Chọn bài khác'})}
 /* lật thẻ ghi nhớ: 6 cặp */
 function mem(el,n,back){
-  A.cleanup(); const ws=A.sampleDistinct(UNITS[n-1].words,6), T=shuffle(ws.flatMap((w,i)=>[{i,h:1,t:w.h},{i,h:0,t:w.m}])); let a=-1,lock=false,ok=0,tries=0;
+  A.cleanup(); const ws=A.sampleDistinct(A.uOf(n).words,6), T=shuffle(ws.flatMap((w,i)=>[{i,h:1,t:w.h},{i,h:0,t:w.m}])); let a=-1,lock=false,ok=0,tries=0;
   el.innerHTML=`<div class="play"><div class="phead"><button class="back" id="pback">← Thoát</button><div class="ptitle">Lật thẻ ghi nhớ</div><div class="pstats"><span>Cặp <b id="mok">0</b>/${ws.length}</span><span>Lượt <b id="mtr">0</b></span></div></div><div class="memgrid">${T.map((x,k)=>`<button type="button" class="memt" data-k="${k}" aria-label="Thẻ ${k+1} đang úp"><span></span></button>`).join('')}</div></div>`;
   $('#pback').onclick=back; const B=$$('.memt',el);
   const face=(k,on)=>{const x=T[k];B[k].classList.toggle('on',on);B[k].firstChild.innerHTML=on?(x.h?`<span class="hz">${x.t}</span>`:esc(x.t)):'';B[k].setAttribute('aria-label',on?x.t:`Thẻ ${k+1} đang úp`)};
@@ -45,7 +45,7 @@ function mem(el,n,back){
 }
 /* ---------- nghe cấp 3: điền từ ---------- */
 function lfillRounds(n,max){
-  const u=UNITS[n-1], W=new Map(A.ALLWORDS.map(w=>[w.h,w])), own=new Set(u.words.map(w=>w.h));
+  const u=A.uOf(n), W=new Map(A.ALLWORDS.map(w=>[w.h,w])), own=new Set(u.words.map(w=>w.h));
   return shuffle(u.sents.filter(s=>s.tokens.length>=3&&s.tokens.length<=10)).map(s=>{
     const c=s.tokens.map((t,i)=>[t,i]).filter(([t])=>W.has(t)&&s.tokens.filter(x=>x===t).length===1), mine=c.filter(([t])=>own.has(t)); const p=(mine.length?mine:c)[Math.floor(Math.random()*(mine.length||c.length))]; if(!p)return null;
     const w=W.get(p[0]); let k=-1; const shown=s.raw.trim().split(/\s+/).map(x=>{const m=x.match(/^([^，。？！、：]*)(.*)$/);if(m[1])k++;return (m[1]&&k===p[1]?'＿＿':m[1])+m[2]}).join('');
@@ -66,7 +66,7 @@ function lcomp(n,back){A.runMC({key:'lcomp',title:'Nghe và hiểu',rounds:khoaR
 
 /* ---------- luyện nói: mỗi màn một mục ---------- */
 function items(n,k){
-  const u=UNITS[n-1];
+  const u=A.uOf(n);
   if(k==='word'){const l=L.get(n), nd=u.words.filter(w=>l.mark[w.h]===2), rest=u.words.filter(w=>l.mark[w.h]!==2);return [...nd,...shuffle(rest)].slice(0,10).map(w=>({h:w.h,p:pyPlain(w.p),m:w.m,syl:w.p.split(' '),tokens:[w.h]}))}
   if(k==='sent')return shuffle(u.sents.filter(s=>s.tokens.length>1)).slice(0,6).map(s=>({h:s.h,p:s.p,m:s.m,tokens:s.tokens,syl:[]}));
   const T=A.khoa.data[n].texts; return T[(L.get(n).sk||0)%T.length].lines.map(l=>({h:l.h,p:l.p,m:l.m,tokens:l.raw.replace(/[，。？！、：]/g,' ').trim().split(/\s+/),syl:[]}));
@@ -82,12 +82,12 @@ function say(root,n,k,i,list){
       catch(e){if(out.isConnected)out.innerHTML=`<div class="note warn">${A.speech.errorHelp(e.message)}</div>`}finally{hb.disabled=false}};
     if(A.speech.consentNeeded()){$('#sres').innerHTML=A.speech.consentHTML();A.speech.bindConsent(go)}else go()};
   $('#spv').onclick=()=>i?say(root,n,k,i-1,I):prac(root,n);
-  $('#snx').onclick=()=>{if(i<I.length-1)return say(root,n,k,i+1,I);bump(`spk${k}-${n}`);if(k==='khoa')L.put(n,{sk:(L.get(n).sk||0)+1});A.addXP(4,'Luyện nói',`Bài ${n} · ${I.length} mục`);prac(root,n)};
+  $('#snx').onclick=()=>{if(i<I.length-1)return say(root,n,k,i+1,I);bump(`spk${k}-${n}`);if(k==='khoa')L.put(n,{sk:(L.get(n).sk||0)+1});A.addXP(4,'Luyện nói',`Bài ${A.bn(n)} · ${I.length} mục`);prac(root,n)};
 }
 
 /* ---------- kiểm tra cuối bài ---------- */
 function finalRounds(n){
-  const u=UNITS[n-1], ws=sample(u.words,Math.min(6,u.words.length)), tag=(r,c)=>({...r,cat:c}), out=[];
+  const u=A.uOf(n), ws=sample(u.words,Math.min(6,u.words.length)), tag=(r,c)=>({...r,cat:c}), out=[];
   ws.slice(0,2).forEach(w=>out.push(tag(A.m3.make.cv(w),'từ vựng'))); ws.slice(2,4).forEach(w=>out.push(tag(A.m3.make.vc(w),'từ vựng')));
   const G=A.gram.forUnit(n); if(G.length){const q=shuffle(G.flatMap(x=>x.g.q.map(q=>({g:x.g,q})))).slice(0,3);A.gram.rounds(q).forEach(r=>out.push(tag(r,'ngữ pháp')))}
   ws.slice(4,6).forEach(w=>{const ds=A.distract(w,3,'h',u.words);out.push({word:w,cat:'nghe',prompt:`<div class="q">Nghe và chọn chữ đúng</div>${A.listenBtns()}`,options:shuffle([w,...ds]).map(x=>({ok:x.h===w.h,w:x,html:`<span class="hz">${x.h}</span>`})),onShow:()=>A.bindListen(w.h)})});
@@ -98,8 +98,8 @@ function final(root,n){
   A.cleanup(); const R=finalRounds(n), by={}; let i=0;
   R.forEach(r=>{const old=r.after;r.after=ok=>{const b=by[r.cat]=by[r.cat]||[0,0];b[1]++;if(ok)b[0]++;if(old)old(ok)}});
   L.frame(root,{n,label:'Kiểm tra cuối bài'});
-  A.runMC({key:'final',noBest:true,title:`Kiểm tra bài ${n}`,rounds:R,replay:()=>final(root,n),back:()=>prac(root,n),done:r=>{
-    const pct=Math.round(r.correct/Math.max(1,r.total)*100); if(!S.best)S.best={}; S.best['final-'+n]=Math.max(S.best['final-'+n]||0,pct); bump('final-'+n); A.addXP(5+r.correct,'Kiểm tra cuối bài',`Bài ${n} · ${r.correct}/${r.total}`);
+  A.runMC({key:'final',noBest:true,title:`Kiểm tra bài ${A.bn(n)}`,rounds:R,replay:()=>final(root,n),back:()=>prac(root,n),done:r=>{
+    const pct=Math.round(r.correct/Math.max(1,r.total)*100); if(!S.best)S.best={}; S.best['final-'+n]=Math.max(S.best['final-'+n]||0,pct); bump('final-'+n); A.addXP(5+r.correct,'Kiểm tra cuối bài',`Bài ${A.bn(n)} · ${r.correct}/${r.total}`);
     const M=L.frame(root,{n,label:'Kết quả kiểm tra',pct:100,foot:'<button class="btn" id="fre" type="button">Làm lại</button><button class="btn primary" id="fend" type="button">Tổng kết bài →</button>'});
     const weak=Object.entries(by).filter(([,[a,b]])=>b&&a/b<.67).map(([c])=>c);
     M.innerHTML=`<section class="lvword"><div class="lvhz hz" style="font-size:72px">${pct>=80?'优':pct>=60?'良':'加油'}</div><h2 class="sect">Đúng ${r.correct}/${r.total} câu</h2><div class="rstats">${Object.entries(by).map(([c,[a,b]])=>`<div><b>${a}/${b}</b><small>${c}</small></div>`).join('')}</div>

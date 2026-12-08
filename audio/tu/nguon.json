@@ -214,5 +214,29 @@
   "giay_phep": "CC0",
   "nguon": "https://upload.wikimedia.org/wikipedia/commons/3/34/LL-Q9192_%28cmn%29-CanonNi-%E4%B8%8B%E9%9B%A8.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
   "ghi_chu": "Wikimedia Commons File:LL-Q9192 (cmn)-CanonNi-下雨.wav"
+ },
+ "你好": {
+  "nguoi_doc": "Luilui6666",
+  "giay_phep": "CC BY-SA 4.0",
+  "nguon": "https://upload.wikimedia.org/wikipedia/commons/7/77/LL-Q9192_%28cmn%29-Luilui6666-%E4%BD%A0%E5%A5%BD.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "ghi_chu": "Wikimedia Commons File:LL-Q9192 (cmn)-Luilui6666-你好.wav"
+ },
+ "出租车": {
+  "nguoi_doc": "CanonNi",
+  "giay_phep": "CC0",
+  "nguon": "https://upload.wikimedia.org/wikipedia/commons/0/0f/LL-Q9192_%28cmn%29-CanonNi-%E5%87%BA%E7%A7%9F%E8%BD%A6.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "ghi_chu": "Wikimedia Commons File:LL-Q9192 (cmn)-CanonNi-出租车.wav"
+ },
+ "红色": {
+  "nguoi_doc": "Luilui6666",
+  "giay_phep": "CC BY-SA 4.0",
+  "nguon": "https://upload.wikimedia.org/wikipedia/commons/c/c0/LL-Q9192_%28cmn%29-Luilui6666-%E7%BA%A2%E8%89%B2.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "ghi_chu": "Wikimedia Commons File:LL-Q9192 (cmn)-Luilui6666-红色.wav"
+ },
+ "绿茶": {
+  "nguoi_doc": "Luilui6666",
+  "giay_phep": "CC BY-SA 4.0",
+  "nguon": "https://upload.wikimedia.org/wikipedia/commons/f/f9/LL-Q9192_%28cmn%29-Luilui6666-%E7%BB%BF%E8%8C%B6.wav?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "ghi_chu": "Wikimedia Commons File:LL-Q9192 (cmn)-Luilui6666-绿茶.wav"
  }
 }

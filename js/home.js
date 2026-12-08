@@ -37,7 +37,8 @@ register('home',root=>{
   const D=A.dash, P=window.ART||{}; A.setMain(root);
   document.body.classList.add('home-on'); A.onCleanup(()=>document.body.classList.remove('home-on'));
   const o=D?D.overview():null, pct=o?o.pct:0, R=2*Math.PI*52;
-  const khoa=Object.values(window.KHOA||{}).reduce((a,k)=>a+(k.texts||[]).length,0), gram=(window.GRAMMAR||[]).length;
+  /* chỉ đếm bài khóa của cấp đang học (window.KHOA có cả bài HSK 2 từ bước 2) */
+  const khoa=A.UNITS.reduce((a,u)=>a+(((window.KHOA||{})[u.n]||{}).texts||[]).length,0), gram=A.gram?A.gram.list.length:(window.GRAMMAR||[]).length;
   const best=(S.exams||[]).length?Math.max(...S.exams.map(e=>Math.round(e.s*100/(e.max||100)))):null;
   const fmt=m=>m<60?`${m} phút`:`${Math.floor(m/60)} giờ${m%60?` ${m%60}p`:''}`;
   const tip=TIPS[Math.floor(Date.now()/864e5)%TIPS.length];
@@ -66,7 +67,7 @@ register('home',root=>{
    </div>
    <section class="hsec" aria-labelledby="hst"><div class="hsech"><h2 id="hst">Bắt đầu học ngay</h2><a href="#bai">Học theo bài ${ico('arrow')}</a></div>
     <div class="hcards">
-     ${card('#bai','c1','Học từ vựng',`${ALLWORDS.length} từ HSK 1, ${UNITS.length} bài`,'vocab')}
+     ${card('#bai','c1','Học từ vựng',`${ALLWORDS.length} từ ${A.thiName||'HSK 1'}, ${UNITS.length} bài`,'vocab')}
      ${card('#hoc','c2','Bài khóa',`${khoa} bài khóa`,'khoa')}
      ${card('#nguphap','c3','Ngữ pháp',`${gram} thẻ ngữ pháp`,'gram')}
      ${card('#quiz','c4','Luyện tập','Quiz, trò chơi, kiểm tra','prac')}

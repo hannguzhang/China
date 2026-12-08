@@ -2,24 +2,61 @@
 (function(){
 const W = window;
 
-/* ---------- dữ liệu ---------- */
-const UNITS = W.HSK1_RAW.map((r,i)=>({
-  n:i+1, t:r[0], hz:r[1],
-  words:r[2].trim().split('\n').map(l=>{const [h,p,m]=l.split('|');return {h:h.trim(),p:p.trim(),m:m.trim(),U:i+1}}),
-  sents:r[3].trim().split('\n').map(l=>{const [s,p,m]=l.split('|');return mkSent(s,p,m,i+1)})
-}));
+/* ---------- dữ liệu ----------
+   Cấp độ: HSK1_RAW (js/data-hsk1.js) và HSK2_RAW (js/data-hsk2.js, có thể chưa có). Số bài n đánh TOÀN CỤC:
+   HSK 1 là bài 1–22, HSK 2 nối tiếp từ 23. Mọi khóa tiến độ (S.lesson[n], khoa-n, final-n…) nhờ vậy không trùng giữa hai cấp
+   và không phải đổi tên khóa cũ. Mỗi bài có thêm k (số thứ tự trong cấp, hiển thị "Bài k") và L (cấp).
+   UNITS / ALLWORDS / ALLSENTS: chỉ cấp đang học (S.level) — các mô-đun cũ dùng như trước, ở HSK 1 chạy y hệt.
+   ALL_UNITS / ALL_WORDS: mọi cấp (SRS, kiểm tra dữ liệu). KNOWN_WORDS / KNOWN_SENTS: các cấp đến cấp đang học (tra nghĩa khi chạm từ). */
+const LEVELS=[{L:1,name:'HSK 1',raw:W.HSK1_RAW||[]},{L:2,name:'HSK 2',raw:W.HSK2_RAW||[]}];
+let unitOff=0;
+const ALL_UNITS=LEVELS.flatMap(lv=>{const us=lv.raw.map((r,i)=>mkUnit(r,unitOff+i+1,lv.L,i+1));unitOff+=us.length;return us});
+function mkUnit(r,n,L,k){
+  return {n, k, L, t:r[0], hz:r[1], onH:(r[4]||'').split(/\s+/).filter(Boolean),
+    words:r[2].trim().split('\n').map(l=>{const [h,p,m,pos]=l.split('|');const w={h:h.trim(),p:p.trim(),m:m.trim(),U:n};if(L>1){w.L=L;if(pos&&pos.trim())w.pos=pos.trim()}return w}),
+    sents:(r[3]||'').trim().split('\n').filter(l=>l.trim()).map(l=>{const [s,p,m]=l.split('|');return mkSent(s,p,m,n)})};
+}
 function mkSent(s,p,m,U){
   return {raw:s.trim(), tokens:s.replace(/[。？！，、：]/g,' ').trim().split(/\s+/), h:s.replace(/\s+/g,''), p:p.trim(), m:m.trim(), U};
 }
-const ALLWORDS = UNITS.flatMap(u=>u.words);
-const ALLSENTS = UNITS.flatMap(u=>u.sents);
+const BYN=new Map(ALL_UNITS.map(u=>[u.n,u]));
+/* u.on: thẻ của cấp trước thuộc đề cương cấp này ("ôn lại", phần tử thứ 5 của bài HSK 2). Chỉ là danh sách để xem và ôn:
+   thẻ vẫn thuộc bài cũ, khóa SRS là chữ Hán như cũ, không tính vào số từ của bài. */
+{const WBY=new Map(ALL_UNITS.flatMap(u=>u.words.map(w=>[w.h,w])));ALL_UNITS.forEach(u=>{u.on=u.onH.map(h=>WBY.get(h)).filter(w=>w&&w.U<u.n)})}
+const hasLevel=L=>ALL_UNITS.some(u=>u.L===L);
 
 /* ---------- trạng thái ---------- */
 const KEY='hanngu30-hsk-v2';
-const S={xp:0,streak:0,last:'',box:{},unit:1,prev:false,rate:0.85,fmode:'hv',best:{},exams:[],speak:{},wrote:{},tab:'vocab',name:'',log:[],days:{}};
+/* level, unitBy: tùy chọn theo máy (như giọng đọc). Có sẵn giá trị mặc định để khi gộp đồng bộ, bản của máy này luôn thắng. */
+const S={xp:0,streak:0,last:'',box:{},unit:1,prev:false,rate:0.85,fmode:'hv',best:{},exams:[],speak:{},wrote:{},tab:'vocab',name:'',log:[],days:{},level:1,unitBy:{}};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-if(!UNITS[S.unit-1])S.unit=1;
+const LEVEL=hasLevel(+S.level)?+S.level:1;
+const UNITS=ALL_UNITS.filter(u=>u.L===LEVEL);
+const ALLWORDS = UNITS.flatMap(u=>u.words);
+const ALLSENTS = UNITS.flatMap(u=>u.sents);
+const ALL_WORDS = ALL_UNITS.flatMap(u=>u.words);
+const KNOWN_WORDS = ALL_UNITS.filter(u=>u.L<=LEVEL).flatMap(u=>u.words);
+const KNOWN_SENTS = ALL_UNITS.filter(u=>u.L<=LEVEL).flatMap(u=>u.sents);
+const FIRST=UNITS[0].n, LASTN=UNITS[UNITS.length-1].n;
+const uOf=n=>BYN.get(+n);
+const inLevel=n=>{const u=BYN.get(+n);return !!u&&u.L===LEVEL};
+/* số bài hợp lệ trong cấp đang học (thay cho Math.min(UNITS.length,Math.max(1,n))) */
+const clampU=n=>inLevel(n)?+n:FIRST;
+/* số bài hiển thị: thứ tự trong cấp (HSK 1 trùng với n) */
+const bn=n=>{const u=BYN.get(+n);return u?u.k:n};
+/* nhãn bài kèm cấp khi bài thuộc cấp khác cấp đang học (ví dụ thẻ ôn "Cả HSK 1 + 2") */
+const bTag=n=>{const u=BYN.get(+n);if(!u)return 'Bài '+n;return (u.L!==LEVEL?(LEVELS.find(x=>x.L===u.L)||{}).name+' · ':'')+'Bài '+u.k};
+if(!inLevel(S.unit))S.unit=inLevel((S.unitBy||{})[LEVEL])?+S.unitBy[LEVEL]:FIRST;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} if(W.onAppSave)W.onAppSave()}
+/* đổi cấp: nhớ bài đang học của cấp cũ, mở bài đã nhớ của cấp mới, rồi tải lại trang (các mô-đun đọc dữ liệu cấp lúc tải) */
+function setLevel(L){
+  L=+L; if(L===LEVEL||!hasLevel(L))return false;
+  S.unitBy={...(S.unitBy||{}),[LEVEL]:S.unit}; S.level=L;
+  const first=ALL_UNITS.find(u=>u.L===L).n, k=(S.unitBy||{})[L], ok=BYN.get(+k);
+  S.unit=ok&&ok.L===L?+k:first; S.prev=false; save();
+  if(!W.APP_NO_RELOAD)location.reload();
+  return true;
+}
 
 const $=(s,el=document)=>el.querySelector(s);
 const $$=(s,el=document)=>[...el.querySelectorAll(s)];
@@ -27,7 +64,7 @@ const $$=(s,el=document)=>[...el.querySelectorAll(s)];
    0 chưa học · 1 đang học · 2 đang ôn · 3 khoảng ôn ≥ 7 ngày · 5 nhớ dài hạn.
    Trò chơi và bài kiểm tra không ghi vào đây; S.box cũ vẫn được giữ trong dữ liệu nhưng không dùng để hiển thị. */
 const box=w=>{const c=S.review&&S.review[w.h];if(!c||c.state==='new')return 0;if(c.state==='learning')return 1;if(c.state==='mastered')return 5;return c.interval>=7?3:2};
-const unit=()=>UNITS[S.unit-1];
+const unit=()=>uOf(clampU(S.unit));
 function dayStr(d){return d.toLocaleDateString('en-CA')}
 /* ---------- nhật ký học: theo ngày (XP, phút, từ mới) và từng hoạt động ---------- */
 /* số từ "đã thuộc" dùng chung cho thanh trên cùng, trang chủ và Lịch sử: số từ nhớ dài hạn theo SRS (khoảng ôn ≥ 21 ngày) */
@@ -285,7 +322,7 @@ function showResult({title,score,correct,total,xp,replay,back,backLabel,bestKey,
   let best='';
   if(bestKey&&score!=null){const old=S.best[bestKey]||0;if(score>old){S.best[bestKey]=score;best=old?'Kỷ lục mới!':''}}
   if(bestKey){if(!S.done||typeof S.done!=='object')S.done={};S.done[bestKey]=(S.done[bestKey]||0)+1}
-  addXP(xp,title,`Bài ${S.unit} · đúng ${correct}/${total}${score!=null?" · "+score+" điểm":""}`);
+  addXP(xp,title,`Bài ${bn(S.unit)} · đúng ${correct}/${total}${score!=null?" · "+score+" điểm":""}`);
   MAIN.innerHTML=`<div class="result">
     <div class="seal ${g.length>1?'long':''}">${g}</div><h2>${title}</h2><p class="gloss">${g} · ${gl} ${best?'· '+best:''}</p>
     <div class="rstats"><div><b>${correct}/${total}</b><small>đúng</small></div>${score!=null?`<div><b>${score}</b><small>điểm</small></div>`:''}<div><b>+${Math.round(xp)}</b><small>XP</small></div></div>
@@ -352,7 +389,7 @@ function runMC(cfg){
 
 /* ---------- menu thẻ ---------- */
 function menu(el,list,intro){
-  el.innerHTML=`${intro||''}<div class="gmenu">${list.map(g=>`<button class="gcard" data-k="${g.k}"><span class="ghz">${g.hz}</span><b>${g.name}</b><small>${g.d}</small>${g.k&&!g.nobest?`<em>Kỷ lục bài ${S.unit}: ${S.best[g.k+'-'+S.unit]||'chưa có'}</em>`:''}</button>`).join('')}</div>`;
+  el.innerHTML=`${intro||''}<div class="gmenu">${list.map(g=>`<button class="gcard" data-k="${g.k}"><span class="ghz">${g.hz}</span><b>${g.name}</b><small>${g.d}</small>${g.k&&!g.nobest?`<em>Kỷ lục bài ${bn(S.unit)}: ${S.best[g.k+'-'+S.unit]||'chưa có'}</em>`:''}</button>`).join('')}</div>`;
   $$('.gcard',el).forEach(b=>b.onclick=()=>list.find(g=>g.k===b.dataset.k).run());
 }
 const listenBtns=()=>`<div class="listenbtns"><button class="lbtn" id="play" aria-label="Nghe">${ICON.spk}</button><button class="lbtn slow" id="slow" aria-label="Nghe chậm">Chậm</button></div>`;
@@ -362,8 +399,8 @@ function bindListen(text,auto=true){
   if(auto)timers.push(setTimeout(()=>speak(text,false,p),250));
 }
 function unitSelect(onChange){
-  return {html:`<label class="unitpick">Bài <select id="usel">${UNITS.map(u=>`<option value="${u.n}" ${u.n===S.unit?'selected':''}>${u.n}. ${esc(u.t)}</option>`).join('')}</select>
-    <span><input type="checkbox" id="uprev" ${S.prev?'checked':''} ${S.unit===1?'disabled':''}> Gộp các bài trước</span></label>`,
+  return {html:`<label class="unitpick">Bài <select id="usel">${UNITS.map(u=>`<option value="${u.n}" ${u.n===S.unit?'selected':''}>${u.k}. ${esc(u.t)}</option>`).join('')}</select>
+    <span><input type="checkbox" id="uprev" ${S.prev?'checked':''} ${S.unit===FIRST?'disabled':''}> Gộp các bài trước</span></label>`,
     bind(){const s=$('#usel');if(s)s.onchange=()=>{S.unit=+s.value;save();onChange()};const p=$('#uprev');if(p)p.onchange=()=>{S.prev=p.checked;save();onChange()}}};
 }
 
@@ -406,6 +443,23 @@ function navBind(){
   /* Tab ra khỏi nhóm đang mở thì đóng danh sách */
   nav.addEventListener('focusout',e=>{const t=e.relatedTarget;if(!t)return;const g=$('.ngbtn[aria-expanded="true"]',nav);if(g&&!g.parentNode.contains(t))navClose()});
 }
+/* trang chỉ có nội dung của một số cấp (ví dụ đề kiểm tra cấp 1): ở cấp khác hiện thông báo thay vì trộn nội dung hai cấp */
+const ONLY={thi:[1],hoithoai:[1],dochieu:[1]};
+const levelName=L=>(LEVELS.find(x=>x.L===L)||{}).name||('HSK '+L);
+function levelNotice(root,name){
+  const it=NAV.find(x=>x[0]===name), L=ONLY[name][0];
+  root.innerHTML=`<section class="lvnote"><h2 class="sect">${esc(it?it[1]:name)}</h2><p>Phần này hiện chỉ có nội dung ${levelName(L)}. Nội dung ${levelName(LEVEL)} đang được biên soạn.</p>
+    <div class="row l"><button class="btn primary" type="button" id="lvgo">Chuyển sang ${levelName(L)}</button><a class="btn" href="#home">Về trang chủ</a></div></section>`;
+  $('#lvgo',root).onclick=()=>setLevel(L);
+}
+/* nút chuyển cấp ở đầu trang: chỉ hiện khi có từ hai cấp có dữ liệu */
+function levelSwitch(){
+  const box=$('#lvsw'); if(!box)return;
+  const ls=LEVELS.filter(x=>hasLevel(x.L)); if(ls.length<2){box.hidden=true;return}
+  box.innerHTML=ls.map(x=>`<button type="button" data-lv="${x.L}" class="${x.L===LEVEL?'on':''}" aria-pressed="${x.L===LEVEL}">${esc(x.name)}</button>`).join('');
+  box.hidden=false; document.body.dataset.level=LEVEL;
+  box.onclick=e=>{const b=e.target.closest('[data-lv]');if(b)setLevel(b.dataset.lv)};
+}
 function register(name,fn){ROUTES[name]=fn}
 function route(){
   cleanup(); stopListen(); if('speechSynthesis' in W)speechSynthesis.cancel();
@@ -416,11 +470,12 @@ function route(){
   $$('#nav a').forEach(a=>{const on=a.dataset.r===navName;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   $$('#nav .ng').forEach(li=>li.classList.toggle('on',!!$(`a[data-r="${navName}"]`,li)));
   const root=$('#root'); root.innerHTML=''; MAIN=root;
-  ROUTES[name](root);
+  if(ONLY[name]&&!ONLY[name].includes(LEVEL))levelNotice(root,name);
+  else ROUTES[name](root);
   window.scrollTo(0,0);
 }
 function start(){
-  $('#nav').innerHTML=navHTML(); navBind();
+  $('#nav').innerHTML=navHTML(); navBind(); levelSwitch();
   renderStats();
   W.addEventListener('hashchange',route);
   route();
@@ -436,14 +491,14 @@ const MODS=[
   ['noi','说','Luyện nói','Đọc to câu mẫu, xem chữ nào máy nhận diện được; ghi âm giọng mình để so với mẫu.'],
   ['shadow','跟','Shadowing','Nghe từng câu rồi nói đuổi theo ngay, có ngắt chờ, lặp câu, nghe chay và đối chiếu chữ nhận diện được.','Mới'],
   ['hoithoai','话','Hội thoại','10 hội thoại theo tình huống, nghe từng câu và đóng vai.'],
-  ['nguphap','语','Lượng từ & ngữ pháp',`${(W.GRAMMAR||[]).length} thẻ ngữ pháp theo 48 điểm cấp 1 của GF0025-2021 (kèm thẻ bổ sung), 20 lượng từ thông dụng, kèm bài tập.`],
+  ['nguphap','语','Lượng từ & ngữ pháp',LEVEL===2?`${(W.GRAMMAR||[]).filter(g=>(+g.lv||1)===2).length} thẻ ngữ pháp HSK 2 theo đề cương thi HSK 2025, ôn lại thẻ HSK 1 liên quan, 20 lượng từ thông dụng, kèm bài tập.`:`${(W.GRAMMAR||[]).filter(g=>(+g.lv||1)===1).length} thẻ ngữ pháp theo 48 điểm cấp 1 của GF0025-2021 (kèm thẻ bổ sung), 20 lượng từ thông dụng, kèm bài tập.`],
   ['quiz','测','Mini quiz','Chọn phạm vi, dạng bài và số câu: Trung → Việt, Việt → Trung, đúng/sai, nhìn hình, điền từ, đối đáp.','Mới'],
   ['dochieu','读','Đọc hiểu','Đoạn văn ngắn chỉ dùng từ cấp 1, nghe từng câu, chạm từ xem nghĩa và trả lời câu hỏi.','Mới'],
   ['chinhta','听','Chép chính tả','Nghe câu rồi gõ lại bằng chữ Hán hoặc pinyin, web so từng chữ.','Mới'],
   ['sodo','词','Sơ đồ từ ghép','Một chữ Hán nối với các từ chứa nó, kèm bài điền chữ còn thiếu.','Mới'],
   ['tukho','典','Kho từ',`Tra ${ALLWORDS.length} từ theo chữ, pinyin hoặc nghĩa; xem câu ví dụ, bộ thủ, thứ tự nét và từ cùng chữ.`,'Mới'],
   ['bothu','部','214 bộ thủ','Tra bộ thủ theo số nét, xem ví dụ trong từ HSK và chơi đoán nghĩa.'],
-  ['thi','考','Kiểm tra tổng hợp cấp 1','Đề luyện tập nội bộ 40 câu nghe và đọc theo danh sách GF0025-2021, bấm giờ, chấm điểm, xem lại câu sai.'],
+  ['thi','考','Kiểm tra tổng hợp cấp 1','Đề luyện tập nội bộ 40 câu nghe và đọc từ các thẻ của web, bấm giờ, chấm điểm, xem lại câu sai.'],
   ['lichsu','历','Lịch sử học','Lịch các ngày đã học, số phút, XP, từ mới mỗi ngày và nhật ký từng bài. Sao lưu tiến độ sang máy khác.'],
 ];
 function ago(t){
@@ -474,19 +529,24 @@ function bindHello(root){
 function curBlock(){
   const C=W.App&&W.App.CURRICULUM; if(!C)return '';
   const v=C.version, s=C.stats(), R=C.REFERENCE;
+  if(s.pending)return `<section class="curcard" aria-labelledby="curttl"><div class="curmain"><p class="eyebrow" id="curttl">Chương trình học hiện tại</p>
+      <h2>${esc(v.name)}</h2><p class="curgoal">${esc(v.goal)}.</p>
+      <ul class="curfacts"><li><b>${s.total}</b><span>thẻ học</span></li><li><b>${s.units}</b><span>bài học</span></li></ul></div>
+    <details class="curmore"><summary>Nguồn và cách đối chiếu</summary><p>${esc(v.note)}</p></details></section>`;
   return `<section class="curcard" aria-labelledby="curttl">
     <div class="curmain"><p class="eyebrow" id="curttl">Chương trình học hiện tại</p>
       <h2>${esc(v.name)}</h2>
       <p class="curgoal">${esc(v.goal)}.</p>
       <ul class="curfacts">
         <li><b>${s.total}</b><span>thẻ học</span></li>
-        <li><b>${s.matched}</b><span>khớp danh sách tham chiếu</span></li>
-        <li><b>${s.supplementary}</b><span>mục bổ sung</span></li>
+        <li><b>${s.cap30.thi}</b><span>từ thi HSK 1</span></li>
+        <li><b>${s.cap30.moRong}</b><span>từ mở rộng</span></li>
         <li><b>${s.units}</b><span>bài học</span></li>
       </ul></div>
     <details class="curmore"><summary>Nguồn và cách đối chiếu</summary>
       <p>${esc(v.note)}</p>
-      <p>Đối chiếu ngày ${esc(R.checkedAt.split('-').reverse().join('/'))} với bộ dữ liệu <a href="${R.url}" target="_blank" rel="noopener">${esc(R.name)}</a> (${R.refTotal||R.words.length} mục, bản số hóa của bên thứ ba, không phải văn bản gốc của tiêu chuẩn): ${s.matched}/${s.total} thẻ có trong danh sách, ${s.duplicates} thẻ trùng, ${s.refMissing} mục của danh sách chưa có trên web.</p>
+      <p>Đề cương thi HSK 1 có ${s.cap30.tongThi} từ: ${s.cap30.thieu?`${s.cap30.tongThi-s.cap30.thieu} từ đã có thẻ, ${s.cap30.thieu} từ chưa có thẻ.`:`từ nào cũng đã có thẻ${s.cap30.moi?` (${s.cap30.moi} thẻ thêm ngày 04/12/2026, nằm ở cuối danh sách từ của mỗi bài)`:''}.`} ${s.cap30.theoQuyetDinh} thẻ (子, 没, 杯) được tính là HSK 1 vì có trong phần ngữ pháp HSK 1 hoặc danh sách GF0025. Xem <a href="${C.EXAM.url}" target="_blank" rel="noopener">đề cương chính thức</a>.</p>
+      <p>Đối chiếu ngày ${esc(R.checkedAt.split('-').reverse().join('/'))} với bộ dữ liệu <a href="${R.url}" target="_blank" rel="noopener">${esc(R.name)}</a> (${R.refTotal||R.words.length} mục, bản số hóa của bên thứ ba, không phải văn bản gốc của tiêu chuẩn): ${s.matched}/${s.total} thẻ có trong danh sách${s.cap30.moi?` (${s.cap30.moi} thẻ thêm theo đề cương thi không thuộc danh sách này)`:''}, ${s.duplicates} thẻ trùng, ${s.refMissing} mục của danh sách chưa có trên web.</p>
       <p>${s.pinyinNoted} từ được ghi pinyin theo cách đọc thực tế (biến điệu của 一, 不 và khinh thanh), khác cách ghi thanh gốc của bộ tham chiếu. Nghĩa tiếng Việt, câu mẫu và bài luyện do web biên soạn để tự học.</p>
     </details>
   </section>`;
@@ -503,8 +563,8 @@ register('home',root=>{
       ${S.name?helloBlock():''}
       <h1 class="display">Hán Ngữ<br>3.0</h1>
       <p class="sub">Nói được tiếng Trung với <span class="pill"><i></i>${ALLWORDS.length} từ</span></p>
-      ${D?D.ctaBlock():`      <div class="cta"><a class="btn primary bigbtn" href="#hoc">${known?`Học tiếp bài ${u.n}`:'Bắt đầu học'}</a>
-        <p class="cta-note">Học miễn phí theo danh sách từ HSK 3.0 – GF0025-2021, không cần đăng ký tài khoản.</p></div>
+      ${D?D.ctaBlock():`      <div class="cta"><a class="btn primary bigbtn" href="#hoc">${known?`Học tiếp bài ${u.k}`:'Bắt đầu học'}</a>
+        <p class="cta-note">Học miễn phí HSK 1 theo đề cương thi HSK 2025, không cần đăng ký tài khoản.</p></div>
       <div class="hstats">
         <div><small>Chưa thuộc</small><span class="old">${ALLWORDS.length-known} từ</span></div>
         <span class="badge">${Math.round(known/ALLWORDS.length*100)}%</span>
@@ -536,7 +596,7 @@ function pic(h,size=64){
   return `<span class="pic" style="--ps:${size}px" aria-hidden="true">${e.map(x=>`<img src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/${twCode(x)}.svg" alt="${x}" loading="lazy" draggable="false" onerror="this.replaceWith(document.createTextNode(this.alt))">`).join('')}</span>`;
 }
 
-W.App={helloBlock,bindHello,curBlock,UNITS,EMOJI,pic,dayStr,knownCount,ago,logAct,KEY,route:()=>route(),ALLWORDS,ALLSENTS,S,save,$,$$,box,unit,addXP,renderStats,toast,rand,shuffle,sample,esc,toneOf,retone,baseSyl,pyHTML,pyPlain,pyKeys,
+W.App={bTag,LEVEL,LEVELS,ALL_UNITS,ALL_WORDS,KNOWN_WORDS,KNOWN_SENTS,uOf,inLevel,clampU,bn,FIRST,LASTN,setLevel,hasLevel,levelName,levelOnly:(name,ls)=>{if(ls)ONLY[name]=ls;else delete ONLY[name]},helloBlock,bindHello,curBlock,UNITS,EMOJI,pic,dayStr,knownCount,ago,logAct,KEY,route:()=>route(),ALLWORDS,ALLSENTS,S,save,$,$$,box,unit,addXP,renderStats,toast,rand,shuffle,sample,esc,toneOf,retone,baseSyl,pyHTML,pyPlain,pyKeys,
   unitWords,unitSents,distract,near,pyKey,sampleDistinct,mastery,ICON,speak,tts,audioSession,canAuto,voiceWarn,voicePicker,bindPicker,listen,stopListen,SR,scoreSpeech,bestMatch,markHTML,recogWarn,strip,
   cleanup,setKey:f=>keyHandler=f,addTimer:t=>timers.push(t),setRaf:r=>raf=r,onCleanup:f=>cleanups.push(f),
   main,setMain,showResult,runMC,menu,listenBtns,bindListen,unitSelect,register,start,mkSent};

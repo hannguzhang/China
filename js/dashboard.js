@@ -47,26 +47,26 @@ function go(step){
 }
 
 /* ---------- tiến độ ---------- */
-const wordsOf=n=>UNITS[n-1].words;
+const wordsOf=n=>A.uOf(n).words;
 function introduced(ws){return ws.filter(w=>R().status(w.h)!=='new').length}
 function unitSteps(n){
-  const u=UNITS[n-1], ws=u.words, intro=introduced(ws), d=k=>(S.done||{})[`${k}-${n}`]>0;
+  const u=A.uOf(n), ws=u.words, intro=introduced(ws), d=k=>(S.done||{})[`${k}-${n}`]>0;
   const spoke=u.sents.some(s=>(S.speak||{})[s.h]!=null);
   const steps=[
     /* màn học từng từ (js/lesson-vocab.js); xong khi đã đi hết các từ, hoặc mọi từ đã có trong SRS như trước */
-    {k:'vocab',t:`Học từ mới bài ${n}`,detail:(v=>v.seen?`Đã xem ${v.seen}/${v.total} từ`:`${v.total} từ`)(A.lesson.vocabStat(n)),done:A.lesson.vocabStat(n).done,
+    {k:'vocab',t:`Học từ mới bài ${A.bn(n)}`,detail:(v=>v.seen?`Đã xem ${v.seen}/${v.total} từ`:`${v.total} từ`)(A.lesson.vocabStat(n)),done:A.lesson.vocabStat(n).done,
       route:'baihoc',prep:()=>{A.lesson.aim(n,'vocab')}},
     /* xong khi đã trả lời hết câu hỏi bài khóa của bài (S.done['khoa-n'], js/khoa.js) */
-    ...(A.khoa&&A.khoa.has(n)?[{k:'khoa',t:`Đọc bài khóa bài ${n}`,detail:`${window.KHOA[n].texts.length} bài khóa và ${A.khoa.nq(n)} câu hỏi`,done:d('khoa'),
+    ...(A.khoa&&A.khoa.has(n)?[{k:'khoa',t:`Đọc bài khóa bài ${A.bn(n)}`,detail:`${window.KHOA[n].texts.length} bài khóa và ${A.khoa.nq(n)} câu hỏi`,done:d('khoa'),
       route:'baihoc',prep:()=>{A.lesson.aim(n,'khoa')}}]:[]),
     /* chỉ bài có điểm ngữ pháp (js/grammar.js); xong khi đã làm bài tập ngữ pháp của bài (S.done['gram-n']) */
-    ...(A.gram&&A.gram.forUnit(n).length?[{k:'gram',t:`Ngữ pháp bài ${n}`,detail:A.gram.forUnit(n).map(x=>x.g.t).join(' · '),done:d('gram'),
+    ...(A.gram&&A.gram.forUnit(n).length?[{k:'gram',t:`Ngữ pháp bài ${A.bn(n)}`,detail:A.gram.forUnit(n).map(x=>x.g.t).join(' · '),done:d('gram'),
       route:'baihoc',prep:()=>{A.lesson.aim(n,'gram')}}]:[]),
-    {k:'lword',t:`Nghe từ bài ${n}`,detail:'Nghe rồi chọn chữ Hán đúng',done:d('lword'),route:'hoc',prep:()=>{S.unit=n;S.tab='listen';S.prev=false},auto:['listen','lword']},
-    {k:'lsent',t:`Nghe hiểu câu mẫu bài ${n}`,detail:`${u.sents.length} câu mẫu`,done:d('lsent'),route:'hoc',prep:()=>{S.unit=n;S.tab='listen';S.prev=false},auto:['listen','lsent']},
-    {k:'lorder',t:`Ghép từ thành câu bài ${n}`,detail:'Nghe và xếp câu đúng thứ tự',done:d('lorder'),route:'hoc',prep:()=>{S.unit=n;S.tab='listen';S.prev=false},auto:['listen','lorder']},
-    {k:'speak',t:`Đọc to câu mẫu bài ${n}`,detail:'Nghe mẫu rồi đọc lại',done:spoke||!A.SR,optional:!A.SR,route:'noi',prep:()=>{S.unit=n;S.spMode='sent';S.prev=false}},
-    {k:'quiz',t:`Kiểm tra ngắn bài ${n}`,detail:'Thử thách tốc độ 10 câu',done:d('speed'),route:'hoc',prep:()=>{S.unit=n;S.tab='game';S.prev=false},auto:['game','speed']},
+    {k:'lword',t:`Nghe từ bài ${A.bn(n)}`,detail:'Nghe rồi chọn chữ Hán đúng',done:d('lword'),route:'hoc',prep:()=>{S.unit=n;S.tab='listen';S.prev=false},auto:['listen','lword']},
+    {k:'lsent',t:`Nghe hiểu câu mẫu bài ${A.bn(n)}`,detail:`${u.sents.length} câu mẫu`,done:d('lsent'),route:'hoc',prep:()=>{S.unit=n;S.tab='listen';S.prev=false},auto:['listen','lsent']},
+    {k:'lorder',t:`Ghép từ thành câu bài ${A.bn(n)}`,detail:'Nghe và xếp câu đúng thứ tự',done:d('lorder'),route:'hoc',prep:()=>{S.unit=n;S.tab='listen';S.prev=false},auto:['listen','lorder']},
+    {k:'speak',t:`Đọc to câu mẫu bài ${A.bn(n)}`,detail:'Nghe mẫu rồi đọc lại',done:spoke||!A.SR,optional:!A.SR,route:'noi',prep:()=>{S.unit=n;S.spMode='sent';S.prev=false}},
+    {k:'quiz',t:`Kiểm tra ngắn bài ${A.bn(n)}`,detail:'Thử thách tốc độ 10 câu',done:d('speed'),route:'hoc',prep:()=>{S.unit=n;S.tab='game';S.prev=false},auto:['game','speed']},
   ];
   const skip=S.skipSteps||{};
   /* bắt buộc: từ vựng, bài khóa, ngữ pháp; nghe, nói, game là tùy chọn, không chặn sang bài sau */
@@ -148,12 +148,12 @@ function nextStep(){
   if(S.track==='zero'&&!pinyinDone()){const s=pinyinSteps().find(x=>!x.done);return {...s,phase:'Phát âm và pinyin'}}
   const due=R().counts().dueTotal;
   if(due>0)return {id:'review',k:'review',t:`Ôn ${due} từ đến hạn`,detail:'Ôn trước rồi mới học bài mới để không quên từ cũ',phase:'Ôn tập',route:'hoc',prep:()=>{S.tab='flash';S.fscope='all'},noskip:true};
-  const cur=Math.min(Math.max(1,S.unit||1),UNITS.length);
+  const cur=A.clampU(S.unit);
   let n=cur; if(unitDone(cur)){const nx=UNITS.find(u=>u.n>cur&&!unitDone(u.n))||UNITS.find(u=>!unitDone(u.n)); n=nx?nx.n:0}
   if(!n)return {id:'exam',k:'exam',t:'Làm bài kiểm tra tổng hợp cấp 1',detail:'Bạn đã đi hết các bài, hãy kiểm tra lại toàn bộ',phase:'Ôn tập và kiểm tra',route:'thi',noskip:true};
   const s=unitSteps(n).find(x=>!x.done&&!x.opt);
-  if(s.k==='vocab'&&R().newLeft()===0)return {id:'newdone',k:'newdone',t:'Đã học đủ từ mới hôm nay',detail:`Bạn đặt ${R().newPerDay()} từ mới/ngày. Nên nghỉ hoặc luyện tập; muốn học tiếp thì mở bài ${n}.`,phase:`Bài ${n}`,route:'bai',prep:()=>{S.unit=n},noskip:true,alt:true};
-  return {...s,phase:`Bài ${n}: ${UNITS[n-1].t}`};
+  if(s.k==='vocab'&&R().newLeft()===0)return {id:'newdone',k:'newdone',t:'Đã học đủ từ mới hôm nay',detail:`Bạn đặt ${R().newPerDay()} từ mới/ngày. Nên nghỉ hoặc luyện tập; muốn học tiếp thì mở bài ${A.bn(n)}.`,phase:`Bài ${A.bn(n)}`,route:'bai',prep:()=>{S.unit=n},noskip:true,alt:true};
+  return {...s,phase:`Bài ${A.bn(n)}: ${A.uOf(n).t}`};
 }
 
 /* ---------- số liệu ---------- */
@@ -180,12 +180,12 @@ function unitWeak(){
   return UNITS.map(u=>{const a=st(`u:${u.n}:a`),w=st(`u:${u.n}:w`);return {u,a,w,r:a?w/a:0}}).filter(x=>x.a>=8&&x.w>0).sort((x,y)=>y.r-x.r);
 }
 /* bài đang học: bài đang chọn, hoặc bài kế tiếp chưa xong nếu bài đang chọn đã hoàn thành */
-function activeUnit(){const cur=Math.min(Math.max(1,S.unit||1),UNITS.length);if(!unitDone(cur))return cur;const nx=UNITS.find(u=>u.n>cur&&!unitDone(u.n))||UNITS.find(u=>!unitDone(u.n));return nx?nx.n:cur}
+function activeUnit(){const cur=A.clampU(S.unit);if(!unitDone(cur))return cur;const nx=UNITS.find(u=>u.n>cur&&!unitDone(u.n))||UNITS.find(u=>!unitDone(u.n));return nx?nx.n:cur}
 function today(){
   const c=R().counts(), cur=activeUnit();
   const newAvail=UNITS.filter(u=>u.n<=cur).flatMap(u=>u.words).filter(w=>R().status(w.h)==='new').length;
   const newSuggest=Math.min(R().newLeft(),newAvail);
-  const u=UNITS[cur-1], listenUnit=(S.done||{})[`lsent-${cur}`]>0?0:u.sents.length;
+  const u=A.uOf(cur), listenUnit=(S.done||{})[`lsent-${cur}`]>0?0:u.sents.length;
   const ws=weakSentences().length;
   /* hoạt động ngắn: chọn theo điểm yếu thật, nếu chưa có thì gợi ý Mưa từ vựng */
   const tc=toneConfusions()[0], pw=pairWeak()[0];
@@ -205,7 +205,7 @@ function ctaBlock(){
   const s=nextStep();
   if(!s)return '';
   return `<div class="cta nextcta"><p class="eyebrow">${esc(s.phase||'Bước tiếp theo')}</p>
-    <button class="btn primary bigbtn" id="dgo" type="button">${s.k==='review'?'Ôn tập ngay':s.alt?'Mở lộ trình bài':A.lesson.started(Math.min(UNITS.length,Math.max(1,+(String(s.id).match(/^u(\d+)-/)||[])[1]||S.unit||1)))?'Học tiếp':'Bắt đầu bài học tiếp theo'}</button>
+    <button class="btn primary bigbtn" id="dgo" type="button">${s.k==='review'?'Ôn tập ngay':s.alt?'Mở lộ trình bài':A.lesson.started(A.clampU(+(String(s.id).match(/^u(\d+)-/)||[])[1]||S.unit||1))?'Học tiếp':'Bắt đầu bài học tiếp theo'}</button>
     <p class="nexttitle"><b>${esc(s.t)}</b><span>${esc(s.detail||'')}</span></p>
     ${s.noskip?'':`<button class="linkbtn" id="dskip" type="button">Bỏ qua bước này, tôi đã biết</button>`}</div>`;
 }
@@ -217,7 +217,7 @@ function todayBlock(){
   return `<section class="dsec"><h2 class="eyebrow">Việc cần làm hôm nay</h2><div class="tdgrid">
     ${card('due',t.due,'từ cần ôn',t.overdue?`${t.overdue} từ quá hạn`:'đến hạn hôm nay',t.due?'Ôn ngay':'')}
     ${card('new',t.newSuggest,'từ mới nên học',`còn ${R().newLeft()}/${R().newPerDay()} lượt hôm nay`,t.newSuggest?'Học từ mới':'')}
-    ${card('listen',t.listen,'câu cần luyện nghe',t.ws?`${t.ws} câu nghe sai gần đây`:t.listenUnit?`câu mẫu bài ${t.cur} chưa luyện`:'đã luyện câu mẫu bài này',t.listen?'Luyện nghe':'')}
+    ${card('listen',t.listen,'câu cần luyện nghe',t.ws?`${t.ws} câu nghe sai gần đây`:t.listenUnit?`câu mẫu bài ${A.bn(t.cur)} chưa luyện`:'đã luyện câu mẫu bài này',t.listen?'Luyện nghe':'')}
     <div class="tdcard act" data-go="act"><b class="hz">练</b><span>${esc(t.act.t)}</span><small>${esc(t.act.d)}</small><em>Luyện →</em></div>
   </div>${sessionPlan(t)}</section>`;
 }
@@ -237,7 +237,7 @@ function sessionPlan(t){
   const rows=[
     t.due?[`Ôn ${t.due} từ đến hạn`,Math.round(6*k)]:null,
     t.newSuggest?[`Học ${Math.min(t.newSuggest,Math.round(10*k))} từ mới`,Math.round(6*k)]:null,
-    [`Nghe từ / câu bài ${t.cur}`,Math.round(3*k)],
+    [`Nghe từ / câu bài ${A.bn(t.cur)}`,Math.round(3*k)],
     [`Luyện nói hoặc ngữ pháp`,Math.round(4*k)],
   ].filter(Boolean);
   return `<details class="plan"><summary>Gợi ý buổi học ${len} phút</summary>
@@ -289,7 +289,7 @@ function weakBlock(){
     ${box('Cặp âm dễ nhầm',pw.length?`<ul>${pw.map(x=>`<li><b>${esc(x.p)}</b> <small>sai ${x.w}/${x.a}</small></li>`).join('')}</ul>`:empty,pw.length?'Luyện cặp âm':'','pair')}
     ${box('Thanh hay đọc lệch',tv.tones.length||tv.chars.length?`<ul>${tv.tones.map(x=>`<li>Đọc thanh ${x.a} → giống thanh ${x.b} <small>${x.n}/${x.of} lần</small></li>`).join('')}${tv.chars.length?`<li>Chữ: ${tv.chars.map(x=>`<span class="hz">${esc(x.c)}</span> <small>${x.n}/${x.of}</small>`).join(' · ')}</li>`:''}</ul><p class="meta">Đo dáng cao độ, chỉ để tham khảo.</p>`:empty,tv.tones.length||tv.chars.length?'Luyện thanh điệu':'','voice')}
     ${box('Câu nghe chưa đúng',ws.length?`<ul>${ws.map(s=>`<li><span class="hz">${s.h}</span><br><small>${esc(s.m)}</small></li>`).join('')}</ul>`:empty,ws.length?'Luyện nghe câu':'','sent')}
-    ${box('Bài sai nhiều',uw.length?`<ul>${uw.map(x=>`<li>Bài ${x.u.n}: ${esc(x.u.t)} <small>sai ${Math.round(x.r*100)}% (${x.w}/${x.a})</small></li>`).join('')}</ul>`:empty,uw.length?`Ôn bài ${uw[0].u.n}`:'','unit')}
+    ${box('Bài sai nhiều',uw.length?`<ul>${uw.map(x=>`<li>Bài ${A.bn(x.u.n)}: ${esc(x.u.t)} <small>sai ${Math.round(x.r*100)}% (${x.w}/${x.a})</small></li>`).join('')}</ul>`:empty,uw.length?`Ôn bài ${A.bn(uw[0].u.n)}`:'','unit')}
   </div></section>`;
 }
 
