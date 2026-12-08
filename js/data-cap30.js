@@ -3,6 +3,8 @@
    Đề cương: 《中文水平考试 HSK 考试大纲》, 中外语言交流合作中心, phát hành 2025-11, áp dụng 2026-07,
    https://www.chinesetest.cn/syllabus (PDF SHA-1 db81a43f7c0ec8caf9165a9f1f9af7e66030e0eb).
    LV: chữ|cấp|dạng đề cương|căn cứ. Cấp 1–6, 7 = 7–9, 0 = không có mục riêng (từ mở rộng).
+   Thẻ cấp 1 có căn cứ là từ bổ trợ ngữ pháp (boTro): thẻ học, không tính vào 300 từ thi HSK 1.
+   so1: số thẻ thi HSK 1 (không đếm thẻ bổ trợ).
    Dạng đề cương: thẻ web được tính cho mục viết khác của đề cương (玩儿 → 玩).
    MOI: thẻ HSK 1 thêm ở giai đoạn B3 (04/12/2026), không có trong bảng đối chiếu 506 thẻ.
    MOI2: thẻ HSK 2 mới của js/data-hsk2.js (bước 1b, 04/12/2026), cấp 2.
@@ -14,7 +16,8 @@ window.CAP30 = {
   phatHanh: "2025-11",
   apDung: "2026-07",
   url: "https://www.chinesetest.cn/syllabus",
-  so1: 303,
+  so1: 300,
+  boTro: "子 杯 没",
   LV: `
 我|1||
 我们|1||

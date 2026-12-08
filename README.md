@@ -1,8 +1,43 @@
 # Hán Ngữ 3.0 Luyện Tập
 
-Web tự học tiếng Trung cho người mới bắt đầu, theo danh sách từ **HSK 3.0 – GF0025-2021, cấp 1** (506 thẻ học). Đây là bộ dữ liệu tham chiếu theo GF0025-2021, không mặc định đồng nhất với đề cương thi HSK mới.
+Web tự học tiếng Trung cho người mới bắt đầu, hai cấp **HSK 1** và **HSK 2** theo đề cương thi HSK mới 《中文水平考试 HSK 考试大纲》 (中外语言交流合作中心, phát hành 11/2025, áp dụng 07/2026). Thẻ HSK 1 gốc soạn từ danh sách cấp 1 của tiêu chuẩn GF0025-2021. GF0025-2021 là bộ tham chiếu khác, không thay cho đề cương thi.
 
 **Mở web:** https://hannguzhang.github.io/China/
+
+## Số liệu (đếm lại 08/12/2026)
+
+Từ vựng HSK 1 chia thành ba nhóm loại trừ nhau, gắn ở `js/curriculum.js` từ `js/data-cap30.js`. Bảng từng thẻ: `../docs/HSK1-300-TU-DOI-CHIEU.csv`, tạo bằng `tools/tao-doi-chieu-300.py`.
+
+| HSK 1 | Số | Ghi chú |
+|---|---:|---|
+| Từ thi HSK 1 (`w.thi`) | 300 | Đủ 300 mục HSK 1 của đề cương (STT 1–300), mỗi mục một thẻ; 3 thẻ viết khác đề cương: 玩儿 → 玩, 没事儿 → 没事, 一下儿 → 一下 |
+| Từ bổ trợ ngữ pháp (`w.boTro`) | 3 | 子, 没, 杯: không có mục từ riêng trong đề cương, vẫn là thẻ học, **không tính vào 300 từ thi**. 子 còn chờ duyệt, vì đề cương xếp hậu tố —子 ở ngữ pháp HSK 3 |
+| Từ mở rộng (`w.moRong`) | 237 | Thẻ GF0025-2021 ngoài HSK 1 của đề cương: 178 thẻ đề cương xếp HSK 2–5, 59 thẻ không có mục riêng |
+| **Tổng thẻ học HSK 1** | **540** | 506 thẻ GF0025-2021 + 34 thẻ thêm ngày 04/12/2026 |
+
+| Nội dung | HSK 1 | HSK 2 |
+|---|---:|---:|
+| Bài học | 22 (bài 1–22) | 10 (bài 23–32) |
+| Thẻ từ vựng | 540 | 104 thẻ mới, phủ 200/200 mục HSK 2 của đề cương (cùng thẻ HSK 1 có sẵn) |
+| Câu mẫu | 511 | 110 |
+| Bài khóa | 98 | 30 |
+| Câu hỏi bài khóa | 365 | 90 |
+| Thẻ ngữ pháp | 53 | 33 |
+| Đọc hiểu | 15 đoạn, 51 câu hỏi | chưa có (trang báo "chỉ có nội dung HSK 1") |
+| Hội thoại | 10 tình huống | chưa có |
+| Kiểm tra tổng hợp | đề 40 câu (nghe 20, đọc 20) | đề mô phỏng 60 câu (nghe 25, đọc 25, viết 10) |
+
+Nguồn số liệu: `tools/kiem-tra-cap30.py`, `kiem-tra-cau-mau.py`, `kiem-tra-bai-khoa.py`, `kiem-tra-ngu-phap.py` và đếm trực tiếp `js/data-read.js`, `js/data-extra.js`. Trên giao diện, mọi con số từ thi / bổ trợ / mở rộng lấy từ cùng một chỗ (`App.CURRICULUM.stats()`, `App.isThi`, `App.unitCap`).
+
+**Mức hoàn thiện:**
+- **Có trong mã nguồn và đã kiểm thử tự động:** mọi số liệu ở trên; phân loại 300 / 3 / 237; luồng học theo bài, SRS, đồng bộ (mô phỏng); hai cấp; đề luyện HSK 1 và HSK 2.
+- **Đã kiểm thử với Firebase thật:** đồng bộ hai máy HSK 1 + HSK 2 (bước 7, 08/12/2026).
+- **Đã deploy lên GitHub Pages:** bản phát hành HSK 2 (commit `7a12b9d`, 08/12/2026). Bản sửa phân loại 300 từ thi / 3 bổ trợ / 237 mở rộng (`../docs/BAO-CAO-FIX-HSK1-300-TU.md`) deploy ngày 08/12/2026.
+- **Còn hạn chế:**
+  - Nội dung tiếng Trung chưa có giáo viên bản ngữ duyệt; 呢4 và 的2 trong ngữ pháp HSK 2 chờ duyệt.
+  - Phần lớn ghi âm từ chưa có người nghe duyệt (586 file).
+  - HSK 2 chưa có Hội thoại, Đọc hiểu, Shadowing riêng; nhiều từ HSK 2 chưa có hình vẽ.
+  - Luyện nói chỉ đo độ khớp nhận diện và thanh điệu, không chấm phát âm đầy đủ.
 
 ## Chuyên mục
 
@@ -10,22 +45,22 @@ Web tự học tiếng Trung cho người mới bắt đầu, theo danh sách t�
 |---|---|
 | Trang chủ | Bảng điều khiển học tập: chọn điểm bắt đầu (chưa biết gì / đã biết pinyin), nút “Bắt đầu bài học tiếp theo”, việc cần làm hôm nay, tổng quan tiến độ, lộ trình 7 chặng nối các mô-đun sẵn có, điểm cần cải thiện (từ hay quên, thanh điệu, cặp âm, câu nghe sai, bài sai nhiều) |
 | Học theo bài | 22 bài, mỗi bài là một hành trình: học từng từ (nghe, ví dụ, ghi âm, kiểm tra thanh điệu) → bài khóa và kiểm tra ngắn → ngữ pháp từng điểm → luyện tập tùy chọn (6 trò chơi, nghe 4 cấp, nói, kiểm tra cuối bài) → tổng kết. Lưu vị trí đang dở, bắt buộc: từ vựng, bài khóa, ngữ pháp (bỏ qua được) |
-| Học tự do | 506 từ chia 22 bài (hư từ cơ bản ở bài 1–3, động từ và từ chức năng hay dùng như 去 来 想 喜欢 会 能 được dạy sớm ở bài 4–12), 480 câu mẫu chỉ dùng từ đã học, từ nào cũng có câu ví dụ; thẻ từ có pinyin tô màu thanh điệu, flashcard ôn tập cách quãng (SRS: 4 mức Quên/Khó/Tốt/Rất dễ, hàng đợi từ quá hạn → đến hạn → từ mới, mặc định 10 từ mới/ngày), 3 game (Ghép cặp, Thử thách tốc độ, Bắt thanh điệu) và 3 bài luyện nghe |
-| Bài khóa | 81 bài khóa tự soạn (58 hội thoại, 23 đoạn văn; bài nào cũng có ít nhất 1 đoạn văn), 87 câu hỏi, chỉ dùng từ đã học, mọi từ mới của bài đều có trong bài khóa, kèm từ mới, ngữ pháp, đóng vai và câu hỏi; nằm trong tab Bài khóa của Học từ vựng |
+| Học tự do | HSK 1: 540 thẻ chia 22 bài (số trong ô này là của 506 thẻ gốc) (hư từ cơ bản ở bài 1–3, động từ và từ chức năng hay dùng như 去 来 想 喜欢 会 能 được dạy sớm ở bài 4–12), 480 câu mẫu chỉ dùng từ đã học, từ nào cũng có câu ví dụ; thẻ từ có pinyin tô màu thanh điệu, flashcard ôn tập cách quãng (SRS: 4 mức Quên/Khó/Tốt/Rất dễ, hàng đợi từ quá hạn → đến hạn → từ mới, mặc định 10 từ mới/ngày), 3 game (Ghép cặp, Thử thách tốc độ, Bắt thanh điệu) và 3 bài luyện nghe |
+| Bài khóa | Bài khóa tự soạn (số hiện tại ở bảng Số liệu), hội thoại và đoạn văn, bài nào cũng có ít nhất 1 đoạn văn, chỉ dùng từ đã học, mọi từ mới của bài đều có trong bài khóa, kèm từ mới, ngữ pháp, đóng vai và câu hỏi; nằm trong tab Bài khóa của Học từ vựng |
 | Mưa từ vựng | Nghĩa tiếng Việt hoặc âm thanh rơi xuống, gõ pinyin để bắn hạ; gõ số thanh điệu để nhân đôi điểm, có trùm cuối mỗi cấp và bám đuổi từ yếu |
 | Luyện viết | Xem thứ tự nét và tự viết trên ô Mễ tự cách, báo nét sai (dùng thư viện Hanzi Writer) |
 | Pinyin | Thanh điệu, 23 thanh mẫu, 36 vận mẫu có âm thanh; luyện nghe thanh điệu và cặp âm dễ nhầm |
 | Luyện nói | Đọc to câu/từ: hiện câu trình duyệt nhận diện được, từ nào chưa nhận diện và *độ khớp nhận diện văn bản (tham khảo)*, không phải điểm phát âm. Luyện phát âm thanh 1–4, cặp âm dễ nhầm, biến điệu (thanh 3, 不, 一) bằng ghi âm tự nghe lại (không lưu, không gửi đi) |
 | Hội thoại | 10 tình huống, nghe cả bài, đóng vai A/B có chấm điểm, luyện xếp câu |
-| Ngữ pháp | 47 thẻ ngữ pháp: 42 thẻ phủ 48 điểm cấp 1 của GF0025-2021, 5 thẻ tách hoặc bổ sung (了 sau động từ, 想/要, 没有 + động từ, 过, 可以 ghi nhãn mở rộng); mỗi thẻ có vị trí, khi nào dùng / không dùng, dễ nhầm, lỗi hay gặp (đối chiếu qua bản chép phụ lục của AllSet Learning), lọc theo bài, 20 lượng từ, bài tập điền từ và sắp xếp câu |
-| Kho từ | Tra 506 từ theo chữ Hán, pinyin hoặc nghĩa; trang từng từ có câu ví dụ, bộ thủ, thứ tự nét, từ cùng chữ, lượng từ |
+| Ngữ pháp | HSK 1: 53 thẻ (ban đầu 47 thẻ: 42 thẻ phủ 48 điểm cấp 1 của GF0025-2021, 5 thẻ tách hoặc bổ sung; thêm 6 thẻ ở B4) (了 sau động từ, 想/要, 没有 + động từ, 过, 可以 ghi nhãn mở rộng); mỗi thẻ có vị trí, khi nào dùng / không dùng, dễ nhầm, lỗi hay gặp (đối chiếu qua bản chép phụ lục của AllSet Learning), lọc theo bài, 20 lượng từ, bài tập điền từ và sắp xếp câu |
+| Kho từ | Tra từ của cấp đang học theo chữ Hán, pinyin hoặc nghĩa; lọc Từ thi / Bổ trợ ngữ pháp / Từ mở rộng; trang từng từ có câu ví dụ, bộ thủ, thứ tự nét, từ cùng chữ, lượng từ |
 | Mini quiz | 6 dạng bài và chế độ tổng hợp, chọn phạm vi và số câu; chỉ để luyện, không đổi mức nhớ SRS |
 | Đọc hiểu | 15 đoạn văn tự soạn chỉ dùng từ cấp 1, kèm câu hỏi; nghe từng câu, chạm từ xem nghĩa |
 | Chép chính tả | Nghe câu mẫu rồi gõ lại bằng chữ Hán hoặc pinyin không dấu, so từng chữ |
 | Sơ đồ từ ghép | Chữ Hán có mặt trong từ 4 từ trở lên, kèm bài điền chữ còn thiếu |
 | Bộ thủ | 214 bộ thủ lọc theo số nét, ví dụ chữ HSK 1, trò chơi đoán nghĩa |
 | Shadowing | Nghe từng câu rồi nói đuổi theo: nhại theo có ngắt chờ, lặp câu, nghe chay, chấm độ khớp |
-| Kiểm tra tổng hợp cấp 1 – GF0025-2021 | Đề luyện tập nội bộ 40 câu nghe + đọc, 30 phút, chấm điểm và xem lại câu sai (không phải đề thi HSK chính thức) |
+| Kiểm tra tổng hợp | HSK 1: đề luyện tập nội bộ 40 câu nghe + đọc, 30 phút; ô "Chỉ từ thi HSK 1" thì câu hỏi từ vựng chỉ dùng 300 từ thi, câu ví dụ có thể có 3 từ bổ trợ. HSK 2: đề mô phỏng 60 câu. Chấm điểm và xem lại câu sai (không phải đề thi HSK chính thức) |
 | Lịch sử | Lịch học, phút học, nhật ký, sao lưu/khôi phục, đồng bộ giữa máy tính và điện thoại (Firebase) |
 
 ## Ghi chú
@@ -57,13 +92,15 @@ Web tự học tiếng Trung cho người mới bắt đầu, theo danh sách t�
 index.html
 css/style.css
 js/lesson.js, lesson-vocab.js, lesson-study.js, lesson-practice.js  luồng học theo bài
-js/data-hsk1.js    506 từ + 480 câu mẫu theo bài
+js/data-hsk1.js    HSK 1: 540 thẻ (506 + 34 thẻ B3) + 511 câu mẫu, 22 bài
 js/data-hsk2.js    HSK 2: 104 thẻ mới, 10 bài (23–32), thẻ HSK 1 ôn lại của từng bài; tạo bằng tools/tao-hsk2.py, không sửa tay
 js/data-cap30.js   cấp của mọi thẻ (506 + 34 thẻ B3 + 104 thẻ HSK 2) theo đề cương thi HSK 2025 (phương án B); tạo bằng tools/tao-cap30.py, không sửa tay
 tools/tao-cap30.py      sinh js/data-cap30.js từ bảng đối chiếu ../docs/HSK3-0-DOI-CHIEU-506-TU.csv và thẻ của data-hsk2.js
 tools/tao-hsk2.py       sinh js/data-hsk2.js từ ../docs/HSK2-NGUON-THE.txt, đối chiếu bảng ../docs/HSK2-DE-CUONG-200-TU.csv
 tools/tao-bai-khoa-hsk2.py  đưa bài khóa HSK 2 từ ../docs/HSK2-NGUON-BAI-KHOA.txt và câu hỏi từ ../docs/HSK2-NGUON-CAU-HOI.txt vào js/data-khoa.js
-tools/kiem-tra-cap30.py kiểm tra cấp đề cương: mỗi thẻ một cấp, đủ 300 mục HSK 1 thi (python3 tools/kiem-tra-cap30.py)
+tools/kiem-tra-cap30.py kiểm tra cấp đề cương: mỗi thẻ một cấp, đúng 300 thẻ / 300 mục HSK 1 thi, 3 thẻ bổ trợ, 237 mở rộng, bảng CSV khớp (python3 tools/kiem-tra-cap30.py)
+tools/tao-doi-chieu-300.py sinh ../docs/HSK1-300-TU-DOI-CHIEU.csv (mỗi thẻ HSK 1 một dòng: thi / bổ trợ / mở rộng, STT đề cương); --kiem để chỉ so
+tools/kiem-tra-300-tu.js  kiểm tra 300 từ thi, bổ trợ, mở rộng trên trang thật ở HSK 1: số liệu, nhãn, bộ lọc, Tra từ, trang chủ, Kiểm tra (chỉ ở 127.0.0.1:8768): await kiemTra300()
 js/data-gram-cap.js cấp của từng thẻ ngữ pháp theo 语法大纲 của đề cương thi (B4); ghép theo tên thẻ
 js/data-gram-hsk2.js 33 thẻ ngữ pháp HSK 2 (lv:2, chỉ hiện ở HSK 2, bài 23–32) kèm chi tiết, cấp và bảng GRAM_DC2: mỗi mục ngữ pháp HSK 2 của đề cương dạy ở thẻ nào
 tools/kiem-tra-ngu-phap.py kiểm tra thẻ ngữ pháp: ví dụ, bài tập, phần chi tiết, cấp đề cương, bảng đối chiếu HSK 2 (python3 tools/kiem-tra-ngu-phap.py)

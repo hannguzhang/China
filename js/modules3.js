@@ -33,22 +33,24 @@ function match(w,q){
   else if(qq.length>=2&&(' '+words(m).join(' ')).includes(' '+words(qq).join(' ')))sc=Math.max(sc,30);
   return sc;
 }
+/* nhóm của thẻ cho bộ chọn "Mọi từ / Từ thi / Bổ trợ / Mở rộng": bổ trợ ngữ pháp chỉ tách riêng ở HSK 1 */
+const kNhom=w=>A.isThi(w)?'thi':(A.LEVEL!==2&&w.boTro)?'bt':'mr';
 function kFind(){
   return ALLWORDS.map((w,i)=>({w,i,s:match(w,K.q)})).filter(x=>x.s>0&&(!K.unit||x.w.U===K.unit)&&(!K.st||stOf(x.w.h)===K.st)
-    &&(!K.len||(K.len===3?[...x.w.h].length>=3:[...x.w.h].length===K.len))&&(!K.thi||(K.thi==='thi')===A.isThi(x.w))).sort((a,b)=>b.s-a.s||a.i-b.i).map(x=>x.w);
+    &&(!K.len||(K.len===3?[...x.w.h].length>=3:[...x.w.h].length===K.len))&&(!K.thi||K.thi===kNhom(x.w))).sort((a,b)=>b.s-a.s||a.i-b.i).map(x=>x.w);
 }
 /* mở thẳng trang một từ từ phần khác: A.openWord('茶', 'sodo') */
 A.openWord=(h,back)=>{if(!WMAP.has(h))return;K.sel=h;K.back=back||null;K.keep=1;go('tukho')};
 A.register('tukho',root=>{A.setMain(root);if(!K.keep)K.sel=null;K.keep=0;K.sel?kDetail(root):kList(root)});
 function kList(root){
   A.cleanup(); K.sel=null; K.back=null; if(K.thi===null)K.thi=A.thiOnly()?'thi':'';
-  const nThi=ALLWORDS.filter(A.isThi).length;
+  const nThi=ALLWORDS.filter(A.isThi).length, nBt=A.LEVEL===2?0:ALLWORDS.filter(w=>w.boTro).length;
   root.innerHTML=`<h2 class="sect">Kho từ</h2>
-  <p class="lead">Tra ${ALLWORDS.length} từ ${A.thiName}: ${nThi} từ thi theo đề cương thi HSK 2025 và ${ALLWORDS.length-nThi} từ mở rộng. Gõ chữ Hán, pinyin (không dấu, có dấu hoặc số thanh như ma3) hay nghĩa tiếng Việt.</p>
+  <p class="lead">Tra ${ALLWORDS.length} từ ${A.thiName}: ${nThi} từ thi theo đề cương thi HSK 2025${nBt?`, ${nBt} từ bổ trợ ngữ pháp (không tính vào từ thi)`:''} và ${ALLWORDS.length-nThi-nBt} từ mở rộng. Gõ chữ Hán, pinyin (không dấu, có dấu hoặc số thanh như ma3) hay nghĩa tiếng Việt.</p>
   <div class="ksearch"><input id="kq" type="search" class="kinput" placeholder="Ví dụ: 茶 · cha · cha2 · trà" aria-label="Tìm từ" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(K.q)}"></div>
   <div class="ctrl kctrl"><label>Bài <select id="ku"><option value="0">Tất cả</option>${UNITS.map(u=>`<option value="${u.n}" ${K.unit===u.n?'selected':''}>${u.n}. ${esc(u.t)}</option>`).join('')}</select></label>
     <div class="seg" id="kst">${[['','Tất cả'],['new',ST.new],['learning',ST.learning],['mastered',ST.mastered]].map(([k,l])=>`<button data-v="${k}" class="${K.st===k?'on':''}">${l}</button>`).join('')}</div>
-    <div class="seg" id="kthi">${[['','Mọi từ'],['thi','Từ thi '+A.thiName],['mr','Từ mở rộng']].map(([k,l])=>`<button data-v="${k}" class="${K.thi===k?'on':''}">${l}</button>`).join('')}</div>
+    <div class="seg" id="kthi">${[['','Mọi từ'],['thi','Từ thi '+A.thiName],...(nBt?[['bt','Bổ trợ ngữ pháp']]:[]),['mr','Từ mở rộng']].map(([k,l])=>`<button data-v="${k}" class="${K.thi===k?'on':''}">${l}</button>`).join('')}</div>
     <div class="seg" id="kln">${[[0,'Mọi độ dài'],[1,'1 chữ'],[2,'2 chữ'],[3,'3 chữ trở lên']].map(([k,l])=>`<button data-v="${k}" class="${K.len===k?'on':''}">${l}</button>`).join('')}</div></div>
   <p class="eyebrow" id="kn" aria-live="polite"></p><div class="wgrid" id="kres"></div>`;
   const draw=()=>{const L=kFind(); $('#kn').textContent=`${L.length} từ`;

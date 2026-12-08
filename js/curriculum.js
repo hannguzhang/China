@@ -53,8 +53,11 @@ const PINYIN_NOTES={
 const NOTE_TEXT={'bien-dieu':'Ghi theo biến điệu của 一/不 khi đọc','khinh-thanh':'Ghi khinh thanh như khi nói tự nhiên'};
 
 /* ---------- cấp theo đề cương thi HSK 2025 (js/data-cap30.js, phương án B) ----------
-   w.cap30: 1–6, 7 = 7–9, 0 = không có mục riêng · w.thi: thuộc HSK 1 thi · w.cap30Dang: dạng viết của đề cương ·
+   w.cap30: 1–6, 7 = 7–9, 0 = không có mục riêng · w.cap30Dang: dạng viết của đề cương ·
    w.cap30CanCu: căn cứ khi thẻ là HSK 1 theo quyết định (子 没 杯), không phải mục từ của đề cương.
+   Ba nhóm loại trừ nhau (08/12/2026): w.thi = có mục từ trong 300 từ HSK 1 của đề cương (cấp 1, không có căn cứ);
+   w.boTro = bổ trợ ngữ pháp (cấp 1 theo quyết định, có căn cứ: 子 没 杯), không tính vào 300 từ thi;
+   w.moRong = mọi thẻ còn lại. w.cap30 của thẻ bổ trợ vẫn là 1 (kho từ được phép của đề HSK 2 không đổi).
    w.b3: thẻ HSK 1 thêm ở giai đoạn B3 (CAP30.MOI); dùng để từ mới bổ sung không làm bài đã học xong trở lại "đang học".
    Chỉ là nhãn: không đổi khóa SRS, tiến độ hay thứ tự bài. */
 const C30=window.CAP30||{LV:'',THIEU:''};
@@ -78,7 +81,8 @@ const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toLo
     w.isSupplementary=!inRef;
     if(PINYIN_NOTES[w.h])w.pinyinNote=PINYIN_NOTES[w.h];
     const c=CAP30.get(w.h);
-    if(c){w.cap30=c.lv; w.thi=c.lv===1; if(c.dg)w.cap30Dang=c.dg; else if(c.cc)w.cap30CanCu=c.cc;}
+    if(c){w.cap30=c.lv; w.thi=c.lv===1&&!c.cc; w.boTro=c.lv===1&&!!c.cc; if(c.dg)w.cap30Dang=c.dg; else if(c.cc)w.cap30CanCu=c.cc;}
+    w.moRong=!w.thi&&!w.boTro;
     if(CAP30_MOI.has(w.h))w.b3=true;
   });
 });
@@ -96,10 +100,10 @@ function stats(){
     refMissing:REFERENCE.words.filter(h=>!ids.has(h)).length,
     pinyinNoted:all.filter(w=>w.pinyinNote).length,
     units:A.UNITS.length,
-    cap30:{thi:all.filter(w=>w.thi).length, moRong:all.filter(w=>w.cap30!==undefined&&!w.thi).length,
+    cap30:{thi:all.filter(w=>w.thi).length, boTro:all.filter(w=>w.boTro).length, moRong:all.filter(w=>w.moRong).length,
       chuaGan:all.filter(w=>w.cap30===undefined).length, thieu:CAP30_THIEU.length,
-      theoQuyetDinh:all.filter(w=>w.thi&&w.cap30CanCu).length, moi:all.filter(w=>w.b3).length,
-      tongThi:new Set(all.filter(w=>w.thi&&!w.cap30CanCu).map(w=>w.cap30Dang||w.h)).size+CAP30_THIEU.length},
+      moi:all.filter(w=>w.b3).length, boTroList:all.filter(w=>w.boTro).map(w=>w.h),
+      tongThi:new Set(all.filter(w=>w.thi).map(w=>w.cap30Dang||w.h)).size+CAP30_THIEU.length},
     pending:(A.LEVEL||1)!==1
   };
 }
@@ -115,10 +119,11 @@ const LV=A.LEVEL||1, SO_TU={1:300,2:200};
 const isThi=w=>!!w&&(LV===1?!!w.thi:w.cap30===LV);
 const thiTag=w=>!!w&&(!!w.thi||isThi(w));
 A.isThi=isThi; A.thiName='HSK '+LV;
-function capLabel(w){if(!w||w.cap30===undefined)return ''; return w.thi?'HSK 1 thi':isThi(w)?capName(w.cap30)+' thi':w.cap30?'Mở rộng · '+capName(w.cap30):'Mở rộng'}
+function capLabel(w){if(!w||w.cap30===undefined)return ''; return w.thi?'HSK 1 thi':w.boTro?'Bổ trợ ngữ pháp':isThi(w)?capName(w.cap30)+' thi':w.cap30?'Mở rộng · '+capName(w.cap30):'Mở rộng'}
 function capTitle(w){
   if(!w||w.cap30===undefined)return '';
-  if(w.thi)return 'Thuộc 300 từ HSK 1 của đề cương thi HSK 2025'+(w.cap30Dang?` (đề cương ghi ${w.cap30Dang})`:w.cap30CanCu?' (theo phần ngữ pháp và danh sách GF0025)':'');
+  if(w.thi)return 'Thuộc 300 từ HSK 1 của đề cương thi HSK 2025'+(w.cap30Dang?` (đề cương ghi ${w.cap30Dang})`:'');
+  if(w.boTro)return 'Bổ trợ ngữ pháp: không có mục từ riêng trong đề cương thi HSK 2025, không tính vào 300 từ thi HSK 1. Căn cứ: '+w.cap30CanCu;
   if(isThi(w))return `Thuộc ${SO_TU[LV]||''} từ ${capName(LV)} của đề cương thi HSK 2025`+(w.cap30Dang?` (đề cương ghi ${w.cap30Dang})`:'');
   return w.cap30?`Ngoài HSK 1 của đề cương thi. Đề cương xếp ở ${capName(w.cap30)}`+(w.cap30Dang?` (ghi ${w.cap30Dang})`:''):'Ngoài HSK 1 của đề cương thi, không có mục riêng trong đề cương';
 }
@@ -127,7 +132,8 @@ A.capTag=w=>{const l=capLabel(w);return l?`<span class="ctag ${thiTag(w)?'c-thi'
 A.thiOnly=()=>{try{return localStorage.getItem(THI_KEY)==='1'}catch(e){return false}};
 A.setThiOnly=v=>{try{v?localStorage.setItem(THI_KEY,'1'):localStorage.removeItem(THI_KEY)}catch(e){}};
 A.thiFilter=L=>A.thiOnly()?L.filter(isThi):L;
-A.unitCap=u=>{const t=u.words.filter(isThi).length;return {thi:t,moRong:u.words.length-t}};
+A.unitCap=u=>{const t=u.words.filter(isThi).length,b=LV===1?u.words.filter(w=>w.boTro).length:0;return {thi:t,boTro:b,moRong:u.words.length-t-b}};
+A.soTuThi=SO_TU[LV]||0;
 
 const EXAM={ten:C30.ten,coQuan:C30.coQuan,phatHanh:C30.phatHanh,apDung:C30.apDung,url:C30.url,thieu:CAP30_THIEU};
 A.CURRICULUM={VERSIONS,CURRENT,version:VERSIONS[CURRENT],REFERENCE,PINYIN_NOTES,NOTE_TEXT,EXAM,stats};

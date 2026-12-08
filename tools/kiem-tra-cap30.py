@@ -6,7 +6,10 @@
 - cấp hợp lệ (0–7); dạng đề cương chỉ có ở thẻ cấp 1–2 và không trùng một thẻ HSK 1 khác;
 - từ "chưa có thẻ" không trùng thẻ nào;
 - số mục HSK 1 thi = số mục được thẻ phủ + số từ chưa có thẻ = 300 (đề cương HSK 1 có 300 từ);
-  thẻ cấp 1 có căn cứ mà không có dạng đề cương (子 没 杯) là HSK 1 theo quyết định, không tính vào 300;
+  thẻ cấp 1 có căn cứ mà không có dạng đề cương (子 没 杯) là từ bổ trợ ngữ pháp, không tính vào 300;
+- (08/12/2026) đúng 300 THẺ thi HSK 1 (cấp 1, không căn cứ), mỗi thẻ một mục đề cương, không mục nào hai thẻ;
+  so1 = 300 = số thẻ thi; boTro liệt kê đúng các thẻ bổ trợ; thẻ bổ trợ không có dạng đề cương;
+  thi + bổ trợ + mở rộng = số thẻ HSK 1; ../docs/HSK1-300-TU-DOI-CHIEU.csv khớp dữ liệu (STT 1–300 đủ, không trùng);
 - HSK 2 (nếu có js/data-hsk2.js): mỗi thẻ ở MOI2 là thẻ của data-hsk2.js, cấp 2; số mục HSK 2 được phủ
   (thẻ cấp 2, tính theo dạng đề cương) + mục ở THEM2 = 200 (đề cương HSK 2 có 200 từ);
 - nếu có thư mục docs/ cạnh web/: file khớp với bảng đối chiếu (tools/tao-cap30.py --kiem).
@@ -50,6 +53,8 @@ lv = [l.split('|') for l in khoi('LV')]
 thieu = [l.split('|') for l in khoi('THIEU')]
 them2 = [l.split('|') for l in khoi('THEM2')]
 so1 = re.search(r'so1: (\d+)', c30)
+m = re.search(r'boTro: "(.*?)"', c30)
+bo_tro = m.group(1).split() if m else None
 
 dem = collections.Counter(x[0] for x in lv)
 for h, n in dem.items():
@@ -91,22 +96,34 @@ tong2 = len(phu2) + len(them2)
 for x in them2:
     if len(x) != 3 or x[1] not in S: loi.append('Dòng THEM2 sai hoặc thẻ không có: %s' % '|'.join(x))
 if the2 and tong2 != TONG_HSK2: loi.append('HSK 2: %d mục có thẻ cấp 2 + %d mục phủ thêm = %d, phải là %d' % (len(phu2), len(them2), tong2, TONG_HSK2))
-n1 = sum(1 for x in lv if len(x) > 1 and x[1] == '1')
-if not so1 or int(so1.group(1)) != n1: loi.append('so1 phải bằng số thẻ cấp 1 (%d)' % n1)
+the_thi = [x[0] for x in lv if len(x) == 4 and x[1] == '1' and not x[3]]
+the_bt = [x[0] for x in lv if len(x) == 4 and x[1] == '1' and x[3]]
+if len(the_thi) != TONG_HSK1: loi.append('Phải có đúng %d thẻ thi HSK 1, có %d' % (TONG_HSK1, len(the_thi)))
+dang_thi = collections.Counter(next(x[2] or x[0] for x in lv if x[0] == h) for h in the_thi)
+for d, n in dang_thi.items():
+    if n > 1: loi.append('Mục đề cương %s được %d thẻ thi tính' % (d, n))
+if not so1 or int(so1.group(1)) != len(the_thi): loi.append('so1 phải bằng số thẻ thi HSK 1 (%d), không đếm thẻ bổ trợ' % len(the_thi))
+if bo_tro is None or bo_tro != the_bt: loi.append('boTro phải liệt kê đúng các thẻ bổ trợ: %s' % ' '.join(the_bt))
+if sorted(the_bt) != sorted(theo_qd): loi.append('Thẻ bổ trợ không được có dạng đề cương: %s' % ' '.join(sorted(set(the_bt) - set(theo_qd))))
+so_mr = sum(1 for h in the1 if cap_cua.get(h) != '1')
+if len(the_thi) + len(the_bt) + so_mr != len(the1): loi.append('thi + bổ trợ + mở rộng phải bằng số thẻ HSK 1')
 
 if os.path.isdir(os.path.join(os.path.dirname(WEB), 'docs')):
     r = subprocess.run([sys.executable, os.path.join(WEB, 'tools', 'tao-cap30.py'), '--kiem'], capture_output=True, text=True)
     if r.returncode: loi.append((r.stderr or r.stdout).strip())
-    nguon = 'khớp bảng đối chiếu docs/'
+    r = subprocess.run([sys.executable, os.path.join(WEB, 'tools', 'tao-doi-chieu-300.py'), '--kiem'], capture_output=True, text=True)
+    if r.returncode: loi.append((r.stderr or r.stdout).strip())
+    nguon = 'khớp bảng đối chiếu docs/ và docs/HSK1-300-TU-DOI-CHIEU.csv'
 else:
     nguon = 'không có docs/ nên bỏ qua so với bảng đối chiếu'
 
 cap = collections.Counter(x[1] for x in lv if len(x) > 1)
-print('%d thẻ (thêm %d ở B3): HSK 1 thi %d · HSK 2 %d · HSK 3 %d · HSK 4–6 %d · không có mục riêng %d' % (
-    len(the), len(moi), cap['1'], cap['2'], cap['3'], cap['4'] + cap['5'] + cap['6'], cap['0']))
-print('HSK 1 thi: %d mục đề cương có thẻ + %d chưa có thẻ = %d/%d (%s); thêm %d thẻ HSK 1 theo quyết định: %s' % (len(phu), len(thieu), tong, TONG_HSK1, nguon, len(theo_qd), ' '.join(theo_qd)))
+print('%d thẻ (thêm %d ở B3): HSK 1 thi %d + bổ trợ %d · HSK 2 %d · HSK 3 %d · HSK 4–6 %d · không có mục riêng %d' % (
+    len(the), len(moi), len(the_thi), len(the_bt), cap['2'], cap['3'], cap['4'] + cap['5'] + cap['6'], cap['0']))
+print('HSK 1 thi: %d mục đề cương có thẻ + %d chưa có thẻ = %d/%d (%s); %d thẻ bổ trợ ngữ pháp (không tính vào 300): %s' % (len(phu), len(thieu), tong, TONG_HSK1, nguon, len(theo_qd), ' '.join(theo_qd)))
 if the2:
     print('HSK 2: %d thẻ mới ở data-hsk2.js; %d mục đề cương có thẻ cấp 2 + %d mục phủ thêm (%s) = %d/%d' % (len(the2), len(phu2), len(them2), ' '.join(x[0] for x in them2), tong2, TONG_HSK2))
 if loi:
     print('LỖI:'); [print('  - ' + l) for l in loi]; sys.exit(1)
-print('OK: mọi thẻ có đúng một cấp, đủ 300 mục HSK 1 thi' + (', đủ 200 mục HSK 2' if the2 else '') + ', không trùng.')
+print('HSK 1 (%d thẻ): %d thi + %d bổ trợ + %d mở rộng' % (len(the1), len(the_thi), len(the_bt), so_mr))
+print('OK: mọi thẻ có đúng một cấp, đúng 300 thẻ / 300 mục HSK 1 thi' + (', đủ 200 mục HSK 2' if the2 else '') + ', không trùng.')

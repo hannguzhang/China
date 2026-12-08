@@ -13,9 +13,9 @@ function examHome(root){
   const hist=(S.exams||[]).filter(h=>!h.lv||h.lv===1).slice(-8).reverse();
   root.innerHTML=`<h2 class="sect">Kiểm tra tổng hợp cấp 1</h2>
   <p class="lead">Đề luyện tập nội bộ, mỗi lần làm sẽ ra đề mới từ ${A.ALLWORDS.length} thẻ từ của web. <b>Đây không phải đề thi HSK chính thức.</b> Có hai chế độ: đề mô phỏng theo dạng câu của đề HSK 1 mới, và kiểm tra nhanh từ vựng.</p>
-  <label class="thitoggle exthi" title="Chỉ ra câu hỏi dùng 300 từ HSK 1 của đề cương thi HSK 2025. Lựa chọn lưu trên máy này, dùng chung với ô cùng tên ở Flashcard."><input type="checkbox" id="exthi" ${A.thiOnly&&A.thiOnly()?'checked':''}> Chỉ từ thi HSK 1 <span class="meta">(${A.ALLWORDS.filter(w=>w.thi).length} thẻ thi; tắt thì đề dùng cả từ mở rộng)</span></label>
+  <label class="thitoggle exthi" title="Chỉ ra câu hỏi dùng 300 từ HSK 1 của đề cương thi HSK 2025. Lựa chọn lưu trên máy này, dùng chung với ô cùng tên ở Flashcard."><input type="checkbox" id="exthi" ${A.thiOnly&&A.thiOnly()?'checked':''}> Chỉ từ thi HSK 1 <span class="meta">(${A.ALLWORDS.filter(w=>w.thi).length} thẻ thi; câu ví dụ có thể có ${A.ALLWORDS.filter(w=>w.boTro).length} từ bổ trợ ngữ pháp như 没, 杯; tắt thì đề dùng cả từ mở rộng)</span></label>
   <details class="curmore"><summary>Phân biệt bốn thứ dễ nhầm</summary><ul>
-    <li><b>Danh sách từ của web:</b> 506 thẻ soạn từ danh sách cấp 1 của tiêu chuẩn GF0025-2021, cộng 34 thẻ thêm ngày 04/12/2026 để có đủ 300 từ HSK 1 của đề cương thi. Thẻ có nhãn “HSK 1 thi” thuộc 300 từ HSK 1 của đề cương thi HSK 2025, các thẻ khác là từ mở rộng.</li>
+    <li><b>Danh sách từ của web:</b> 506 thẻ soạn từ danh sách cấp 1 của tiêu chuẩn GF0025-2021, cộng 34 thẻ thêm ngày 04/12/2026 để có đủ 300 từ HSK 1 của đề cương thi. Thẻ có nhãn “HSK 1 thi” thuộc 300 từ HSK 1 của đề cương thi HSK 2025; 3 thẻ “Bổ trợ ngữ pháp” (子, 没, 杯) được học nhưng không tính vào 300 từ thi; các thẻ khác là từ mở rộng.</li>
     <li><b>Nội dung bài học:</b> câu mẫu, bài khóa, hội thoại, ngữ pháp do web biên soạn, chưa có giáo viên bản ngữ duyệt.</li>
     <li><b>Bài luyện ở trang này:</b> web tự sinh. Dạng câu dựa theo tài liệu cấu trúc đề và câu mẫu HSK mới của 汉考国际; số câu, thời gian, thang điểm là của bài luyện.</li>
     <li><b>Đề thi HSK chính thức:</b> do 汉考国际 tổ chức. Đề cương thi 2025 có 300 từ HSK 1; web đã đối chiếu và gắn nhãn. Bật ô “Chỉ từ thi HSK 1” thì đề luyện ở trang này chỉ dùng các từ đó; tắt thì đề dùng cả từ mở rộng. Xem thông tin chính thức tại <a href="https://www.chinesetest.cn" target="_blank" rel="noopener">chinesetest.cn</a>.</li></ul></details>
@@ -39,8 +39,9 @@ function examHome(root){
   const thi=()=>!!$('#exthi').checked; $('#exthi').onchange=e=>A.setThiOnly&&A.setThiOnly(e.target.checked);
   $('#estart').onclick=()=>examRun(root,thi()); $('#hstart').onclick=()=>hskRun(root,thi()); A.bindPicker();
 }
-/* thi=true: chỉ từ thi HSK 1 và câu mẫu toàn từ thi (số đếm ghép như 十二 vẫn được) */
-const THI_H=new Set(ALLWORDS.filter(w=>w.thi).map(w=>w.h));
+/* thi=true: câu hỏi từ vựng chỉ dùng 300 từ thi HSK 1; câu mẫu toàn từ thi hoặc từ bổ trợ ngữ pháp (子 没 杯, duyệt 08/12/2026),
+   số đếm ghép như 十二 vẫn được */
+const THI_H=new Set(ALLWORDS.filter(w=>w.thi||w.boTro).map(w=>w.h));
 const thiSent=s=>s.tokens.every(t=>THI_H.has(t)||/^[零一二三四五六七八九十百千两]+$/.test(t));
 function buildExam(thi){
   const words=thi?ALLWORDS.filter(w=>w.thi):ALLWORDS, ALLSENTS=thi?A.ALLSENTS.filter(thiSent):A.ALLSENTS;
@@ -149,7 +150,8 @@ function segs(raw,p){
 }
 function qfam(h){if(/什么时候|几点|哪天|星期几|几月|几号/.test(h))return 'time';if(/哪儿|哪里/.test(h))return 'place';if(/谁/.test(h))return 'who';if(/几|多少|多大/.test(h))return 'num';if(/还是/.test(h))return 'choice';if(/什么/.test(h))return 'what';if(/哪/.test(h))return 'which';return 'state'}
 const ln=(who,x)=>{const [s,p,m]=x.split('|');return {who,raw:s,h:s.replace(/\s+/g,''),tokens:tok(s),p:p.trim(),m:m.trim()}};
-/* kho câu của đề mô phỏng. thi=true: chỉ giữ từ và câu thuộc 300 từ HSK 1 của đề cương thi (thẻ có w.thi; số đếm ghép như 十二 vẫn được)
+/* kho câu của đề mô phỏng. thi=true: từ hỏi và đáp án chỉ thuộc 300 từ HSK 1 của đề cương thi (thẻ có w.thi); câu chỉ gồm từ thi,
+   từ bổ trợ ngữ pháp (w.boTro) và số đếm ghép như 十二
    — chế độ "Chỉ từ HSK 1 thi" (giai đoạn B5). Mỗi bộ kho dựng một lần rồi giữ lại. */
 function mkPools(thi){
   const WMAP=new Map((thi?ALLWORDS.filter(w=>w.thi):ALLWORDS).map(w=>[w.h,w]));
@@ -178,7 +180,8 @@ function mkPools(thi){
   const DLGS=[...(window.DIALOGS||[]).map(d=>d.lines.map(([who,s,p,m])=>({who,raw:s,h:s.replace(/\s+/g,''),tokens:tok(s),p,m}))),
     ...(window.EXAM_DLG||[]).map(([a,b])=>[ln('A',a),ln('B',b)])];
   /* chỉ dùng câu hội thoại có toàn từ trong danh sách cấp 1 (phần Hội thoại có vài từ ngoài danh sách như 但是, 有意思) */
-  const okL=l=>!!l&&l.tokens.every(t=>WMAP.has(t)||/^[零一二三四五六七八九十百千两]+$/.test(t));
+  const SOK=thi?new Set([...WMAP.keys(),...ALLWORDS.filter(w=>w.boTro).map(w=>w.h)]):WMAP;
+  const okL=l=>!!l&&l.tokens.every(t=>SOK.has(t)||/^[零一二三四五六七八九十百千两]+$/.test(t));
   /* cặp hỏi – đáp lấy từ các bài hội thoại: câu hỏi cuối lượt của người này, vế đầu lượt của người kia */
   const QA=(()=>{const out=[],seen=new Set();
     DLGS.forEach(L=>L.forEach((l,i)=>{const n=L[i+1];if(!n||n.who===l.who)return;

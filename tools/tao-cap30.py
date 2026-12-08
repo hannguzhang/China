@@ -43,7 +43,8 @@ def the_hoc():
 
 # Quyết định 04/12/2026 (docs/KE-HOACH-PHUONG-AN-B.md §1)
 QUYET_DINH = {
-    # thẻ không có mục từ riêng nhưng tính là HSK 1
+    # thẻ không có mục từ riêng, ghi cấp 1 kèm căn cứ. Từ 08/12/2026 (docs/BAO-CAO-FIX-HSK1-300-TU.md) đây là
+    # "từ bổ trợ ngữ pháp": vẫn là thẻ học cấp 1 nhưng KHÔNG tính vào 300 từ thi HSK 1 (so1 không đếm, ghi ở boTro)
     '子': ('1', '', 'GF0025 cấp 1 mục 489 (hậu tố); 桌子, 杯子, 椅子 là từ HSK 1'),
     '没': ('1', '', '语法大纲 HSK 1: phó từ phủ định 没（有）'),
     '杯': ('1', '', '语法大纲 HSK 1: lượng từ mượn 杯'),
@@ -78,13 +79,16 @@ def tao():
     moi2 = the_hsk2()
     dong += ['%s|2|%s|' % (h, DANG2.get(h, '')) for h in moi2]
     t = ['%s|%s|%s' % (r['Chữ Hán'], r['Pinyin'], r['STT đề cương 2025']) for r in thieu if r['Chữ Hán'] not in co]
-    so1 = sum(1 for d in dong if d.split('|')[1] == '1')
+    so1 = sum(1 for d in dong if d.split('|')[1] == '1' and not d.split('|')[3])   # thẻ thi HSK 1, không đếm thẻ bổ trợ
+    bo_tro = [d.split('|')[0] for d in dong if d.split('|')[1] == '1' and d.split('|')[3]]
     out = (
         '/* Cấp của %d thẻ theo đề cương thi HSK mới (phương án B, duyệt 04/12/2026).\n'
         '   TẠO BẰNG tools/tao-cap30.py từ docs/HSK3-0-DOI-CHIEU-506-TU.csv, không sửa tay.\n'
         '   Đề cương: 《中文水平考试 HSK 考试大纲》, 中外语言交流合作中心, phát hành 2025-11, áp dụng 2026-07,\n'
         '   https://www.chinesetest.cn/syllabus (PDF SHA-1 db81a43f7c0ec8caf9165a9f1f9af7e66030e0eb).\n'
         '   LV: chữ|cấp|dạng đề cương|căn cứ. Cấp 1–6, 7 = 7–9, 0 = không có mục riêng (từ mở rộng).\n'
+        '   Thẻ cấp 1 có căn cứ là từ bổ trợ ngữ pháp (boTro): thẻ học, không tính vào 300 từ thi HSK 1.\n'
+        '   so1: số thẻ thi HSK 1 (không đếm thẻ bổ trợ).\n'
         '   Dạng đề cương: thẻ web được tính cho mục viết khác của đề cương (玩儿 → 玩).\n'
         '   MOI: thẻ HSK 1 thêm ở giai đoạn B3 (04/12/2026), không có trong bảng đối chiếu 506 thẻ.\n'
         '   MOI2: thẻ HSK 2 mới của js/data-hsk2.js (bước 1b, 04/12/2026), cấp 2.\n'
@@ -97,13 +101,14 @@ def tao():
         '  apDung: "2026-07",\n'
         '  url: "https://www.chinesetest.cn/syllabus",\n'
         '  so1: %d,\n'
+        '  boTro: "%s",\n'
         '  LV: `\n%s\n`,\n'
         '  MOI: "%s",\n'
         '  MOI2: "%s",\n'
         '  THEM2: `\n%s\n`,\n'
         '  THIEU: `\n%s\n`\n'
         '};\n'
-    ) % (len(dong), so1, '\n'.join(dong), ' '.join(moi), ' '.join(moi2), '\n'.join('|'.join(x) for x in THEM2), '\n'.join(t))
+    ) % (len(dong), so1, ' '.join(bo_tro), '\n'.join(dong), ' '.join(moi), ' '.join(moi2), '\n'.join('|'.join(x) for x in THEM2), '\n'.join(t))
     return out, so1, len(t), len(dong), len(moi)
 
 if __name__ == '__main__':
@@ -112,4 +117,4 @@ if __name__ == '__main__':
         cu = open(RA, encoding='utf-8').read() if os.path.exists(RA) else ''
         sys.exit(0 if cu == out else 'js/data-cap30.js lệch so với bảng: chạy lại tools/tao-cap30.py')
     open(RA, 'w', encoding='utf-8').write(out)
-    print('Đã ghi js/data-cap30.js: %d thẻ (thêm %d ở B3), %d thẻ HSK 1 thi, %d từ HSK 1 chưa có thẻ' % (nd, nm, so1, nt))
+    print('Đã ghi js/data-cap30.js: %d thẻ (thêm %d ở B3), %d thẻ HSK 1 thi (không đếm thẻ bổ trợ), %d từ HSK 1 chưa có thẻ' % (nd, nm, so1, nt))

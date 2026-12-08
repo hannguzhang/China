@@ -540,12 +540,13 @@ function curBlock(){
       <ul class="curfacts">
         <li><b>${s.total}</b><span>thẻ học</span></li>
         <li><b>${s.cap30.thi}</b><span>từ thi HSK 1</span></li>
+        ${s.cap30.boTro?`<li title="Không có mục từ riêng trong đề cương thi, không tính vào ${s.cap30.thi} từ thi"><b>${s.cap30.boTro}</b><span>từ bổ trợ ngữ pháp</span></li>`:''}
         <li><b>${s.cap30.moRong}</b><span>từ mở rộng</span></li>
         <li><b>${s.units}</b><span>bài học</span></li>
       </ul></div>
     <details class="curmore"><summary>Nguồn và cách đối chiếu</summary>
       <p>${esc(v.note)}</p>
-      <p>Đề cương thi HSK 1 có ${s.cap30.tongThi} từ: ${s.cap30.thieu?`${s.cap30.tongThi-s.cap30.thieu} từ đã có thẻ, ${s.cap30.thieu} từ chưa có thẻ.`:`từ nào cũng đã có thẻ${s.cap30.moi?` (${s.cap30.moi} thẻ thêm ngày 04/12/2026, nằm ở cuối danh sách từ của mỗi bài)`:''}.`} ${s.cap30.theoQuyetDinh} thẻ (子, 没, 杯) được tính là HSK 1 vì có trong phần ngữ pháp HSK 1 hoặc danh sách GF0025. Xem <a href="${C.EXAM.url}" target="_blank" rel="noopener">đề cương chính thức</a>.</p>
+      <p>Đề cương thi HSK 1 có ${s.cap30.tongThi} từ: ${s.cap30.thieu?`${s.cap30.tongThi-s.cap30.thieu} từ đã có thẻ, ${s.cap30.thieu} từ chưa có thẻ.`:`từ nào cũng đã có thẻ${s.cap30.moi?` (${s.cap30.moi} thẻ thêm ngày 04/12/2026, nằm ở cuối danh sách từ của mỗi bài)`:''}.`} ${s.cap30.boTro?`${s.cap30.boTro} thẻ (${s.cap30.boTroList.join(', ')}) là từ bổ trợ ngữ pháp: không có mục từ riêng trong đề cương, được học vì có trong phần ngữ pháp hoặc danh sách GF0025, không tính vào ${s.cap30.thi} từ thi.`:''} Xem <a href="${C.EXAM.url}" target="_blank" rel="noopener">đề cương chính thức</a>.</p>
       <p>Đối chiếu ngày ${esc(R.checkedAt.split('-').reverse().join('/'))} với bộ dữ liệu <a href="${R.url}" target="_blank" rel="noopener">${esc(R.name)}</a> (${R.refTotal||R.words.length} mục, bản số hóa của bên thứ ba, không phải văn bản gốc của tiêu chuẩn): ${s.matched}/${s.total} thẻ có trong danh sách${s.cap30.moi?` (${s.cap30.moi} thẻ thêm theo đề cương thi không thuộc danh sách này)`:''}, ${s.duplicates} thẻ trùng, ${s.refMissing} mục của danh sách chưa có trên web.</p>
       <p>${s.pinyinNoted} từ được ghi pinyin theo cách đọc thực tế (biến điệu của 一, 不 và khinh thanh), khác cách ghi thanh gốc của bộ tham chiếu. Nghĩa tiếng Việt, câu mẫu và bài luyện do web biên soạn để tự học.</p>
     </details>

@@ -28,7 +28,7 @@ function renderUnits(){
     <span class="v">${u.words.length} từ<span class="mini"><i style="width:${mastery(u)}%"></i></span></span></button>`).join('');
   const u=unit(), pct=mastery(u), cap=A.unitCap(u);
   $('#lhead').innerHTML=`<div><div class="lnum">Bài ${u.k} / ${UNITS.length}</div><h1><span class="hz">${u.hz}</span>${esc(u.t)}</h1></div>
-    <div class="meta">${u.words.length} từ (<span title="Thuộc ${A.LEVEL===2?200:300} từ ${A.thiName} của đề cương thi HSK 2025">${cap.thi} từ thi ${A.thiName}</span> · ${cap.moRong} mở rộng) · ${u.sents.length} câu mẫu · mức nhớ ${pct}%</div><div class="pbar"><i style="width:${pct}%"></i></div>`;
+    <div class="meta">${u.words.length} từ (<span title="Thuộc ${A.soTuThi} từ ${A.thiName} của đề cương thi HSK 2025">${cap.thi} từ thi ${A.thiName}</span>${cap.boTro?` · <span title="Không có mục từ riêng trong đề cương thi, không tính vào ${A.soTuThi} từ thi">${cap.boTro} bổ trợ</span>`:''} · ${cap.moRong} mở rộng) · ${u.sents.length} câu mẫu · mức nhớ ${pct}%</div><div class="pbar"><i style="width:${pct}%"></i></div>`;
   $('#prev').checked=S.prev; $('#prev').disabled=S.unit===A.FIRST;
   A.renderStats();
 }
@@ -89,7 +89,7 @@ function flashHead(scope){
   const R=A.srs, c=R.counts(A.thiFilter(scope==='every'?A.ALL_WORDS:scope==='all'?A.ALLWORDS:scope==='weak'?R.weakWords():A.unitWords()));
   return `<div class="frow">
       <div class="seg" id="fscope"><button data-sc="unit" class="${scope==='unit'?'on':''}">${S.prev&&S.unit>A.FIRST?`Bài 1–${A.bn(S.unit)}`:`Bài ${A.bn(S.unit)}`}</button><button data-sc="all" class="${scope==='all'?'on':''}">Ôn tổng hợp</button>${A.hasLevel(2)?`<button data-sc="every" class="${scope==='every'?'on':''}">Cả HSK 1 + 2</button>`:''}${R.weakWords().length?`<button data-sc="weak" class="${scope==='weak'?'on':''}">Từ hay quên</button>`:''}</div>
-      <label class="thitoggle" title="Chỉ hiện thẻ thuộc ${A.LEVEL===2?200:300} từ ${A.thiName} của đề cương thi HSK 2025. Lựa chọn lưu trên máy này."><input type="checkbox" id="fthi" ${A.thiOnly()?'checked':''}> Chỉ từ thi ${A.thiName}</label>
+      <label class="thitoggle" title="Chỉ hiện thẻ thuộc ${A.soTuThi} từ ${A.thiName} của đề cương thi HSK 2025. Lựa chọn lưu trên máy này."><input type="checkbox" id="fthi" ${A.thiOnly()?'checked':''}> Chỉ từ thi ${A.thiName}</label>
       <label class="fnew">Từ mới/ngày <input type="number" id="fnpd" min="0" max="50" step="1" value="${R.newPerDay()}" inputmode="numeric"></label></div>
     <div class="srsbar" aria-label="Tình trạng ghi nhớ">
       <span class="sb-over" title="Quá hạn ôn"><b>${c.overdue}</b> quá hạn</span>
