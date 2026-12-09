@@ -3960,7 +3960,7 @@ window.KHOA = {
      "B|你 在 那里 做 什么？|nǐ zài nàlǐ zuò shénme?|Con ở đó làm gì?",
      "A|今天 是 大明 的 生日， 我们 在 吃饭。|jīntiān shì Dàmíng de shēngrì, wǒmen zài chīfàn.|Hôm nay là sinh nhật Đại Minh, bọn con đang ăn cơm.",
      "B|你 有 钱 吗？ 衣服 多 不 多？|nǐ yǒu qián ma? yīfu duō bu duō?|Con có tiền không? Quần áo có đủ không?",
-     "A|有 钱， 衣服 也 很 多。 妈妈， 我 的 手机 没有 电 了， 晚上 打电话， 好 吗？|yǒu qián, yīfu yě hěn duō. māma, wǒ de shǒujī méiyǒu diàn le, wǎnshang dǎdiànhuà, hǎo ma?|Con có tiền, quần áo cũng nhiều. Mẹ ơi, điện thoại con sắp hết pin, tối con gọi lại nhé?",
+     "A|有 钱， 衣服 也 很 多。 妈妈， 我 的 手机 没有 电 了， 这 是 大明 的 手机。 晚上 打电话， 好 吗？|yǒu qián, yīfu yě hěn duō. māma, wǒ de shǒujī méiyǒu diàn le, zhè shì Dàmíng de shǒujī. wǎnshang dǎdiànhuà, hǎo ma?|Con có tiền, quần áo cũng nhiều. Mẹ ơi, điện thoại con hết pin rồi, đây là máy của Đại Minh. Tối con gọi lại nhé?",
      "B|好！ 再见！|hǎo! zàijiàn!|Ừ! Tạm biệt con!"
     ],
     "qs": [
@@ -4028,7 +4028,7 @@ window.KHOA = {
       ],
       "e": 6,
       "x": {
-       "y": "Dòng 7 nói 我的手机没有电了，晚上打电话，好吗？",
+       "y": "Dòng 7 nói 我的手机没有电了，这是大明的手机。晚上打电话，好吗？ Điện thoại của Tiểu Văn hết pin nên đang gọi bằng máy của Đại Minh.",
        "n": [
         "Tiểu Văn nói mình có tiền.",
         "Tiểu Văn đang ở nhà Đại Minh."
