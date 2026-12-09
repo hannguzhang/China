@@ -38,7 +38,7 @@ window.SHADOW2 = [
  {id: 'h2sd-17', t: 'Hỏi nghĩa của từ', hz: '问题', src: 'h2hk-15', ls: [0, 2, 3, 5, 7, 8, 9],
   tip: '意思 yìsi: chữ sau đọc nhẹ. 为什么 wèishénme. Câu 因为 … dài, ngắt hơi sau 考试.'},
  {id: 'h2sd-18', t: 'Chủ nhật của tôi', hz: '我的星期天', src: 'h2doc-07', ls: [0, 1, 2, 3, 4, 5, 6, 7],
-  tip: 'Đoạn kể theo thời gian: dừng ngắn ở 早上, 中午, 下午, 晚上. 一共 yígòng, 一 碗 yì wǎn.'},
+  tip: 'Đoạn kể theo thời gian: dừng ngắn sau 中午, 下午, 晚上. 一共 yígòng, 一 碗 yì wǎn.'},
  {id: 'h2sd-19', t: 'Học chữ Hán', hz: '学汉字', src: 'h2doc-11', ls: [0, 1, 2, 3, 4, 5, 6, 7, 8],
   tip: '汉字 Hànzì. 不 太 难 bú tài nán. Câu 虽然 … 但是 … cuối bài đọc chậm, rõ hai vế.'},
  {id: 'h2sd-20', t: 'Lần đầu thấy tuyết', hz: '第一次看见雪', src: 'h2doc-18', ls: [0, 1, 2, 3, 4, 5, 6, 7, 8],

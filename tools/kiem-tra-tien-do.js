@@ -132,6 +132,16 @@ function tests(){
   var f1={review:{w:Object.assign(rv('review',8,5,7),{flagged:1,dueAt:1})}}, f0={review:{w:rv('review',8,5,7)}};
   ok('Từ được đưa vào hàng ôn ở một máy không bị bản cũ của máy kia xóa',m(f0,f1).review.w.flagged===1&&m(f1,f0).review.w.flagged===1);
   ok('SRS: giữ lần ôn mới hơn',m({review:{w:rv('review',3,1,100)}},{review:{w:rv('mastered',30,9,50)}}).review.w.interval===3);
+  /* --- luyện HSK 2: điểm theo giá trị lớn nhất, câu shadowing và từ đánh dấu hợp lại, tùy chọn theo máy hiện tại --- */
+  var hA={best:{'h2hk-01':60},done:{'h2hk-01':1},h2l:{hk:'h2hk-01',sd:'h2sd-04',rate:'0.6',at:{hk:200,sd:900},nw:{'鱼':1},sp:{'h2sd-04':[2,0]}}},
+      hB={best:{'h2hk-01':86,'h2sd-04':40},done:{'h2hk-01':2},h2l:{hk:'h2hk-09',sd:'h2sd-02',rate:'1',at:{hk:500,sd:100},nw:{'超市':1},sp:{'h2sd-04':[0,1],'h2sd-02':[3]}}};
+  var g=m(JSON.parse(JSON.stringify(hA)),JSON.parse(JSON.stringify(hB))), gh=g.h2l;
+  ok('HSK 2: điểm và số lần làm theo giá trị lớn nhất',g.best['h2hk-01']===86&&g.best['h2sd-04']===40&&g.done['h2hk-01']===2,g.best);
+  ok('HSK 2: câu shadowing đã luyện ở hai máy được hợp lại, không mất câu nào',JSON.stringify(gh.sp['h2sd-04'])==='[2,0,1]'&&JSON.stringify(gh.sp['h2sd-02'])==='[3]',gh.sp);
+  ok('HSK 2: từ đánh dấu ở hai máy được giữ cả hai',gh.nw['鱼']===1&&gh.nw['超市']===1,gh.nw);
+  ok('HSK 2: tùy chọn theo máy hiện tại, lần học gần nhất lấy mốc mới hơn',gh.rate==='0.6'&&gh.at.hk===500&&gh.at.sd===900,gh);
+  ok('HSK 2: bài đang học theo máy có lần học gần hơn của từng module',gh.hk==='h2hk-09'&&gh.sd==='h2sd-04',gh);
+  ok('HSK 2: máy chưa có S.h2l nhận đủ dữ liệu của máy kia',JSON.stringify(m({},JSON.parse(JSON.stringify(hB))).h2l)===JSON.stringify(Object.assign({},hB.h2l,{at:hB.h2l.at})),m({},hB).h2l);
   /* --- đồng bộ qua mây giả --- */
   c={doc:null,writes:0}; d=device(c); d2=device(c,{review:{'谢谢':rv('mastered',30,20)},schemaVersion:2});
   return p.then(function(){return d.login()}).then(function(){return d2.login()}).then(function(){

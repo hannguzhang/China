@@ -205,7 +205,7 @@ window.READINGS2 = [
    {k: 'dien', q: '王 老师 让 我们 每 个 人 介绍 ___。|Wáng lǎoshī ràng wǒmen měi ge rén jièshào ___.', o: ['自己', '老师', '教室'], e: [6], x: '介绍 自己: tự giới thiệu (giới thiệu bản thân).'},
    {k: 'mc', q: 'Người viết đang học cấp nào?', o: ['Trung học phổ thông (高中)', 'Đại học', 'Tiểu học'], e: [3], x: '我 现在 是 高中 学生 了.'},
    {k: 'y', q: 'Ý chính của đoạn văn là gì?', o: ['Ngày khai giảng năm học mới của người viết', 'Cô giáo Vương', 'Phòng học mới'], e: [0, 8], x: 'Bài kể ngày khai giảng từ sáng đến chiều và mong ước cho năm học mới.'},
-   {k: 'sl', q: 'Có thể đoán điều gì?', o: ['Người viết đến trường sớm hơn giờ vào lớp', 'Người viết không quen ai trong lớp', 'Người viết không thích đi học'], e: [1, 5], x: 'Người viết đến lúc 7 giờ, 8 giờ cô giáo mới đến. Lớp có 老 同学 (bạn cũ) nên ý 2 sai; người viết mong học được nhiều nên ý 3 sai.'}
+   {k: 'sl', q: 'Có thể đoán điều gì?', o: ['Người viết đến trường trước cô giáo', 'Người viết không quen ai trong lớp', 'Người viết không thích đi học'], e: [1, 5], x: 'Người viết đến lúc 7 giờ, 8 giờ cô giáo mới đến. Lớp có 老 同学 (bạn cũ) nên ý 2 sai; người viết mong học được nhiều nên ý 3 sai.'}
   ]
  },
  {

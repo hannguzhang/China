@@ -66,6 +66,13 @@ function mergeState(L,R){
   o.schemaVersion=Math.max(+L.schemaVersion||1,+R.schemaVersion||1);
   if(L.srsDay||R.srsDay){const a=L.srsDay||{d:'',n:0},b=R.srsDay||{d:'',n:0};o.srsDay=a.d===b.d?{d:a.d,n:Math.max(a.n,b.n)}:(a.d>b.d?a:b)}
   if(L.sh||R.sh)o.sh={...(R.sh||{}),...(L.sh||{}),best:maxMap((L.sh||{}).best,(R.sh||{}).best)};
+  /* luyện HSK 2 (js/luyen-hsk2.js): tùy chọn theo máy hiện tại; câu shadowing đã luyện và từ đánh dấu hợp lại;
+     lần học gần nhất lấy mốc mới hơn; bài đang học theo máy có lần học gần hơn của module đó */
+  if(L.h2l||R.h2l){const a=L.h2l||{},b=R.h2l||{},ta=a.at||{},tb=b.at||{},sp={...(b.sp||{})},arr=x=>Array.isArray(x)?x:[];
+    for(const [k,v] of Object.entries(a.sp||{})){const mine=arr(v);sp[k]=[...mine,...arr(sp[k]).filter(i=>!mine.includes(i))]}
+    const h={...b,...a,at:maxMap(ta,tb),nw:{...(b.nw||{}),...(a.nw||{})},sp};
+    for(const k of ['hk','doc','sd'])if((+tb[k]||0)>(+ta[k]||0)&&b[k])h[k]=b[k];
+    o.h2l=h}
   const days={...(R.days||{})};
   for(const [d,v] of Object.entries(L.days||{})){
     const r=days[d]; days[d]=r?{xp:Math.max(v.xp||0,r.xp||0),...mergeMin(v,r),k0:Math.min(v.k0??Infinity,r.k0??Infinity),k:Math.max(v.k||0,r.k||0)}:{...v};

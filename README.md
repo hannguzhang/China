@@ -23,8 +23,9 @@ Từ vựng HSK 1 chia thành ba nhóm loại trừ nhau, gắn ở `js/curricul
 | Bài khóa | 98 | 30 |
 | Câu hỏi bài khóa | 365 | 90 |
 | Thẻ ngữ pháp | 53 | 33 |
-| Đọc hiểu | 15 đoạn, 51 câu hỏi | chưa có (trang báo "chỉ có nội dung HSK 1") |
-| Hội thoại | 10 tình huống | chưa có |
+| Đọc hiểu | 15 đoạn, 51 câu hỏi | 20 bài, 120 câu hỏi (6 câu/bài, có dòng làm bằng chứng) |
+| Hội thoại | 10 tình huống | 15 hội thoại, 105 bài luyện (7 bài/hội thoại), đóng vai theo từng nhân vật |
+| Shadowing | dùng chung bộ câu HSK 1 | 20 bộ câu lấy từ hội thoại và bài đọc HSK 2 |
 | Kiểm tra tổng hợp | đề 40 câu (nghe 20, đọc 20) | đề mô phỏng 60 câu (nghe 25, đọc 25, viết 10) |
 
 Nguồn số liệu: `tools/kiem-tra-cap30.py`, `kiem-tra-cau-mau.py`, `kiem-tra-bai-khoa.py`, `kiem-tra-ngu-phap.py` và đếm trực tiếp `js/data-read.js`, `js/data-extra.js`. Trên giao diện, mọi con số từ thi / bổ trợ / mở rộng lấy từ cùng một chỗ (`App.CURRICULUM.stats()`, `App.isThi`, `App.unitCap`).
@@ -32,12 +33,13 @@ Nguồn số liệu: `tools/kiem-tra-cap30.py`, `kiem-tra-cau-mau.py`, `kiem-tra
 **Mức hoàn thiện:**
 - **Có trong mã nguồn và đã kiểm thử tự động:** mọi số liệu ở trên; phân loại 300 / 3 / 237; luồng học theo bài, SRS, đồng bộ (mô phỏng); hai cấp; đề luyện HSK 1 và HSK 2.
 - **Đã kiểm thử với Firebase thật:** đồng bộ hai máy HSK 1 + HSK 2 (bước 7, 08/12/2026).
+- **3 module luyện HSK 2** (Hội thoại, Đọc hiểu, Shadowing; `js/luyen-hsk2.js`): deploy commit `00bc610` (?v=20261224c). Kiểm định 09/12/2026 (`../docs/BAO-CAO-QA-3-MODULE-HSK2.md`): kiểm dữ liệu tự động, làm hết mọi bài trên trình duyệt, 5 khổ màn hình **giả lập** (375×667, 375×812, 390×844, 430×932, 1280×800). **Chưa thử trên iPhone thật**: âm thanh, micro, ghi âm trên Safari iOS còn chờ người dùng thử theo danh sách trong báo cáo.
 - **Đã deploy lên GitHub Pages:** bản phát hành HSK 2 (commit `7a12b9d`, 08/12/2026). Bản sửa phân loại 300 từ thi / 3 bổ trợ / 237 mở rộng (`../docs/BAO-CAO-FIX-HSK1-300-TU.md`) deploy ngày 08/12/2026.
 - **Còn hạn chế:**
   - Nội dung tiếng Trung chưa có giáo viên bản ngữ duyệt; 呢4 và 的2 trong ngữ pháp HSK 2 chờ duyệt.
   - Phần lớn ghi âm từ chưa có người nghe duyệt (586 file).
-  - HSK 2 chưa có Hội thoại, Đọc hiểu, Shadowing riêng; nhiều từ HSK 2 chưa có hình vẽ.
-  - Luyện nói chỉ đo độ khớp nhận diện và thanh điệu, không chấm phát âm đầy đủ.
+  - Nhiều từ HSK 2 chưa có hình vẽ. 15 hội thoại, 20 bài đọc, 20 bộ shadowing HSK 2 do web soạn, chưa có giáo viên bản ngữ duyệt (danh sách câu cần duyệt ở báo cáo QA).
+  - Luyện nói chỉ đo độ khớp nhận diện và thanh điệu, không chấm phát âm đầy đủ. Ở Hội thoại và Shadowing HSK 2, con số % là **độ khớp văn bản** giữa câu trình duyệt nhận diện (Speech Recognition) và câu mẫu, không phải điểm phát âm; Shadowing chủ yếu là ghi âm để tự nghe lại và so với mẫu. Speech Recognition cần Chrome/Edge hoặc Safari và mạng; trình duyệt không hỗ trợ thì vẫn ghi âm tự nghe được.
 
 ## Chuyên mục
 
@@ -60,13 +62,14 @@ Nguồn số liệu: `tools/kiem-tra-cap30.py`, `kiem-tra-cau-mau.py`, `kiem-tra
 | Sơ đồ từ ghép | Chữ Hán có mặt trong từ 4 từ trở lên, kèm bài điền chữ còn thiếu |
 | Bộ thủ | 214 bộ thủ lọc theo số nét, ví dụ chữ HSK 1, trò chơi đoán nghĩa |
 | Shadowing | Nghe từng câu rồi nói đuổi theo: nhại theo có ngắt chờ, lặp câu, nghe chay, chấm độ khớp |
+| Luyện HSK 2 (menu Luyện khi chọn HSK 2) | **Hội thoại** 15 bài: nghe cả bài hoặc từng câu, 3 tốc độ, bật/tắt pinyin và nghĩa, chạm từ xem nghĩa, 7 bài luyện, đóng vai từng nhân vật (nói theo lượt, % là độ khớp văn bản). **Đọc hiểu** 20 bài: đọc, nghe, đánh dấu từ mới, 6 câu hỏi có giải thích và tô dòng bằng chứng. **Shadowing** 20 bộ: nghe → nghe chậm đọc theo → ghi âm → nghe lại bản của mình và mẫu → làm lại; mẹo ngắt hơi, biến điệu, thanh nhẹ. Điểm lưu ở `S.best`, tùy chọn và vị trí ở `S.h2l`, đồng bộ cùng tiến độ |
 | Kiểm tra tổng hợp | HSK 1: đề luyện tập nội bộ 40 câu nghe + đọc, 30 phút; ô "Chỉ từ thi HSK 1" thì câu hỏi từ vựng chỉ dùng 300 từ thi, câu ví dụ có thể có 3 từ bổ trợ. HSK 2: đề mô phỏng 60 câu. Chấm điểm và xem lại câu sai (không phải đề thi HSK chính thức) |
 | Lịch sử | Lịch học, phút học, nhật ký, sao lưu/khôi phục, đồng bộ giữa máy tính và điện thoại (Firebase) |
 
 ## Ghi chú
 
 - **Luồng học theo bài** (`js/lesson*.js`): `S.lesson[n]` chỉ giữ vị trí và từ đã xem / đã đánh dấu; hoàn thành đọc từ `S.done`, mức nhớ chỉ ở `S.review`. "Đã nhớ" với từ mới là một lần ôn mức Khó (hỏi lại ngày mai), ở chế độ Tự kiểm tra là mức Tốt (3 ngày); từ đang ôn chưa đến hạn giữ lịch. "Cần ôn lại": từ mới vào học lại sau 10 phút, từ đang ôn vào hàng ôn. Chỉ xem thẻ thì không đổi gì. Không đổi `schemaVersion`; máy cũ thiếu `S.lesson` vẫn chạy. Phần chưa đến lượt mở được sau khi xác nhận bỏ qua (`S.skipSteps`, ghi “Đã bỏ qua”). Hai máy đánh dấu cùng một từ: lấy lần đánh dấu mới hơn của chính từ đó.
-- **Đồng bộ** (`js/sync.js`): mỗi lần gửi là một giao dịch Firestore đọc bản trên mây, gộp rồi mới ghi, nên hai máy cùng mở không ghi đè nhau. Ngoại tuyến thì dữ liệu nằm ở máy, có mạng lại sẽ gộp.
+- **Đồng bộ** (`js/sync.js`): mỗi lần gửi là một giao dịch Firestore đọc bản trên mây, gộp rồi mới ghi, nên hai máy cùng mở không ghi đè nhau. Ngoại tuyến thì dữ liệu nằm ở máy, có mạng lại sẽ gộp. Luyện HSK 2 (`S.h2l`, từ 09/12/2026): câu shadowing đã luyện và từ đánh dấu ở hai máy được hợp lại, lần học gần nhất lấy mốc mới hơn, tùy chọn (tốc độ, pinyin, nghĩa) theo máy đang dùng; điểm ở `S.best` lấy giá trị lớn nhất. Chỉ kiểm thử bằng mô phỏng (`tools/kiem-tra-tien-do.js`), chưa thử lại với Firebase thật.
 - **Âm thanh:** từ một âm tiết dùng ghi âm người thật, từ nhiều âm tiết dùng giọng máy đọc cả từ (không ghép từng âm).
 
 - **So cao độ** (`js/pitch.js`): ở Luyện nói (từ 1–2 âm tiết, Thanh 1–4, Cặp âm, Biến điệu), web đo cao độ giọng đọc ngay trên máy, vẽ chồng lên đường của ghi âm người thật và báo giống thanh nào. Không cần tài khoản hay khóa, âm thanh không lưu và không gửi đi. Cần hiệu chỉnh giọng một lần trên mỗi máy (đọc mā má mǎ mà; hai con số ở localStorage `hanngu30-giong`). Chỉ chấm thanh điệu, không chấm phụ âm, nguyên âm, thanh nhẹ hay cả câu. Kiểm chứng khi làm (12/2026): mô hình học từ giọng máy nhận đúng thanh 359/408 (88%) ghi âm người thật, báo lệch nhầm 5,6%; thử chéo trên giọng chưa học: báo nhầm 2,5% và bắt được 91% thanh sai với âm đơn, khoảng 5–6% và 89% với từ hai chữ. Chưa thử với giọng người học thật.
@@ -147,4 +150,10 @@ js/doc.js          Đọc hiểu
 js/shadow.js       Shadowing
 js/history.js      Lịch sử học, sao lưu và khôi phục
 js/sync.js         Đồng bộ (Firebase)
+js/luyen-hsk2.js   3 module luyện HSK 2: Hội thoại, Đọc hiểu, Shadowing
+js/data-hoithoai-hsk2.js  15 hội thoại HSK 2 (h2hk-01…15) và bài luyện
+js/data-doc-hsk2.js       20 bài đọc HSK 2 (h2doc-01…20), câu hỏi, dòng bằng chứng
+js/data-shadow-hsk2.js    20 bộ shadowing HSK 2 (h2sd-01…20), lấy câu theo id và chỉ số câu nguồn
+tools/kiem-tra-luyen-hsk2.py  kiểm dữ liệu 3 module HSK 2 (python3 tools/kiem-tra-luyen-hsk2.py)
+tools/kiem-tra-luyen-hsk2.js  mở mọi màn của 3 module ở khổ đang mở, báo lỗi JS và tràn ngang (chỉ ở 127.0.0.1:8769)
 ```

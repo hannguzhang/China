@@ -211,7 +211,7 @@ function hkRole(root,d,me){
     ${micNote()}
     <div class="row l h2ctl">${rateSel('rrate')}<label class="rtog"><input type="checkbox" id="rhide"> Ẩn câu của tôi (thử nhớ)</label><button class="btn sm" type="button" id="rsw">Đổi sang vai ${esc(d.who[other])}</button></div>
     <div class="rtext h2dlg showvi" id="rtx"></div><div id="rbox" class="h2card"><p>Bấm "Bắt đầu" để nghe câu đầu tiên.</p><div class="row l"><button class="btn primary" type="button" id="rgo">Bắt đầu</button></div></div>`;
-  A.speech.bindConsent(()=>{const n=$('#rbox');if(n&&!started)hkRole(root,d,me)});
+  A.speech.bindConsent(()=>{const n=$('#rbox');if(n&&!started)hkRole(root,d,me);else{const t=$('#rstat');if(t)t.textContent='Đã bật micro. Bấm "Nói" khi đến lượt bạn.'}});
   bindRate('rrate');
   $('#hb').onclick=()=>hkOpen(root,d); $('#rsw').onclick=()=>hkRole(root,d,other);
   $('#rhide').onchange=e=>{hide=e.target.checked;if(started)turn()};
@@ -377,7 +377,7 @@ function sdOpen(root,s,at){
     tog();
     const stat=$('#sstat'), fb=$('#sfb');
     $('#s1').onclick=e=>{stop();speak(l.h,rate(),e.currentTarget)};
-    $('#s2').onclick=e=>{stop();stat.textContent='Phát chậm: hãy đọc nhỏ theo cùng lúc.';speak(l.h,0.6,e.currentTarget).then(()=>{stat.textContent='Xong. Thử bước 3 khi đã quen câu.'})};
+    $('#s2').onclick=e=>{stop();stat.textContent='Phát chậm: hãy đọc nhỏ theo cùng lúc.';speak(l.h,+rate()<=0.6?0.45:0.6,e.currentTarget).then(()=>{stat.textContent='Xong. Thử bước 3 khi đã quen câu.'})};
     $('#sprev').onclick=()=>{if(busy)return;stop();i--;draw()};
     $('#snext').onclick=()=>{if(busy)return;stop();i++;draw()};
     const self=$('#sself'); if(self)self.onclick=()=>{practiced();draw()};
