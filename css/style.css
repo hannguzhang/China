@@ -1172,3 +1172,16 @@ h2.sect{font-weight:700;color:var(--ink);font-size:clamp(22px,2.8vw,28px);letter
 .lvnote{max-width:640px}
 /* bước 1b HSK 2: điện thoại khi nút chọn cấp hiện. Nút xuống một dòng riêng dưới logo, các ô số liệu giữ một hàng (trước đó xếp thành ba dòng). */
 @media (max-width:560px){.topin:has(.lvsw:not([hidden])){flex-wrap:wrap;row-gap:6px} .topin:has(.lvsw:not([hidden])) .lvsw{order:3;flex-basis:100%;justify-content:center} .topin:has(.lvsw:not([hidden])) .lvsw button{flex:1} .topin:has(.lvsw:not([hidden])) .stats{flex-wrap:nowrap;margin-left:auto}}
+
+/* QA 09/12/2026 (M-1): điện thoại xoay ngang (màn thấp): thẻ thấp hơn để vừa dưới thanh đầu trang, nút lật và 4 nút đánh giá dính cuối màn hình */
+@media (max-height:480px) and (min-width:560px){
+  .fcard{height:210px}
+  .face .big{font-size:56px}
+  .face .hint,.face.back .pic{display:none}
+  /* mặt sau chia 2 cột (chữ | câu ví dụ) vì màn ngang rộng mà thấp; không dùng overflow cuộn vì làm hỏng hiệu ứng lật 3D */
+  .face.back{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-content:center;align-items:center;column-gap:18px;row-gap:2px;padding:30px 16px 10px}
+  .face.back>.big,.face.back>.py,.face.back>.vbig,.face.back>.fcap{grid-column:1;justify-self:center;text-align:center}
+  .face.back>.big{font-size:48px!important}
+  .face.back>.fex{grid-column:2;grid-row:1 / span 4;margin:0}
+  .flash .factions,.flash .rategrid{position:sticky;bottom:0;z-index:4;background:linear-gradient(to top,var(--paper) 70%,rgba(253,241,235,0));padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px))}
+}

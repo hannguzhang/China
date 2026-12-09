@@ -462,8 +462,8 @@ window.KHOA = {
     "lines": [
      "A|你 好！ 你 几 岁 了？|nǐ hǎo! nǐ jǐ suì le?|Chào em! Em mấy tuổi rồi?",
      "B|我 八 岁 了。 你 呢？|wǒ bā suì le. nǐ ne?|Em tám tuổi rồi. Còn chị?",
-     "A|我 十九 岁。 你们 有 几 口？|wǒ shíjiǔ suì. nǐmen yǒu jǐ kǒu?|Chị mười chín tuổi. Nhà em có mấy người?",
-     "B|我们 有 五 口。 他 是 谁？|wǒmen yǒu wǔ kǒu. tā shì shéi?|Nhà em có năm người. Anh kia là ai thế?",
+     "A|我 十九 岁。 你 家 有 几 口 人？|wǒ shíjiǔ suì. nǐ jiā yǒu jǐ kǒu rén?|Chị mười chín tuổi. Nhà em có mấy người?",
+     "B|我 家 有 五 口 人。 他 是 谁？|wǒ jiā yǒu wǔ kǒu rén. tā shì shéi?|Nhà em có năm người. Anh kia là ai thế?",
      "A|他 是 大明， 二十一 岁。|tā shì Dàmíng, èrshíyī suì.|Anh ấy là Đại Minh, hai mươi mốt tuổi.",
      "B|他 是 大明？ 我 也 是 大明！|tā shì Dàmíng? wǒ yě shì Dàmíng!|Anh ấy là Đại Minh ạ? Em cũng tên là Đại Minh!",
      "A|是 吗？ 你 好， 大明！|shì ma? nǐ hǎo, Dàmíng!|Thật à? Chào em, Đại Minh!"
@@ -489,20 +489,20 @@ window.KHOA = {
      },
      {
       "id": "b02-k2-c2",
-      "q": "你们 有 几 口？|nǐmen yǒu jǐ kǒu?|Nhà em bé có mấy người?",
+      "q": "你 家 有 几 口 人？|nǐ jiā yǒu jǐ kǒu rén?|Nhà em bé có mấy người?",
       "o": [
-       "五 口|wǔ kǒu",
-       "八 口|bā kǒu",
-       "三 口|sān kǒu"
+       "五 口 人|wǔ kǒu rén",
+       "八 口 人|bā kǒu rén",
+       "三 口 人|sān kǒu rén"
       ],
       "e": 3,
       "x": {
-       "y": "Dòng 4 em bé nói 我们有五口.",
+       "y": "Dòng 4 em bé nói 我家有五口人.",
        "n": [
         "八 là tuổi của em bé.",
         "Bài không nhắc đến số ba."
        ],
-       "g": "几 dùng hỏi số nhỏ. 口 là lượng từ đếm người trong nhà."
+       "g": "Hỏi số người trong nhà: 你家有几口人？ Trả lời: 我家有五口人。 口 là lượng từ đếm người trong gia đình, đi cùng 人 phía sau. 家 (nhà) học ở bài 10, 人 (người) học ở bài 4."
       }
      },
      {

@@ -46,6 +46,10 @@ ext_src = (root / 'data-mo-rong.js').read_text(encoding='utf8')
 ext_block = re.search(r'window\.EXT_WORDS\s*=\s*`(.*?)`', ext_src, re.S).group(1)
 EXT = {l.split('|')[0].strip() for l in ext_block.strip().splitlines() if '|' in l}
 ext_used = {}
+# Ngoại lệ có kiểm soát (QA 09/12/2026, phương án A cho lỗi K-1): bài khóa b02-k2 dùng sớm 家 (bài 10) và 人 (bài 4),
+# vì câu hỏi số người trong nhà chỉ đúng ngữ pháp theo mẫu 你家有几口人？/ 我家有五口人。 Chỉ áp dụng cho bài khóa này và câu hỏi của nó.
+SOM = {'b02-k2': {'家', '人'}}
+som_used = {}
 raw = (root / 'data-khoa.js').read_text(encoding='utf8')
 K = json.loads(raw[raw.index('window.KHOA = ') + len('window.KHOA = '):].rstrip().rstrip(';'))
 
@@ -55,7 +59,7 @@ errors, ntext, nq, nset, chua_q = [], 0, 0, 0, []
 tids, qids, seen = set(), set(), {}
 toks = lambda s: re.sub(r'[，。？！、：]', ' ', s).split()
 
-def check(n, s, where):
+def check(n, s, where, tid=None):
     """Các từ trong chuỗi s phải đã học đến bài n."""
     for t in toks(s):
         u = known(t, n)
@@ -66,6 +70,8 @@ def check(n, s, where):
             ext_used[t] = ext_used.get(t, 0) + 1
         elif u is None:
             errors.append(f'Bài {n} ({where}): "{t}" không có trong danh sách thẻ học — {s}')
+        elif u > n and t in SOM.get(tid, ()):
+            som_used[f'{tid} {t}'] = som_used.get(f'{tid} {t}', 0) + 1
         elif u > n:
             errors.append(f'Bài {n} ({where}): "{t}" là từ của bài {u} — {s}')
 
@@ -87,7 +93,7 @@ for n in range(1, len(units) + 1):
             p = line.split('|'); where = f'bài khóa {ti + 1} dòng {li + 1}'
             if len(p) != 4 or p[0] not in ('A', 'B', '') or not all(x.strip() for x in p[1:]):
                 errors.append(f'Bài {n} ({where}): sai định dạng — {line}'); continue
-            check(n, p[1], where); pinyin(n, p[1], p[2], where); used += toks(p[1])
+            check(n, p[1], where, t.get('id')); pinyin(n, p[1], p[2], where); used += toks(p[1])
     used = set(used)
     missing = [w for w, u in first.items() if u == n and w not in used and not (len(w) == 1 and any(w in t for t in used))]
     if missing: errors.append(f'Bài {n}: từ mới chưa có trong bài khóa nào: ' + ' '.join(missing))
@@ -110,13 +116,13 @@ for n in range(1, len(units) + 1):
             qids.add(qid)
             zh, py, vi = (q.get('q', '').split('|') + ['', ''])[:3]
             if not (zh.strip() or vi.strip()): errors.append(f'Bài {n} ({where}): câu hỏi rỗng')
-            check(n, zh, where)
+            check(n, zh, where, tid)
             if zh: pinyin(n, zh, py, where)
             if not vi.strip(): errors.append(f'Bài {n} ({where}): thiếu nghĩa')
             opts = [o.split('|') for o in q.get('o', [])]
             if not 3 <= len(opts) <= 4 or len({o[0] for o in opts}) != len(opts) or not all(o[0].strip() for o in opts):
                 errors.append(f'Bài {n} ({where}): cần 3–4 lựa chọn khác nhau, không rỗng')
-            for o in opts: check(n, o[0], where); pinyin(n, o[0], o[1] if len(o) > 1 else '', where)
+            for o in opts: check(n, o[0], where, tid); pinyin(n, o[0], o[1] if len(o) > 1 else '', where)
             x = q.get('x') or {}
             if not (isinstance(x.get('y'), str) and x['y'].strip() and isinstance(x.get('g'), str) and x['g'].strip()
                     and isinstance(x.get('n'), list) and len(x['n']) == len(opts) - 1 and all(isinstance(z, str) and z.strip() for z in x['n'])):
@@ -131,6 +137,7 @@ for n in range(1, len(units) + 1):
 print(f'{len(units)} bài (HSK 1: {N1}, HSK 2: {len(units) - N1}), {ntext} bài khóa, {nset} bộ câu hỏi riêng, {nq} câu hỏi')
 if chua_q: print(f'Bài khóa HSK 2 chưa có câu hỏi (bước 3): {len(chua_q)} — ' + ' '.join(chua_q))
 if ext_used: print('Từ mở rộng (EXT_WORDS) đã dùng: ' + ', '.join(f'{w} ×{c}' for w, c in sorted(ext_used.items(), key=lambda a: -a[1])))
+if som_used: print('Ngoại lệ dùng sớm (SOM): ' + ', '.join(f'{k} ×{c}' for k, c in som_used.items()))
 for e in errors: print('LỖI', e)
 if errors: sys.exit(1)
 print('OK: bài khóa và câu hỏi chỉ dùng từ đã học hoặc từ mở rộng đã khai, mọi từ mới đều có trong bài khóa của bài; mỗi bài khóa có id và bộ câu hỏi riêng, id không trùng, e trỏ đúng dòng của chính bài khóa, mọi câu hỏi có giải thích.')

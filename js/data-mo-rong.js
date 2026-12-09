@@ -149,9 +149,10 @@ window.WORD_NOTES = `
 块|Đồng (khẩu ngữ). Khi viết: 元.
 元|Đồng (viết). Khi nói: 块.
 本|Lượng từ cho sách vở.
-口|Lượng từ đếm người trong gia đình.
+口|Lượng từ đếm người trong gia đình, thường đi với 人: 你家有几口人？ 我家有五口人。
 个|Lượng từ chung; đọc nhẹ ge.
 半|Rưỡi đứng sau: 两点半. Nửa đứng trước: 半天.
+差|Chê: 他的汉语很差 (kém). Khen "không tệ" người Trung hay nói 不错 (học ở HSK 2) hơn 不差.
 里|Trong; đứng sau danh từ: 房间里.
 上|Trên; đứng sau danh từ: 桌子上.
 对不起|Xin lỗi. Đáp: 没关系.
