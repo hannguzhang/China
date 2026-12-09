@@ -68,6 +68,9 @@ if 'const C2=[' in g2: g2 = g2[g2.index('const C2=['):g2.index('/* cấp theo đ
 # tính từ lặp AABB (高高兴兴, 干干净净) của thẻ AB được tách như thẻ AB
 g2 = re.sub(r'([㐀-鿿])\1([㐀-鿿])\2', lambda m: m.group(1) + m.group(2) if m.group(1) + m.group(2) in known2 else m.group(0), g2)
 parts2 = {'Bài khóa HSK 2': khoa2, 'Câu mẫu HSK 2': cau2, 'Ngữ pháp HSK 2': g2}
+# 3 module luyện riêng HSK 2 (Hội thoại, Đọc hiểu, Shadowing): kiểm tra chi tiết ở tools/kiem-tra-luyen-hsk2.py
+for f, n in (('data-hoithoai-hsk2.js', 'Hội thoại HSK 2'), ('data-doc-hsk2.js', 'Đọc hiểu HSK 2'), ('data-shadow-hsk2.js', 'Shadowing HSK 2')):
+    if (js / f).exists(): parts2[n] = rd(f)
 for name, txt in list(parts.items()) + list(parts2.items()):
     kn = known2 if name in parts2 else known
     for run in re.findall('[㐀-鿿][㐀-鿿 ]*', txt):

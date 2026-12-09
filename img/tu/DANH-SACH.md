@@ -48,7 +48,7 @@ Nguồn: tác giả web tạo bằng AI (Google Gemini). Tên file: mã Unicode 
 | 040 | 2 | 十 | shí | mười |  |
 | 041 | 2 | 零 | líng | số không |  |
 | 042 | 2 | 百 | bǎi | trăm |  |
-| 043 | 2 | 两 | liǎng | hai (dùng khi đếm) |  |
+| 043 | 2 | 两 | liǎng | hai (dùng trước lượng từ) |  |
 | 044 | 2 | 半 | bàn | một nửa, rưỡi |  |
 | 045 | 2 | 一半 | yí bàn | một nửa |  |
 | 046 | 2 | 几 | jǐ | mấy |  |

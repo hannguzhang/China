@@ -460,7 +460,7 @@ function radGame(root){
    HỘI THOẠI
    ================================================================= */
 const DLG=window.DIALOGS.map(d=>({...d,lines:d.lines.map(([who,s,p,m])=>({who,...A.mkSent(s,p,m,0)}))}));
-A.register('hoithoai',root=>{A.setMain(root);dlgView(root,S.dlg||0)});
+A.register('hoithoai',root=>{if(A.LEVEL===2&&A.hk2)return A.hk2(root);A.setMain(root);dlgView(root,S.dlg||0)});
 function dlgView(root,idx){
   A.cleanup(); S.dlg=idx; save();
   const d=DLG[idx]; let role=null, running=false;

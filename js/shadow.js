@@ -61,7 +61,7 @@ const SPEEDS=[['0.6','Chậm'],['0.8','Vừa'],['1','Bình thường']];
 const MODES=[['nghe','Nghe','Phát liền cả bài để làm quen.'],['nhai','Nhại theo','Sau mỗi câu web dừng lại để bạn nói đuổi theo.'],['cham','Đọc & nhận diện','Sau mỗi câu bạn đọc vào micro, web hiện chữ trình duyệt nhận diện được và độ khớp (tham khảo, không phải điểm phát âm).']];
 function opt(){S.sh=Object.assign({cat:'doan',speed:'0.8',rep:1,mode:'nhai',py:true,vi:true,blind:false,best:{}},S.sh||{});return S.sh}
 
-A.register('shadow',root=>{A.setMain(root);const o=opt();o.open?player(root,o.open):library(root)});
+A.register('shadow',root=>{if(A.LEVEL===2&&A.sd2)return A.sd2(root);A.setMain(root);const o=opt();o.open?player(root,o.open):library(root)});
 
 /* ---------- màn chọn bài ---------- */
 function library(root){

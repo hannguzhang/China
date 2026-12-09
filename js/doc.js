@@ -9,7 +9,7 @@ A.readings=R;
 const V={py:true,vi:false,cur:null};
 /* mỗi từ trong câu chạm được để xem nghĩa; dấu câu giữ nguyên */
 const words=l=>l.raw.split(/\s+/).map(t=>{const m=t.match(/^(.*?)([，。？！、：]*)$/);return `<span class="dwk">${WMAP.has(m[1])?`<button class="dw" data-w="${m[1]}">${m[1]}</button>`:A.tap(m[1])}${m[2]}</span>`}).join('<wbr>');
-A.register('dochieu',root=>{A.setMain(root);const r=R.find(x=>x.id===V.cur);r?read(root,r):list(root)});
+A.register('dochieu',root=>{if(A.LEVEL===2&&A.doc2)return A.doc2(root);A.setMain(root);const r=R.find(x=>x.id===V.cur);r?read(root,r):list(root)});
 function list(root){
   A.cleanup(); V.cur=null;
   root.innerHTML=`<h2 class="sect">Đọc hiểu</h2><p class="lead">${R.length} đoạn văn ngắn chỉ dùng từ cấp 1, mỗi đoạn có 3–4 câu hỏi. Số bài ghi trên thẻ là bài mà khi học xong bạn đã gặp hết từ trong đoạn; chưa học tới vẫn đọc được, chạm vào từ để xem nghĩa.</p>
