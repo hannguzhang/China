@@ -78,7 +78,9 @@ const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toLo
     /* cấp 2: bộ tham chiếu complete-hsk-vocabulary chỉ dùng cho cấp 1, nên từ cấp 2 là "unverified"; cấp HSK 2 thi lấy từ data-cap30.js */
     const inRef=L===1&&REFSET.has(w.h);
     w.sourceStatus=inRef?'matched-reference':'unverified';
-    w.isSupplementary=!inRef;
+    /* ngoaiThamChieuGF (trước 09/12/2026 tên là isSupplementary): thẻ KHÔNG có trong danh sách tham chiếu GF0025 cấp 1. Không phải "từ mở rộng" (đó là w.moRong);
+       34 thẻ HSK 1 thi thêm ở B3 và mọi thẻ HSK 2 mang cờ này. Chỉ dùng cho thống kê, không lưu trong dữ liệu người học. */
+    w.ngoaiThamChieuGF=!inRef;
     if(PINYIN_NOTES[w.h])w.pinyinNote=PINYIN_NOTES[w.h];
     const c=CAP30.get(w.h);
     if(c){w.cap30=c.lv; w.thi=c.lv===1&&!c.cc; w.boTro=c.lv===1&&!!c.cc; if(c.dg)w.cap30Dang=c.dg; else if(c.cc)w.cap30CanCu=c.cc;}
@@ -95,7 +97,7 @@ function stats(){
     unique:ids.size,
     duplicates:all.length-ids.size,
     matched:all.filter(w=>w.sourceStatus==='matched-reference').length,
-    supplementary:all.filter(w=>w.isSupplementary).length,
+    ngoaiThamChieuGF:all.filter(w=>w.ngoaiThamChieuGF).length,
     refTotal:REFERENCE.words.length,
     refMissing:REFERENCE.words.filter(h=>!ids.has(h)).length,
     pinyinNoted:all.filter(w=>w.pinyinNote).length,

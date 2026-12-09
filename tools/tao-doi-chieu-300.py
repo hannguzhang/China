@@ -5,6 +5,7 @@ Ba nhóm loại trừ nhau, suy ra từ js/data-cap30.js giống js/curriculum.j
   official_hsk2025_l1 = 1: có mục từ trong 300 từ HSK 1 của đề cương thi HSK 2025 (cấp 1, không có căn cứ);
   grammar_support = 1:     từ bổ trợ ngữ pháp (cấp 1 kèm căn cứ: 子 没 杯), không tính vào 300 từ thi;
   supplementary = 1:       từ mở rộng (GF0025-2021), ngoài HSK 1 của đề cương.
+                           (= w.moRong; KHÁC cờ w.ngoaiThamChieuGF trong curriculum.js, trước đây tên isSupplementary)
 syllabus_no: số thứ tự của mục trong danh sách HSK 1 của đề cương, lấy từ bảng đối chiếu ../docs/HSK3-0-*.csv.
 Dừng với lỗi nếu 300 thẻ thi không phủ đúng STT 1–300 (không thiếu, không trùng) hoặc có chữ trùng.
 
@@ -37,7 +38,7 @@ def tao():
             stt.append(int(no)); rs = 'đã đối chiếu đề cương' + (' (đề cương ghi %s)' % dg if dg else '')
         else:
             no = ''
-            rs = ('cần duyệt: ' + cc) if gs else ('mở rộng · đề cương xếp HSK ' + ('7–9' if lv == '7' else lv) if lv != '0' else 'mở rộng · không có mục riêng trong đề cương')
+            rs = ('đã duyệt 09/12/2026, bổ trợ ngữ pháp: ' + cc) if gs else ('mở rộng · đề cương xếp HSK ' + ('7–9' if lv == '7' else lv) if lv != '0' else 'mở rộng · không có mục riêng trong đề cương')
         dem['thi' if off else 'boTro' if gs else 'moRong'] += 1
         rows.append([h, p, m, int(off), int(gs), int(sup), nguon, rs, no])
     if len(stt) != 300 or set(stt) != set(range(1, 301)):

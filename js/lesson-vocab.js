@@ -36,7 +36,7 @@ const noImg='<div class="lvimg none" aria-hidden="true"><svg viewBox="0 0 24 24"
 const imgHTML=(w,test)=>imgUrl(w.h)?`<div class="lvimg ${IMG[w.h]?'':'v'} ${test?'lvhid':''}"><img src="${imgUrl(w.h)}" alt="${test?'':`Minh họa: ${esc(w.m)}`}" width="800" height="597" decoding="async" draggable="false"></div>`:(A.EMOJI[w.h]||[]).length?`<div class="lvimg e ${test?'lvhid':''}">${A.pic(w.h,160)}</div>`:NOIMG.has(w.h)?'':noImg;
 /* ghi âm cả từ → ghi âm âm tiết (từ một âm) → giọng máy; không ghép từng âm vì sai biến điệu (js/pinyin-audio.js) */
 function sayWord(w,b,slow){hush();return A.wordAudio.play(w.h,b,{slow})}
-const srcText=w=>A.wordAudio.has(w.h)?'Ghi âm người thật':'speechSynthesis' in window?'Giọng máy (chưa có ghi âm)':'Máy này không có giọng đọc';
+const srcText=w=>A.wordAudio.has(w.h)?'Ghi âm người thật':'speechSynthesis' in window?(A.TTS_CTX&&A.TTS_CTX[w.h]?`Giọng máy, đọc trong cụm ${A.TTS_CTX[w.h]} (chưa có ghi âm)`:'Giọng máy (chưa có ghi âm)'):'Máy này không có giọng đọc';
 L.sayWord=sayWord; L.srcText=srcText;
 
 /* từ đang ở hàng ôn chỉ vì người học tự đưa vào (lịch gốc chưa tới): bấm Đã nhớ ngay không được tính là một lần ôn đúng hạn */

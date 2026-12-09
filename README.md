@@ -11,7 +11,7 @@ Từ vựng HSK 1 chia thành ba nhóm loại trừ nhau, gắn ở `js/curricul
 | HSK 1 | Số | Ghi chú |
 |---|---:|---|
 | Từ thi HSK 1 (`w.thi`) | 300 | Đủ 300 mục HSK 1 của đề cương (STT 1–300), mỗi mục một thẻ; 3 thẻ viết khác đề cương: 玩儿 → 玩, 没事儿 → 没事, 一下儿 → 一下 |
-| Từ bổ trợ ngữ pháp (`w.boTro`) | 3 | 子, 没, 杯: không có mục từ riêng trong đề cương, vẫn là thẻ học, **không tính vào 300 từ thi**. 子 còn chờ duyệt, vì đề cương xếp hậu tố —子 ở ngữ pháp HSK 3 |
+| Từ bổ trợ ngữ pháp (`w.boTro`) | 3 | 子, 没, 杯: không có mục từ riêng trong đề cương, vẫn là thẻ học, **không tính vào 300 từ thi**. Đã đối chiếu lại PDF đề cương ngày 09/12/2026: 没, 杯 có ở ngữ pháp HSK 1; hậu tố —子 ở ngữ pháp HSK 3, nhưng người duyệt quyết định giữ 子 ở nhóm bổ trợ |
 | Từ mở rộng (`w.moRong`) | 237 | Thẻ GF0025-2021 ngoài HSK 1 của đề cương: 178 thẻ đề cương xếp HSK 2–5, 59 thẻ không có mục riêng |
 | **Tổng thẻ học HSK 1** | **540** | 506 thẻ GF0025-2021 + 34 thẻ thêm ngày 04/12/2026 |
 

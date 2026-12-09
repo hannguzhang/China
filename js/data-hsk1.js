@@ -69,7 +69,7 @@ window.HSK1_RAW = [
 十|shí|mười
 零|líng|số không
 百|bǎi|trăm
-两|liǎng|hai (dùng khi đếm)
+两|liǎng|hai (dùng trước lượng từ)
 半|bàn|một nửa, rưỡi
 一半|yí bàn|một nửa
 几|jǐ|mấy
@@ -114,7 +114,7 @@ window.HSK1_RAW = [
 哪 个 是 你 的？|nǎ ge shì nǐ de?|Cái nào là của bạn?
 我 有 两 千 块。|wǒ yǒu liǎng qiān kuài.|Tôi có hai nghìn đồng.
 这个 是 我 的， 那个 是 你 的。|zhège shì wǒ de, nàge shì nǐ de.|Cái này là của tôi, cái kia là của bạn.
-哪个 是 你 的？|nǎge shì nǐ de?|Cái nào là của bạn?
+哪个 苹果 是 你 的？|nǎge píngguǒ shì nǐ de?|Quả táo nào là của bạn?
 我 有 三 个 苹果。|wǒ yǒu sān ge píngguǒ.|Tôi có ba quả táo.`],
 
 ["Gia đình","爸妈",`
@@ -296,7 +296,7 @@ window.HSK1_RAW = [
 今天 你 去 哪儿？|jīntiān nǐ qù nǎr?|Hôm nay bạn đi đâu?
 你 什么 时候 来？|nǐ shénme shíhou lái?|Khi nào bạn đến?
 我 晚上 七 点 来。|wǒ wǎnshang qī diǎn lái.|Tôi đến lúc bảy giờ tối.
-第二 天 他 来 了。|dì'èr tiān tā lái le.|Ngày thứ hai anh ấy đến.
+第二 天 他 来 了。|dì'èr tiān tā lái le.|Hôm sau anh ấy đến.
 我 来 了 十 分钟 了。|wǒ lái le shí fēnzhōng le.|Tôi đến được mười phút rồi.`],
 
 ["Năm, tháng, tuần","年月",`

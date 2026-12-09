@@ -15,7 +15,7 @@ window.KHOA = {
     "lines": [
      "A|你 好！ 请问， 你 是 大明 吗？|nǐ hǎo! qǐngwèn, nǐ shì Dàmíng ma?|Chào bạn! Xin hỏi, bạn là Đại Minh phải không?",
      "B|是， 我 是 大明。 你 是 小文 吗？|shì, wǒ shì Dàmíng. nǐ shì Xiǎo Wén ma?|Đúng rồi, mình là Đại Minh. Bạn là Tiểu Văn phải không?",
-     "A|是， 我 是 小文。 谢谢 你！|shì, wǒ shì Xiǎo Wén. xièxie nǐ!|Đúng, mình là Tiểu Văn. Cảm ơn bạn (đã ra đón)!",
+     "A|是， 我 是 小文。 谢谢 你！|shì, wǒ shì Xiǎo Wén. xièxie nǐ!|Đúng, mình là Tiểu Văn. Cảm ơn bạn!",
      "B|不客气。 你 好 吗？|búkèqi. nǐ hǎo ma?|Không có gì. Bạn khỏe không?",
      "A|我 很 好。 你 呢？|wǒ hěn hǎo. nǐ ne?|Mình khỏe. Còn bạn?",
      "B|我 也 很 好。 请坐！|wǒ yě hěn hǎo. qǐngzuò!|Mình cũng khỏe. Bạn ngồi đi!",
@@ -1644,10 +1644,10 @@ window.KHOA = {
     "t": "Người phụ nữ kia là ai?",
     "hz": "那个女士是谁",
     "lines": [
-     "A|大明， 你 爸爸 在 哪儿？|Dàmíng, nǐ bàba zài nǎr?|Đại Minh, bố cậu đâu?",
-     "B|他 去 公司 了。|tā qù gōngsī le.|Bố mình đến công ty rồi.",
-     "A|他 在 公司 做 什么？|tā zài gōngsī zuò shénme?|Bố cậu làm gì ở công ty?",
-     "B|他 是 工人。|tā shì gōngrén.|Bố mình là công nhân.",
+     "A|大明， 你 哥哥 在 哪儿？|Dàmíng, nǐ gēge zài nǎr?|Đại Minh, anh trai cậu đâu?",
+     "B|他 去 公司 了。|tā qù gōngsī le.|Anh mình đến công ty rồi.",
+     "A|他 在 公司 做 什么？|tā zài gōngsī zuò shénme?|Anh cậu làm gì ở công ty?",
+     "B|他 是 工人。|tā shì gōngrén.|Anh mình là công nhân.",
      "A|那个 女士 是 谁？ 是 你 妈妈 吗？|nàge nǚshì shì shéi? shì nǐ māma ma?|Người phụ nữ kia là ai? Là mẹ cậu à?",
      "B|不 是， 她 是 王 老师。 我们 大家 都 是 她 的 学生。|bú shì, tā shì Wáng lǎoshī. wǒmen dàjiā dōu shì tā de xuésheng.|Không phải, đó là cô Vương. Tất cả chúng mình đều là học trò của cô.",
      "A|王 老师 好！|Wáng lǎoshī hǎo!|Chào cô Vương ạ!"
@@ -1655,7 +1655,7 @@ window.KHOA = {
     "qs": [
      {
       "id": "b04-k6-c1",
-      "q": "大明 的 爸爸 去 哪儿 了？|Dàmíng de bàba qù nǎr le?|Bố Đại Minh đi đâu rồi?",
+      "q": "大明 的 哥哥 去 哪儿 了？|Dàmíng de gēge qù nǎr le?|Anh trai Đại Minh đi đâu rồi?",
       "o": [
        "公司|gōngsī",
        "朋友 那儿|péngyou nàr",
@@ -1665,8 +1665,8 @@ window.KHOA = {
       "x": {
        "y": "Dòng 2: 他去公司了.",
        "n": [
-        "Bài không nói bố đến chỗ bạn.",
-        "Cô Vương đang ở đây, không phải nơi bố đến."
+        "Bài không nói anh trai đến chỗ bạn.",
+        "Cô Vương đang ở đây, không phải nơi anh trai đến."
        ],
        "g": "公司 = công ty. 去 + nơi chốn + 了: đã đi đến đó."
       }
@@ -1691,18 +1691,18 @@ window.KHOA = {
      },
      {
       "id": "b04-k6-c3",
-      "q": "大明 的 爸爸 是 做 什么 的？|Dàmíng de bàba shì zuò shénme de?|Bố Đại Minh làm nghề gì?",
+      "q": "大明 的 哥哥 是 做 什么 的？|Dàmíng de gēge shì zuò shénme de?|Anh trai Đại Minh làm nghề gì?",
       "o": [
        "工人|gōngrén",
        "医生|yīshēng",
-       "老师|lǎoshī"
+       "学生|xuésheng"
       ],
       "e": 3,
       "x": {
        "y": "Dòng 4: 他是工人.",
        "n": [
-        "Bài không nói bố là bác sĩ.",
-        "Cô Vương mới là giáo viên."
+        "Bài không nói anh trai là bác sĩ (bố Đại Minh mới là bác sĩ, bài 4 khóa 2).",
+        "Bài không nói anh trai là học sinh."
        ],
        "g": "是做什么的？ hỏi nghề nghiệp."
       }
@@ -2215,18 +2215,18 @@ window.KHOA = {
    },
    {
     "id": "b06-k2",
-    "t": "Em sang đây khi nào?",
+    "t": "Cậu sang đây khi nào?",
     "hz": "你是什么时候来的",
     "lines": [
-     "A|小文， 你 是 什么 时候 来 的？|Xiǎo Wén, nǐ shì shénme shíhou lái de?|Tiểu Văn, em sang đây khi nào?",
-     "B|今年 七 月 来 的。|jīnnián qī yuè lái de.|Em sang hồi tháng Bảy năm nay ạ.",
-     "A|你 来 半年 了。 你 的 家人 来 了 吗？|nǐ lái bànnián le. nǐ de jiārén lái le ma?|Em sang được nửa năm rồi. Người nhà em đã sang thăm chưa?",
-     "B|我 妈妈 来 了 一 次， 十 月 来 的。|wǒ māma lái le yí cì, shí yuè lái de.|Mẹ em sang một lần rồi ạ, hồi tháng Mười.",
-     "A|你 爸爸 呢？|nǐ bàba ne?|Còn bố em?",
-     "B|爸爸 没有 来。 下次 爸爸 妈妈 都 来。|bàba méiyǒu lái. xiàcì bàba māma dōu lái.|Bố em chưa sang. Lần sau cả bố và mẹ đều sang.",
+     "A|小文， 你 是 什么 时候 来 的？|Xiǎo Wén, nǐ shì shénme shíhou lái de?|Tiểu Văn, cậu sang đây khi nào?",
+     "B|今年 七 月 来 的。|jīnnián qī yuè lái de.|Mình sang hồi tháng Bảy năm nay.",
+     "A|你 来 半年 了。 你 的 家人 来 了 吗？|nǐ lái bànnián le. nǐ de jiārén lái le ma?|Cậu sang được nửa năm rồi. Người nhà cậu đã sang thăm chưa?",
+     "B|我 妈妈 来 了 一 次， 十 月 来 的。|wǒ māma lái le yí cì, shí yuè lái de.|Mẹ mình sang một lần rồi, hồi tháng Mười.",
+     "A|你 爸爸 呢？|nǐ bàba ne?|Còn bố cậu?",
+     "B|爸爸 没有 来。 下次 爸爸 妈妈 都 来。|bàba méiyǒu lái. xiàcì bàba māma dōu lái.|Bố mình chưa sang. Lần sau cả bố và mẹ đều sang.",
      "A|下次 是 什么 时候？|xiàcì shì shénme shíhou?|Lần sau là khi nào?",
-     "B|明年 一 月， 新年 的 时候。|míngnián yī yuè, xīnnián de shíhou.|Tháng Một năm sau, dịp năm mới ạ.",
-     "A|太 好 了！ 上次 我 没有 时间， 下次 我 也 来！|tài hǎo le! shàngcì wǒ méiyǒu shíjiān, xiàcì wǒ yě lái!|Hay quá! Lần trước cô không có thời gian, lần sau cô cũng đến!"
+     "B|明年 一 月， 新年 的 时候。|míngnián yī yuè, xīnnián de shíhou.|Tháng Một năm sau, dịp năm mới.",
+     "A|太 好 了！ 上次 我 没有 时间， 下次 我 也 来！|tài hǎo le! shàngcì wǒ méiyǒu shíjiān, xiàcì wǒ yě lái!|Hay quá! Lần trước mình không có thời gian, lần sau mình cũng đến!"
     ],
     "qs": [
      {
@@ -4554,8 +4554,8 @@ window.KHOA = {
      "B|谢谢 老师！ 您 先生 呢？|xièxie lǎoshī! nín xiānsheng ne?|Cảm ơn cô! Chú đâu rồi ạ?",
      "A|他 出去 了， 一会儿 回来。|tā chūqu le, yíhuìr huílai.|Chú ra ngoài rồi, lát nữa về.",
      "B|您 的 孩子 呢？|nín de háizi ne?|Còn con cô đâu ạ?",
-     "A|他 在 里边 看 电视。|tā zài lǐbian kàn diànshì.|Bé đang xem ti vi ở trong phòng.",
-     "B|他 出来 了！ 你 好！|tā chūlai le! nǐ hǎo!|Bé ra rồi kìa! Chào em!"
+     "A|她 在 里边 看 电视。|tā zài lǐbian kàn diànshì.|Bé đang xem ti vi ở trong phòng.",
+     "B|她 出来 了！ 你 好！|tā chūlai le! nǐ hǎo!|Bé ra rồi kìa! Chào em!"
     ],
     "qs": [
      {
@@ -4604,7 +4604,7 @@ window.KHOA = {
       ],
       "e": 6,
       "x": {
-       "y": "Dòng 7 nói 他在里边看电视.",
+       "y": "Dòng 7 nói 她在里边看电视.",
        "n": [
         "Người đi ra ngoài là chồng cô.",
         "Bài không nói em đang học."
@@ -4622,7 +4622,7 @@ window.KHOA = {
       ],
       "e": 7,
       "x": {
-       "y": "Dòng 8 nói 他出来了！你好！: con cô Vương đi ra chào.",
+       "y": "Dòng 8 nói 她出来了！你好！: con gái cô Vương đi ra chào.",
        "n": [
         "Chồng cô chưa về trong bài này.",
         "Hai bạn vừa mới đến."
@@ -9084,9 +9084,9 @@ window.KHOA = {
    {
     "id": "b26-k3",
     "t": "Bố sang thăm",
-    "hz": "爸爸来北京看我",
+    "hz": "爸爸来看我",
     "lines": [
-     "|上 个 星期 我 爸爸 来 北京 看 我。|shàng ge xīngqī wǒ bàba lái Běijīng kàn wǒ.|Tuần trước bố mình sang Bắc Kinh thăm mình.",
+     "|上 个 星期 我 爸爸 来 中国 看 我。|shàng ge xīngqī wǒ bàba lái Zhōngguó kàn wǒ.|Tuần trước bố mình sang Trung Quốc thăm mình.",
      "|他 住 在 学校 旁边 的 一 个 酒店。|tā zhù zài xuéxiào pángbiān de yí ge jiǔdiàn.|Bố ở một khách sạn cạnh trường.",
      "|晚上 我们 去 一 家 小 饭馆 吃饭， 爸爸 点 了 一 条 鱼。|wǎnshang wǒmen qù yì jiā xiǎo fànguǎn chīfàn, bàba diǎn le yì tiáo yú.|Buổi tối hai bố con đi ăn ở một quán nhỏ, bố gọi một con cá.",
      "|这儿 的 鱼 和 越南 的 不 一样， 爸爸 说 很 好吃。|zhèr de yú hé Yuènán de bù yíyàng, bàba shuō hěn hǎochī.|Cá ở đây khác cá ở Việt Nam, bố bảo rất ngon.",
@@ -9512,7 +9512,7 @@ window.KHOA = {
     "lines": [
      "|我 很 喜欢 旅游。|wǒ hěn xǐhuan lǚyóu.|Mình rất thích đi du lịch.",
      "|我 来 中国 半年 多 了， 去 了 很 多 地方 旅游。|wǒ lái Zhōngguó bànnián duō le, qù le hěn duō dìfang lǚyóu.|Mình sang Trung Quốc hơn nửa năm rồi, đã đi du lịch nhiều nơi.",
-     "|在 北京， 我 常常 坐 地铁 和 公交车 出门。|zài Běijīng, wǒ chángcháng zuò dìtiě hé gōngjiāochē chūmén.|Ở Bắc Kinh, mình hay đi tàu điện ngầm và xe buýt.",
+     "|在 这儿， 我 常常 坐 地铁 和 公交车 出门。|zài zhèr, wǒ chángcháng zuò dìtiě hé gōngjiāochē chūmén.|Ở đây, mình hay đi tàu điện ngầm và xe buýt.",
      "|有 一 次， 我 在 车站 看见 王 老师， 就 过去 跟 她 说话。|yǒu yí cì, wǒ zài chēzhàn kànjiàn Wáng lǎoshī, jiù guòqù gēn tā shuōhuà.|Có một lần, mình thấy cô Vương ở bến xe, liền đi qua nói chuyện với cô.",
      "|放假 的 时候， 大明 跟 我 去 了 越南。|fàngjià de shíhou, Dàmíng gēn wǒ qù le Yuènán.|Kỳ nghỉ vừa rồi, Đại Minh đi Việt Nam cùng mình.",
      "|大明 说， 这 是 他 第 一 次 出国， 他 还 想 再 去。|Dàmíng shuō, zhè shì tā dì yī cì chūguó, tā hái xiǎng zài qù.|Đại Minh nói đây là lần đầu cậu ấy ra nước ngoài, cậu ấy còn muốn đi nữa."

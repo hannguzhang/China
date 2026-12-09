@@ -187,9 +187,12 @@ if('speechSynthesis' in W){
   setTimeout(()=>{if(!voicesChecked){voicesChecked=true;refreshPicker()}},3200);
 }
 /* đúng một từ có ghi âm người thật thì phát ghi âm, còn lại (câu, từ chưa có ghi âm) dùng giọng máy */
+/* chữ đa âm chưa có ghi âm: giọng máy đọc riêng một chữ dễ sai âm (得 thành dé/děi), nên đọc trong một cụm ngắn (QA 09/12/2026) */
+const TTS_CTX={'得':'说得很好'};
 function speak(text,slow,btn,onb){
   const t=String(text).replace(/\s+/g,''), w=W.App&&W.App.wordAudio;
   if(!onb&&w&&w.has(t))return w.play(t,btn,{slow:typeof slow==='number'?slow:slow||(S.rate!==.85?S.rate:false)});
+  if(!onb&&TTS_CTX[t])return tts(TTS_CTX[t],slow,btn);
   return tts(t,slow,btn,onb);
 }
 /* iPhone/iPad: phiên âm thanh 'playback' để không bị tắt theo nút im lặng (iOS có hỗ trợ), 'play-and-record' khi thu âm */
@@ -598,7 +601,7 @@ function pic(h,size=64){
 }
 
 W.App={bTag,LEVEL,LEVELS,ALL_UNITS,ALL_WORDS,KNOWN_WORDS,KNOWN_SENTS,uOf,inLevel,clampU,bn,FIRST,LASTN,setLevel,hasLevel,levelName,levelOnly:(name,ls)=>{if(ls)ONLY[name]=ls;else delete ONLY[name]},helloBlock,bindHello,curBlock,UNITS,EMOJI,pic,dayStr,knownCount,ago,logAct,KEY,route:()=>route(),ALLWORDS,ALLSENTS,S,save,$,$$,box,unit,addXP,renderStats,toast,rand,shuffle,sample,esc,toneOf,retone,baseSyl,pyHTML,pyPlain,pyKeys,
-  unitWords,unitSents,distract,near,pyKey,sampleDistinct,mastery,ICON,speak,tts,audioSession,canAuto,voiceWarn,voicePicker,bindPicker,listen,stopListen,SR,scoreSpeech,bestMatch,markHTML,recogWarn,strip,
+  unitWords,unitSents,distract,near,pyKey,sampleDistinct,mastery,ICON,speak,tts,TTS_CTX,audioSession,canAuto,voiceWarn,voicePicker,bindPicker,listen,stopListen,SR,scoreSpeech,bestMatch,markHTML,recogWarn,strip,
   cleanup,setKey:f=>keyHandler=f,addTimer:t=>timers.push(t),setRaf:r=>raf=r,onCleanup:f=>cleanups.push(f),
   main,setMain,showResult,runMC,menu,listenBtns,bindListen,unitSelect,register,start,mkSent};
 })();
