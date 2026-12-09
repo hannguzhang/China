@@ -3,6 +3,15 @@
    l  lỗi người Việt hay mắc: [câu sai, câu đúng, vì sao] (câu sai chỉ để nhận diện, không có nút nghe, không đưa vào bài tập)
    q  lý do từng đáp án sai của mỗi câu bài tập, theo thứ tự các đáp án sai trong thẻ */
 window.GRAM_DETAIL = {
+'呢 cuối câu kể: xác nhận, "… đấy, … mà"':{v:'呢 đứng cuối câu kể, sau cả câu; câu kết thúc bằng dấu chấm.',k:'Khi muốn khẳng định, nhấn mạnh một sự thật cho người nghe biết, nhất là việc vẫn còn có, còn làm (还…呢).',x:'Không dùng thay 吗 để hỏi có / không. Không đặt 呢 giữa câu.',s:'你呢？ (dấu hỏi: còn bạn thì sao?) – 我还有事呢。 (dấu chấm: mình còn có việc mà). 吗 dùng để hỏi có / không.',
+ l:[['我明天还上课吗呢。','我明天还上课呢。','呢 xác nhận đứng cuối câu kể, không đi cùng 吗.']],
+ q:[['吗 biến câu thành câu hỏi có / không, không còn nghĩa "… mà".','了 báo thay đổi; câu muốn nhấn mạnh việc vẫn còn có thì dùng 呢.'],['Đã có 呢 xác nhận thì không thêm 吗 để hỏi.','呢 đứng cuối câu, không chen giữa câu.']]},
+'Hỏi ý kiến với 怎么样':{v:'怎么样 đứng cuối câu: sau người, vật, việc được hỏi, hoặc sau lời đề nghị và dấu phẩy.',k:'Hỏi ý kiến, đánh giá (这本书怎么样？), hỏi tình hình (你身体怎么样？), rủ rê (我们去看电影，怎么样？).',x:'Không đặt 怎么样 trước động từ để hỏi cách làm: dùng 怎么. Không thêm 吗.',s:'怎么 + động từ: hỏi cách làm (你怎么去？). … 怎么样？: hỏi đánh giá (这本书怎么样？).',
+ l:[['这本书怎么？','这本书怎么样？','Hỏi đánh giá dùng 怎么样.'],['你怎么样去？','你怎么去？','Hỏi cách làm dùng 怎么 + động từ.']],
+ q:[['怎么 đứng trước động từ để hỏi cách làm, không đứng một mình cuối câu.','什么 hỏi "cái gì"; câu trả lời 很好看 là lời đánh giá.'],['Hỏi cách làm dùng 怎么 + động từ, không dùng 怎么样.','怎么 phải đứng trước động từ 去.']]},
+'Động từ + 一下: làm một chút, làm thử':{v:'一下 đứng ngay sau động từ; tân ngữ đứng sau 一下: 看一下这本书.',k:'Làm việc gì trong chốc lát, làm thử; mời, nhờ cho lịch sự: 请休息一下, 请等一下.',x:'Không đặt 一下 trước động từ. Không dùng khi việc đang diễn ra (正在…).',s:'看一下 = 看看 (xem một chút) – 看一次 (xem một lần, đếm số lần).',
+ l:[['请一下休息。','请休息一下。','一下 đứng sau động từ.']],
+ q:[['个 là lượng từ đếm người, vật, không có nghĩa "làm một chút".','Thứ tự đúng là 一下, không phải 下一.'],['一下 phải đứng sau động từ.','Thứ tự đúng là 一下, không phải 下一.']]},
 'Câu chữ 是':{v:'是 đứng giữa hai danh từ (hoặc đại từ): A + 是 + B. Từ phủ định 不 và phó từ 也, 都 đứng trước 是.',k:'Khi nói A là ai, là cái gì, thuộc về ai.',x:'Không dùng 是 trước tính từ để tả trạng thái: "tôi khỏe" là 我很好, không thêm 是.',s:'是 = là (A chính là B). 有 = có. 在 = ở.',
  l:[['我是很好。','我很好。','Tính từ làm vị ngữ thì không cần 是.'],['他不医生。','他不是医生。','Phủ định câu chữ 是 phải giữ 是: 不是 + danh từ.']],
  q:[['了 báo thay đổi, không nối hai bên để nói "là".','很 đi với tính từ; 我的 không phải tính từ.'],['很 đi với tính từ, không nối hai danh từ.','了 báo thay đổi, không diễn đạt "là".']]},
@@ -48,8 +57,8 @@ window.GRAM_DETAIL = {
 'Đang làm: 在 / 正在 … 呢':{v:'Chủ ngữ + 在 / 正在 + động từ (+ tân ngữ) (+ 呢).',k:'Việc đang diễn ra lúc nói, hoặc lúc được nhắc tới.',x:'Không dùng với 是, 有, 认识, 知道 (không phải hành động đang làm). Không thêm 了. Phủ định "không đang làm" dùng 没 / 没在, không dùng 不在 + động từ.',s:'在 + nơi chốn = ở (我在家). 在 + động từ = đang (我在吃饭). 正在 nhấn mạnh đúng lúc này.',
  l:[['我在吃饭了。','我在吃饭。','Việc đang làm thì chưa xong, không dùng 了.'],['我正在有书。','我有书。','有 không dùng thể đang.'],['我不在看电视。','我没在看电视。','Phủ định của "đang" dùng 没 (在), không dùng 不.']],
  q:[['是 không nói "đang".','有 không nói "đang".']]},
-'So sánh với 比':{v:'A + 比 + B + tính từ. Muốn nói hơn bao nhiêu thì đặt sau tính từ: 大三岁, 贵很多.',k:'So hai người, vật, thời điểm.',x:'Không đặt 很, 非常, 真 trước tính từ. Phủ định thường dùng A 没有 B + tính từ, không chỉ thêm 不.',s:'比 = hơn. 没有 = không bằng. 跟…一样 = giống, bằng.',
- l:[['我高比他。','我比他高。','比 + B đứng trước tính từ.'],['今天比昨天很冷。','今天比昨天冷。','Không dùng 很 trong câu 比. Muốn nói nhiều: 冷很多.']],
+'So sánh với 比':{v:'A + 比 + B + tính từ. Muốn nói hơn bao nhiêu thì đặt sau tính từ: 大三岁, 冷多了 (hơn nhiều).',k:'So hai người, vật, thời điểm.',x:'Không đặt 很, 非常, 真 trước tính từ. Phủ định thường dùng A 没有 B + tính từ, không chỉ thêm 不.',s:'比 = hơn. 没有 = không bằng. 跟…一样 = giống, bằng.',
+ l:[['我高比他。','我比他高。','比 + B đứng trước tính từ.'],['今天比昨天很冷。','今天比昨天冷。','Không dùng 很 trong câu 比. Muốn nói "hơn nhiều": 冷多了.']],
  q:[['从 nghĩa "từ", chỉ điểm bắt đầu.','和 nối hai người, không so sánh hơn kém.']]},
 'Câu động từ':{v:'Chủ ngữ + động từ + tân ngữ, giống tiếng Việt.',k:'Nói ai làm gì.',x:'Không đặt tân ngữ trước động từ trong câu thường ở trình độ này.',s:'Câu động từ: 我喝水. Câu tính từ: 我很渴. Câu chữ 是: 这是水.',
  l:[['我很喝水。','我喝水。','很 không đứng trước động từ hành động thường.'],['我是喝水。','我喝水。','Không cần 是 trước động từ.']],

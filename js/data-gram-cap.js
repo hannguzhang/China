@@ -1,9 +1,13 @@
 /* Cấp của từng thẻ ngữ pháp theo 《HSK 语法大纲》 trong 《中文水平考试 HSK 考试大纲》 (phát hành 2025-11, trang in 383–388).
    Giai đoạn B4 (04/12/2026). Ghép theo tên thẻ (t). Mỗi thẻ phải có một dòng (kiểm tra: python3 tools/kiem-tra-ngu-phap.py).
    c: '1' = HSK 1 thi · '1+' = phần chính là HSK 1, có phần thuộc cấp cao hơn (ghi ở mr) · '2', '3' = mở rộng, đề cương xếp ở cấp đó
-      · '2-3' = mở rộng, các phần thuộc HSK 2 và HSK 3.
+      · '2-3' = mở rộng, các phần thuộc HSK 2 và HSK 3
+      · 'gt' = mở rộng theo giáo trình (nhóm C, 09/12/2026), ngoài đề cương thi; không thuộc cấp thi nào.
    dc: mục tương ứng trong 语法大纲 (để đối chiếu) · mr: phần ngoài HSK 1 của thẻ. */
 window.GRAM_CAP = {
+'呢 cuối câu kể: xác nhận, "… đấy, … mà"':{c:'gt',dc:'Ngoài đề cương (语法大纲 chỉ ghi 呢4, chưa xác định nghĩa)',mr:'Theo giáo trình New HSK 1 (tài liệu Hương Phạm, bài 7.4); không có trong danh sách ngữ pháp của đề cương thi mà web đối chiếu'},
+'Hỏi ý kiến với 怎么样':{c:'gt',dc:'Ngoài đề cương (怎么样 có trong danh sách từ HSK 1)',mr:'Theo giáo trình New HSK 1 (tài liệu Hương Phạm, bài 10.3); không có trong danh sách ngữ pháp của đề cương thi mà web đối chiếu'},
+'Động từ + 一下: làm một chút, làm thử':{c:'gt',dc:'Ngoài đề cương (一下 là từ mở rộng của web)',mr:'Theo giáo trình New HSK 1 (tài liệu Hương Phạm, bài 13.2); không có trong danh sách ngữ pháp của đề cương thi mà web đối chiếu'},
 'Câu chữ 是':{c:'1',dc:'“是”字句1'},
 'Câu hỏi với 吗':{c:'1',dc:'是非问句; 语气助词 吗'},
 'Hỏi lại với 呢':{c:'1',dc:'语气助词 呢'},

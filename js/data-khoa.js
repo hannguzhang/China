@@ -9935,7 +9935,7 @@ window.KHOA = {
     "t": "Đại Minh cao lớn",
     "hz": "大明的个子",
     "lines": [
-     "|大明 个子 很 高， 比 我 高 很 多。|Dàmíng gèzi hěn gāo, bǐ wǒ gāo hěn duō.|Đại Minh rất cao, cao hơn mình nhiều.",
+     "|大明 个子 很 高， 比 我 高 多 了。|Dàmíng gèzi hěn gāo, bǐ wǒ gāo duō le.|Đại Minh rất cao, cao hơn mình nhiều.",
      "|他 说， 因为 他 从小 就 喜欢 运动， 所以 个子 高。|tā shuō, yīnwèi tā cóngxiǎo jiù xǐhuan yùndòng, suǒyǐ gèzi gāo.|Cậu ấy nói vì từ nhỏ đã thích thể thao nên mới cao.",
      "|上 个 星期 他 打 篮球 的 时候， 手 很 疼。|shàng ge xīngqī tā dǎ lánqiú de shíhou, shǒu hěn téng.|Tuần trước lúc chơi bóng rổ, tay cậu ấy bị đau.",
      "|他 去 医院 看病， 医生 说： 没事儿， 吃 药 就 好 了。|tā qù yīyuàn kànbìng, yīshēng shuō: méishìr, chī yào jiù hǎo le.|Cậu ấy đi bệnh viện khám, bác sĩ nói: Không sao, uống thuốc là khỏi.",
@@ -9955,9 +9955,9 @@ window.KHOA = {
        "y": "Dòng 1: 大明个子很高.",
        "n": [
         "Đoạn văn nói Đại Minh rất cao.",
-        "Đại Minh cao hơn Tiểu Văn nhiều (比我高很多)."
+        "Đại Minh cao hơn Tiểu Văn nhiều (比我高多了)."
        ],
-       "g": "个子 = vóc dáng, chiều cao. A比B高很多 = A cao hơn B nhiều."
+       "g": "个子 = vóc dáng, chiều cao. A比B高多了 = A cao hơn B nhiều."
       }
      },
      {

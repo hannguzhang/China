@@ -59,7 +59,7 @@ for g in G:
     c = C.get(t)
     if not c: err.append(t + ': chưa có cấp trong GRAM_CAP')
     else:
-        if c.get('c') not in ('1', '1+', '2', '3', '2-3'): err.append(t + ': cấp không hợp lệ ' + str(c.get('c')))
+        if c.get('c') not in ('1', '1+', '2', '3', '2-3', 'gt'): err.append(t + ': cấp không hợp lệ ' + str(c.get('c')))
         if not (c.get('dc') or '').strip(): err.append(t + ': chưa ghi mục đề cương (dc)')
         if c.get('c') != '1' and not (c.get('mr') or '').strip(): err.append(t + ': cấp %s nhưng chưa ghi phần ngoài HSK 1 (mr)' % c.get('c'))
 for t in D:
@@ -70,7 +70,7 @@ for t in C:
 lv = {g['t']: g['lv'] for g in G}
 for t, l in lv.items():
     c = (C.get(t) or {}).get('c')
-    if l == 2 and c != '2': err.append(t + ': thẻ HSK 2 (lv:2) phải có cấp 2, đang là ' + str(c))
+    if l == 2 and c not in ('2', 'gt'): err.append(t + ': thẻ HSK 2 (lv:2) phải có cấp 2, đang là ' + str(c))
     if l not in (1, 2): err.append(t + ': lv không hợp lệ ' + str(l))
 DC2, cho = data.get('DC2'), []
 if any(l == 2 for l in lv.values()):
@@ -91,7 +91,7 @@ if any(l == 2 for l in lv.values()):
                 elif x not in lv: err.append('GRAM_DC2 %s: không có thẻ ngữ pháp "%s"' % (muc, x))
                 else: dung.add(x)
         for t, l in lv.items():
-            if l == 2 and t not in dung: err.append(t + ': thẻ HSK 2 không được mục nào của GRAM_DC2 trỏ tới')
+            if l == 2 and t not in dung and (C.get(t) or {}).get('c') != 'gt': err.append(t + ': thẻ HSK 2 không được mục nào của GRAM_DC2 trỏ tới')
         n1 = sorted({x for _, cv in DC2 for x in cv if x in lv and lv[x] == 1})
         print('HSK 2: %d thẻ mới; bảng đề cương %d mục, trỏ tới %d thẻ HSK 1 đã có, %d mục chờ kiểm duyệt' % (
             sum(1 for l in lv.values() if l == 2), len(DC2), len(n1), len(cho)))
@@ -101,6 +101,8 @@ for t in names:
     if lv.get(t) == 2: continue
     k = (C.get(t) or {}).get('c', '?'); dem[k] = dem.get(k, 0) + 1
 moi = sum(1 for t in names if (C.get(t) or {}).get('moi'))
+gt = [t for t in names if (C.get(t) or {}).get('c') == 'gt']
+print('Mở rộng theo giáo trình (ngoài đề cương, cấp gt): %d thẻ: %s' % (len(gt), ' · '.join(gt)))
 print('HSK 1: %d thẻ ngữ pháp (%d thẻ thêm ở B4): HSK 1 thi %d · HSK 1 + phần mở rộng %d · mở rộng HSK 2 %d · HSK 3 %d · HSK 2–3 %d' % (
     sum(1 for l in lv.values() if l == 1), moi, dem.get('1', 0), dem.get('1+', 0), dem.get('2', 0), dem.get('3', 0), dem.get('2-3', 0)))
 for e in err: print('LỖI', e)

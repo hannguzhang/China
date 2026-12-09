@@ -29,6 +29,7 @@ window.EXT_WORDS = `
 每天|měi tiān|mỗi ngày|cụm từ|np
 但是|dàn shì|nhưng|liên từ|np
 一下|yí xià|một chút, thử|lượng từ|np
+更|gèng|càng, còn … hơn|phó từ|np
 又|yòu|lại (việc đã lặp lại)|phó từ|np
 `;
 /* Ghi chú ngắn cho các thẻ học mà người mới hay nhầm (hiện ở mục "Ghi nhớ") */

@@ -137,10 +137,25 @@ const C2=[
  {t:'Câu kiêm ngữ: 请, 叫, 让 ai làm gì', f:'Chủ ngữ + 请 / 叫 / 让 + Người + Động từ (+ Tân ngữ)',
   d:'Người đứng sau 请 / 叫 / 让 vừa là tân ngữ của 请 / 叫 / 让, vừa là người làm việc phía sau: 妈妈让我早一点儿回家 (mẹ bảo tôi về nhà sớm một chút). 请: mời, lịch sự. 叫, 让: bảo, để cho.',
   ex:[['妈妈让我早一点儿回家。','Mẹ bảo tôi về nhà sớm một chút.'],['王老师请我们吃饭。','Cô Vương mời chúng tôi ăn cơm.'],['医生叫我多休息。','Bác sĩ bảo tôi nghỉ ngơi nhiều.']],
-  q:[['老师___我教新同学越南话。',['让','给','跟'],'Cô giáo bảo tôi dạy bạn mới tiếng Việt.'],['Câu nào đúng?',['妈妈让我买水果。','妈妈让买我水果。','妈妈我让买水果。'],'Mẹ bảo tôi mua hoa quả.']]}
+  q:[['老师___我教新同学越南话。',['让','给','跟'],'Cô giáo bảo tôi dạy bạn mới tiếng Việt.'],['Câu nào đúng?',['妈妈让我买水果。','妈妈让买我水果。','妈妈我让买水果。'],'Mẹ bảo tôi mua hoa quả.']]},
+ /* Nhóm C (09/12/2026): mở rộng theo giáo trình New HSK 2 (tài liệu Hương Phạm), ngoài đề cương thi (cấp 'gt'); ví dụ lấy từ tài liệu. */
+ {t:'离: cách (khoảng cách, thời gian)', f:'A + 离 + B + 远 / 近 · (现在) + 离 + Mốc thời gian + 还有 + Khoảng thời gian',
+  d:'离 nói khoảng cách giữa A và B: 学校离医院不远 (trường cách bệnh viện không xa). Cũng nói từ bây giờ đến một mốc thời gian còn bao lâu: 现在离我的生日还有三天. Vị ngữ là tính từ 远 / 近 nên không dùng 是.',
+  ex:[['学校离医院不远。','Trường học cách bệnh viện không xa.'],['你家离学校远吗？','Nhà bạn cách trường có xa không?'],['现在离我的生日还有三天。','Bây giờ còn ba ngày nữa là đến sinh nhật mình.']],
+  q:[['我家___学校很近。',['离','从','在'],'Nhà tôi cách trường rất gần.'],['Câu nào đúng?',['我家离学校很远。','我家离学校是很远。','离我家学校很远。'],'Nhà tôi cách trường rất xa.']]},
+ {t:'比 … 更 / 还 + tính từ: còn … hơn', f:'A + 比 + B + 更 / 还 + Tính từ',
+  d:'Muốn nhấn mạnh "B đã … rồi, A còn … hơn", đặt 更 (càng) hoặc 还 (còn) ngay trước tính từ: 今天比昨天更热 (hôm nay còn nóng hơn hôm qua). Vẫn không dùng 很, 非常, 太 trong câu 比.',
+  ex:[['今天比昨天更热。','Hôm nay còn nóng hơn hôm qua.'],['我觉得奶茶比牛奶还好喝。','Mình thấy trà sữa còn ngon hơn sữa.']],
+  q:[['今天比昨天___热。',['更','很','非常'],'Hôm nay còn nóng hơn hôm qua.'],['Câu nào đúng?',['我觉得奶茶比牛奶还好喝。','我觉得奶茶比牛奶很好喝。','我觉得奶茶比还牛奶好喝。'],'Mình thấy trà sữa còn ngon hơn sữa.']]}
 ];
 
 const D2={
+'离: cách (khoảng cách, thời gian)':{v:'A đứng trước 离, B đứng sau; 远 / 近 đứng cuối câu.',k:'Hỏi, nói hai nơi cách nhau xa hay gần; còn bao lâu nữa đến một ngày, một việc.',x:'Không dùng 是 trước 远 / 近. Không dùng 从 thay 离 để nói "cách": 从 chỉ điểm bắt đầu.',s:'我家离学校很近 (nhà cách trường gần) – 从我家到学校 (từ nhà đến trường).',
+ l:[['我家离学校是很远。','我家离学校很远。','远 là tính từ làm vị ngữ, không thêm 是.']],
+ q:[['从 chỉ điểm bắt đầu (从…到…), không nói "cách".','在 chỉ nơi ở, không nói khoảng cách giữa hai nơi.'],['远 là tính từ làm vị ngữ, không thêm 是.','离 đứng giữa hai nơi: A + 离 + B.']]},
+'比 … 更 / 还 + tính từ: còn … hơn':{v:'更 / 还 đứng ngay trước tính từ, sau 比 + B.',k:'Khi B vốn đã … (nóng, ngon) và muốn nói A còn … hơn nữa.',x:'Không dùng 很, 非常, 太 trong câu 比. Đã có số lượng cụ thể (大三岁) thì không thêm 更.',s:'今天比昨天热 (nóng hơn) – 今天比昨天更热 (còn nóng hơn: hôm qua đã nóng rồi).',
+ l:[['今天比昨天很热。','今天比昨天更热。','Câu 比 không dùng 很; muốn nhấn mạnh dùng 更 / 还.']],
+ q:[['Câu 比 không dùng 很.','Câu 比 không dùng 非常.'],['Câu 比 không dùng 很; muốn nhấn mạnh dùng 还 / 更.','还 đứng ngay trước tính từ, sau 比 + B.']]},
 'Lặp động từ: 看看, 试一试, 休息休息':{v:'Dạng lặp đứng đúng chỗ của động từ, tân ngữ theo sau: 看看这个词. 了 đứng giữa hai chữ: 看了看. Từ ly hợp chỉ lặp phần động từ (AAB): 游游泳, 跑跑步. Động từ hai chữ khi việc đã làm thường nói AB + 了一下: 休息了一下.',k:'Khi muốn nói nhẹ: làm thử, làm một lát, rủ ai làm gì một chút.',x:'Không lặp động từ khi việc đang diễn ra (không nói 他正在看看书), và khi đã có bổ ngữ kết quả hay số lần (看完, 看一次).',s:'看看 (xem thử một chút) – 看 (xem). Động từ hai chữ lặp ABAB (休息休息), không lặp AABB.',
  l:[['你学学习习这个词。','你学习学习这个词。','Động từ hai chữ lặp cả cụm: ABAB.'],['他正在看看书。','他正在看书。','Việc đang diễn ra thì không dùng dạng lặp.'],['我们游泳游泳吧。','我们游游泳吧。','Từ ly hợp chỉ lặp phần động từ: AAB.']],
  q:[['Chỉ lặp hai lần: 看看.','看了 kể việc đã xong, không hợp với lời rủ có 吧.'],['Động từ hai chữ không lặp kiểu AABB.','Động từ hai chữ không chen 一 vào giữa.']]},
@@ -239,6 +254,8 @@ const D2={
 /* cấp theo đề cương: c '2' = HSK 2 thi; dc = mục trong 语法大纲 HSK 2; kd = điểm cần kiểm duyệt */
 const R=(dc,kd)=>Object.assign({c:'2',dc,mr:'Toàn thẻ thuộc HSK 2'},kd?{kd}:{});
 const CAP2={
+'离: cách (khoảng cách, thời gian)':{c:'gt',dc:'Ngoài đề cương (离 có trong danh sách từ HSK 2)',mr:'Theo giáo trình New HSK 2 (tài liệu Hương Phạm, bài 9.2); không có trong danh sách ngữ pháp HSK 2 của đề cương thi mà web đối chiếu'},
+'比 … 更 / 还 + tính từ: còn … hơn':{c:'gt',dc:'Ngoài đề cương (更 không có trong danh sách từ HSK 1–2 của web)',mr:'Theo giáo trình New HSK 2 (tài liệu Hương Phạm, bài 8.2); không có trong danh sách ngữ pháp HSK 2 của đề cương thi mà web đối chiếu'},
 'Lặp động từ: 看看, 试一试, 休息休息':R('动词重叠 AA、A一A、A了A、ABAB'),
 'Lặp tính từ: 高高的, 高高兴兴':R('形容词重叠 AA、AABB'),
 'Cụm động từ làm định ngữ: 我买的书':R('定语: 动词或动词性短语、主谓短语作定语'),
