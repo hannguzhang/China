@@ -173,4 +173,4 @@ tools/kiem-tra-luyen-hsk2.js  mở mọi màn của 3 module ở khổ đang m�
 | 09/12/2026 | `00bc610`, `133ad38` | 3 module luyện HSK 2 (Hội thoại, Đọc hiểu, Shadowing) và đợt sửa QA của chúng |
 | 10/12/2026 | `c2d206e` … `ad5e9d9` | Game Gõ từ theo nghĩa, gỡ Mưa từ vựng, sửa nút Học tiếp |
 | 10/12/2026 | `aad6937`, `dbce8ba` | Nghe cấp 4 dạng đề HSK 1 (208 câu) và HSK 2 (100 câu); gỡ Nghe cả bài khóa |
-| 10/12/2026 | (chưa commit) | QA cuối: 一所大学 / 一所中学, pinyin 睡不好 shuì bu hǎo, sửa âm thanh Shadowing, README |
+| 10/12/2026 | `8019194` | QA cuối: 一所大学 / 一所中学, pinyin 睡不好 shuì bu hǎo, sửa âm thanh Shadowing, README |
