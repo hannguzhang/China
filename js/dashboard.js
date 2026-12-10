@@ -143,12 +143,19 @@ if(!S.pyMig){
 const pinyinDone=()=>S.track==='pinyin'||pinyinSteps().every(s=>s.done);
 
 /* ---------- bước học tiếp theo ---------- */
+/* đã mở luồng học theo bài ở bất kỳ bài nào (js/lesson.js) */
+const lessonOpened=()=>!!A.lesson&&UNITS.some(u=>A.lesson.started(u.n));
 function nextStep(){
   if(!S.track)return null;
-  if(S.track==='zero'&&!pinyinDone()){const s=pinyinSteps().find(x=>!x.done);return {...s,phase:'Phát âm và pinyin'}}
+  /* chọn "chưa biết gì": Pinyin trước, nhưng chỉ khi chưa bắt đầu bài nào; đã học sang bài thì nút theo bài, Pinyin vẫn mở từ lộ trình */
+  if(S.track==='zero'&&!pinyinDone()&&!lessonOpened()){const s=pinyinSteps().find(x=>!x.done);return {...s,phase:'Phát âm và pinyin'}}
   const due=R().counts().dueTotal;
   if(due>0)return {id:'review',k:'review',t:`Ôn ${due} từ đến hạn`,detail:'Ôn trước rồi mới học bài mới để không quên từ cũ',phase:'Ôn tập',route:'hoc',prep:()=>{S.tab='flash';S.fscope='all'},noskip:true};
   const cur=A.clampU(S.unit);
+  /* bài đang chọn đã xong phần bắt buộc, người học đang ở màn Luyện tập và chưa xem Tổng kết: tiếp tục luyện tập bài đó */
+  if(A.lesson&&A.lesson.finished(cur)&&!A.lesson.get(cur).fin&&A.lesson.get(cur).st==='prac'&&!(S.skipSteps||{})[`u${cur}-prac`])
+    return {id:`u${cur}-prac`,k:'prac',t:`Luyện tập bài ${A.bn(cur)}`,detail:'Trò chơi, nghe, nói, kiểm tra cuối bài rồi xem tổng kết. Phần này không bắt buộc, bỏ qua để sang bài sau.',
+      phase:`Bài ${A.bn(cur)}: ${A.uOf(cur).t}`,route:'baihoc',prep:()=>{A.lesson.aim(cur,'prac')}};
   let n=cur; if(unitDone(cur)){const nx=UNITS.find(u=>u.n>cur&&!unitDone(u.n))||UNITS.find(u=>!unitDone(u.n)); n=nx?nx.n:0}
   if(!n)return {id:'exam',k:'exam',t:'Làm bài kiểm tra tổng hợp cấp 1',detail:'Bạn đã đi hết các bài, hãy kiểm tra lại toàn bộ',phase:'Ôn tập và kiểm tra',route:'thi',noskip:true};
   const s=unitSteps(n).find(x=>!x.done&&!x.opt);
