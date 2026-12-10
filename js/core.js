@@ -414,7 +414,7 @@ function unitSelect(onChange){
 const ROUTES={}, NAVG=[
   {g:'home',l:'Trang chủ',s:'Trang chủ',ic:'首',items:[['home','Trang chủ']]},
   {g:'hocg',l:'Học',s:'Học',ic:'学',items:[['bai','Học theo bài'],['pinyin','Pinyin'],['hoc','Học tự do'],['nguphap','Ngữ pháp']]},
-  {g:'luyen',l:'Luyện',s:'Luyện',ic:'练',items:[['mua','Mưa từ vựng'],['viet','Luyện viết'],['noi','Luyện nói'],['shadow','Shadowing'],['hoithoai','Hội thoại'],['quiz','Mini quiz'],['dochieu','Đọc hiểu'],['chinhta','Chép chính tả'],['sodo','Sơ đồ từ ghép']]},
+  {g:'luyen',l:'Luyện',s:'Luyện',ic:'练',items:[['mua','Mưa từ vựng'],['gotu','Gõ từ theo nghĩa'],['viet','Luyện viết'],['noi','Luyện nói'],['shadow','Shadowing'],['hoithoai','Hội thoại'],['quiz','Mini quiz'],['dochieu','Đọc hiểu'],['chinhta','Chép chính tả'],['sodo','Sơ đồ từ ghép']]},
   {g:'tra',l:'Tra cứu & kiểm tra',s:'Tra cứu',ic:'查',items:[['tukho','Kho từ'],['bothu','Bộ thủ'],['thi','Kiểm tra']]},
   {g:'tiendo',l:'Tiến độ',s:'Tiến độ',ic:'进',items:[['lichsu','Lịch sử']]}];
 const NAV=NAVG.flatMap(x=>x.items);

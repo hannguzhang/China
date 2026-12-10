@@ -142,6 +142,13 @@ function tests(){
   ok('HSK 2: tùy chọn theo máy hiện tại, lần học gần nhất lấy mốc mới hơn',gh.rate==='0.6'&&gh.at.hk===500&&gh.at.sd===900,gh);
   ok('HSK 2: bài đang học theo máy có lần học gần hơn của từng module',gh.hk==='h2hk-09'&&gh.sd==='h2sd-04',gh);
   ok('HSK 2: máy chưa có S.h2l nhận đủ dữ liệu của máy kia',JSON.stringify(m({},JSON.parse(JSON.stringify(hB))).h2l)===JSON.stringify(Object.assign({},hB.h2l,{at:hB.h2l.at})),m({},hB).h2l);
+  /* --- Gõ từ theo nghĩa: mỗi từ giữ lần sai và lần đúng mới nhất của hai máy; chế độ theo máy hiện tại --- */
+  var gA={gotu:{mode:'chon',n:20,sai:{'老师':[100,50],'学生':[10,80]}}}, gB={gotu:{mode:'han',n:10,sai:{'老师':[90,200],'朋友':[30,0]}}};
+  var gm=m(JSON.parse(JSON.stringify(gA)),JSON.parse(JSON.stringify(gB))).gotu;
+  ok('Gõ từ: lần sai và lần đúng của từng từ lấy mốc mới nhất ở hai máy',JSON.stringify(gm.sai['老师'])==='[100,200]'&&JSON.stringify(gm.sai['学生'])==='[10,80]'&&JSON.stringify(gm.sai['朋友'])==='[30,0]',gm.sai);
+  ok('Gõ từ: chế độ và số từ theo máy hiện tại',gm.mode==='chon'&&gm.n===20,gm);
+  ok('Gõ từ: gộp hai chiều cho cùng danh sách từ cần ôn',JSON.stringify(m(gB,gA).gotu.sai)===JSON.stringify(gm.sai)||Object.keys(gm.sai).every(function(h){return JSON.stringify(m(gB,gA).gotu.sai[h])===JSON.stringify(gm.sai[h])}));
+  ok('Gõ từ: máy chưa có S.gotu nhận đủ danh sách của máy kia',JSON.stringify(m({},JSON.parse(JSON.stringify(gB))).gotu.sai)===JSON.stringify(gB.gotu.sai));
   /* --- đồng bộ qua mây giả --- */
   c={doc:null,writes:0}; d=device(c); d2=device(c,{review:{'谢谢':rv('mastered',30,20)},schemaVersion:2});
   return p.then(function(){return d.login()}).then(function(){return d2.login()}).then(function(){

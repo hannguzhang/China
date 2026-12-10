@@ -73,6 +73,10 @@ function mergeState(L,R){
     const h={...b,...a,at:maxMap(ta,tb),nw:{...(b.nw||{}),...(a.nw||{})},sp};
     for(const k of ['hk','doc','sd'])if((+tb[k]||0)>(+ta[k]||0)&&b[k])h[k]=b[k];
     o.h2l=h}
+  /* Gõ từ theo nghĩa (js/gotu.js): chế độ theo máy hiện tại; mỗi từ giữ lần sai và lần đúng mới nhất của cả hai máy */
+  if(L.gotu||R.gotu){const a=L.gotu||{},b=R.gotu||{},sai={},arr=x=>Array.isArray(x)?x:[0,0];
+    for(const h of new Set([...Object.keys(a.sai||{}),...Object.keys(b.sai||{})])){const x=arr((a.sai||{})[h]),y=arr((b.sai||{})[h]);sai[h]=[Math.max(+x[0]||0,+y[0]||0),Math.max(+x[1]||0,+y[1]||0)]}
+    o.gotu={...b,...a,sai}}
   const days={...(R.days||{})};
   for(const [d,v] of Object.entries(L.days||{})){
     const r=days[d]; days[d]=r?{xp:Math.max(v.xp||0,r.xp||0),...mergeMin(v,r),k0:Math.min(v.k0??Infinity,r.k0??Infinity),k:Math.max(v.k||0,r.k||0)}:{...v};

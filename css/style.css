@@ -1244,3 +1244,21 @@ body.h2rec{overflow:hidden;touch-action:none;overscroll-behavior:none}
 .opts.h2words .opt{padding:10px 6px;gap:0}
 .opts.h2words .opt kbd{display:none}
 .opts.h2words .opt .rpy{white-space:normal;overflow-wrap:anywhere}
+/* Gõ từ theo nghĩa (js/gotu.js) */
+.gotu .gohint{font-size:22px;letter-spacing:.12em;color:var(--muted);font-variant-numeric:tabular-nums}
+.gotuform{display:flex;flex-direction:column;gap:12px}
+.gofield{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}
+.gofield input{font:inherit;font-size:20px;font-weight:500;color:var(--ink);padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--surface);width:100%;min-width:0;box-sizing:border-box}
+.gofield input.hz{font-family:var(--f-hz);font-size:24px}
+.gofield input:focus{border-color:var(--jade);outline:none}
+.gofield input.ok{border-color:var(--ok);background:var(--ok-soft)}
+.gofield input.bad{border-color:var(--cinnabar);background:var(--cin-soft);animation:shake .3s}
+.gofield input:disabled{opacity:1;color:var(--ink)}
+.gochoose{grid-template-columns:repeat(4,1fr)}
+.gochoose .opt{justify-content:center;min-height:56px;padding:10px 6px}
+.gochoose .opt .hz{font-size:24px;text-align:center}
+.gotu .gobig{font-size:26px}
+.gotulist{margin-top:14px;font-size:14px}
+.gotulist summary{cursor:pointer;font-weight:600}
+.gotuchips{font-size:20px;line-height:1.7;word-break:break-all}
+@media (max-width:520px){.gotu.play{gap:10px}.gotu .prompt{padding:14px 14px;border-radius:18px;gap:4px}.gotu .prompt .vbig{font-size:20px}.gotu .gohint{font-size:19px}.gotuform{gap:8px}.gofield input{padding:9px 12px;font-size:18px}.gofield input.hz{font-size:22px}.gochoose{grid-template-columns:1fr 1fr}.gochoose .opt{min-height:46px}}
