@@ -154,6 +154,7 @@ js/luyen-hsk2.js   3 module luyện HSK 2: Hội thoại, Đọc hiểu, Shadowi
 js/gotu.js         Gõ từ theo nghĩa (game nhìn nghĩa, gõ chữ Hán và pinyin)
 tools/kiem-tra-gotu.js  kiểm tra game Gõ từ trên trình duyệt ở cấp và khổ đang mở (chỉ ở 127.0.0.1:8768 / 8769): await kiemTraGotu()
 tools/kiem-tra-hoc-tiep.js  kiểm tra nút "Học tiếp" ở trang chủ theo từng tình huống học (chỉ ở 127.0.0.1:8768 / 8769, cấp HSK 1): await kiemTraHocTiep()
+tools/kiem-tra-nghe-cap4.py  kiểm tra bài nghe cấp 4 dạng đề HSK 1 (js/data-nghe4.js): từ đã học, độ dài, pinyin, định dạng: python3 tools/kiem-tra-nghe-cap4.py
 js/data-hoithoai-hsk2.js  15 hội thoại HSK 2 (h2hk-01…15) và bài luyện
 js/data-doc-hsk2.js       20 bài đọc HSK 2 (h2doc-01…20), câu hỏi, dòng bằng chứng
 js/data-shadow-hsk2.js    20 bộ shadowing HSK 2 (h2sd-01…20), lấy câu theo id và chỉ số câu nguồn

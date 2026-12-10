@@ -198,14 +198,15 @@ function speak(text,slow,btn,onb){
 /* iPhone/iPad: phiên âm thanh 'playback' để không bị tắt theo nút im lặng (iOS có hỗ trợ), 'play-and-record' khi thu âm */
 function audioSession(type){try{if(navigator.audioSession&&navigator.audioSession.type!==type)navigator.audioSession.type=type}catch(e){}}
 let ttsTok=0, curU=null;
-function tts(text,slow,btn,onb){
+/* vo (tùy chọn): giọng riêng cho câu này, ví dụ người thứ hai trong hội thoại nghe cấp 4 (js/lesson-practice.js) */
+function tts(text,slow,btn,onb,vo){
   return new Promise(res=>{
     if(!('speechSynthesis' in W)){toast('Trình duyệt này không hỗ trợ đọc thành tiếng');return res()}
     if(W.App&&W.App.stopSyllable)W.App.stopSyllable();
     const busy=speechSynthesis.speaking||speechSynthesis.pending, tok=++ttsTok, state=x=>{if(W.App&&W.App.onAudioState)W.App.onAudioState(x,'tts')};
     speechSynthesis.cancel(); audioSession('playback');
     const u=curU=new SpeechSynthesisUtterance(String(text).replace(/\s+/g,''));      // giữ tham chiếu: Safari có thể thu hồi và không báo onend
-    u.lang=zhVoice?zhVoice.lang:'zh-CN'; if(zhVoice)u.voice=zhVoice;
+    const V=vo||zhVoice; u.lang=V?V.lang:'zh-CN'; if(V)u.voice=V;
     u.rate=typeof slow==="number"?slow:slow?0.55:S.rate;
     let done=false; const fin=()=>{if(done)return;done=true;if(btn)btn.classList.remove('playing');state('end');res()};
     if(btn)btn.classList.add('playing');
@@ -600,7 +601,7 @@ function pic(h,size=64){
 }
 
 W.App={bTag,LEVEL,LEVELS,ALL_UNITS,ALL_WORDS,KNOWN_WORDS,KNOWN_SENTS,uOf,inLevel,clampU,bn,FIRST,LASTN,setLevel,hasLevel,levelName,levelOnly:(name,ls)=>{if(ls)ONLY[name]=ls;else delete ONLY[name]},helloBlock,bindHello,curBlock,UNITS,EMOJI,pic,dayStr,knownCount,ago,logAct,KEY,route:()=>route(),ALLWORDS,ALLSENTS,S,save,$,$$,box,unit,addXP,renderStats,toast,rand,shuffle,sample,esc,toneOf,retone,baseSyl,pyHTML,pyPlain,pyKeys,
-  unitWords,unitSents,distract,near,pyKey,sampleDistinct,mastery,ICON,speak,tts,TTS_CTX,audioSession,canAuto,voiceWarn,voicePicker,bindPicker,listen,stopListen,SR,scoreSpeech,bestMatch,markHTML,recogWarn,strip,
+  unitWords,unitSents,distract,near,pyKey,sampleDistinct,mastery,ICON,speak,tts,voices:()=>({main:zhVoice,all:zhVoices.slice()}),TTS_CTX,audioSession,canAuto,voiceWarn,voicePicker,bindPicker,listen,stopListen,SR,scoreSpeech,bestMatch,markHTML,recogWarn,strip,
   cleanup,setKey:f=>keyHandler=f,addTimer:t=>timers.push(t),setRaf:r=>raf=r,onCleanup:f=>cleanups.push(f),
   main,setMain,showResult,runMC,menu,listenBtns,bindListen,unitSelect,register,start,mkSent};
 })();

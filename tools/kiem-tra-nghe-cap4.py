@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Kiểm tra bài nghe cấp 4 theo dạng đề HSK 1 (js/data-nghe4.js).
+
+- Mọi từ trong câu nghe, câu hỏi, lựa chọn đều đã học đến bài đó, hoặc là tên riêng / từ mở rộng trong EXT_WORDS
+  (cùng quy tắc với tools/kiem-tra-bai-khoa.py; số ghép như 五十 tính theo từng chữ số).
+- Độ dài giống đề HSK 1: tối đa 2 lượt nói, mỗi lượt tối đa 14 chữ Hán; câu hỏi và mỗi lựa chọn tối đa 12 chữ.
+- Định dạng: id n01-1 / n01-1-c1 duy nhất, dạng d là dap | hoi | cau, mỗi câu nghe có đúng 1 câu hỏi, 3 lựa chọn khác nhau
+  (đúng đứng đầu), pinyin đủ số âm tiết, e trỏ tới dòng có thật, giải thích x đủ y, n (mỗi lựa chọn sai một ý), g.
+  Câu nghe 'hoi' có 2 lượt A/B; 'dap' và 'cau' có 1 lượt.
+Việc câu tiếng Trung có tự nhiên, đúng ngữ cảnh hay không phải do người bản ngữ duyệt (docs/DUYET-NGHE-CAP4.md).
+Chạy: python3 tools/kiem-tra-nghe-cap4.py   (thoát với mã 1 nếu có lỗi)
+"""
+import re, sys, json, pathlib
+root = pathlib.Path(__file__).resolve().parent.parent / 'js'
+PAT = r'\["([^"]*)","[^"]*",`(.*?)`,`(.*?)`(?:,"[^"]*")?\]'
+units = re.findall(PAT, (root / 'data-hsk1.js').read_text(encoding='utf8'), re.S)
+first = {}
+for i, (_, words, _) in enumerate(units, 1):
+    for line in words.strip().splitlines(): first.setdefault(line.split('|')[0].strip(), i)
+ext = re.search(r'window\.EXT_WORDS\s*=\s*`(.*?)`', (root / 'data-mo-rong.js').read_text(encoding='utf8'), re.S).group(1)
+EXT = {l.split('|')[0].strip() for l in ext.strip().splitlines() if '|' in l}
+raw = (root / 'data-nghe4.js').read_text(encoding='utf8')
+D = json.loads(raw[raw.index('window.NGHE4 = ') + len('window.NGHE4 = '):].rstrip().rstrip(';'))
+DIGITS = '零一二三四五六七八九十百千'
+VOWEL = re.compile('[aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]+', re.I)
+toks = lambda s: re.sub(r'[，。？！、：]', ' ', s).split()
+nhz = lambda s: len(re.findall('[㐀-鿿]', s))
+err, ids, ext_used, n_items = [], set(), {}, 0
+def check(n, s, where):
+    for t in toks(s):
+        u = first.get(t)
+        if u is not None and u <= len(units):
+            if u > n: err.append(f'Bài {n} ({where}): "{t}" là từ của bài {u} — {s}')
+        elif all(c in DIGITS for c in t):
+            late = [c for c in t if first.get(c, 99) > n]
+            if late: err.append(f'Bài {n} ({where}): "{t}" có chữ số học ở bài {first.get(late[0])}')
+        elif t in EXT: ext_used[t] = ext_used.get(t, 0) + 1
+        else: err.append(f'Bài {n} ({where}): "{t}" không có trong danh sách thẻ học — {s}')
+def pinyin(n, han, py, where):
+    chars = re.findall('[㐀-鿿]', re.sub('(?<=[哪那这会点孩块事条下玩])儿', '', han))
+    syl = [s for w in re.split(r"[\s']+", py) for s in VOWEL.findall(w)]
+    if len(syl) != len(chars): err.append(f'Bài {n} ({where}): {len(chars)} chữ nhưng {len(syl)} âm tiết — {han} / {py}')
+for ns, k in D.items():
+    n = int(ns)
+    for ti, t in enumerate(k['texts']):
+        n_items += 1; tid = t.get('id'); want = f'n{n:02d}-{ti + 1}'
+        if tid != want: err.append(f'Bài {n} câu {ti + 1}: id = {tid!r}, cần {want!r}')
+        if tid in ids: err.append(f'Bài {n}: id trùng {tid}')
+        ids.add(tid)
+        d, L = t.get('d'), t.get('lines', [])
+        if d not in ('dap', 'hoi', 'cau'): err.append(f'{tid}: dạng d = {d!r}')
+        if (d == 'hoi') != (len(L) == 2) or not 1 <= len(L) <= 2: err.append(f'{tid}: dạng {d} mà có {len(L)} lượt nói')
+        for li, line in enumerate(L):
+            p = line.split('|')
+            if len(p) != 4 or p[0] not in ('A', 'B', '') or not all(x.strip() for x in p[1:]): err.append(f'{tid} dòng {li + 1}: sai định dạng'); continue
+            if d == 'hoi' and p[0] != 'AB'[li]: err.append(f'{tid} dòng {li + 1}: hội thoại cần vai A rồi B')
+            if nhz(p[1]) > 14: err.append(f'{tid} dòng {li + 1}: {nhz(p[1])} chữ, dài hơn mức HSK 1 (14) — {p[1]}')
+            check(n, p[1], tid); pinyin(n, p[1], p[2], tid)
+        qs = t.get('qs') or []
+        if len(qs) != 1: err.append(f'{tid}: cần đúng 1 câu hỏi'); continue
+        q = qs[0]
+        if q.get('id') != tid + '-c1': err.append(f'{tid}: id câu hỏi cần {tid}-c1')
+        zh, py, vi = (q.get('q', '').split('|') + ['', ''])[:3]
+        if not vi.strip(): err.append(f'{tid}: câu hỏi thiếu nghĩa tiếng Việt')
+        if zh: check(n, zh, tid); pinyin(n, zh, py, tid)
+        if nhz(zh) > 12: err.append(f'{tid}: câu hỏi dài {nhz(zh)} chữ')
+        o = [x.split('|') for x in q.get('o', [])]
+        if len(o) != 3 or len({x[0] for x in o}) != 3: err.append(f'{tid}: cần 3 lựa chọn khác nhau')
+        for x in o:
+            if len(x) != 2 or not x[1].strip(): err.append(f'{tid}: lựa chọn thiếu pinyin — {x[0]}'); continue
+            check(n, x[0], tid); pinyin(n, x[0], x[1], tid)
+            if nhz(x[0]) > 12: err.append(f'{tid}: lựa chọn dài {nhz(x[0])} chữ — {x[0]}')
+        e, x = q.get('e'), q.get('x') or {}
+        if not (isinstance(e, int) and 0 <= e < len(L)): err.append(f'{tid}: e = {e!r} không trỏ tới dòng nào')
+        if not (x.get('y', '').strip() and x.get('g', '').strip() and isinstance(x.get('n'), list) and len(x['n']) == len(o) - 1 and all(z.strip() for z in x['n'])):
+            err.append(f'{tid}: thiếu giải thích x (y, n cho từng lựa chọn sai, g)')
+print(f'{len(D)} bài, {n_items} câu nghe')
+if ext_used: print('Từ mở rộng đã dùng: ' + ', '.join(f'{w} ×{c}' for w, c in ext_used.items()))
+print('\n'.join(err) if err else 'OK: không có lỗi.')
+sys.exit(1 if err else 0)
