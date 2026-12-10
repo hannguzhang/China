@@ -49,8 +49,7 @@ Nguồn số liệu: `tools/kiem-tra-cap30.py`, `kiem-tra-cau-mau.py`, `kiem-tra
 | Học theo bài | 22 bài, mỗi bài là một hành trình: học từng từ (nghe, ví dụ, ghi âm, kiểm tra thanh điệu) → bài khóa và kiểm tra ngắn → ngữ pháp từng điểm → luyện tập tùy chọn (6 trò chơi, nghe 4 cấp, nói, kiểm tra cuối bài) → tổng kết. Lưu vị trí đang dở, bắt buộc: từ vựng, bài khóa, ngữ pháp (bỏ qua được) |
 | Học tự do | HSK 1: 540 thẻ chia 22 bài (số trong ô này là của 506 thẻ gốc) (hư từ cơ bản ở bài 1–3, động từ và từ chức năng hay dùng như 去 来 想 喜欢 会 能 được dạy sớm ở bài 4–12), 480 câu mẫu chỉ dùng từ đã học, từ nào cũng có câu ví dụ; thẻ từ có pinyin tô màu thanh điệu, flashcard ôn tập cách quãng (SRS: 4 mức Quên/Khó/Tốt/Rất dễ, hàng đợi từ quá hạn → đến hạn → từ mới, mặc định 10 từ mới/ngày), 3 game (Ghép cặp, Thử thách tốc độ, Bắt thanh điệu) và 3 bài luyện nghe |
 | Bài khóa | Bài khóa tự soạn (số hiện tại ở bảng Số liệu), hội thoại và đoạn văn, bài nào cũng có ít nhất 1 đoạn văn, chỉ dùng từ đã học, mọi từ mới của bài đều có trong bài khóa, kèm từ mới, ngữ pháp, đóng vai và câu hỏi; nằm trong tab Bài khóa của Học từ vựng |
-| Mưa từ vựng | Nghĩa tiếng Việt hoặc âm thanh rơi xuống, gõ pinyin để bắn hạ; gõ số thanh điệu để nhân đôi điểm, có trùm cuối mỗi cấp và bám đuổi từ yếu |
-| Gõ từ theo nghĩa | Menu Luyện, cả HSK 1 và HSK 2. Nhìn nghĩa tiếng Việt và gợi ý pinyin (chữ cái đầu mỗi âm tiết, vd `l__ s__`), gõ chữ Hán (hoặc chọn 1 trong 4 khi máy chưa có bàn phím tiếng Trung) và gõ pinyin; pinyin không dấu, có dấu hay số thanh đều được, ü gõ v. Chọn bài, 10 / 20 / cả phạm vi. Điểm, chuỗi đúng, thưởng khi gõ đúng thanh điệu. Từ sai vào danh sách “Từ cần ôn” (`S.gotu.sai`) đến khi làm đúng ngay; từ đã học làm sai vào hàng ôn SRS như các trò chơi khác. Dùng thẻ từ của web; cách chơi lấy ý tưởng từ một bảng tự kiểm tra từ vựng dạng Excel, không dùng nội dung của bảng đó |
+| Gõ từ theo nghĩa | Menu Luyện, cả HSK 1 và HSK 2. Nhìn nghĩa tiếng Việt và gợi ý pinyin (chữ cái đầu mỗi âm tiết, vd `l__ s__`), gõ chữ Hán (hoặc chọn 1 trong 4 khi máy chưa có bàn phím tiếng Trung) và gõ pinyin; pinyin không dấu, có dấu hay số thanh đều được, ü gõ v. Chọn bài, 10 / 20 / cả phạm vi. Điểm, chuỗi đúng, thưởng khi gõ đúng thanh điệu. Từ sai vào danh sách “Từ cần ôn” (`S.gotu.sai`) đến khi làm đúng ngay; từ đã học làm sai vào hàng ôn SRS như các trò chơi khác. Thay cho game Mưa từ vựng (đã gỡ ngày 10/12/2026; kỷ lục cũ `S.best['rain-*']` vẫn giữ trong dữ liệu). Dùng thẻ từ của web; cách chơi lấy ý tưởng từ một bảng tự kiểm tra từ vựng dạng Excel, không dùng nội dung của bảng đó |
 | Luyện viết | Xem thứ tự nét và tự viết trên ô Mễ tự cách, báo nét sai (dùng thư viện Hanzi Writer) |
 | Pinyin | Thanh điệu, 23 thanh mẫu, 36 vận mẫu có âm thanh; luyện nghe thanh điệu và cặp âm dễ nhầm |
 | Luyện nói | Đọc to câu/từ: hiện câu trình duyệt nhận diện được, từ nào chưa nhận diện và *độ khớp nhận diện văn bản (tham khảo)*, không phải điểm phát âm. Luyện phát âm thanh 1–4, cặp âm dễ nhầm, biến điệu (thanh 3, 不, 一) bằng ghi âm tự nghe lại (không lưu, không gửi đi) |
@@ -140,7 +139,7 @@ js/srs.js          ôn tập cách quãng: lịch ôn, hàng đợi, chuyển d�
 js/dashboard.js    trang chủ bảng điều khiển, lộ trình, ghi nhận lỗi và điểm yếu
 js/speech.js       giọng nói dùng chung: phản hồi nhận diện, quyền micro, ghi âm tự nghe lại
 js/hoc.js          học từ vựng theo bài
-js/modules.js      Mưa từ vựng, Luyện viết, Pinyin, Luyện nói
+js/modules.js      Luyện viết, Pinyin, Luyện nói
 js/modules2.js     Kiểm tra tổng hợp, Bộ thủ, Hội thoại, Ngữ pháp
 js/data-khoa.js    bài khóa 22 bài
 js/khoa.js         tab Bài khóa

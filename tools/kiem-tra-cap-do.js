@@ -14,7 +14,7 @@ const KEY='kiem-tra-cap-do';
 const page=async r=>{let err='';const h=e=>{err=e.message||String(e)};window.addEventListener('error',h);
   try{history.replaceState(null,'','#'+r);A.route();await W(120)}catch(e){err=e.message}finally{window.removeEventListener('error',h)}
   return err?'LỖI '+err:($('#root').innerText||'')};
-const ROUTES=['home','bai','baihoc','hoc','nguphap','mua','viet','noi','shadow','quiz','chinhta','tukho','bothu','lichsu'];
+const ROUTES=['home','bai','baihoc','hoc','nguphap','gotu','viet','noi','shadow','quiz','chinhta','tukho','bothu','lichsu'];
 const done=()=>`${bad?bad+' LỖI':'OK '+out.length+' đều đạt'}\n`+out.join('\n');
 window.kiemTraCapDo=async part=>{
  if(part==='1'){

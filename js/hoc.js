@@ -199,7 +199,7 @@ const GAMES=[
   {k:'speed',hz:'抢答',name:'Thử thách tốc độ',d:'10 câu, mỗi câu 8 giây, 3 mạng. Trả lời đúng liên tiếp để nhân combo.',run:gSpeed},
   {k:'tone',hz:'声调',name:'Bắt thanh điệu',d:'Chọn cách viết pinyin đúng thanh điệu, luyện phân biệt mā má mǎ mà.',run:gTone},
 ];
-function poolNote(){return `<p class="note">Từ dùng: <b>${S.prev&&S.unit>A.FIRST?`bài 1 đến bài ${A.bn(S.unit)}`:`bài ${A.bn(S.unit)}`}</b> (${A.unitWords().length} từ). Bật “Ôn cả từ của các bài trước” ở cột bên trái để trộn từ cũ. Muốn chơi kiểu gõ pinyin, thử <a href="#mua">Mưa từ vựng</a>.</p>`}
+function poolNote(){return `<p class="note">Từ dùng: <b>${S.prev&&S.unit>A.FIRST?`bài 1 đến bài ${A.bn(S.unit)}`:`bài ${A.bn(S.unit)}`}</b> (${A.unitWords().length} từ). Bật “Ôn cả từ của các bài trước” ở cột bên trái để trộn từ cũ. Muốn gõ chữ Hán và pinyin, thử <a href="#gotu">Gõ từ theo nghĩa</a>.</p>`}
 function renderGames(){const ar=A.takeAutorun&&A.takeAutorun('game');if(ar){const g=GAMES.find(x=>x.k===ar);if(g)return g.run()}A.menu(HM,GAMES,poolNote())}
 /* trò chơi và bài nghe dùng chung cho luồng học theo bài: chạy trong vùng el, thoát thì gọi back (js/lesson-practice.js) */
 let outBack=null;

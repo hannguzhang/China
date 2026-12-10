@@ -5,7 +5,7 @@
 (function(){if(location.host!=='127.0.0.1:8769')throw new Error('Chỉ chạy ở bản sao thử 127.0.0.1:8769');
 const W=ms=>new Promise(r=>setTimeout(r,ms)),$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],A=App,S=A.S,out=[];let bad=0;
 const ok=(n,c,x)=>{out.push((c?'đạt  ':'LỖI  ')+n+(c||x===undefined?'':' → '+JSON.stringify(x)));if(!c)bad++};
-const ROUTES=['home','bai','baihoc','hoc','nguphap','pinyin','mua','viet','noi','shadow','quiz','chinhta','tukho','sodo','bothu','thi','hoithoai','dochieu','lichsu'];
+const ROUTES=['home','bai','baihoc','hoc','nguphap','pinyin','gotu','viet','noi','shadow','quiz','chinhta','tukho','sodo','bothu','thi','hoithoai','dochieu','lichsu'];
 /* lỗi JS trong lúc chạy một việc: lỗi đồng bộ, lỗi hẹn giờ và promise bị từ chối */
 async function watch(f,ms=150){const errs=[];const h=e=>errs.push(e.message||String(e.reason||e)),hr=e=>errs.push('promise: '+((e.reason&&e.reason.message)||e.reason));
   window.addEventListener('error',h);window.addEventListener('unhandledrejection',hr);

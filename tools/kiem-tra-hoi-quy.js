@@ -21,7 +21,7 @@ function state(){
 }
 function put(st){A.cleanup();for(const k of Object.keys(S))delete S[k];Object.assign(S,JSON.parse(JSON.stringify(st)))}
 const CASES=[];
-const R=['home','bai','pinyin','hoc','nguphap','mua','viet','noi','shadow','hoithoai','quiz','dochieu','chinhta','sodo','tukho','bothu','thi','lichsu'];
+const R=['home','bai','pinyin','hoc','nguphap','viet','noi','shadow','hoithoai','quiz','dochieu','chinhta','sodo','tukho','bothu','thi','lichsu'];
 R.forEach(r=>CASES.push({id:r,r}));
 [1,3,12,22].forEach(n=>['vocab','flash','khoa','gram','game','listen'].forEach(t=>CASES.push({id:`hoc-${n}-${t}`,r:'hoc',set:{unit:n,tab:t}})));
 [1,2,22].forEach(n=>CASES.push({id:`bai-${n}`,r:'bai',set:{unit:n}}));

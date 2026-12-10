@@ -187,12 +187,12 @@ function today(){
   const newSuggest=Math.min(R().newLeft(),newAvail);
   const u=A.uOf(cur), listenUnit=(S.done||{})[`lsent-${cur}`]>0?0:u.sents.length;
   const ws=weakSentences().length;
-  /* hoạt động ngắn: chọn theo điểm yếu thật, nếu chưa có thì gợi ý Mưa từ vựng */
+  /* hoạt động ngắn: chọn theo điểm yếu thật, nếu chưa có thì gợi ý Gõ từ theo nghĩa */
   const tc=toneConfusions()[0], pw=pairWeak()[0];
   let act;
   if(tc&&tc.n>=2)act={t:'Bắt thanh điệu',d:`Bạn hay nghe thanh ${tc.a} thành thanh ${tc.b}`,route:'pinyin',prep:()=>{S.pyTab='prac'},auto:['pinyin','ptone']};
   else if(pw&&pw.w>=2)act={t:'Phân biệt cặp âm',d:`Cặp ${pw.p} sai ${pw.w}/${pw.a} lần`,route:'pinyin',prep:()=>{S.pyTab='prac'},auto:['pinyin','ppair']};
-  else act={t:'Mưa từ vựng 3 phút',d:'Gõ pinyin để ôn nhanh từ đã học',route:'mua'};
+  else act={t:'Gõ từ theo nghĩa 3 phút',d:'Nhìn nghĩa, gõ chữ Hán và pinyin để ôn từ đã học',route:'gotu'};
   return {due:c.dueTotal,overdue:c.overdue,newSuggest,listen:listenUnit+ws,listenUnit,ws,cur,act};
 }
 

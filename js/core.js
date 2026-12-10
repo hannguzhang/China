@@ -414,7 +414,7 @@ function unitSelect(onChange){
 const ROUTES={}, NAVG=[
   {g:'home',l:'Trang chủ',s:'Trang chủ',ic:'首',items:[['home','Trang chủ']]},
   {g:'hocg',l:'Học',s:'Học',ic:'学',items:[['bai','Học theo bài'],['pinyin','Pinyin'],['hoc','Học tự do'],['nguphap','Ngữ pháp']]},
-  {g:'luyen',l:'Luyện',s:'Luyện',ic:'练',items:[['mua','Mưa từ vựng'],['gotu','Gõ từ theo nghĩa'],['viet','Luyện viết'],['noi','Luyện nói'],['shadow','Shadowing'],['hoithoai','Hội thoại'],['quiz','Mini quiz'],['dochieu','Đọc hiểu'],['chinhta','Chép chính tả'],['sodo','Sơ đồ từ ghép']]},
+  {g:'luyen',l:'Luyện',s:'Luyện',ic:'练',items:[['gotu','Gõ từ theo nghĩa'],['viet','Luyện viết'],['noi','Luyện nói'],['shadow','Shadowing'],['hoithoai','Hội thoại'],['quiz','Mini quiz'],['dochieu','Đọc hiểu'],['chinhta','Chép chính tả'],['sodo','Sơ đồ từ ghép']]},
   {g:'tra',l:'Tra cứu & kiểm tra',s:'Tra cứu',ic:'查',items:[['tukho','Kho từ'],['bothu','Bộ thủ'],['thi','Kiểm tra']]},
   {g:'tiendo',l:'Tiến độ',s:'Tiến độ',ic:'进',items:[['lichsu','Lịch sử']]}];
 const NAV=NAVG.flatMap(x=>x.items);
@@ -488,7 +488,6 @@ function start(){
 const MODS=[
   ['bai','课','Học theo bài',`${UNITS.length} bài, mỗi bài đi từng bước: từ vựng, bài khóa, ngữ pháp rồi luyện tập.`,'Mới'],
   ['hoc','学','Học tự do',`${ALLWORDS.length} từ chia ${UNITS.length} bài: vào thẳng thẻ từ, flashcard, bài khóa, 3 game và 3 bài luyện nghe.`],
-  ['mua','雨','Mưa từ vựng','Nghĩa tiếng Việt hoặc âm thanh rơi xuống, gõ pinyin để bắn hạ. Có đấu trùm.','Mới'],
   ['viet','写','Luyện viết chữ Hán','Xem thứ tự nét và tự viết trên ô Mễ tự cách, báo nét sai.'],
   ['pinyin','拼','Lộ trình Pinyin','Thanh điệu, thanh mẫu, vận mẫu có âm thanh và bài luyện nghe.'],
   ['noi','说','Luyện nói','Đọc to câu mẫu, xem chữ nào máy nhận diện được; ghi âm giọng mình để so với mẫu.'],
