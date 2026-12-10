@@ -189,7 +189,7 @@ window.DIALOGS2 = [
    'C|你们 好， 请 坐。 要 喝 什么？|nǐmen hǎo, qǐng zuò. yào hē shénme?|Chào hai bạn, mời ngồi. Hai bạn uống gì?',
    'A|大明， 你 喝 咖啡 还是 喝 茶？|Dàmíng, nǐ hē kāfēi háishi hē chá?|Đại Minh, cậu uống cà phê hay trà?',
    'B|我 要 一 杯 咖啡。 你 呢？|wǒ yào yì bēi kāfēi. nǐ ne?|Mình lấy một cốc cà phê. Còn cậu?',
-   'A|晚上 喝 咖啡， 我 会 睡 不 好。 我 要 一 杯 奶茶。|wǎnshang hē kāfēi, wǒ huì shuì bù hǎo. wǒ yào yì bēi nǎichá.|Tối uống cà phê thì mình sẽ ngủ không ngon. Mình lấy một cốc trà sữa.',
+   'A|晚上 喝 咖啡， 我 会 睡 不 好。 我 要 一 杯 奶茶。|wǎnshang hē kāfēi, wǒ huì shuì bu hǎo. wǒ yào yì bēi nǎichá.|Tối uống cà phê thì mình sẽ ngủ không ngon. Mình lấy một cốc trà sữa.',
    'C|好 的。 咖啡 要 大 杯 的 还是 小 杯 的？|hǎo de. kāfēi yào dà bēi de háishi xiǎo bēi de?|Vâng. Cà phê lấy cốc lớn hay cốc nhỏ ạ?',
    'B|大 杯 的， 谢谢。|dà bēi de, xièxie.|Cốc lớn, cảm ơn.',
    'C|还 要 别的 吗？|hái yào biéde ma?|Còn cần gì khác không ạ?',

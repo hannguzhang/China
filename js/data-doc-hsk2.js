@@ -17,7 +17,7 @@ window.READINGS2 = [
  {
   id: 'h2doc-01', g: 'song', lv: 1, t: 'Một ngày của Tiểu Văn', hz: '小文的一天', chu: 'Thời gian biểu',
   lines: [
-   '小文 是 越南 人， 她 在 北京 的 一 个 大学 学习 汉语。|Xiǎowén shì Yuènán rén, tā zài Běijīng de yí ge dàxué xuéxí Hànyǔ.|Tiểu Văn là người Việt Nam, bạn ấy học tiếng Trung ở một trường đại học tại Bắc Kinh.',
+   '小文 是 越南 人， 她 在 北京 的 一 所 大学 学习 汉语。|Xiǎowén shì Yuènán rén, tā zài Běijīng de yì suǒ dàxué xuéxí Hànyǔ.|Tiểu Văn là người Việt Nam, bạn ấy học tiếng Trung ở một trường đại học tại Bắc Kinh.',
    '她 住 在 学校 里， 离 教室 很 近。|tā zhù zài xuéxiào lǐ, lí jiàoshì hěn jìn.|Bạn ấy ở trong trường, cách lớp học rất gần.',
    '她 每天 早上 六 点 半 起床， 先 去 跑步。|tā měitiān zǎoshang liù diǎn bàn qǐchuáng, xiān qù pǎobù.|Sáng nào bạn ấy cũng dậy lúc sáu giờ rưỡi, trước tiên đi chạy bộ.',
    '跑 完 了， 她 回 房间 吃 早饭。|pǎo wán le, tā huí fángjiān chī zǎofàn.|Chạy xong, bạn ấy về phòng ăn sáng.',
@@ -108,7 +108,7 @@ window.READINGS2 = [
    '爷爷 奶奶 已经 七十 多 岁 了， 但是 身体 很 好。|yéye nǎinai yǐjīng qīshí duō suì le, dànshì shēntǐ hěn hǎo.|Ông bà đã hơn bảy mươi tuổi nhưng sức khỏe rất tốt.',
    '他们 每天 早上 都 去 公园 走 一 个 小时。|tāmen měitiān zǎoshang dōu qù gōngyuán zǒu yí ge xiǎoshí.|Sáng nào ông bà cũng ra công viên đi bộ một tiếng.',
    '爸爸 在 医院 工作， 他 是 医生， 每天 都 很 忙。|bàba zài yīyuàn gōngzuò, tā shì yīshēng, měitiān dōu hěn máng.|Bố làm ở bệnh viện, bố là bác sĩ, ngày nào cũng rất bận.',
-   '妈妈 是 老师， 在 一 个 中学 教 汉语。|māma shì lǎoshī, zài yí ge zhōngxué jiāo Hànyǔ.|Mẹ là giáo viên, dạy tiếng Trung ở một trường trung học.',
+   '妈妈 是 老师， 在 一 所 中学 教 汉语。|māma shì lǎoshī, zài yì suǒ zhōngxué jiāo Hànyǔ.|Mẹ là giáo viên, dạy tiếng Trung ở một trường trung học.',
    '妈妈 做饭 做 得 很 好吃， 我 最 喜欢 吃 她 做 的 鱼。|māma zuòfàn zuò de hěn hǎochī, wǒ zuì xǐhuan chī tā zuò de yú.|Mẹ nấu ăn rất ngon, tôi thích nhất món cá mẹ làm.',
    '晚上 我们 一 家 人 一起 吃 晚饭， 一起 看 电视。|wǎnshang wǒmen yì jiā rén yìqǐ chī wǎnfàn, yìqǐ kàn diànshì.|Buổi tối cả nhà cùng ăn cơm tối, cùng xem ti vi.',
    '我 很 爱 我 的 家。|wǒ hěn ài wǒ de jiā.|Tôi rất yêu gia đình mình.'
@@ -346,7 +346,7 @@ window.READINGS2 = [
    '这 个 店 不 大， 里面 有 五 张 桌子。|zhè ge diàn bú dà, lǐmiàn yǒu wǔ zhāng zhuōzi.|Quán không lớn, bên trong có năm cái bàn.',
    '店 里 的 咖啡 很 不错。|diàn lǐ de kāfēi hěn búcuò.|Cà phê ở quán khá ngon.',
    '每天 早上， 很 多 人 上班 前 来 这儿 买 一 杯 咖啡。|měitiān zǎoshang, hěn duō rén shàngbān qián lái zhèr mǎi yì bēi kāfēi.|Sáng nào cũng có nhiều người đến đây mua một cốc cà phê trước khi đi làm.',
-   '我 不 喝 咖啡， 因为 喝 了 晚上 会 睡 不 好。|wǒ bù hē kāfēi, yīnwèi hē le wǎnshang huì shuì bù hǎo.|Tôi không uống cà phê vì uống rồi tối sẽ ngủ không ngon.',
+   '我 不 喝 咖啡， 因为 喝 了 晚上 会 睡 不 好。|wǒ bù hē kāfēi, yīnwèi hē le wǎnshang huì shuì bu hǎo.|Tôi không uống cà phê vì uống rồi tối sẽ ngủ không ngon.',
    '我 经常 买 一 杯 奶茶， 一 杯 十五 块。|wǒ jīngcháng mǎi yì bēi nǎichá, yì bēi shíwǔ kuài.|Tôi thường mua một cốc trà sữa, mười lăm tệ một cốc.',
    '卖 奶茶 的 是 一 位 老人， 他 姓 张。|mài nǎichá de shì yí wèi lǎorén, tā xìng Zhāng.|Người bán trà sữa là một ông cụ họ Trương.',
    '张 先生 很 喜欢 和 人 说话， 每 次 都 问 我 学习 怎么样。|Zhāng xiānsheng hěn xǐhuan hé rén shuōhuà, měi cì dōu wèn wǒ xuéxí zěnmeyàng.|Ông Trương rất thích nói chuyện, lần nào cũng hỏi tôi học hành thế nào.',

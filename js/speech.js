@@ -71,10 +71,13 @@ const CAN_REC=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&wi
 let rec=null, stream=null, chunks=[], urls=[];
 async function recStart(){
   if(!CAN_REC)throw Object.assign(new Error('unsupported'),{code:'unsupported'});
-  A.audioSession('play-and-record'); stream=await navigator.mediaDevices.getUserMedia({audio:true});
-  chunks=[]; rec=new MediaRecorder(stream);
-  rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
-  rec.start();
+  stopPlay(); A.audioSession('play-and-record');
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    chunks=[]; rec=new MediaRecorder(stream);
+    rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+    rec.start();}
+  catch(e){                                         // bị từ chối micro hoặc không tạo được bộ ghi: tắt micro, trả phiên âm thanh về bình thường
+    if(stream){try{stream.getTracks().forEach(t=>t.stop())}catch(x){}stream=null} rec=null; A.audioSession('auto'); throw e}
 }
 function recStop(){
   return new Promise(res=>{
@@ -85,8 +88,12 @@ function recStop(){
 }
 function release(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;A.audioSession('auto')}rec=null}
 const recording=()=>!!(rec&&rec.state==='recording');
-function playUrl(u){return new Promise(res=>{if(!u)return res();const a=new Audio(u);a.onended=a.onerror=()=>res();a.play().catch(()=>res())})}
-function cleanupRec(){try{if(rec&&rec.state!=='inactive')rec.stop()}catch(e){}release();urls.forEach(u=>URL.revokeObjectURL(u));urls=[]}
+/* chỉ một bản ghi phát tại một thời điểm; stopPlay() dừng nó (khi phát cái khác, bắt đầu ghi hoặc rời trang) */
+let curA=null, curRes=null;
+function stopPlay(){const a=curA,r=curRes;curA=null;curRes=null;if(a){try{a.pause()}catch(e){}}if(r)r()}
+function playUrl(u){stopPlay();return new Promise(res=>{if(!u)return res();const a=new Audio(u);curA=a;curRes=res;
+  const done=()=>{if(curA===a){curA=null;curRes=null}res()};a.onended=a.onerror=done;a.play().catch(done)})}
+function cleanupRec(){stopPlay();try{if(rec&&rec.state!=='inactive')rec.stop()}catch(e){}release();urls.forEach(u=>URL.revokeObjectURL(u));urls=[]}
 
-A.speech={consentNeeded,consentHTML,bindConsent,errorHelp,feedbackHTML,wordMarks,DISCLAIMER,credit,CAN_REC,recStart,recStop,recording,playUrl,cleanupRec};
+A.speech={consentNeeded,consentHTML,bindConsent,errorHelp,feedbackHTML,wordMarks,DISCLAIMER,credit,CAN_REC,recStart,recStop,recording,playUrl,stopPlay,cleanupRec};
 })();

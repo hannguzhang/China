@@ -26,6 +26,7 @@ window.EXT_WORDS = `
 双|shuāng|đôi|lượng từ|np
 碗|wǎn|bát|lượng từ; danh từ|np
 斤|jīn|cân Trung Quốc (nửa kg)|lượng từ|np
+所|suǒ|ngôi, trường (lượng từ cho trường học, bệnh viện)|lượng từ|np
 每天|měi tiān|mỗi ngày|cụm từ|np
 但是|dàn shì|nhưng|liên từ|np
 一下|yí xià|một chút, thử|lượng từ|np

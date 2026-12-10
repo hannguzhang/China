@@ -4,7 +4,7 @@ Web tự học tiếng Trung cho người mới bắt đầu, hai cấp **HSK 1*
 
 **Mở web:** https://hannguzhang.github.io/China/
 
-## Số liệu (đếm lại 08/12/2026)
+## Số liệu (đếm lại 10/12/2026)
 
 Từ vựng HSK 1 chia thành ba nhóm loại trừ nhau, gắn ở `js/curriculum.js` từ `js/data-cap30.js`. Bảng từng thẻ: `../docs/HSK1-300-TU-DOI-CHIEU.csv`, tạo bằng `tools/tao-doi-chieu-300.py`.
 
@@ -22,22 +22,24 @@ Từ vựng HSK 1 chia thành ba nhóm loại trừ nhau, gắn ở `js/curricul
 | Câu mẫu | 511 | 110 |
 | Bài khóa | 98 | 30 |
 | Câu hỏi bài khóa | 365 | 90 |
-| Thẻ ngữ pháp | 53 | 33 |
+| Thẻ ngữ pháp | 56 (53 theo đề cương + 3 mở rộng theo giáo trình) | 35 (33 theo đề cương + 2 mở rộng theo giáo trình) |
 | Đọc hiểu | 15 đoạn, 51 câu hỏi | 20 bài, 120 câu hỏi (6 câu/bài, có dòng làm bằng chứng) |
 | Hội thoại | 10 tình huống | 15 hội thoại, 105 bài luyện (7 bài/hội thoại), đóng vai theo từng nhân vật |
 | Shadowing | dùng chung bộ câu HSK 1 | 20 bộ câu lấy từ hội thoại và bài đọc HSK 2 |
+| Nghe cấp 4 (dạng câu đề thi) | 208 câu (bài 1–3: 6 câu, bài 4–22: 10 câu) | 100 câu (bài 23–32), đọc câu hỏi thành tiếng |
 | Kiểm tra tổng hợp | đề 40 câu (nghe 20, đọc 20) | đề mô phỏng 60 câu (nghe 25, đọc 25, viết 10) |
 
-Nguồn số liệu: `tools/kiem-tra-cap30.py`, `kiem-tra-cau-mau.py`, `kiem-tra-bai-khoa.py`, `kiem-tra-ngu-phap.py` và đếm trực tiếp `js/data-read.js`, `js/data-extra.js`. Trên giao diện, mọi con số từ thi / bổ trợ / mở rộng lấy từ cùng một chỗ (`App.CURRICULUM.stats()`, `App.isThi`, `App.unitCap`).
+Nguồn số liệu: `tools/kiem-tra-cap30.py`, `kiem-tra-cau-mau.py`, `kiem-tra-bai-khoa.py`, `kiem-tra-ngu-phap.py`, `kiem-tra-luyen-hsk2.py`, `kiem-tra-nghe-cap4.py` và đếm trực tiếp `js/data-read.js`, `js/data-extra.js`. Trên giao diện, mọi con số từ thi / bổ trợ / mở rộng lấy từ cùng một chỗ (`App.CURRICULUM.stats()`, `App.isThi`, `App.unitCap`).
 
 **Mức hoàn thiện:**
 - **Có trong mã nguồn và đã kiểm thử tự động:** mọi số liệu ở trên; phân loại 300 / 3 / 237; luồng học theo bài, SRS, đồng bộ (mô phỏng); hai cấp; đề luyện HSK 1 và HSK 2.
 - **Đã kiểm thử với Firebase thật:** đồng bộ hai máy HSK 1 + HSK 2 (bước 7, 08/12/2026).
 - **3 module luyện HSK 2** (Hội thoại, Đọc hiểu, Shadowing; `js/luyen-hsk2.js`): deploy commit `00bc610` (?v=20261224c). Kiểm định 09/12/2026 (`../docs/BAO-CAO-QA-3-MODULE-HSK2.md`): kiểm dữ liệu tự động, làm hết mọi bài trên trình duyệt, 5 khổ màn hình **giả lập** (375×667, 375×812, 390×844, 430×932, 1280×800). **Chưa thử trên iPhone thật**: âm thanh, micro, ghi âm trên Safari iOS còn chờ người dùng thử theo danh sách trong báo cáo.
-- **Đã deploy lên GitHub Pages:** bản phát hành HSK 2 (commit `7a12b9d`, 08/12/2026). Bản sửa phân loại 300 từ thi / 3 bổ trợ / 237 mở rộng (`../docs/BAO-CAO-FIX-HSK1-300-TU.md`) deploy ngày 08/12/2026.
+- **Đã deploy lên GitHub Pages:** bản phát hành HSK 2 (commit `7a12b9d`, 08/12/2026). Bản sửa phân loại 300 từ thi / 3 bổ trợ / 237 mở rộng (`../docs/BAO-CAO-FIX-HSK1-300-TU.md`) deploy ngày 08/12/2026. Bản gần nhất trước đợt QA 10/12: commit `dbce8ba` (nghe cấp 4 HSK 2). Lịch sử thay đổi: mục **Lịch sử** cuối file.
+- **QA ngày 10/12/2026** (`../docs/BAO-CAO-FINAL-QA-HAN-NGU-3.0-20261210.md`): rà lại 15 hội thoại, 20 bài đọc, 20 bộ shadowing, kiểm pinyin bằng máy (thanh điệu từng từ, biến điệu 一/不, chữ đa âm), kiểm kê ghi âm, sửa Shadowing (âm chồng khi ghi âm, dừng bản ghi, micro bị từ chối). Chỉ kiểm thử **giả lập**, chưa thử iPhone thật.
 - **Còn hạn chế:**
   - Nội dung tiếng Trung chưa có giáo viên bản ngữ duyệt; 呢4 và 的2 trong ngữ pháp HSK 2 chờ duyệt.
-  - Phần lớn ghi âm từ chưa có người nghe duyệt (586 file).
+  - 586 file ghi âm (579 ghi âm cả từ + 7 ghi âm âm tiết dùng cho từ) chưa có người nghe duyệt thanh điệu, cách đọc chữ đa âm và chất lượng. Kiểm bằng máy ngày 10/12/2026: không file nào thiếu, hỏng hay sai tên. Danh sách ưu tiên: `audio/tu/CAN-NGHE.md`. 58 từ chưa có ghi âm dùng giọng máy.
   - Nhiều từ HSK 2 chưa có hình vẽ. 15 hội thoại, 20 bài đọc, 20 bộ shadowing HSK 2 do web soạn, chưa có giáo viên bản ngữ duyệt (danh sách câu cần duyệt ở báo cáo QA).
   - Luyện nói chỉ đo độ khớp nhận diện và thanh điệu, không chấm phát âm đầy đủ. Ở Hội thoại và Shadowing HSK 2, con số % là **độ khớp văn bản** giữa câu trình duyệt nhận diện (Speech Recognition) và câu mẫu, không phải điểm phát âm; Shadowing chủ yếu là ghi âm để tự nghe lại và so với mẫu. Speech Recognition cần Chrome/Edge hoặc Safari và mạng; trình duyệt không hỗ trợ thì vẫn ghi âm tự nghe được.
 
@@ -47,14 +49,14 @@ Nguồn số liệu: `tools/kiem-tra-cap30.py`, `kiem-tra-cau-mau.py`, `kiem-tra
 |---|---|
 | Trang chủ | Bảng điều khiển học tập: chọn điểm bắt đầu (chưa biết gì / đã biết pinyin), nút “Bắt đầu bài học tiếp theo”, việc cần làm hôm nay, tổng quan tiến độ, lộ trình 7 chặng nối các mô-đun sẵn có, điểm cần cải thiện (từ hay quên, thanh điệu, cặp âm, câu nghe sai, bài sai nhiều) |
 | Học theo bài | 22 bài, mỗi bài là một hành trình: học từng từ (nghe, ví dụ, ghi âm, kiểm tra thanh điệu) → bài khóa và kiểm tra ngắn → ngữ pháp từng điểm → luyện tập tùy chọn (6 trò chơi, nghe 4 cấp, nói, kiểm tra cuối bài) → tổng kết. Lưu vị trí đang dở, bắt buộc: từ vựng, bài khóa, ngữ pháp (bỏ qua được) |
-| Học tự do | HSK 1: 540 thẻ chia 22 bài (số trong ô này là của 506 thẻ gốc) (hư từ cơ bản ở bài 1–3, động từ và từ chức năng hay dùng như 去 来 想 喜欢 会 能 được dạy sớm ở bài 4–12), 480 câu mẫu chỉ dùng từ đã học, từ nào cũng có câu ví dụ; thẻ từ có pinyin tô màu thanh điệu, flashcard ôn tập cách quãng (SRS: 4 mức Quên/Khó/Tốt/Rất dễ, hàng đợi từ quá hạn → đến hạn → từ mới, mặc định 10 từ mới/ngày), 3 game (Ghép cặp, Thử thách tốc độ, Bắt thanh điệu) và 3 bài luyện nghe |
+| Học tự do | HSK 1: 540 thẻ chia 22 bài (hư từ cơ bản ở bài 1–3, động từ và từ chức năng hay dùng như 去 来 想 喜欢 会 能 được dạy sớm ở bài 4–12), 511 câu mẫu chỉ dùng từ đã học, từ nào cũng có câu ví dụ; thẻ từ có pinyin tô màu thanh điệu, flashcard ôn tập cách quãng (SRS: 4 mức Quên/Khó/Tốt/Rất dễ, hàng đợi từ quá hạn → đến hạn → từ mới, mặc định 10 từ mới/ngày), 3 game (Ghép cặp, Thử thách tốc độ, Bắt thanh điệu) và 3 bài luyện nghe |
 | Bài khóa | Bài khóa tự soạn (số hiện tại ở bảng Số liệu), hội thoại và đoạn văn, bài nào cũng có ít nhất 1 đoạn văn, chỉ dùng từ đã học, mọi từ mới của bài đều có trong bài khóa, kèm từ mới, ngữ pháp, đóng vai và câu hỏi; nằm trong tab Bài khóa của Học từ vựng |
 | Gõ từ theo nghĩa | Menu Luyện, cả HSK 1 và HSK 2. Nhìn nghĩa tiếng Việt và gợi ý pinyin (chữ cái đầu mỗi âm tiết, vd `l__ s__`), gõ chữ Hán (hoặc chọn 1 trong 4 khi máy chưa có bàn phím tiếng Trung) và gõ pinyin; pinyin không dấu, có dấu hay số thanh đều được, ü gõ v. Chọn bài, 10 / 20 / cả phạm vi. Điểm, chuỗi đúng, thưởng khi gõ đúng thanh điệu. Từ sai vào danh sách “Từ cần ôn” (`S.gotu.sai`) đến khi làm đúng ngay; từ đã học làm sai vào hàng ôn SRS như các trò chơi khác. Thay cho game Mưa từ vựng (đã gỡ ngày 10/12/2026; kỷ lục cũ `S.best['rain-*']` vẫn giữ trong dữ liệu). Dùng thẻ từ của web; cách chơi lấy ý tưởng từ một bảng tự kiểm tra từ vựng dạng Excel, không dùng nội dung của bảng đó |
 | Luyện viết | Xem thứ tự nét và tự viết trên ô Mễ tự cách, báo nét sai (dùng thư viện Hanzi Writer) |
 | Pinyin | Thanh điệu, 23 thanh mẫu, 36 vận mẫu có âm thanh; luyện nghe thanh điệu và cặp âm dễ nhầm |
 | Luyện nói | Đọc to câu/từ: hiện câu trình duyệt nhận diện được, từ nào chưa nhận diện và *độ khớp nhận diện văn bản (tham khảo)*, không phải điểm phát âm. Luyện phát âm thanh 1–4, cặp âm dễ nhầm, biến điệu (thanh 3, 不, 一) bằng ghi âm tự nghe lại (không lưu, không gửi đi) |
 | Hội thoại | 10 tình huống, nghe cả bài, đóng vai A/B có chấm điểm, luyện xếp câu |
-| Ngữ pháp | HSK 1: 53 thẻ (ban đầu 47 thẻ: 42 thẻ phủ 48 điểm cấp 1 của GF0025-2021, 5 thẻ tách hoặc bổ sung; thêm 6 thẻ ở B4) (了 sau động từ, 想/要, 没有 + động từ, 过, 可以 ghi nhãn mở rộng); mỗi thẻ có vị trí, khi nào dùng / không dùng, dễ nhầm, lỗi hay gặp (đối chiếu qua bản chép phụ lục của AllSet Learning), lọc theo bài, 20 lượng từ, bài tập điền từ và sắp xếp câu |
+| Ngữ pháp | HSK 1: 56 thẻ, gồm 3 thẻ mở rộng theo giáo trình (ban đầu 47 thẻ: 42 thẻ phủ 48 điểm cấp 1 của GF0025-2021, 5 thẻ tách hoặc bổ sung; thêm 6 thẻ ở B4) (了 sau động từ, 想/要, 没有 + động từ, 过, 可以 ghi nhãn mở rộng); mỗi thẻ có vị trí, khi nào dùng / không dùng, dễ nhầm, lỗi hay gặp (đối chiếu qua bản chép phụ lục của AllSet Learning), lọc theo bài, 20 lượng từ, bài tập điền từ và sắp xếp câu |
 | Kho từ | Tra từ của cấp đang học theo chữ Hán, pinyin hoặc nghĩa; lọc Từ thi / Bổ trợ ngữ pháp / Từ mở rộng; trang từng từ có câu ví dụ, bộ thủ, thứ tự nét, từ cùng chữ, lượng từ |
 | Mini quiz | 6 dạng bài và chế độ tổng hợp, chọn phạm vi và số câu; chỉ để luyện, không đổi mức nhớ SRS |
 | Đọc hiểu | 15 đoạn văn tự soạn chỉ dùng từ cấp 1, kèm câu hỏi; nghe từng câu, chạm từ xem nghĩa |
@@ -161,3 +163,14 @@ js/data-shadow-hsk2.js    20 bộ shadowing HSK 2 (h2sd-01…20), lấy câu the
 tools/kiem-tra-luyen-hsk2.py  kiểm dữ liệu 3 module HSK 2 (python3 tools/kiem-tra-luyen-hsk2.py)
 tools/kiem-tra-luyen-hsk2.js  mở mọi màn của 3 module ở khổ đang mở, báo lỗi JS và tràn ngang (chỉ ở 127.0.0.1:8769)
 ```
+
+## Lịch sử
+
+| Ngày | Commit | Nội dung |
+|---|---|---|
+| 08/12/2026 | `7a12b9d` | Phát hành HSK 2 (10 bài, 104 thẻ, bài khóa, ngữ pháp, đề mô phỏng) |
+| 08–09/12/2026 | `234fccc` … `680d9c0` | Phân loại 300 / 3 / 237 từ HSK 1, các đợt sửa QA nội dung và giao diện điện thoại, ngữ pháp theo giáo trình |
+| 09/12/2026 | `00bc610`, `133ad38` | 3 module luyện HSK 2 (Hội thoại, Đọc hiểu, Shadowing) và đợt sửa QA của chúng |
+| 10/12/2026 | `c2d206e` … `ad5e9d9` | Game Gõ từ theo nghĩa, gỡ Mưa từ vựng, sửa nút Học tiếp |
+| 10/12/2026 | `aad6937`, `dbce8ba` | Nghe cấp 4 dạng đề HSK 1 (208 câu) và HSK 2 (100 câu); gỡ Nghe cả bài khóa |
+| 10/12/2026 | (chưa commit) | QA cuối: 一所大学 / 一所中学, pinyin 睡不好 shuì bu hǎo, sửa âm thanh Shadowing, README |

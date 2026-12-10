@@ -32,7 +32,7 @@ const wPy=w=>{const x=A.wordInfo&&A.wordInfo(w);return x?x.p:''};
 
 /* phát âm thanh: mọi chuỗi phát đều dừng khi rời trang hoặc bấm phát cái khác */
 let run=0;
-const stop=()=>{run++;try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}};
+const stop=()=>{run++;try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}try{A.speech&&A.speech.stopPlay&&A.speech.stopPlay()}catch(e){}};
 async function playLines(lines,hl,r){
   const me=++run; try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}
   for(let i=0;i<lines.length;i++){if(me!==run)return;if(hl)hl(i);await speak(lines[i].h,r||rate());if(me!==run)return;await wait(350)}
@@ -376,14 +376,16 @@ function sdOpen(root,s,at){
       <p class="meta">5. Luyện lại: nghe mẫu và nói lại đến khi thấy tự tin rồi chuyển câu.</p></div>`;
     tog();
     const stat=$('#sstat'), fb=$('#sfb');
-    $('#s1').onclick=e=>{stop();speak(l.h,rate(),e.currentTarget)};
-    $('#s2').onclick=e=>{stop();stat.textContent='Phát chậm: hãy đọc nhỏ theo cùng lúc.';speak(l.h,+rate()<=0.6?0.45:0.6,e.currentTarget).then(()=>{stat.textContent='Xong. Thử bước 3 khi đã quen câu.'})};
+    /* đang ghi âm hoặc đang nghe nhận diện: khóa các nút phát để âm mẫu không chồng lên giọng người học */
+    const lock=on=>['#s1','#s2','#smine','#smodel'].forEach(q=>{const b=$(q,root);if(b)b.disabled=on});
+    $('#s1').onclick=e=>{if(busy)return;stop();speak(l.h,rate(),e.currentTarget)};
+    $('#s2').onclick=e=>{if(busy)return;stop();stat.textContent='Phát chậm: hãy đọc nhỏ theo cùng lúc.';speak(l.h,+rate()<=0.6?0.45:0.6,e.currentTarget).then(()=>{stat.textContent='Xong. Thử bước 3 khi đã quen câu.'})};
     $('#sprev').onclick=()=>{if(busy)return;stop();i--;draw()};
     $('#snext').onclick=()=>{if(busy)return;stop();i++;draw()};
     const self=$('#sself'); if(self)self.onclick=()=>{practiced();draw()};
     const s3=$('#s3'); if(s3)s3.onclick=async()=>{
-      if(busy)return; busy=true; s3.disabled=true; const r3=$('#s3r'); if(r3)r3.disabled=true;
-      const alts=await hear(stat,$('#sstop')); busy=false; s3.disabled=false; if(r3)r3.disabled=false;
+      if(busy)return; busy=true; s3.disabled=true; const r3=$('#s3r'); if(r3)r3.disabled=true; lock(true);
+      const alts=await hear(stat,$('#sstop')); busy=false; s3.disabled=false; if(r3)r3.disabled=false; lock(false);
       if(!alts)return;
       s3.innerHTML=`${ICON.mic} Nói lại`;
       fb.innerHTML=`<p class="qnum">4. Đối chiếu</p>${A.speech.feedbackHTML(l.h,l.tokens,alts)}${extraHTML(l.h,alts)}`;
@@ -392,16 +394,16 @@ function sdOpen(root,s,at){
     const r3=$('#s3r'); if(r3)r3.onclick=async()=>{
       const sb=$('#sstop');
       if(A.speech.recording()){                       // bấm lần hai: dừng
-        const u=await A.speech.recStop(); busy=false; document.body.classList.remove('h2rec'); r3.innerHTML=`${ICON.mic} Ghi lại`; sb.hidden=true; if(s3)s3.disabled=false;
+        const u=await A.speech.recStop(); busy=false; lock(false); document.body.classList.remove('h2rec'); r3.innerHTML=`${ICON.mic} Ghi lại`; sb.hidden=true; if(s3)s3.disabled=false;
         stat.className='h2stat'; stat.textContent='Đã ghi. Nghe bản của bạn rồi nghe mẫu để tự so sánh.';
         if(u){fb.innerHTML=`<p class="qnum">4. Tự so sánh</p><div class="row l"><button class="btn sm" type="button" id="smine">${ICON.play} Nghe bản ghi của tôi</button><button class="btn sm" type="button" id="smodel">${ICON.spk} Nghe mẫu</button></div><p class="meta">Bản ghi chỉ ở trong trang này, không lưu và không gửi đi.</p>`;
-          $('#smine').onclick=()=>{stop();A.speech.playUrl(u)}; $('#smodel').onclick=e=>{stop();speak(l.h,rate(),e.currentTarget)}; practiced(); $('#sself')&&$('#sself').remove()}
+          $('#smine').onclick=()=>{if(busy)return;stop();A.speech.playUrl(u)}; $('#smodel').onclick=e=>{if(busy)return;stop();speak(l.h,rate(),e.currentTarget)}; practiced(); $('#sself')&&$('#sself').remove()}
         return;
       }
       if(busy)return; stop();
-      try{busy=true; if(s3)s3.disabled=true; await A.speech.recStart(); document.body.classList.add('h2rec');
+      try{busy=true; if(s3)s3.disabled=true; lock(true); await A.speech.recStart(); document.body.classList.add('h2rec');
         stat.className='h2stat on'; stat.textContent='Đang ghi âm… đọc câu rồi bấm "Dừng".'; r3.innerHTML='Dừng ghi âm'; sb.hidden=false; sb.onclick=()=>r3.click()}
-      catch(e){busy=false; if(s3)s3.disabled=false; stat.className='h2stat'; stat.textContent=A.speech.errorHelp(e&&(e.code||e.name))}
+      catch(e){busy=false; if(s3)s3.disabled=false; lock(false); stat.className='h2stat'; stat.textContent=A.speech.errorHelp(e&&(e.code||e.name))}
     };
   }
   draw();
