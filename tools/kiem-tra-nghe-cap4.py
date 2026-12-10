@@ -3,7 +3,10 @@
 
 - Mọi từ trong câu nghe, câu hỏi, lựa chọn đều đã học đến bài đó, hoặc là tên riêng / từ mở rộng trong EXT_WORDS
   (cùng quy tắc với tools/kiem-tra-bai-khoa.py; số ghép như 五十 tính theo từng chữ số).
-- Độ dài giống đề HSK 1: tối đa 2 lượt nói, mỗi lượt tối đa 14 chữ Hán; câu hỏi và mỗi lựa chọn tối đa 12 chữ.
+- Độ dài theo đề thật: tối đa 2 lượt nói; HSK 1 mỗi lượt tối đa 14 chữ Hán, HSK 2 (bài 23 trở đi) tối đa 22 chữ;
+  câu hỏi tối đa 12 chữ (HSK 2: 16), mỗi lựa chọn tối đa 12 chữ.
+- HSK 2: câu hỏi phải có chữ Hán (đề HSK 2 đọc câu hỏi thành tiếng sau lời nghe), không có dạng 'dap'.
+- Bài HSK 2 dùng mọi thẻ HSK 1 và thẻ HSK 2 đến bài đó; bài HSK 1 không thấy thẻ HSK 2.
 - Định dạng: id n01-1 / n01-1-c1 duy nhất, dạng d là dap | hoi | cau, mỗi câu nghe có đúng 1 câu hỏi, 3 lựa chọn khác nhau
   (đúng đứng đầu), pinyin đủ số âm tiết, e trỏ tới dòng có thật, giải thích x đủ y, n (mỗi lựa chọn sai một ý), g.
   Câu nghe 'hoi' có 2 lượt A/B; 'dap' và 'cau' có 1 lượt.
@@ -14,6 +17,8 @@ import re, sys, json, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent / 'js'
 PAT = r'\["([^"]*)","[^"]*",`(.*?)`,`(.*?)`(?:,"[^"]*")?\]'
 units = re.findall(PAT, (root / 'data-hsk1.js').read_text(encoding='utf8'), re.S)
+N1 = len(units)
+units += re.findall(PAT, (root / 'data-hsk2.js').read_text(encoding='utf8'), re.S)
 first = {}
 for i, (_, words, _) in enumerate(units, 1):
     for line in words.strip().splitlines(): first.setdefault(line.split('|')[0].strip(), i)
@@ -29,7 +34,8 @@ err, ids, ext_used, n_items = [], set(), {}, 0
 def check(n, s, where):
     for t in toks(s):
         u = first.get(t)
-        if u is not None and u <= len(units):
+        if u is not None and u > N1 and n <= N1: u = None   # bài HSK 1 không thấy thẻ HSK 2
+        if u is not None:
             if u > n: err.append(f'Bài {n} ({where}): "{t}" là từ của bài {u} — {s}')
         elif all(c in DIGITS for c in t):
             late = [c for c in t if first.get(c, 99) > n]
@@ -54,7 +60,8 @@ for ns, k in D.items():
             p = line.split('|')
             if len(p) != 4 or p[0] not in ('A', 'B', '') or not all(x.strip() for x in p[1:]): err.append(f'{tid} dòng {li + 1}: sai định dạng'); continue
             if d == 'hoi' and p[0] != 'AB'[li]: err.append(f'{tid} dòng {li + 1}: hội thoại cần vai A rồi B')
-            if nhz(p[1]) > 14: err.append(f'{tid} dòng {li + 1}: {nhz(p[1])} chữ, dài hơn mức HSK 1 (14) — {p[1]}')
+            lim = 22 if n > N1 else 14
+            if nhz(p[1]) > lim: err.append(f'{tid} dòng {li + 1}: {nhz(p[1])} chữ, dài hơn mức cho phép ({lim}) — {p[1]}')
             check(n, p[1], tid); pinyin(n, p[1], p[2], tid)
         qs = t.get('qs') or []
         if len(qs) != 1: err.append(f'{tid}: cần đúng 1 câu hỏi'); continue
@@ -63,7 +70,9 @@ for ns, k in D.items():
         zh, py, vi = (q.get('q', '').split('|') + ['', ''])[:3]
         if not vi.strip(): err.append(f'{tid}: câu hỏi thiếu nghĩa tiếng Việt')
         if zh: check(n, zh, tid); pinyin(n, zh, py, tid)
-        if nhz(zh) > 12: err.append(f'{tid}: câu hỏi dài {nhz(zh)} chữ')
+        if nhz(zh) > (16 if n > N1 else 12): err.append(f'{tid}: câu hỏi dài {nhz(zh)} chữ')
+        if n > N1 and not zh.strip(): err.append(f'{tid}: câu hỏi HSK 2 cần có chữ Hán (đề đọc câu hỏi thành tiếng)')
+        if n > N1 and d == 'dap': err.append(f'{tid}: đề HSK 2 không có dạng chọn câu đáp')
         o = [x.split('|') for x in q.get('o', [])]
         if len(o) != 3 or len({x[0] for x in o}) != 3: err.append(f'{tid}: cần 3 lựa chọn khác nhau')
         for x in o:
