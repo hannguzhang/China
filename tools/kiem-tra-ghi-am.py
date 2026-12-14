@@ -15,6 +15,9 @@ W = [(u, *[c.strip() for c in l.split('|')[:3]]) for u, (_, w, _) in enumerate(u
 # thẻ HSK 2 (js/data-hsk2.js, bài 23–32) đứng sau thẻ HSK 1
 if (R / 'js/data-hsk2.js').exists():
     W += [(u, *[c.strip() for c in l.split('|')[:3]]) for u, (w, _) in enumerate(re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`(.*?)`(?:,"[^"]*")?\]', (R / 'js/data-hsk2.js').read_text(encoding='utf8'), re.S), 23) for l in w.strip().splitlines()]
+# thẻ HSK 3 (js/data-hsk3.js, bài 33–50) đứng sau thẻ HSK 2
+if (R / 'js/data-hsk3.js').exists():
+    W += [(u, *[c.strip() for c in l.split('|')[:3]]) for u, (w, _) in enumerate(re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`(.*?)`(?:,"[^"]*")?\]', (R / 'js/data-hsk3.js').read_text(encoding='utf8'), re.S), 33) for l in w.strip().splitlines()]
 load = lambda f: json.load(open(f, encoding='utf8')) if f.exists() else {}
 SRC, DUYET, CO = load(A / 'nguon.json'), load(A / 'duyet.json'), load(A / 'co.json')
 TONE = {c: (b, i + 1) for b, s in {'a': 'āáǎà', 'e': 'ēéěè', 'i': 'īíǐì', 'o': 'ōóǒò', 'u': 'ūúǔù', 'v': 'ǖǘǚǜ'}.items() for i, c in enumerate(s)}

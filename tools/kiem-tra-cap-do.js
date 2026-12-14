@@ -24,7 +24,7 @@ window.kiemTraCapDo=async part=>{
     review:{'我':rv(),'你':rv()},lesson:{3:{vdone:1,fin:1,seen:{},mark:{},mt:{},t:1,st:'prac'}},level:1,unitBy:{}}); A.save();
   ok('Cấp đang học: HSK 1, bài 1–22',A.LEVEL===1&&A.UNITS.length===22&&A.FIRST===1&&A.LASTN===22);
   ok(`Bài HSK 2 đánh số toàn cục từ 23 (${N2.join(', ')}), hiển thị Bài 1, 2…`,N2[0]===23&&H2.every((u,i)=>u.k===i+1&&u.L===2));
-  ok('ALLWORDS ở HSK 1 không có từ HSK 2',!A.ALLWORDS.some(w=>W2.includes(w.h))&&A.ALL_WORDS.length===A.ALLWORDS.length+W2.length);
+  ok('ALLWORDS ở HSK 1 không có từ HSK 2 (ALL_WORDS = từ HSK 1 + HSK 2 + HSK 3 nếu có)',!A.ALLWORDS.some(w=>W2.includes(w.h))&&A.ALL_WORDS.length===A.ALLWORDS.length+W2.length+A.ALL_WORDS.filter(w=>(w.L||1)>2).length);
   ok('Từ HSK 2 không trùng chữ với thẻ HSK 1 (khóa SRS)',!W2.some(h=>W1.includes(h)));
   ok('Thẻ ngữ pháp HSK 1 chỉ nằm ở bài 1–22',A.gram.list.every(x=>x.unit>=1&&x.unit<=22));
   ok('Nút chọn cấp hiện, HSK 1 đang chọn',!$('#lvsw').hidden&&$('#lvsw [data-lv="1"]').classList.contains('on'));
@@ -40,9 +40,10 @@ window.kiemTraCapDo=async part=>{
   ok('Bài đang học là bài đầu HSK 2; bài HSK 1 đang học (5) được nhớ',S.unit===23&&+S.unitBy[1]===5,{unit:S.unit,unitBy:S.unitBy});
   ok('Lịch ôn và tiến độ HSK 1 còn nguyên',!!S.review['我']&&!!S.review['你']&&S.lesson[3]&&S.lesson[3].fin===1&&S.done['khoa-3']===1);
   ok('Nút chọn cấp: HSK 2 đang chọn',$('#lvsw [data-lv="2"]').classList.contains('on'));
-  ok('Tra nghĩa khi chạm từ biết cả từ HSK 1',A.KNOWN_WORDS.length===A.ALL_WORDS.length);
+  ok('Tra nghĩa khi chạm từ biết cả từ HSK 1 (không gồm từ cấp cao hơn)',A.KNOWN_WORDS.length===A.ALL_WORDS.filter(w=>(w.L||1)<=2).length&&A.KNOWN_WORDS.some(w=>W1.includes(w.h)));
   for(const r of ROUTES){const t=await page(r);ok(`HSK 2 · trang #${r} vẽ được`,!/^LỖI/.test(t)&&t.length>20,t.slice(0,160))}
-  for(const r of ['hoithoai','dochieu']){const t=await page(r);ok(`HSK 2 · #${r} báo "chỉ có nội dung HSK 1", không trộn hai cấp`,/chỉ có nội dung HSK 1/.test(t),t.slice(0,120))}
+  /* HSK 2 đã có Hội thoại, Đọc hiểu riêng (sau bước 1a HSK 2): trang phải là bản HSK 2, không báo "chỉ có nội dung HSK 1" */
+  for(const r of ['hoithoai','dochieu']){const t=await page(r);ok(`HSK 2 · #${r} là nội dung HSK 2, không trộn HSK 1`,/HSK 2/.test(t)&&!/chỉ có nội dung HSK 1/.test(t),t.slice(0,120))}
   { const t=await page('thi'); ok('HSK 2 · #thi mở "Kiểm tra tổng hợp HSK 2" (bước 6), không có ô "Chỉ từ thi HSK 1"',/Kiểm tra tổng hợp HSK 2/.test(t)&&!$('#exthi'),t.slice(0,120)); }
   { const t=await page('hoc'); ok(`Học tự do: "Bài 1 / ${H2.length}", từ của bài HSK 2, nhãn "từ thi HSK 2"`,new RegExp(`Bài 1 / ${H2.length}`,"i").test(t)&&/từ thi HSK 2/.test(t)&&t.includes(H2[0].words[0].h),t.slice(0,200)); }
   const qn=A.srs.queue('all').items, nw=qn.filter(x=>x.kind==='new').map(x=>x.w.h);

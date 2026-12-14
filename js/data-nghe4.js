@@ -8599,5 +8599,5171 @@ window.NGHE4 = {
     ]
    }
   ]
+ },
+ "33": {
+  "texts": [
+   {
+    "id": "n33-1",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 的 行李 多 吗？|Dàmíng, nǐ de xíngli duō ma?|Đại Minh, hành lý của cậu có nhiều không?",
+     "B|不 多， 就 一 个 箱子 和 一 个 包。|bù duō, jiù yí ge xiāngzi hé yí ge bāo.|Không nhiều, chỉ một cái va li và một cái túi."
+    ],
+    "qs": [
+     {
+      "id": "n33-1-c1",
+      "q": "大明 带 了 什么 行李？|Dàmíng dài le shénme xíngli?|Đại Minh mang theo hành lý gì?",
+      "o": [
+       "一 个 箱子 和 一 个 包|yí ge xiāngzi hé yí ge bāo",
+       "两 个 箱子|liǎng ge xiāngzi",
+       "两 个 包|liǎng ge bāo"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 就一个箱子和一个包.",
+       "n": [
+        "Chỉ có một cái va li, không phải hai.",
+        "Chỉ có một cái túi, không phải hai."
+       ],
+       "g": "行李 = hành lý · 箱子 = va li · 就 = chỉ"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n33-2",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 你 为什么 很 着急？|Xiǎo Wén, nǐ wèishénme hěn zháojí?|Tiểu Văn, sao cậu sốt ruột thế?",
+     "B|我 的 护照 不见 了， 我 以为 在 包 里。|wǒ de hùzhào bú jiàn le, wǒ yǐwéi zài bāo li.|Hộ chiếu của mình không thấy đâu, mình tưởng nó ở trong túi."
+    ],
+    "qs": [
+     {
+      "id": "n33-2-c1",
+      "q": "小文 的 什么 东西 不见 了？|Xiǎo Wén de shénme dōngxi bú jiàn le?|Đồ gì của Tiểu Văn không thấy đâu?",
+      "o": [
+       "护照|hùzhào",
+       "包|bāo",
+       "手机|shǒujī"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 我的护照不见了.",
+       "n": [
+        "Tiểu Văn tưởng hộ chiếu ở trong túi; cái túi không mất.",
+        "Hội thoại không nhắc tới 手机."
+       ],
+       "g": "不见了 = không thấy đâu nữa · 以为 = tưởng (là), mà thực ra không phải"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n33-3",
+    "d": "hoi",
+    "lines": [
+     "A|您 好， 请 问 服务台 在 哪儿？|nín hǎo, qǐng wèn fúwùtái zài nǎr?|Chào anh, xin hỏi quầy phục vụ ở đâu?",
+     "B|在 那儿， 门口 的 右边。|zài nàr, ménkǒu de yòubian.|Ở đằng kia, bên phải cửa ra vào."
+    ],
+    "qs": [
+     {
+      "id": "n33-3-c1",
+      "q": "服务台 在 哪儿？|fúwùtái zài nǎr?|Quầy phục vụ ở đâu?",
+      "o": [
+       "门口 的 右边|ménkǒu de yòubian",
+       "门口 的 左边|ménkǒu de zuǒbian",
+       "洗手间 的 旁边|xǐshǒujiān de pángbiān"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Người thứ hai nói 门口的右边.",
+       "n": [
+        "右边 là bên phải, không phải 左边 (bên trái).",
+        "Hội thoại không nhắc tới 洗手间."
+       ],
+       "g": "服务台 = quầy phục vụ · 右边 = bên phải"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n33-4",
+    "d": "hoi",
+    "lines": [
+     "A|你 哥哥 多 高？|nǐ gēge duō gāo?|Anh trai cậu cao bao nhiêu?",
+     "B|他 身高 一 米 八， 比 我 高。|tā shēngāo yì mǐ bā, bǐ wǒ gāo.|Anh ấy cao một mét tám, cao hơn mình."
+    ],
+    "qs": [
+     {
+      "id": "n33-4-c1",
+      "q": "哥哥 身高 多少？|gēge shēngāo duōshao?|Anh trai cao bao nhiêu?",
+      "o": [
+       "一 米 八|yì mǐ bā",
+       "一 米 六|yì mǐ liù",
+       "一 米 七|yì mǐ qī"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Người thứ hai nói 他身高一米八.",
+       "n": [
+        "一米六 là 1 mét 60.",
+        "一米七 là 1 mét 70."
+       ],
+       "g": "身高 = chiều cao · 米 = mét · 一米八 = 1 mét 80"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n33-5",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 来 机场 接 我 了 吗？|Dàmíng, nǐ lái jīchǎng jiē wǒ le ma?|Đại Minh, cậu ra sân bay đón mình chưa?",
+     "B|小文， 我 已经 到 了。 你 在 哪儿？|Xiǎo Wén, wǒ yǐjīng dào le. nǐ zài nǎr?|Tiểu Văn, mình đến rồi. Cậu đang ở đâu?",
+     "A|我 在 门口， 穿 着 红色 的 上衣。|wǒ zài ménkǒu, chuānzhe hóngsè de shàngyī.|Mình ở cửa ra, đang mặc áo màu đỏ.",
+     "B|好， 我 看到 你 了！|hǎo, wǒ kàndào nǐ le!|Được, mình thấy cậu rồi!"
+    ],
+    "qs": [
+     {
+      "id": "n33-5-c1",
+      "q": "小文 穿 着 什么 颜色 的 上衣？|Xiǎo Wén chuānzhe shénme yánsè de shàngyī?|Tiểu Văn mặc áo màu gì?",
+      "o": [
+       "红色|hóngsè",
+       "白色|báisè",
+       "黑色|hēisè"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Tiểu Văn nói 穿着红色的上衣.",
+       "n": [
+        "Hội thoại không nhắc tới 白色.",
+        "Hội thoại không nhắc tới 黑色."
+       ],
+       "g": "着 = đang (trạng thái kéo dài) · 上衣 = áo (mặc phía trên)"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n33-6",
+    "d": "hoi",
+    "lines": [
+     "A|您 好， 我 的 箱子 丢 了。|nín hǎo, wǒ de xiāngzi diū le.|Chào anh, va li của tôi bị mất rồi.",
+     "B|别 着急。 您 的 箱子 是 什么 颜色 的？|bié zháojí. nín de xiāngzi shì shénme yánsè de?|Chị đừng sốt ruột. Va li của chị màu gì?",
+     "A|黑色 的， 不 太 大。|hēisè de, bú tài dà.|Màu đen, không to lắm.",
+     "B|请 您 写 一下儿 手机 号码， 我们 找到 了 就 给 您 打 电话。|qǐng nín xiě yíxiàr shǒujī hàomǎ, wǒmen zhǎodào le jiù gěi nín dǎ diànhuà.|Chị viết số điện thoại di động vào đây, chúng tôi tìm được sẽ gọi cho chị."
+    ],
+    "qs": [
+     {
+      "id": "n33-6-c1",
+      "q": "要 写 什么？|yào xiě shénme?|Phải viết gì?",
+      "o": [
+       "手机 号码|shǒujī hàomǎ",
+       "姓名|xìngmíng",
+       "箱子 的 颜色|xiāngzi de yánsè"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Người thứ hai nói 请您写一下儿手机号码.",
+       "n": [
+        "Hội thoại không nhắc tới viết 姓名.",
+        "Màu va li được hỏi bằng lời (黑色的), không phải viết."
+       ],
+       "g": "号码 = số · 丢 = mất, đánh rơi · 找到 = tìm thấy"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n33-7",
+    "d": "hoi",
+    "lines": [
+     "A|照片 里 的 这 个 人 是 谁？|zhàopiàn li de zhè ge rén shì shéi?|Người này trong ảnh là ai?",
+     "B|是 我 姐姐。 她 那 时候 头发 很 短。|shì wǒ jiějie. tā nà shíhou tóufa hěn duǎn.|Là chị gái mình. Hồi đó tóc chị ấy rất ngắn.",
+     "A|现在 呢？|xiànzài ne?|Còn bây giờ?",
+     "B|现在 头发 很 长， 人 也 瘦 了。|xiànzài tóufa hěn cháng, rén yě shòu le.|Bây giờ tóc rất dài, người cũng gầy đi."
+    ],
+    "qs": [
+     {
+      "id": "n33-7-c1",
+      "q": "姐姐 现在 怎么样？|jiějie xiànzài zěnmeyàng?|Chị gái bây giờ thế nào?",
+      "o": [
+       "头发 很 长|tóufa hěn cháng",
+       "头发 很 短|tóufa hěn duǎn",
+       "个子 高 了|gèzi gāo le"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Người thứ hai nói 现在头发很长.",
+       "n": [
+        "头发很短 là hồi trước (那时候).",
+        "Hội thoại nói 瘦了 (gầy đi), không nói cao lên."
+       ],
+       "g": "那时候 = hồi đó · 瘦 = gầy · 长 cháng = dài"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n33-8",
+    "d": "cau",
+    "lines": [
+     "|今天 我 去 机场 接 朋友。 他 的 飞机 下午 三 点 到， 我 两 点 半 就 到 了 机场。|jīntiān wǒ qù jīchǎng jiē péngyou. tā de fēijī xiàwǔ sān diǎn dào, wǒ liǎng diǎn bàn jiù dào le jīchǎng.|Hôm nay tôi ra sân bay đón bạn. Máy bay của bạn ấy ba giờ chiều đến, hai rưỡi tôi đã đến sân bay rồi."
+    ],
+    "qs": [
+     {
+      "id": "n33-8-c1",
+      "q": "朋友 的 飞机 几 点 到？|péngyou de fēijī jǐ diǎn dào?|Máy bay của người bạn mấy giờ đến?",
+      "o": [
+       "三 点|sān diǎn",
+       "两 点 半|liǎng diǎn bàn",
+       "三 点 半|sān diǎn bàn"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 他的飞机下午三点到.",
+       "n": [
+        "两点半 là lúc người nói đến sân bay.",
+        "Đoạn nói không nhắc tới 三点半."
+       ],
+       "g": "接 = đón · 就 = đã (sớm hơn)"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n33-9",
+    "d": "cau",
+    "lines": [
+     "|我 以为 我 的 手机 丢 了， 很 着急， 但是 它 就 在 我 的 包 里。|wǒ yǐwéi wǒ de shǒujī diū le, hěn zháojí, dànshì tā jiù zài wǒ de bāo li.|Tôi tưởng điện thoại của mình bị mất, rất sốt ruột, nhưng nó ở ngay trong túi của tôi."
+    ],
+    "qs": [
+     {
+      "id": "n33-9-c1",
+      "q": "手机 在 哪儿？|shǒujī zài nǎr?|Điện thoại ở đâu?",
+      "o": [
+       "在 包 里|zài bāo li",
+       "丢 了|diū le",
+       "在 家 里|zài jiā li"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 它就在我的包里.",
+       "n": [
+        "以为 = tưởng (mà sai): người nói tưởng mất, thực ra không mất.",
+        "Đoạn nói không nhắc tới 家."
+       ],
+       "g": "以为 = tưởng là (mà sai) · 着急 = sốt ruột"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n33-10",
+    "d": "cau",
+    "lines": [
+     "|小文 是 我 的 朋友， 她 二十 岁， 很 年轻， 头发 很 长， 喜欢 穿 白色 的 衬衫。|Xiǎo Wén shì wǒ de péngyou, tā èrshí suì, hěn niánqīng, tóufa hěn cháng, xǐhuan chuān báisè de chènshān.|Tiểu Văn là bạn tôi, cô ấy hai mươi tuổi, rất trẻ, tóc rất dài, thích mặc áo sơ mi màu trắng."
+    ],
+    "qs": [
+     {
+      "id": "n33-10-c1",
+      "q": "小文 喜欢 穿 什么？|Xiǎo Wén xǐhuan chuān shénme?|Tiểu Văn thích mặc gì?",
+      "o": [
+       "白色 的 衬衫|báisè de chènshān",
+       "红色 的 衬衫|hóngsè de chènshān",
+       "黑色 的 上衣|hēisè de shàngyī"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 喜欢穿白色的衬衫.",
+       "n": [
+        "Đoạn nói không nhắc tới màu đỏ.",
+        "Đoạn nói không nhắc tới áo đen."
+       ],
+       "g": "衬衫 = áo sơ mi · 年轻 = trẻ"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "34": {
+  "texts": [
+   {
+    "id": "n34-1",
+    "d": "hoi",
+    "lines": [
+     "A|服务员， 请 给 我们 菜单。|fúwùyuán, qǐng gěi wǒmen càidān.|Phục vụ ơi, cho chúng tôi thực đơn.",
+     "B|好 的， 这 是 菜单， 您 看 一下儿。|hǎo de, zhè shì càidān, nín kàn yíxiàr.|Vâng, thực đơn đây, mời anh xem."
+    ],
+    "qs": [
+     {
+      "id": "n34-1-c1",
+      "q": "他们 要 什么？|tāmen yào shénme?|Họ cần gì?",
+      "o": [
+       "菜单|càidān",
+       "筷子|kuàizi",
+       "饮料|yǐnliào"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Người thứ nhất nói 请给我们菜单.",
+       "n": [
+        "Hội thoại không nhắc tới 筷子.",
+        "Hội thoại không nhắc tới 饮料."
+       ],
+       "g": "菜单 = thực đơn · 服务员 = nhân viên phục vụ"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n34-2",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 你 想 喝 什么 饮料？|Xiǎo Wén, nǐ xiǎng hē shénme yǐnliào?|Tiểu Văn, cậu muốn uống gì?",
+     "B|我 不 喝 咖啡， 喝 牛奶 吧。|wǒ bù hē kāfēi, hē niúnǎi ba.|Mình không uống cà phê, uống sữa đi."
+    ],
+    "qs": [
+     {
+      "id": "n34-2-c1",
+      "q": "小文 想 喝 什么？|Xiǎo Wén xiǎng hē shénme?|Tiểu Văn muốn uống gì?",
+      "o": [
+       "牛奶|niúnǎi",
+       "咖啡|kāfēi",
+       "茶|chá"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 喝牛奶吧.",
+       "n": [
+        "Tiểu Văn nói 我不喝咖啡.",
+        "Hội thoại không nhắc tới 茶."
+       ],
+       "g": "饮料 = đồ uống · 牛奶 = sữa"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n34-3",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 这 个 蛋糕 很 好吃， 你 尝 一下儿。|Dàmíng, zhè ge dàngāo hěn hǎochī, nǐ cháng yíxiàr.|Đại Minh, cái bánh này ngon lắm, cậu nếm thử đi.",
+     "B|真 的 很 好吃， 我 还 想 吃 一 块。|zhēn de hěn hǎochī, wǒ hái xiǎng chī yí kuài.|Ngon thật, mình còn muốn ăn thêm một miếng."
+    ],
+    "qs": [
+     {
+      "id": "n34-3-c1",
+      "q": "大明 觉得 蛋糕 怎么样？|Dàmíng juéde dàngāo zěnmeyàng?|Đại Minh thấy cái bánh thế nào?",
+      "o": [
+       "很 好吃|hěn hǎochī",
+       "不 好吃|bù hǎochī",
+       "太 贵 了|tài guì le"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 真的很好吃.",
+       "n": [
+        "Đại Minh nói ngon, còn muốn ăn thêm.",
+        "Hội thoại không nhắc tới giá."
+       ],
+       "g": "尝 = nếm · 一块 = một miếng"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n34-4",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 你 会 用 筷子 吗？|Xiǎo Wén, nǐ huì yòng kuàizi ma?|Tiểu Văn, cậu biết dùng đũa không?",
+     "B|不 太 会， 给 我 一 个 勺子 吧。|bú tài huì, gěi wǒ yí ge sháozi ba.|Không giỏi lắm, cho mình một cái thìa đi."
+    ],
+    "qs": [
+     {
+      "id": "n34-4-c1",
+      "q": "小文 要 什么？|Xiǎo Wén yào shénme?|Tiểu Văn cần gì?",
+      "o": [
+       "勺子|sháozi",
+       "筷子|kuàizi",
+       "碗|wǎn"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 给我一个勺子吧.",
+       "n": [
+        "Tiểu Văn nói 不太会 dùng đũa.",
+        "Hội thoại không nhắc tới 碗."
+       ],
+       "g": "勺子 = cái thìa · 筷子 = đũa"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n34-5",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 今天 晚上 我们 吃 什么？|Dàmíng, jīntiān wǎnshang wǒmen chī shénme?|Đại Minh, tối nay mình ăn gì?",
+     "B|我 很 累， 不 想 做饭。 我们 点 外卖 吧。|wǒ hěn lèi, bù xiǎng zuòfàn. wǒmen diǎn wàimài ba.|Mình mệt lắm, không muốn nấu cơm. Mình gọi đồ ăn giao tận nơi đi.",
+     "A|好 啊。 你 想 吃 什么？|hǎo a. nǐ xiǎng chī shénme?|Được đấy. Cậu muốn ăn gì?",
+     "B|简单 一点儿， 米饭 和 鸡 就 可以。|jiǎndān yìdiǎnr, mǐfàn hé jī jiù kěyǐ.|Đơn giản thôi, cơm với gà là được."
+    ],
+    "qs": [
+     {
+      "id": "n34-5-c1",
+      "q": "他们 今天 晚上 怎么 吃饭？|tāmen jīntiān wǎnshang zěnme chīfàn?|Tối nay họ ăn cơm thế nào?",
+      "o": [
+       "点 外卖|diǎn wàimài",
+       "在 家 做饭|zài jiā zuòfàn",
+       "去 饭馆|qù fànguǎn"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 我们点外卖吧.",
+       "n": [
+        "Đại Minh nói 不想做饭.",
+        "Hội thoại không nhắc tới đi quán ăn."
+       ],
+       "g": "外卖 = đồ ăn giao tận nơi · 点 = gọi (món) · 简单 = đơn giản"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n34-6",
+    "d": "hoi",
+    "lines": [
+     "A|服务员， 我们 要 一 只 鸡， 两 碗 米饭。|fúwùyuán, wǒmen yào yì zhī jī, liǎng wǎn mǐfàn.|Phục vụ ơi, chúng tôi lấy một con gà, hai bát cơm.",
+     "B|好 的。 要 不 要 饮料？|hǎo de. yào bu yào yǐnliào?|Vâng. Có lấy đồ uống không ạ?",
+     "A|不 要 了， 谢谢。 再 给 我们 两 双 筷子。|bú yào le, xièxie. zài gěi wǒmen liǎng shuāng kuàizi.|Thôi, cảm ơn. Cho chúng tôi thêm hai đôi đũa.",
+     "B|好 的， 请 等 一下儿。|hǎo de, qǐng děng yíxiàr.|Vâng, xin đợi một chút."
+    ],
+    "qs": [
+     {
+      "id": "n34-6-c1",
+      "q": "他们 要 了 几 碗 米饭？|tāmen yào le jǐ wǎn mǐfàn?|Họ gọi mấy bát cơm?",
+      "o": [
+       "两 碗|liǎng wǎn",
+       "一 碗|yì wǎn",
+       "三 碗|sān wǎn"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Người thứ nhất gọi 两碗米饭.",
+       "n": [
+        "一 là 一只鸡 (một con gà), không phải số bát cơm.",
+        "Hội thoại không nhắc tới 三碗."
+       ],
+       "g": "碗 = bát · 双 = đôi · 只 = con (lượng từ)"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n34-7",
+    "d": "hoi",
+    "lines": [
+     "A|好久 不见！ 你 好 吗？|hǎojiǔ bú jiàn! nǐ hǎo ma?|Lâu rồi không gặp! Cậu khỏe không?",
+     "B|很 好。 走， 我 请 你 吃 冰激凌。|hěn hǎo. zǒu, wǒ qǐng nǐ chī bīngjīlíng.|Rất tốt. Đi nào, mình mời cậu ăn kem.",
+     "A|太 好 了！ 我 要 一 个 大 的。|tài hǎo le! wǒ yào yí ge dà de.|Tuyệt quá! Mình lấy một cái to.",
+     "B|不 用 客气， 你 想 吃 几 个 都 可以。|bú yòng kèqi, nǐ xiǎng chī jǐ ge dōu kěyǐ.|Đừng khách sáo, cậu muốn ăn mấy cái cũng được."
+    ],
+    "qs": [
+     {
+      "id": "n34-7-c1",
+      "q": "他们 要 去 吃 什么？|tāmen yào qù chī shénme?|Họ sắp đi ăn gì?",
+      "o": [
+       "冰激凌|bīngjīlíng",
+       "蛋糕|dàngāo",
+       "方便面|fāngbiànmiàn"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Người thứ hai nói 我请你吃冰激凌.",
+       "n": [
+        "Hội thoại không nhắc tới 蛋糕.",
+        "Hội thoại không nhắc tới 方便面."
+       ],
+       "g": "好久不见 = lâu rồi không gặp · 请 = mời · 客气 = khách sáo"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n34-8",
+    "d": "cau",
+    "lines": [
+     "|这 家 饭馆 的 菜 又 好吃 又 便宜， 服务员 也 很 热情， 所以 每 天 都 有 很 多 人。|zhè jiā fànguǎn de cài yòu hǎochī yòu piányi, fúwùyuán yě hěn rèqíng, suǒyǐ měi tiān dōu yǒu hěn duō rén.|Món ở quán này vừa ngon vừa rẻ, nhân viên phục vụ cũng rất nhiệt tình, nên ngày nào cũng rất đông người."
+    ],
+    "qs": [
+     {
+      "id": "n34-8-c1",
+      "q": "这 家 饭馆 怎么样？|zhè jiā fànguǎn zěnmeyàng?|Quán này thế nào?",
+      "o": [
+       "又 好吃 又 便宜|yòu hǎochī yòu piányi",
+       "菜 很 贵|cài hěn guì",
+       "人 很 少|rén hěn shǎo"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 又好吃又便宜.",
+       "n": [
+        "便宜 (rẻ) ngược với 贵 (đắt).",
+        "Đoạn nói 每天都有很多人."
+       ],
+       "g": "又…又… = vừa… vừa… · 热情 = nhiệt tình"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n34-9",
+    "d": "cau",
+    "lines": [
+     "|我 工作 很 忙， 中午 常常 没有 时间 去 吃饭， 就 吃 方便面。|wǒ gōngzuò hěn máng, zhōngwǔ chángcháng méiyǒu shíjiān qù chīfàn, jiù chī fāngbiànmiàn.|Tôi làm việc rất bận, buổi trưa thường không có thời gian đi ăn, nên ăn mì ăn liền."
+    ],
+    "qs": [
+     {
+      "id": "n34-9-c1",
+      "q": "说话 人 中午 常常 吃 什么？|shuōhuà rén zhōngwǔ chángcháng chī shénme?|Buổi trưa người nói thường ăn gì?",
+      "o": [
+       "方便面|fāngbiànmiàn",
+       "米饭|mǐfàn",
+       "外卖|wàimài"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 就吃方便面.",
+       "n": [
+        "Đoạn nói không nhắc tới 米饭.",
+        "Đoạn nói không nhắc tới 外卖."
+       ],
+       "g": "方便面 = mì ăn liền · 常常 = thường"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n34-10",
+    "d": "cau",
+    "lines": [
+     "|今天 我 做 了 蛋糕。 做 蛋糕 很 简单， 有 鸡蛋、 牛奶 和 糖 就 可以 了。|jīntiān wǒ zuò le dàngāo. zuò dàngāo hěn jiǎndān, yǒu jīdàn, niúnǎi hé táng jiù kěyǐ le.|Hôm nay tôi làm bánh ngọt. Làm bánh rất đơn giản, có trứng, sữa và đường là được."
+    ],
+    "qs": [
+     {
+      "id": "n34-10-c1",
+      "q": "做 蛋糕 要 用 什么？|zuò dàngāo yào yòng shénme?|Làm bánh cần dùng gì?",
+      "o": [
+       "鸡蛋 和 糖|jīdàn hé táng",
+       "米饭 和 鸡|mǐfàn hé jī",
+       "咖啡 和 茶|kāfēi hé chá"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 有鸡蛋、牛奶和糖就可以了.",
+       "n": [
+        "Đoạn nói không nhắc tới 米饭 và 鸡.",
+        "Đoạn nói không nhắc tới 咖啡 và 茶."
+       ],
+       "g": "简单 = đơn giản · 糖 = đường"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "35": {
+  "texts": [
+   {
+    "id": "n35-1",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 家 住 几 层？|Dàmíng, nǐ jiā zhù jǐ céng?|Đại Minh, nhà cậu ở tầng mấy?",
+     "B|十二 层， 有点儿 高。|shí'èr céng, yǒudiǎnr gāo.|Tầng mười hai, hơi cao."
+    ],
+    "qs": [
+     {
+      "id": "n35-1-c1",
+      "q": "大明 家 住 几 层？|Dàmíng jiā zhù jǐ céng?|Nhà Đại Minh ở tầng mấy?",
+      "o": [
+       "十二 层|shí'èr céng",
+       "二十 层|èrshí céng",
+       "两 层|liǎng céng"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 十二层.",
+       "n": [
+        "二十 là hai mươi, ngược thứ tự với 十二.",
+        "Hội thoại không nhắc tới 两层."
+       ],
+       "g": "层 = tầng · 有点儿 = hơi"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n35-2",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 听说 你 搬家 了？|Xiǎo Wén, tīngshuō nǐ bānjiā le?|Tiểu Văn, nghe nói cậu chuyển nhà rồi à?",
+     "B|对， 新 家 离 公司 很 近， 环境 也 挺 好 的。|duì, xīn jiā lí gōngsī hěn jìn, huánjìng yě tǐng hǎo de.|Ừ, nhà mới gần công ty, môi trường cũng khá tốt."
+    ],
+    "qs": [
+     {
+      "id": "n35-2-c1",
+      "q": "小文 的 新 家 怎么样？|Xiǎo Wén de xīn jiā zěnmeyàng?|Nhà mới của Tiểu Văn thế nào?",
+      "o": [
+       "离 公司 很 近|lí gōngsī hěn jìn",
+       "离 公司 很 远|lí gōngsī hěn yuǎn",
+       "环境 不 好|huánjìng bù hǎo"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 离公司很近.",
+       "n": [
+        "远 (xa) ngược với 近 (gần).",
+        "Tiểu Văn nói 环境也挺好的."
+       ],
+       "g": "听说 = nghe nói · 搬家 = chuyển nhà · 挺…的 = khá"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n35-3",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 去 哪儿？|Dàmíng, nǐ qù nǎr?|Đại Minh, cậu đi đâu đấy?",
+     "B|去 银行 办 一 张 信用卡。|qù yínháng bàn yì zhāng xìnyòngkǎ.|Đi ngân hàng làm một cái thẻ tín dụng."
+    ],
+    "qs": [
+     {
+      "id": "n35-3-c1",
+      "q": "大明 去 银行 做 什么？|Dàmíng qù yínháng zuò shénme?|Đại Minh đến ngân hàng làm gì?",
+      "o": [
+       "办 信用卡|bàn xìnyòngkǎ",
+       "换 钱|huàn qián",
+       "办 银行卡|bàn yínhángkǎ"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 办一张信用卡.",
+       "n": [
+        "Hội thoại không nhắc tới đổi tiền.",
+        "银行卡 là thẻ ngân hàng, khác 信用卡 (thẻ tín dụng)."
+       ],
+       "g": "办 = làm (thủ tục) · 张 = tấm, chiếc (lượng từ)"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n35-4",
+    "d": "hoi",
+    "lines": [
+     "A|房间 里 太 热 了。|fángjiān li tài rè le.|Trong phòng nóng quá.",
+     "B|空调 坏 了， 明天 才 有 人 来 换。|kōngtiáo huài le, míngtiān cái yǒu rén lái huàn.|Điều hòa hỏng rồi, mai mới có người đến thay."
+    ],
+    "qs": [
+     {
+      "id": "n35-4-c1",
+      "q": "房间 里 为什么 很 热？|fángjiān li wèishénme hěn rè?|Vì sao trong phòng rất nóng?",
+      "o": [
+       "空调 坏 了|kōngtiáo huài le",
+       "灯 坏 了|dēng huài le",
+       "没有 空调|méiyǒu kōngtiáo"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Người thứ hai nói 空调坏了.",
+       "n": [
+        "Hội thoại không nhắc tới 灯.",
+        "Phòng có điều hòa, chỉ là bị hỏng."
+       ],
+       "g": "坏了 = hỏng rồi · 才 = mới (muộn hơn mong muốn) · 换 = thay"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n35-5",
+    "d": "hoi",
+    "lines": [
+     "A|咱们 今天 打扫 一下儿 房间 吧。|zánmen jīntiān dǎsǎo yíxiàr fángjiān ba.|Hôm nay chúng mình dọn phòng đi.",
+     "B|好。 小文， 我 扫 地， 你 洗 衣服。|hǎo. Xiǎo Wén, wǒ sǎo dì, nǐ xǐ yīfu.|Được. Tiểu Văn, mình quét nhà, cậu giặt quần áo.",
+     "A|洗衣机 在 哪儿？|xǐyījī zài nǎr?|Máy giặt ở đâu?",
+     "B|在 卫生间 里。|zài wèishēngjiān li.|Ở trong nhà vệ sinh."
+    ],
+    "qs": [
+     {
+      "id": "n35-5-c1",
+      "q": "洗衣机 在 哪儿？|xǐyījī zài nǎr?|Máy giặt ở đâu?",
+      "o": [
+       "卫生间 里|wèishēngjiān li",
+       "房间 里|fángjiān li",
+       "花园 里|huāyuán li"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Người thứ hai nói 在卫生间里.",
+       "n": [
+        "Họ dọn phòng, nhưng máy giặt không ở trong phòng.",
+        "Hội thoại không nhắc tới 花园."
+       ],
+       "g": "打扫 = quét dọn · 扫地 = quét nhà · 洗衣机 = máy giặt"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n35-6",
+    "d": "hoi",
+    "lines": [
+     "A|这 个 小区 怎么样？|zhè ge xiǎoqū zěnmeyàng?|Khu nhà này thế nào?",
+     "B|挺 好 的， 有 一 个 很 大 的 花园。|tǐng hǎo de, yǒu yí ge hěn dà de huāyuán.|Khá tốt, có một vườn hoa rất to.",
+     "A|离 学校 远 吗？ 我 女儿 上 初中。|lí xuéxiào yuǎn ma? wǒ nǚ'ér shàng chūzhōng.|Có xa trường không? Con gái tôi học cấp hai.",
+     "B|不 远， 走路 十 分钟 就 到 了。|bù yuǎn, zǒulù shí fēnzhōng jiù dào le.|Không xa, đi bộ mười phút là đến."
+    ],
+    "qs": [
+     {
+      "id": "n35-6-c1",
+      "q": "从 小区 到 学校 要 多 长 时间？|cóng xiǎoqū dào xuéxiào yào duō cháng shíjiān?|Từ khu nhà đến trường mất bao lâu?",
+      "o": [
+       "走路 十 分钟|zǒulù shí fēnzhōng",
+       "走路 二十 分钟|zǒulù èrshí fēnzhōng",
+       "开车 十 分钟|kāichē shí fēnzhōng"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Người thứ hai nói 走路十分钟就到了.",
+       "n": [
+        "Hội thoại nói mười phút, không phải hai mươi phút.",
+        "Hội thoại nói đi bộ, không nói lái xe."
+       ],
+       "g": "小区 = khu dân cư · 初中 = trung học cơ sở · 花园 = vườn hoa"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n35-7",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 怎么 才 回来？|Dàmíng, nǐ zěnme cái huílai?|Đại Minh, sao giờ cậu mới về?",
+     "B|我 去 超市 买 了 很 多 东西。|wǒ qù chāoshì mǎi le hěn duō dōngxi.|Mình đi siêu thị mua nhiều đồ lắm.",
+     "A|买 什么 了？|mǎi shénme le?|Mua gì thế?",
+     "B|饮料、 纸 和 灯。 我们 家 的 灯 坏 了。|yǐnliào, zhǐ hé dēng. wǒmen jiā de dēng huài le.|Đồ uống, giấy và đèn. Đèn nhà mình hỏng rồi."
+    ],
+    "qs": [
+     {
+      "id": "n35-7-c1",
+      "q": "大明 为什么 买 灯？|Dàmíng wèishénme mǎi dēng?|Vì sao Đại Minh mua đèn?",
+      "o": [
+       "家 里 的 灯 坏 了|jiā li de dēng huài le",
+       "灯 很 便宜|dēng hěn piányi",
+       "要 送 朋友|yào sòng péngyou"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Đại Minh nói 我们家的灯坏了.",
+       "n": [
+        "Hội thoại không nhắc tới giá đèn.",
+        "Hội thoại không nhắc tới tặng bạn."
+       ],
+       "g": "才 = mới (muộn hơn mong đợi) · 坏 = hỏng · 纸 = giấy"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n35-8",
+    "d": "cau",
+    "lines": [
+     "|我们 小区 环境 很 好， 有 花园， 也 有 超市， 买 东西 很 方便。|wǒmen xiǎoqū huánjìng hěn hǎo, yǒu huāyuán, yě yǒu chāoshì, mǎi dōngxi hěn fāngbiàn.|Khu nhà chúng tôi môi trường rất tốt, có vườn hoa, cũng có siêu thị, mua đồ rất tiện."
+    ],
+    "qs": [
+     {
+      "id": "n35-8-c1",
+      "q": "这 个 小区 有 什么？|zhè ge xiǎoqū yǒu shénme?|Khu nhà này có gì?",
+      "o": [
+       "花园 和 超市|huāyuán hé chāoshì",
+       "银行 和 医院|yínháng hé yīyuàn",
+       "学校 和 花园|xuéxiào hé huāyuán"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 有花园，也有超市.",
+       "n": [
+        "Đoạn nói không nhắc tới 银行 và 医院.",
+        "Có 花园 nhưng đoạn nói không nhắc tới 学校."
+       ],
+       "g": "环境 = môi trường · 方便 = tiện"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n35-9",
+    "d": "cau",
+    "lines": [
+     "|我 今天 太 忙 了， 晚上 十一 点 才 回 家， 回 家 就 睡觉 了。|wǒ jīntiān tài máng le, wǎnshang shíyī diǎn cái huí jiā, huí jiā jiù shuìjiào le.|Hôm nay tôi bận quá, mười một giờ đêm mới về nhà, về đến nhà là đi ngủ luôn."
+    ],
+    "qs": [
+     {
+      "id": "n35-9-c1",
+      "q": "说话 人 几 点 回 家？|shuōhuà rén jǐ diǎn huí jiā?|Người nói về nhà lúc mấy giờ?",
+      "o": [
+       "十一 点|shíyī diǎn",
+       "十 点|shí diǎn",
+       "七 点|qī diǎn"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 晚上十一点才回家.",
+       "n": [
+        "Đoạn nói không nhắc tới 十点.",
+        "Đoạn nói không nhắc tới 七点."
+       ],
+       "g": "才 = mới (muộn) · 忙 = bận"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n35-10",
+    "d": "cau",
+    "lines": [
+     "|我 的 银行卡 丢 了， 我 需要 去 银行 换 一 张 新 的。|wǒ de yínhángkǎ diū le, wǒ xūyào qù yínháng huàn yì zhāng xīn de.|Thẻ ngân hàng của tôi bị mất, tôi cần đến ngân hàng đổi một cái mới."
+    ],
+    "qs": [
+     {
+      "id": "n35-10-c1",
+      "q": "说话 人 为什么 要 去 银行？|shuōhuà rén wèishénme yào qù yínháng?|Vì sao người nói phải đến ngân hàng?",
+      "o": [
+       "银行卡 丢 了|yínhángkǎ diū le",
+       "想 办 信用卡|xiǎng bàn xìnyòngkǎ",
+       "要 换 钱|yào huàn qián"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 我的银行卡丢了.",
+       "n": [
+        "Đoạn nói không nhắc tới 信用卡.",
+        "换 ở đây là đổi thẻ mới, không phải đổi tiền."
+       ],
+       "g": "需要 = cần · 换 = đổi"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "36": {
+  "texts": [
+   {
+    "id": "n36-1",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 你 的 飞机 几 点 起飞？|Xiǎo Wén, nǐ de fēijī jǐ diǎn qǐfēi?|Tiểu Văn, máy bay của cậu mấy giờ cất cánh?",
+     "B|八 点 一 刻， 但是 晚点 了。|bā diǎn yí kè, dànshì wǎndiǎn le.|Tám giờ mười lăm, nhưng bị trễ rồi."
+    ],
+    "qs": [
+     {
+      "id": "n36-1-c1",
+      "q": "小文 的 飞机 怎么 了？|Xiǎo Wén de fēijī zěnme le?|Máy bay của Tiểu Văn làm sao?",
+      "o": [
+       "晚点 了|wǎndiǎn le",
+       "起飞 了|qǐfēi le",
+       "到 了|dào le"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 但是晚点了.",
+       "n": [
+        "Máy bay bị trễ, chưa cất cánh.",
+        "Hội thoại không nói máy bay đã đến."
+       ],
+       "g": "起飞 = cất cánh · 一刻 = 15 phút · 晚点 = trễ giờ"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n36-2",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 对 这 个 宾馆 满意 吗？|Dàmíng, nǐ duì zhè ge bīnguǎn mǎnyì ma?|Đại Minh, cậu có hài lòng với khách sạn này không?",
+     "B|很 满意， 房间 很 干净， 离 海 也 很 近。|hěn mǎnyì, fángjiān hěn gānjìng, lí hǎi yě hěn jìn.|Rất hài lòng, phòng rất sạch, cũng gần biển."
+    ],
+    "qs": [
+     {
+      "id": "n36-2-c1",
+      "q": "大明 觉得 宾馆 怎么样？|Dàmíng juéde bīnguǎn zěnmeyàng?|Đại Minh thấy khách sạn thế nào?",
+      "o": [
+       "很 满意|hěn mǎnyì",
+       "不 满意|bù mǎnyì",
+       "离 海 很 远|lí hǎi hěn yuǎn"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 很满意.",
+       "n": [
+        "Đại Minh hài lòng, không phải không hài lòng.",
+        "Đại Minh nói 离海也很近 (gần biển)."
+       ],
+       "g": "宾馆 = khách sạn · 满意 = hài lòng · 海 = biển"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n36-3",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 假期 你 想 去 哪儿 玩儿？|Xiǎo Wén, jiàqī nǐ xiǎng qù nǎr wánr?|Tiểu Văn, kỳ nghỉ cậu muốn đi chơi đâu?",
+     "B|我 想 去 草原 骑 马。|wǒ xiǎng qù cǎoyuán qí mǎ.|Mình muốn lên thảo nguyên cưỡi ngựa."
+    ],
+    "qs": [
+     {
+      "id": "n36-3-c1",
+      "q": "小文 想 去 草原 做 什么？|Xiǎo Wén xiǎng qù cǎoyuán zuò shénme?|Tiểu Văn muốn lên thảo nguyên làm gì?",
+      "o": [
+       "骑 马|qí mǎ",
+       "看 海|kàn hǎi",
+       "看 月亮|kàn yuèliang"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 骑马.",
+       "n": [
+        "Hội thoại không nhắc tới biển.",
+        "Hội thoại không nhắc tới mặt trăng."
+       ],
+       "g": "假期 = kỳ nghỉ · 草原 = thảo nguyên · 骑 = cưỡi"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n36-4",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 除了 牙刷， 你 还 要 带 什么？|Dàmíng, chúle yáshuā, nǐ hái yào dài shénme?|Đại Minh, ngoài bàn chải đánh răng ra, cậu còn phải mang gì?",
+     "B|还 要 带 相机 和 护照。|hái yào dài xiàngjī hé hùzhào.|Còn phải mang máy ảnh và hộ chiếu."
+    ],
+    "qs": [
+     {
+      "id": "n36-4-c1",
+      "q": "大明 还 要 带 什么？|Dàmíng hái yào dài shénme?|Đại Minh còn phải mang gì?",
+      "o": [
+       "相机 和 护照|xiàngjī hé hùzhào",
+       "手机 和 电脑|shǒujī hé diànnǎo",
+       "衣服 和 书|yīfu hé shū"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 还要带相机和护照.",
+       "n": [
+        "Hội thoại không nhắc tới 手机 và 电脑.",
+        "Hội thoại không nhắc tới 衣服 và 书."
+       ],
+       "g": "除了…还… = ngoài… ra còn… · 牙刷 = bàn chải đánh răng · 相机 = máy ảnh"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n36-5",
+    "d": "hoi",
+    "lines": [
+     "A|司机 先生， 去 机场 要 多 长 时间？|sījī xiānsheng, qù jīchǎng yào duō cháng shíjiān?|Anh tài xế ơi, ra sân bay mất bao lâu?",
+     "B|一 个 小时。 您 的 飞机 几 点 起飞？|yí ge xiǎoshí. nín de fēijī jǐ diǎn qǐfēi?|Một tiếng. Máy bay của anh mấy giờ cất cánh?",
+     "A|十 点 一 刻。|shí diǎn yí kè.|Mười giờ mười lăm.",
+     "B|没 问题， 我们 一定 能 到。|méi wèntí, wǒmen yídìng néng dào.|Không vấn đề gì, chúng ta nhất định đến kịp."
+    ],
+    "qs": [
+     {
+      "id": "n36-5-c1",
+      "q": "飞机 几 点 起飞？|fēijī jǐ diǎn qǐfēi?|Máy bay mấy giờ cất cánh?",
+      "o": [
+       "十 点 一 刻|shí diǎn yí kè",
+       "十 点|shí diǎn",
+       "十一 点|shíyī diǎn"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Người thứ nhất nói 十点一刻.",
+       "n": [
+        "十点一刻 là 10 giờ 15, không phải đúng 10 giờ.",
+        "十一点 là 11 giờ; một tiếng là thời gian đi đường."
+       ],
+       "g": "司机 = tài xế · 一刻 = 15 phút · 一定 = nhất định"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n36-6",
+    "d": "hoi",
+    "lines": [
+     "A|欢迎 你们 来 我们 宾馆！|huānyíng nǐmen lái wǒmen bīnguǎn!|Chào mừng các anh chị đến khách sạn chúng tôi!",
+     "B|谢谢。 我们 的 房间 在 几 层？|xièxie. wǒmen de fángjiān zài jǐ céng?|Cảm ơn. Phòng chúng tôi ở tầng mấy?",
+     "A|在 八 层。 从 房间 可以 看到 海。|zài bā céng. cóng fángjiān kěyǐ kàndào hǎi.|Ở tầng tám. Từ phòng có thể nhìn thấy biển.",
+     "B|太 好 了， 我们 特别 喜欢 海。|tài hǎo le, wǒmen tèbié xǐhuan hǎi.|Tuyệt quá, chúng tôi đặc biệt thích biển."
+    ],
+    "qs": [
+     {
+      "id": "n36-6-c1",
+      "q": "从 房间 能 看到 什么？|cóng fángjiān néng kàndào shénme?|Từ phòng nhìn thấy được gì?",
+      "o": [
+       "海|hǎi",
+       "草原|cǎoyuán",
+       "花园|huāyuán"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Người thứ nhất nói 从房间可以看到海.",
+       "n": [
+        "Hội thoại không nhắc tới 草原.",
+        "Hội thoại không nhắc tới 花园."
+       ],
+       "g": "欢迎 = hoan nghênh, chào mừng · 特别 = đặc biệt"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n36-7",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 你 一直 在 看 手机， 看 什么 呢？|Xiǎo Wén, nǐ yìzhí zài kàn shǒujī, kàn shénme ne?|Tiểu Văn, cậu cứ xem điện thoại suốt, xem gì thế?",
+     "B|我 在 看 假期 去 哪儿 玩儿。|wǒ zài kàn jiàqī qù nǎr wánr.|Mình đang xem kỳ nghỉ đi chơi đâu.",
+     "A|我 有 个 好 主意， 我们 去 看 海 吧。|wǒ yǒu ge hǎo zhǔyi, wǒmen qù kàn hǎi ba.|Mình có ý này hay, chúng mình đi ngắm biển đi.",
+     "B|好 啊， 我 一直 想 去 看 海。|hǎo a, wǒ yìzhí xiǎng qù kàn hǎi.|Hay đấy, mình vẫn luôn muốn đi ngắm biển."
+    ],
+    "qs": [
+     {
+      "id": "n36-7-c1",
+      "q": "小文 在 手机 上 看 什么？|Xiǎo Wén zài shǒujī shang kàn shénme?|Tiểu Văn xem gì trên điện thoại?",
+      "o": [
+       "假期 去 哪儿 玩儿|jiàqī qù nǎr wánr",
+       "看 海 的 照片|kàn hǎi de zhàopiàn",
+       "买 机票|mǎi jīpiào"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 我在看假期去哪儿玩儿.",
+       "n": [
+        "Ngắm biển là ý kiến sau đó, không phải xem ảnh biển.",
+        "Hội thoại không nhắc tới mua vé máy bay."
+       ],
+       "g": "一直 = suốt, luôn · 主意 = ý kiến, ý tưởng"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n36-8",
+    "d": "cau",
+    "lines": [
+     "|这 次 假期 我们 去 了 草原。 那儿 有 很 多 牛 和 羊， 晚上 的 月亮 特别 大。|zhè cì jiàqī wǒmen qù le cǎoyuán. nàr yǒu hěn duō niú hé yáng, wǎnshang de yuèliang tèbié dà.|Kỳ nghỉ lần này chúng tôi lên thảo nguyên. Ở đó có rất nhiều bò và cừu, mặt trăng buổi tối đặc biệt to."
+    ],
+    "qs": [
+     {
+      "id": "n36-8-c1",
+      "q": "草原 上 有 很 多 什么？|cǎoyuán shang yǒu hěn duō shénme?|Trên thảo nguyên có nhiều gì?",
+      "o": [
+       "牛 和 羊|niú hé yáng",
+       "马 和 羊|mǎ hé yáng",
+       "牛 和 马|niú hé mǎ"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 有很多牛和羊.",
+       "n": [
+        "Có 羊 nhưng đoạn nói không nhắc tới 马.",
+        "Có 牛 nhưng đoạn nói không nhắc tới 马."
+       ],
+       "g": "牛 = bò · 羊 = dê, cừu · 月亮 = mặt trăng"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n36-9",
+    "d": "cau",
+    "lines": [
+     "|除了 小文 以外， 我们 班 的 同学 都 去 过 北京。|chúle Xiǎo Wén yǐwài, wǒmen bān de tóngxué dōu qù guo Běijīng.|Trừ Tiểu Văn ra, các bạn lớp chúng tôi đều đã đi Bắc Kinh."
+    ],
+    "qs": [
+     {
+      "id": "n36-9-c1",
+      "q": "谁 没 去 过 北京？|shéi méi qù guo Běijīng?|Ai chưa đi Bắc Kinh?",
+      "o": [
+       "小文|Xiǎo Wén",
+       "说话 人|shuōhuà rén",
+       "大明|Dàmíng"
+      ],
+      "e": 0,
+      "x": {
+       "y": "除了小文以外…都去过 = trừ Tiểu Văn ra thì ai cũng đi rồi, nên Tiểu Văn chưa đi.",
+       "n": [
+        "Người nói thuộc 我们班, đều đã đi.",
+        "Đoạn nói không nhắc tới 大明."
+       ],
+       "g": "除了…以外，…都… = trừ… ra, … đều"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n36-10",
+    "d": "cau",
+    "lines": [
+     "|我们 的 飞机 晚点 了， 九 点 半 才 能 起飞， 还 要 等 一 个 小时。|wǒmen de fēijī wǎndiǎn le, jiǔ diǎn bàn cái néng qǐfēi, hái yào děng yí ge xiǎoshí.|Máy bay của chúng tôi bị trễ, chín rưỡi mới cất cánh được, còn phải đợi một tiếng nữa."
+    ],
+    "qs": [
+     {
+      "id": "n36-10-c1",
+      "q": "他们 还 要 等 多 长 时间？|tāmen hái yào děng duō cháng shíjiān?|Họ còn phải đợi bao lâu?",
+      "o": [
+       "一 个 小时|yí ge xiǎoshí",
+       "半 个 小时|bàn ge xiǎoshí",
+       "两 个 小时|liǎng ge xiǎoshí"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 还要等一个小时.",
+       "n": [
+        "半 (rưỡi) chỉ có trong 九点半, là giờ cất cánh.",
+        "Đoạn nói không nhắc tới 两个小时."
+       ],
+       "g": "晚点 = trễ giờ · 才 = mới · 等 = đợi"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "37": {
+  "texts": [
+   {
+    "id": "n37-1",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 对 什么 感兴趣？|Dàmíng, nǐ duì shénme gǎn xìngqù?|Đại Minh, cậu có hứng thú với cái gì?",
+     "B|我 对 音乐 很 感兴趣， 也 喜欢 照相。|wǒ duì yīnyuè hěn gǎn xìngqù, yě xǐhuan zhàoxiàng.|Mình rất thích âm nhạc, cũng thích chụp ảnh."
+    ],
+    "qs": [
+     {
+      "id": "n37-1-c1",
+      "q": "大明 对 什么 感兴趣？|Dàmíng duì shénme gǎn xìngqù?|Đại Minh có hứng thú với cái gì?",
+      "o": [
+       "音乐|yīnyuè",
+       "运动|yùndòng",
+       "电影|diànyǐng"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 我对音乐很感兴趣.",
+       "n": [
+        "Hội thoại không nhắc tới 运动.",
+        "Hội thoại không nhắc tới 电影."
+       ],
+       "g": "对…感兴趣 = có hứng thú với… · 照相 = chụp ảnh"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n37-2",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 你 收到 我 的 邮件 了 吗？|Xiǎo Wén, nǐ shōudào wǒ de yóujiàn le ma?|Tiểu Văn, cậu nhận được email của mình chưa?",
+     "B|还 没有。 我 今天 没 看 电脑。|hái méiyǒu. wǒ jīntiān méi kàn diànnǎo.|Chưa. Hôm nay mình chưa xem máy tính."
+    ],
+    "qs": [
+     {
+      "id": "n37-2-c1",
+      "q": "小文 收到 邮件 了 吗？|Xiǎo Wén shōudào yóujiàn le ma?|Tiểu Văn đã nhận được email chưa?",
+      "o": [
+       "还 没有|hái méiyǒu",
+       "收到 了|shōudào le",
+       "收到 两 封|shōudào liǎng fēng"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 还没有.",
+       "n": [
+        "Tiểu Văn chưa nhận được.",
+        "Hội thoại không nhắc tới hai bức thư."
+       ],
+       "g": "收到 = nhận được · 邮件 = thư điện tử"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n37-3",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 这 双 鞋 怎么样？|Xiǎo Wén, zhè shuāng xié zěnmeyàng?|Tiểu Văn, đôi giày này thế nào?",
+     "B|颜色 太 难看 了， 换 一 双 吧。|yánsè tài nánkàn le, huàn yì shuāng ba.|Màu xấu quá, đổi đôi khác đi."
+    ],
+    "qs": [
+     {
+      "id": "n37-3-c1",
+      "q": "小文 觉得 这 双 鞋 怎么样？|Xiǎo Wén juéde zhè shuāng xié zěnmeyàng?|Tiểu Văn thấy đôi giày này thế nào?",
+      "o": [
+       "颜色 难看|yánsè nánkàn",
+       "很 好看|hěn hǎokàn",
+       "太 贵 了|tài guì le"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 颜色太难看了.",
+       "n": [
+        "难看 (xấu) ngược với 好看 (đẹp).",
+        "Hội thoại không nhắc tới giá."
+       ],
+       "g": "鞋 = giày · 难看 = xấu, khó coi · 双 = đôi"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n37-4",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 每 天 怎么 锻炼 身体？|Dàmíng, nǐ měi tiān zěnme duànliàn shēntǐ?|Đại Minh, ngày nào cậu tập thể dục thế nào?",
+     "B|我 早上 去 爬 山。|wǒ zǎoshang qù pá shān.|Buổi sáng mình đi leo núi."
+    ],
+    "qs": [
+     {
+      "id": "n37-4-c1",
+      "q": "大明 每 天 早上 做 什么？|Dàmíng měi tiān zǎoshang zuò shénme?|Sáng nào Đại Minh cũng làm gì?",
+      "o": [
+       "爬 山|pá shān",
+       "跑步|pǎobù",
+       "游泳|yóuyǒng"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 我早上去爬山.",
+       "n": [
+        "Hội thoại không nhắc tới 跑步.",
+        "Hội thoại không nhắc tới 游泳."
+       ],
+       "g": "锻炼 = rèn luyện, tập thể dục · 爬山 = leo núi"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n37-5",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 你 怎么 了？ 为什么 哭？|Xiǎo Wén, nǐ zěnme le? wèishénme kū?|Tiểu Văn, cậu sao thế? Sao lại khóc?",
+     "B|我 考试 没 考 好， 很 难过。|wǒ kǎoshì méi kǎo hǎo, hěn nánguò.|Mình thi không tốt, buồn lắm.",
+     "A|别 难过 了， 下 次 一定 能 考 好。|bié nánguò le, xià cì yídìng néng kǎo hǎo.|Đừng buồn nữa, lần sau nhất định sẽ thi tốt.",
+     "B|谢谢 你， 我 要 多 学习。|xièxie nǐ, wǒ yào duō xuéxí.|Cảm ơn cậu, mình phải học nhiều hơn."
+    ],
+    "qs": [
+     {
+      "id": "n37-5-c1",
+      "q": "小文 为什么 哭？|Xiǎo Wén wèishénme kū?|Vì sao Tiểu Văn khóc?",
+      "o": [
+       "考试 没 考 好|kǎoshì méi kǎo hǎo",
+       "东西 丢 了|dōngxi diū le",
+       "身体 不 舒服|shēntǐ bù shūfu"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 我考试没考好.",
+       "n": [
+        "Hội thoại không nhắc tới mất đồ.",
+        "Hội thoại không nhắc tới sức khỏe."
+       ],
+       "g": "哭 = khóc · 难过 = buồn"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n37-6",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 拍照 的 水平 真 高！|Dàmíng, nǐ pāizhào de shuǐpíng zhēn gāo!|Đại Minh, trình độ chụp ảnh của cậu cao thật!",
+     "B|哈哈， 谢谢！ 我 常常 早上 去 拍照。|hāha, xièxie! wǒ chángcháng zǎoshang qù pāizhào.|Ha ha, cảm ơn! Mình thường đi chụp ảnh vào buổi sáng.",
+     "A|为什么 早上 去？|wèishénme zǎoshang qù?|Sao lại đi buổi sáng?",
+     "B|早上 的 太阳 很 好看， 人 也 少。|zǎoshang de tàiyáng hěn hǎokàn, rén yě shǎo.|Mặt trời buổi sáng rất đẹp, người cũng ít."
+    ],
+    "qs": [
+     {
+      "id": "n37-6-c1",
+      "q": "大明 为什么 早上 去 拍照？|Dàmíng wèishénme zǎoshang qù pāizhào?|Vì sao Đại Minh đi chụp ảnh buổi sáng?",
+      "o": [
+       "太阳 好看， 人 少|tàiyáng hǎokàn, rén shǎo",
+       "早上 有 时间|zǎoshang yǒu shíjiān",
+       "早上 不 冷|zǎoshang bù lěng"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Đại Minh nói 早上的太阳很好看，人也少.",
+       "n": [
+        "Hội thoại không nói buổi sáng Đại Minh rảnh.",
+        "Hội thoại không nhắc tới thời tiết lạnh hay không."
+       ],
+       "g": "拍照 = chụp ảnh · 水平 = trình độ · 太阳 = mặt trời"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n37-7",
+    "d": "hoi",
+    "lines": [
+     "A|音乐 会 几 点 结束？|yīnyuè huì jǐ diǎn jiéshù?|Buổi hòa nhạc mấy giờ kết thúc?",
+     "B|九 点 半。|jiǔ diǎn bàn.|Chín rưỡi.",
+     "A|太 晚 了， 我 明天 还 要 上班。|tài wǎn le, wǒ míngtiān hái yào shàngbān.|Muộn quá, mai mình còn phải đi làm.",
+     "B|那 我们 早 一点儿 走 吧。|nà wǒmen zǎo yìdiǎnr zǒu ba.|Vậy mình về sớm một chút nhé."
+    ],
+    "qs": [
+     {
+      "id": "n37-7-c1",
+      "q": "音乐 会 几 点 结束？|yīnyuè huì jǐ diǎn jiéshù?|Buổi hòa nhạc mấy giờ kết thúc?",
+      "o": [
+       "九 点 半|jiǔ diǎn bàn",
+       "八 点|bā diǎn",
+       "十 点 半|shí diǎn bàn"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Người thứ hai nói 九点半.",
+       "n": [
+        "Hội thoại không nhắc tới 八点.",
+        "Hội thoại không nhắc tới 十点半."
+       ],
+       "g": "结束 = kết thúc · 音乐会 = buổi hòa nhạc"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n37-8",
+    "d": "cau",
+    "lines": [
+     "|我 给 奶奶 写 了 一 封 信， 奶奶 终于 收到 了， 特别 高兴。|wǒ gěi nǎinai xiě le yì fēng xìn, nǎinai zhōngyú shōudào le, tèbié gāoxìng.|Tôi viết cho bà một bức thư, cuối cùng bà cũng nhận được, vui lắm."
+    ],
+    "qs": [
+     {
+      "id": "n37-8-c1",
+      "q": "奶奶 为什么 高兴？|nǎinai wèishénme gāoxìng?|Vì sao bà vui?",
+      "o": [
+       "收到 了 信|shōudào le xìn",
+       "收到 了 邮件|shōudào le yóujiàn",
+       "收到 了 照片|shōudào le zhàopiàn"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 写了一封信，奶奶终于收到了.",
+       "n": [
+        "邮件 là thư điện tử; đoạn nói là thư viết tay (信).",
+        "Đoạn nói không nhắc tới 照片."
+       ],
+       "g": "封 = bức, lá (thư) · 终于 = cuối cùng (cũng) · 信 = thư"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n37-9",
+    "d": "cau",
+    "lines": [
+     "|今天 比较 冷， 我 穿 了 大衣 去 上班。|jīntiān bǐjiào lěng, wǒ chuān le dàyī qù shàngbān.|Hôm nay khá lạnh, tôi mặc áo khoác dài đi làm."
+    ],
+    "qs": [
+     {
+      "id": "n37-9-c1",
+      "q": "今天 天气 怎么样？|jīntiān tiānqì zěnmeyàng?|Thời tiết hôm nay thế nào?",
+      "o": [
+       "比较 冷|bǐjiào lěng",
+       "很 热|hěn rè",
+       "下雨 了|xiàyǔ le"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 今天比较冷.",
+       "n": [
+        "热 (nóng) ngược với 冷 (lạnh).",
+        "Đoạn nói không nhắc tới mưa."
+       ],
+       "g": "比较 = tương đối, khá · 大衣 = áo khoác dài"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n37-10",
+    "d": "cau",
+    "lines": [
+     "|我 弟弟 不 太 喜欢 锻炼， 但是 对 打 篮球 很 感兴趣。|wǒ dìdi bú tài xǐhuan duànliàn, dànshì duì dǎ lánqiú hěn gǎn xìngqù.|Em trai tôi không thích tập thể dục lắm, nhưng rất thích chơi bóng rổ."
+    ],
+    "qs": [
+     {
+      "id": "n37-10-c1",
+      "q": "弟弟 对 什么 感兴趣？|dìdi duì shénme gǎn xìngqù?|Em trai có hứng thú với cái gì?",
+      "o": [
+       "打 篮球|dǎ lánqiú",
+       "音乐|yīnyuè",
+       "爬 山|pá shān"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 对打篮球很感兴趣.",
+       "n": [
+        "Đoạn nói không nhắc tới 音乐.",
+        "Đoạn nói không nhắc tới 爬山."
+       ],
+       "g": "锻炼 = rèn luyện · 感兴趣 = có hứng thú"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "38": {
+  "texts": [
+   {
+    "id": "n38-1",
+    "d": "hoi",
+    "lines": [
+     "A|请 问， 这 是 去 北京 的 高铁 吗？|qǐng wèn, zhè shì qù Běijīng de gāotiě ma?|Xin hỏi, đây có phải tàu cao tốc đi Bắc Kinh không?",
+     "B|不 是， 去 北京 的 高铁 在 后面。|bú shì, qù Běijīng de gāotiě zài hòumiàn.|Không phải, tàu cao tốc đi Bắc Kinh ở phía sau."
+    ],
+    "qs": [
+     {
+      "id": "n38-1-c1",
+      "q": "去 北京 的 高铁 在 哪儿？|qù Běijīng de gāotiě zài nǎr?|Tàu cao tốc đi Bắc Kinh ở đâu?",
+      "o": [
+       "在 后面|zài hòumiàn",
+       "在 前面|zài qiánmiàn",
+       "在 这儿|zài zhèr"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Người thứ hai nói 在后面.",
+       "n": [
+        "前面 (phía trước) ngược với 后面 (phía sau).",
+        "Người thứ hai nói 不是, tức tàu ở đây không đi Bắc Kinh."
+       ],
+       "g": "高铁 = tàu cao tốc · 后面 = phía sau"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n38-2",
+    "d": "hoi",
+    "lines": [
+     "A|快 走 吧， 我们 要 迟到 了！|kuài zǒu ba, wǒmen yào chídào le!|Đi nhanh lên, chúng mình sắp muộn rồi!",
+     "B|别 急， 还 有 二十 分钟。|bié jí, hái yǒu èrshí fēnzhōng.|Đừng vội, còn hai mươi phút nữa."
+    ],
+    "qs": [
+     {
+      "id": "n38-2-c1",
+      "q": "还 有 多 长 时间？|hái yǒu duō cháng shíjiān?|Còn bao nhiêu thời gian?",
+      "o": [
+       "二十 分钟|èrshí fēnzhōng",
+       "十 分钟|shí fēnzhōng",
+       "一 个 小时|yí ge xiǎoshí"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Người thứ hai nói 还有二十分钟.",
+       "n": [
+        "Hội thoại không nhắc tới 十分钟.",
+        "Hội thoại không nhắc tới 一个小时."
+       ],
+       "g": "迟到 = đến muộn · 急 = vội"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n38-3",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 走路 的 时候 别 看 手机， 要 小心。|Xiǎo Wén, zǒulù de shíhou bié kàn shǒujī, yào xiǎoxīn.|Tiểu Văn, lúc đi bộ đừng xem điện thoại, phải cẩn thận.",
+     "B|好 的， 我 知道 了。 安全 最 重要！|hǎo de, wǒ zhīdào le. ānquán zuì zhòngyào!|Vâng, mình biết rồi. An toàn là quan trọng nhất!"
+    ],
+    "qs": [
+     {
+      "id": "n38-3-c1",
+      "q": "走路 的 时候 不 应该 做 什么？|zǒulù de shíhou bù yīnggāi zuò shénme?|Lúc đi bộ không nên làm gì?",
+      "o": [
+       "看 手机|kàn shǒujī",
+       "看 红绿灯|kàn hónglǜdēng",
+       "走 路边|zǒu lùbiān"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Người thứ nhất nói 走路的时候别看手机.",
+       "n": [
+        "Nhìn đèn giao thông là việc nên làm, hội thoại không cấm.",
+        "Hội thoại không nhắc tới đi ven đường."
+       ],
+       "g": "小心 = cẩn thận · 安全 = an toàn"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n38-4",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 如果 明天 下雨， 你 还 去 吗？|Dàmíng, rúguǒ míngtiān xiàyǔ, nǐ hái qù ma?|Đại Minh, nếu mai trời mưa, cậu còn đi không?",
+     "B|下雨 就 不 去 了， 在 家 看 书。|xiàyǔ jiù bú qù le, zài jiā kàn shū.|Mưa thì không đi nữa, ở nhà đọc sách."
+    ],
+    "qs": [
+     {
+      "id": "n38-4-c1",
+      "q": "如果 下雨， 大明 做 什么？|rúguǒ xiàyǔ, Dàmíng zuò shénme?|Nếu trời mưa, Đại Minh làm gì?",
+      "o": [
+       "在 家 看 书|zài jiā kàn shū",
+       "还 去|hái qù",
+       "去 看 电影|qù kàn diànyǐng"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 下雨就不去了，在家看书.",
+       "n": [
+        "Đại Minh nói 不去了.",
+        "Hội thoại không nhắc tới xem phim."
+       ],
+       "g": "如果…就… = nếu… thì…"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n38-5",
+    "d": "hoi",
+    "lines": [
+     "A|您 好， 检票 了， 请 给 我 看 一下儿 您 的 车票。|nín hǎo, jiǎnpiào le, qǐng gěi wǒ kàn yíxiàr nín de chēpiào.|Chào anh, soát vé đây, cho tôi xem vé tàu của anh.",
+     "B|对不起， 我 的 车票 在 手机 上。|duìbuqǐ, wǒ de chēpiào zài shǒujī shang.|Xin lỗi, vé của tôi ở trên điện thoại.",
+     "A|没关系， 手机 上 的 也 可以。|méiguānxi, shǒujī shang de yě kěyǐ.|Không sao, vé trên điện thoại cũng được.",
+     "B|好 的， 请 您 看。|hǎo de, qǐng nín kàn.|Vâng, mời anh xem."
+    ],
+    "qs": [
+     {
+      "id": "n38-5-c1",
+      "q": "车票 在 哪儿？|chēpiào zài nǎr?|Vé tàu ở đâu?",
+      "o": [
+       "在 手机 上|zài shǒujī shang",
+       "在 包 里|zài bāo li",
+       "在 箱子 里|zài xiāngzi li"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Người thứ hai nói 我的车票在手机上.",
+       "n": [
+        "Hội thoại không nhắc tới 包.",
+        "Hội thoại không nhắc tới 箱子."
+       ],
+       "g": "检票 = soát vé · 车票 = vé tàu, vé xe"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n38-6",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 以前 坐 过 高铁 吗？|Dàmíng, nǐ yǐqián zuò guo gāotiě ma?|Đại Minh, trước đây cậu đi tàu cao tốc bao giờ chưa?",
+     "B|没 坐 过。 高铁 怎么样？|méi zuò guo. gāotiě zěnmeyàng?|Chưa đi bao giờ. Tàu cao tốc thế nào?",
+     "A|又 快 又 安静， 很 舒服。|yòu kuài yòu ānjìng, hěn shūfu.|Vừa nhanh vừa yên tĩnh, rất dễ chịu.",
+     "B|那 下 次 我 也 坐 高铁。|nà xià cì wǒ yě zuò gāotiě.|Vậy lần sau mình cũng đi tàu cao tốc."
+    ],
+    "qs": [
+     {
+      "id": "n38-6-c1",
+      "q": "大明 以前 坐 过 高铁 吗？|Dàmíng yǐqián zuò guo gāotiě ma?|Trước đây Đại Minh đã đi tàu cao tốc chưa?",
+      "o": [
+       "没 坐 过|méi zuò guo",
+       "坐 过 一 次|zuò guo yí cì",
+       "常常 坐|chángcháng zuò"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 没坐过.",
+       "n": [
+        "Đại Minh nói 没坐过, tức là chưa đi lần nào.",
+        "Đại Minh chưa đi bao giờ, nên không thể là 常常坐 (thường đi)."
+       ],
+       "g": "以前 = trước đây · 安静 = yên tĩnh · 过 = đã từng"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n38-7",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 你 打算 怎么 去 北京南站？|Xiǎo Wén, nǐ dǎsuàn zěnme qù Běijīng Nánzhàn?|Tiểu Văn, cậu định đến ga Nam Bắc Kinh bằng gì?",
+     "B|坐 地铁， 地铁 比 出租车 快。|zuò dìtiě, dìtiě bǐ chūzūchē kuài.|Đi tàu điện ngầm, tàu điện ngầm nhanh hơn taxi.",
+     "A|那 你 必须 早 一点儿 走， 八 点 的 高铁 不 等 人。|nà nǐ bìxū zǎo yìdiǎnr zǒu, bā diǎn de gāotiě bù děng rén.|Vậy cậu phải đi sớm một chút, tàu cao tốc tám giờ không đợi ai đâu.",
+     "B|好， 我 七 点 就 走。|hǎo, wǒ qī diǎn jiù zǒu.|Được, bảy giờ mình đi luôn."
+    ],
+    "qs": [
+     {
+      "id": "n38-7-c1",
+      "q": "小文 打算 怎么 去 北京南站？|Xiǎo Wén dǎsuàn zěnme qù Běijīng Nánzhàn?|Tiểu Văn định đến ga Nam Bắc Kinh bằng gì?",
+      "o": [
+       "坐 地铁|zuò dìtiě",
+       "坐 出租车|zuò chūzūchē",
+       "坐 公交车|zuò gōngjiāochē"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 坐地铁.",
+       "n": [
+        "Tiểu Văn chỉ so sánh: tàu điện ngầm nhanh hơn taxi.",
+        "Hội thoại không nhắc tới xe buýt."
+       ],
+       "g": "打算 = dự định · 必须 = phải · 北京南站 = ga Nam Bắc Kinh"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n38-8",
+    "d": "cau",
+    "lines": [
+     "|以前 我 常常 迟到， 后来 我 每 天 早 半 个 小时 起床， 就 不 迟到 了。|yǐqián wǒ chángcháng chídào, hòulái wǒ měi tiān zǎo bàn ge xiǎoshí qǐchuáng, jiù bù chídào le.|Trước đây tôi hay đến muộn, sau đó ngày nào tôi cũng dậy sớm nửa tiếng, thế là không muộn nữa."
+    ],
+    "qs": [
+     {
+      "id": "n38-8-c1",
+      "q": "说话 人 现在 怎么样？|shuōhuà rén xiànzài zěnmeyàng?|Người nói bây giờ thế nào?",
+      "o": [
+       "不 迟到 了|bù chídào le",
+       "常常 迟到|chángcháng chídào",
+       "起床 很 晚|qǐchuáng hěn wǎn"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 就不迟到了.",
+       "n": [
+        "常常迟到 là trước đây (以前).",
+        "Người nói dậy sớm hơn, không phải muộn."
+       ],
+       "g": "以前 = trước đây · 后来 = sau đó · 迟到 = đến muộn"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n38-9",
+    "d": "cau",
+    "lines": [
+     "|坐 高铁 的 时候 要 安静， 听 音乐 必须 用 耳机。|zuò gāotiě de shíhou yào ānjìng, tīng yīnyuè bìxū yòng ěrjī.|Khi đi tàu cao tốc phải giữ yên tĩnh, nghe nhạc phải dùng tai nghe."
+    ],
+    "qs": [
+     {
+      "id": "n38-9-c1",
+      "q": "在 高铁 上 听 音乐 要 用 什么？|zài gāotiě shang tīng yīnyuè yào yòng shénme?|Nghe nhạc trên tàu cao tốc phải dùng gì?",
+      "o": [
+       "耳机|ěrjī",
+       "充电宝|chōngdiànbǎo",
+       "电脑|diànnǎo"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 听音乐必须用耳机.",
+       "n": [
+        "Đoạn nói không nhắc tới 充电宝.",
+        "Đoạn nói không nhắc tới 电脑."
+       ],
+       "g": "安静 = yên tĩnh · 必须 = phải · 耳机 = tai nghe"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n38-10",
+    "d": "cau",
+    "lines": [
+     "|越 来 越 多 的 人 选择 坐 高铁， 因为 高铁 又 快 又 安全。|yuè lái yuè duō de rén xuǎnzé zuò gāotiě, yīnwèi gāotiě yòu kuài yòu ānquán.|Ngày càng nhiều người chọn đi tàu cao tốc, vì tàu cao tốc vừa nhanh vừa an toàn."
+    ],
+    "qs": [
+     {
+      "id": "n38-10-c1",
+      "q": "为什么 很 多 人 选择 坐 高铁？|wèishénme hěn duō rén xuǎnzé zuò gāotiě?|Vì sao nhiều người chọn đi tàu cao tốc?",
+      "o": [
+       "又 快 又 安全|yòu kuài yòu ānquán",
+       "很 便宜|hěn piányi",
+       "可以 睡觉|kěyǐ shuìjiào"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 因为高铁又快又安全.",
+       "n": [
+        "Đoạn nói không nhắc tới giá.",
+        "Đoạn nói không nhắc tới ngủ."
+       ],
+       "g": "越来越 = càng ngày càng · 选择 = lựa chọn · 安全 = an toàn"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "39": {
+  "texts": [
+   {
+    "id": "n39-1",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 这 条 裙子 合适 吗？|Xiǎo Wén, zhè tiáo qúnzi héshì ma?|Tiểu Văn, chiếc váy này có vừa không?",
+     "B|有点儿 短， 我 想 换 一 条 长 的。|yǒudiǎnr duǎn, wǒ xiǎng huàn yì tiáo cháng de.|Hơi ngắn, mình muốn đổi một chiếc dài."
+    ],
+    "qs": [
+     {
+      "id": "n39-1-c1",
+      "q": "小文 觉得 裙子 怎么样？|Xiǎo Wén juéde qúnzi zěnmeyàng?|Tiểu Văn thấy chiếc váy thế nào?",
+      "o": [
+       "有点儿 短|yǒudiǎnr duǎn",
+       "有点儿 长|yǒudiǎnr cháng",
+       "太 贵 了|tài guì le"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 有点儿短.",
+       "n": [
+        "Tiểu Văn muốn đổi chiếc dài, vì chiếc này ngắn.",
+        "Hội thoại không nhắc tới giá."
+       ],
+       "g": "裙子 = váy · 合适 = vừa, phù hợp · 条 = chiếc (lượng từ)"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n39-2",
+    "d": "hoi",
+    "lines": [
+     "A|西瓜 多少 钱 一 斤？|xīguā duōshao qián yì jīn?|Dưa hấu bao nhiêu tiền một cân?",
+     "B|两 块 五， 很 新鲜， 也 很 甜。|liǎng kuài wǔ, hěn xīnxiān, yě hěn tián.|Hai tệ rưỡi, rất tươi, cũng rất ngọt."
+    ],
+    "qs": [
+     {
+      "id": "n39-2-c1",
+      "q": "西瓜 多少 钱 一 斤？|xīguā duōshao qián yì jīn?|Dưa hấu bao nhiêu tiền một cân?",
+      "o": [
+       "两 块 五|liǎng kuài wǔ",
+       "两 块|liǎng kuài",
+       "五 块|wǔ kuài"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Người thứ hai nói 两块五 (2,5 tệ).",
+       "n": [
+        "两块 là 2 tệ, thiếu năm hào.",
+        "五 ở đây là năm hào (五毛), không phải năm tệ."
+       ],
+       "g": "斤 = cân (0,5 kg) · 新鲜 = tươi · 甜 = ngọt"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n39-3",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 的 自行车 是 新 的 吗？|Dàmíng, nǐ de zìxíngchē shì xīn de ma?|Đại Minh, xe đạp của cậu là xe mới à?",
+     "B|不 是， 是 旧 的， 是 我 哥哥 的。|bú shì, shì jiù de, shì wǒ gēge de.|Không, xe cũ, là của anh trai mình."
+    ],
+    "qs": [
+     {
+      "id": "n39-3-c1",
+      "q": "大明 的 自行车 是 谁 的？|Dàmíng de zìxíngchē shì shéi de?|Xe đạp của Đại Minh là của ai?",
+      "o": [
+       "哥哥 的|gēge de",
+       "爸爸 的|bàba de",
+       "新 买 的|xīn mǎi de"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 是我哥哥的.",
+       "n": [
+        "Hội thoại không nhắc tới 爸爸.",
+        "Đại Minh nói xe 旧 (cũ), không phải mới mua."
+       ],
+       "g": "自行车 = xe đạp · 旧 = cũ"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n39-4",
+    "d": "hoi",
+    "lines": [
+     "A|这 两 件 衣服， 你 决定 买 哪 件？|zhè liǎng jiàn yīfu, nǐ juédìng mǎi nǎ jiàn?|Hai cái áo này, cậu quyết định mua cái nào?",
+     "B|黄色 的 那 件， 大小 更 合适。|huángsè de nà jiàn, dàxiǎo gèng héshì.|Cái màu vàng, cỡ vừa hơn."
+    ],
+    "qs": [
+     {
+      "id": "n39-4-c1",
+      "q": "要 买 哪 件 衣服？|yào mǎi nǎ jiàn yīfu?|Định mua cái áo nào?",
+      "o": [
+       "黄色 的|huángsè de",
+       "白色 的|báisè de",
+       "两 件 都 买|liǎng jiàn dōu mǎi"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Người thứ hai nói 黄色的那件.",
+       "n": [
+        "Hội thoại không nhắc tới màu trắng.",
+        "Chỉ chọn một cái (哪件 → 那件)."
+       ],
+       "g": "决定 = quyết định · 大小 = kích cỡ · 更 = hơn"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n39-5",
+    "d": "hoi",
+    "lines": [
+     "A|你 好， 香蕉 怎么 卖？|nǐ hǎo, xiāngjiāo zěnme mài?|Chào chị, chuối bán thế nào?",
+     "B|三 块 一 斤。|sān kuài yì jīn.|Ba tệ một cân.",
+     "A|我 要 两 斤， 再 要 一 个 西瓜。|wǒ yào liǎng jīn, zài yào yí ge xīguā.|Tôi lấy hai cân, lấy thêm một quả dưa hấu.",
+     "B|好 的， 一共 二十 块。|hǎo de, yígòng èrshí kuài.|Vâng, tổng cộng hai mươi tệ."
+    ],
+    "qs": [
+     {
+      "id": "n39-5-c1",
+      "q": "一共 多少 钱？|yígòng duōshao qián?|Tổng cộng bao nhiêu tiền?",
+      "o": [
+       "二十 块|èrshí kuài",
+       "三 块|sān kuài",
+       "六 块|liù kuài"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Người thứ hai nói 一共二十块.",
+       "n": [
+        "三块 là giá một cân chuối.",
+        "六块 chỉ là tiền hai cân chuối, chưa có dưa hấu."
+       ],
+       "g": "怎么卖 = bán thế nào (hỏi giá) · 一共 = tổng cộng · 香蕉 = chuối"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n39-6",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 你 哥哥 什么 时候 结婚？|Xiǎo Wén, nǐ gēge shénme shíhou jiéhūn?|Tiểu Văn, anh trai cậu khi nào cưới?",
+     "B|下 个 月， 我 要 买 一 条 新 裙子。|xià ge yuè, wǒ yào mǎi yì tiáo xīn qúnzi.|Tháng sau, mình phải mua một chiếc váy mới.",
+     "A|买 什么 颜色 的？|mǎi shénme yánsè de?|Mua màu gì?",
+     "B|黄色 的， 不但 好看， 而且 不 太 贵。|huángsè de, búdàn hǎokàn, érqiě bú tài guì.|Màu vàng, không những đẹp mà còn không đắt lắm."
+    ],
+    "qs": [
+     {
+      "id": "n39-6-c1",
+      "q": "小文 为什么 要 买 新 裙子？|Xiǎo Wén wèishénme yào mǎi xīn qúnzi?|Vì sao Tiểu Văn phải mua váy mới?",
+      "o": [
+       "哥哥 要 结婚|gēge yào jiéhūn",
+       "要 去 旅游|yào qù lǚyóu",
+       "裙子 旧 了|qúnzi jiù le"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Anh trai Tiểu Văn tháng sau cưới, nên Tiểu Văn mua váy mới.",
+       "n": [
+        "Hội thoại không nhắc tới đi du lịch.",
+        "Hội thoại không nói váy cũ."
+       ],
+       "g": "结婚 = kết hôn · 不但…而且… = không những… mà còn…"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n39-7",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 现在 多少 公斤？|Dàmíng, nǐ xiànzài duōshao gōngjīn?|Đại Minh, bây giờ cậu bao nhiêu cân?",
+     "B|七十 公斤， 比 去年 瘦 了。|qīshí gōngjīn, bǐ qùnián shòu le.|Bảy mươi cân, gầy hơn năm ngoái.",
+     "A|你 每 天 骑 自行车 上班 吧？|nǐ měi tiān qí zìxíngchē shàngbān ba?|Ngày nào cậu cũng đạp xe đi làm phải không?",
+     "B|对， 不但 很 方便， 而且 能 锻炼 身体。|duì, búdàn hěn fāngbiàn, érqiě néng duànliàn shēntǐ.|Đúng, không những tiện mà còn rèn luyện được sức khỏe."
+    ],
+    "qs": [
+     {
+      "id": "n39-7-c1",
+      "q": "大明 现在 多少 公斤？|Dàmíng xiànzài duōshao gōngjīn?|Đại Minh bây giờ bao nhiêu cân?",
+      "o": [
+       "七十 公斤|qīshí gōngjīn",
+       "十七 公斤|shíqī gōngjīn",
+       "七十 斤|qīshí jīn"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 七十公斤.",
+       "n": [
+        "十七 là mười bảy, ngược thứ tự với 七十.",
+        "斤 là nửa cân, 七十斤 chỉ là 35 kg."
+       ],
+       "g": "公斤 = ki-lô-gam · 骑 = đạp, cưỡi · 不但…而且… = không những… mà còn…"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n39-8",
+    "d": "cau",
+    "lines": [
+     "|这 家 商店 的 水果 又 新鲜 又 便宜， 我 买 了 三 斤 香蕉， 一共 十二 块。|zhè jiā shāngdiàn de shuǐguǒ yòu xīnxiān yòu piányi, wǒ mǎi le sān jīn xiāngjiāo, yígòng shí'èr kuài.|Hoa quả cửa hàng này vừa tươi vừa rẻ, tôi mua ba cân chuối, tổng cộng mười hai tệ."
+    ],
+    "qs": [
+     {
+      "id": "n39-8-c1",
+      "q": "说话 人 买 了 多少 香蕉？|shuōhuà rén mǎi le duōshao xiāngjiāo?|Người nói mua bao nhiêu chuối?",
+      "o": [
+       "三 斤|sān jīn",
+       "两 斤|liǎng jīn",
+       "十二 斤|shí'èr jīn"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 买了三斤香蕉.",
+       "n": [
+        "Đoạn nói không nhắc tới 两斤.",
+        "十二 là số tiền (十二块), không phải số cân."
+       ],
+       "g": "新鲜 = tươi · 斤 = cân · 一共 = tổng cộng"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n39-9",
+    "d": "cau",
+    "lines": [
+     "|天气 热 极 了， 我 想 喝 一点儿 冰 的 饮料， 再 吃 一 块 西瓜。|tiānqì rè jí le, wǒ xiǎng hē yìdiǎnr bīng de yǐnliào, zài chī yí kuài xīguā.|Trời nóng quá, tôi muốn uống chút đồ uống lạnh, rồi ăn thêm một miếng dưa hấu."
+    ],
+    "qs": [
+     {
+      "id": "n39-9-c1",
+      "q": "说话 人 想 喝 什么？|shuōhuà rén xiǎng hē shénme?|Người nói muốn uống gì?",
+      "o": [
+       "冰 的 饮料|bīng de yǐnliào",
+       "热 的 茶|rè de chá",
+       "牛奶|niúnǎi"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 想喝一点儿冰的饮料.",
+       "n": [
+        "热 là trời nóng, không phải trà nóng.",
+        "Đoạn nói không nhắc tới 牛奶."
+       ],
+       "g": "…极了 = cực kỳ… · 冰 = lạnh (đá) · 西瓜 = dưa hấu"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n39-10",
+    "d": "cau",
+    "lines": [
+     "|我 的 手机 太 旧 了， 常常 开机 很 慢， 我 决定 买 一 个 新 的。|wǒ de shǒujī tài jiù le, chángcháng kāijī hěn màn, wǒ juédìng mǎi yí ge xīn de.|Điện thoại của tôi cũ quá rồi, thường mở máy rất chậm, tôi quyết định mua cái mới."
+    ],
+    "qs": [
+     {
+      "id": "n39-10-c1",
+      "q": "说话 人 为什么 要 买 新 手机？|shuōhuà rén wèishénme yào mǎi xīn shǒujī?|Vì sao người nói muốn mua điện thoại mới?",
+      "o": [
+       "手机 太 旧 了|shǒujī tài jiù le",
+       "手机 丢 了|shǒujī diū le",
+       "手机 太 贵 了|shǒujī tài guì le"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 我的手机太旧了.",
+       "n": [
+        "Đoạn nói không nhắc tới mất điện thoại.",
+        "Đoạn nói không nhắc tới giá."
+       ],
+       "g": "旧 = cũ · 开机 = mở máy · 决定 = quyết định"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "40": {
+  "texts": [
+   {
+    "id": "n40-1",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 听说 你 住院 了？|Dàmíng, tīngshuō nǐ zhùyuàn le?|Đại Minh, nghe nói cậu nằm viện à?",
+     "B|对， 我 明天 就 出院 了。|duì, wǒ míngtiān jiù chūyuàn le.|Ừ, mai mình ra viện rồi."
+    ],
+    "qs": [
+     {
+      "id": "n40-1-c1",
+      "q": "大明 什么 时候 出院？|Dàmíng shénme shíhou chūyuàn?|Khi nào Đại Minh ra viện?",
+      "o": [
+       "明天|míngtiān",
+       "今天|jīntiān",
+       "下 个 星期|xià ge xīngqī"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 我明天就出院了.",
+       "n": [
+        "Đại Minh nói ngày mai, không phải hôm nay.",
+        "Hội thoại không nhắc tới tuần sau."
+       ],
+       "g": "住院 = nằm viện · 出院 = ra viện"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n40-2",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 你 怎么 了？|Xiǎo Wén, nǐ zěnme le?|Tiểu Văn, cậu sao thế?",
+     "B|我 感冒 了， 还 有点儿 发烧。|wǒ gǎnmào le, hái yǒudiǎnr fāshāo.|Mình bị cảm, còn hơi sốt."
+    ],
+    "qs": [
+     {
+      "id": "n40-2-c1",
+      "q": "小文 怎么 了？|Xiǎo Wén zěnme le?|Tiểu Văn làm sao?",
+      "o": [
+       "感冒 了|gǎnmào le",
+       "腿 疼|tuǐ téng",
+       "耳朵 疼|ěrduo téng"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 我感冒了.",
+       "n": [
+        "Hội thoại không nhắc tới 腿.",
+        "Hội thoại không nhắc tới 耳朵."
+       ],
+       "g": "感冒 = cảm cúm · 发烧 = sốt"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n40-3",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 最近 你 怎么 不 去 打 羽毛球 了？|Dàmíng, zuìjìn nǐ zěnme bú qù dǎ yǔmáoqiú le?|Đại Minh, dạo này sao cậu không đi đánh cầu lông nữa?",
+     "B|我 的 腿 有点儿 疼， 医生 说 要 多 休息。|wǒ de tuǐ yǒudiǎnr téng, yīshēng shuō yào duō xiūxi.|Chân mình hơi đau, bác sĩ bảo phải nghỉ nhiều."
+    ],
+    "qs": [
+     {
+      "id": "n40-3-c1",
+      "q": "大明 为什么 不 去 打 羽毛球？|Dàmíng wèishénme bú qù dǎ yǔmáoqiú?|Vì sao Đại Minh không đi đánh cầu lông?",
+      "o": [
+       "腿 疼|tuǐ téng",
+       "太 忙 了|tài máng le",
+       "不 喜欢|bù xǐhuan"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 我的腿有点儿疼.",
+       "n": [
+        "Hội thoại không nói Đại Minh bận.",
+        "Hội thoại không nói Đại Minh không thích."
+       ],
+       "g": "最近 = dạo này · 羽毛球 = cầu lông · 腿 = chân"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n40-4",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 别 担心， 你 的 身体 很 健康。|Xiǎo Wén, bié dānxīn, nǐ de shēntǐ hěn jiànkāng.|Tiểu Văn, đừng lo, sức khỏe của cậu rất tốt.",
+     "B|太 好 了， 我 心里 很 开心。|tài hǎo le, wǒ xīnli hěn kāixīn.|Tốt quá, trong lòng mình rất vui."
+    ],
+    "qs": [
+     {
+      "id": "n40-4-c1",
+      "q": "小文 现在 心里 怎么样？|Xiǎo Wén xiànzài xīnli zěnmeyàng?|Trong lòng Tiểu Văn bây giờ thế nào?",
+      "o": [
+       "很 开心|hěn kāixīn",
+       "很 担心|hěn dānxīn",
+       "很 难过|hěn nánguò"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 我心里很开心.",
+       "n": [
+        "别担心 = đừng lo, nên Tiểu Văn không còn lo.",
+        "Hội thoại không nói Tiểu Văn buồn."
+       ],
+       "g": "担心 = lo lắng · 健康 = khỏe mạnh · 开心 = vui vẻ"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n40-5",
+    "d": "hoi",
+    "lines": [
+     "A|医生， 我 今天 突然 发烧 了。|yīshēng, wǒ jīntiān tūrán fāshāo le.|Bác sĩ ơi, hôm nay tôi đột nhiên bị sốt.",
+     "B|你 最近 睡觉 怎么样？|nǐ zuìjìn shuìjiào zěnmeyàng?|Dạo này anh ngủ thế nào?",
+     "A|不 太 好， 每 天 一 点 才 睡。|bú tài hǎo, měi tiān yì diǎn cái shuì.|Không tốt lắm, ngày nào cũng một giờ sáng mới ngủ.",
+     "B|这 种 习惯 不 好， 以后 要 早 一点儿 睡。|zhè zhǒng xíguàn bù hǎo, yǐhòu yào zǎo yìdiǎnr shuì.|Thói quen này không tốt, sau này phải ngủ sớm hơn."
+    ],
+    "qs": [
+     {
+      "id": "n40-5-c1",
+      "q": "医生 说 以后 要 怎么样？|yīshēng shuō yǐhòu yào zěnmeyàng?|Bác sĩ nói sau này phải thế nào?",
+      "o": [
+       "早 一点儿 睡|zǎo yìdiǎnr shuì",
+       "多 吃 药|duō chī yào",
+       "多 运动|duō yùndòng"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Bác sĩ nói 以后要早一点儿睡.",
+       "n": [
+        "Hội thoại không nhắc tới uống thuốc.",
+        "Hội thoại không nhắc tới vận động."
+       ],
+       "g": "突然 = đột nhiên · 种 = loại · 习惯 = thói quen · 以后 = sau này"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n40-6",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 你 每 天 去 体育馆 吗？|Xiǎo Wén, nǐ měi tiān qù tǐyùguǎn ma?|Tiểu Văn, ngày nào cậu cũng đến nhà thi đấu à?",
+     "B|差不多 每 天 都 去， 我 打 羽毛球。|chàbuduō měi tiān dōu qù, wǒ dǎ yǔmáoqiú.|Gần như ngày nào cũng đi, mình đánh cầu lông.",
+     "A|打 多 长 时间？|dǎ duō cháng shíjiān?|Đánh bao lâu?",
+     "B|一 个 小时。|yí ge xiǎoshí.|Một tiếng."
+    ],
+    "qs": [
+     {
+      "id": "n40-6-c1",
+      "q": "小文 在 体育馆 做 什么？|Xiǎo Wén zài tǐyùguǎn zuò shénme?|Tiểu Văn làm gì ở nhà thi đấu?",
+      "o": [
+       "打 羽毛球|dǎ yǔmáoqiú",
+       "游泳|yóuyǒng",
+       "跑步|pǎobù"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 我打羽毛球.",
+       "n": [
+        "Hội thoại không nhắc tới 游泳.",
+        "Hội thoại không nhắc tới 跑步."
+       ],
+       "g": "体育馆 = nhà thi đấu · 差不多 = gần như"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n40-7",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 出院 以后 要 注意 什么？|Dàmíng, nǐ chūyuàn yǐhòu yào zhùyì shénme?|Đại Minh, ra viện rồi cậu phải chú ý gì?",
+     "B|医生 说 要 多 休息， 不 能 太 累。|yīshēng shuō yào duō xiūxi, bù néng tài lèi.|Bác sĩ bảo phải nghỉ ngơi nhiều, không được quá mệt.",
+     "A|其他 的 呢？|qítā de ne?|Còn gì khác không?",
+     "B|还 要 多 吃 水果。|hái yào duō chī shuǐguǒ.|Còn phải ăn nhiều hoa quả."
+    ],
+    "qs": [
+     {
+      "id": "n40-7-c1",
+      "q": "大明 出院 以后 要 注意 什么？|Dàmíng chūyuàn yǐhòu yào zhùyì shénme?|Ra viện rồi Đại Minh phải chú ý gì?",
+      "o": [
+       "多 休息|duō xiūxi",
+       "多 运动|duō yùndòng",
+       "多 工作|duō gōngzuò"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 医生说要多休息.",
+       "n": [
+        "Hội thoại không nhắc tới vận động.",
+        "Bác sĩ nói 不能太累, không phải làm việc nhiều."
+       ],
+       "g": "注意 = chú ý · 其他 = khác"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n40-8",
+    "d": "cau",
+    "lines": [
+     "|我 奶奶 住院 了， 我 很 担心。 今天 医生 说 奶奶 差不多 好 了， 下 个 星期 就 可以 出院。|wǒ nǎinai zhùyuàn le, wǒ hěn dānxīn. jīntiān yīshēng shuō nǎinai chàbuduō hǎo le, xià ge xīngqī jiù kěyǐ chūyuàn.|Bà tôi nằm viện, tôi rất lo. Hôm nay bác sĩ nói bà gần khỏi rồi, tuần sau là có thể ra viện."
+    ],
+    "qs": [
+     {
+      "id": "n40-8-c1",
+      "q": "奶奶 什么 时候 可以 出院？|nǎinai shénme shíhou kěyǐ chūyuàn?|Khi nào bà có thể ra viện?",
+      "o": [
+       "下 个 星期|xià ge xīngqī",
+       "今天|jīntiān",
+       "明天|míngtiān"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 下个星期就可以出院.",
+       "n": [
+        "今天 là lúc bác sĩ nói, không phải ngày ra viện.",
+        "Đoạn nói không nhắc tới 明天."
+       ],
+       "g": "担心 = lo lắng · 差不多 = gần như · 出院 = ra viện"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n40-9",
+    "d": "cau",
+    "lines": [
+     "|健康 很 重要。 我 每 天 早上 跑步， 晚上 十 点 就 睡觉， 这 是 我 的 好 习惯。|jiànkāng hěn zhòngyào. wǒ měi tiān zǎoshang pǎobù, wǎnshang shí diǎn jiù shuìjiào, zhè shì wǒ de hǎo xíguàn.|Sức khỏe rất quan trọng. Sáng nào tôi cũng chạy bộ, tối mười giờ là ngủ, đó là thói quen tốt của tôi."
+    ],
+    "qs": [
+     {
+      "id": "n40-9-c1",
+      "q": "说话 人 每 天 早上 做 什么？|shuōhuà rén měi tiān zǎoshang zuò shénme?|Sáng nào người nói cũng làm gì?",
+      "o": [
+       "跑步|pǎobù",
+       "打 羽毛球|dǎ yǔmáoqiú",
+       "游泳|yóuyǒng"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 每天早上跑步.",
+       "n": [
+        "Đoạn nói không nhắc tới cầu lông.",
+        "Đoạn nói không nhắc tới 游泳."
+       ],
+       "g": "健康 = sức khỏe · 习惯 = thói quen"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n40-10",
+    "d": "cau",
+    "lines": [
+     "|最近 天气 很 冷， 很 多 人 感冒 了， 大家 要 注意 身体。|zuìjìn tiānqì hěn lěng, hěn duō rén gǎnmào le, dàjiā yào zhùyì shēntǐ.|Dạo này trời rất lạnh, nhiều người bị cảm, mọi người phải chú ý sức khỏe."
+    ],
+    "qs": [
+     {
+      "id": "n40-10-c1",
+      "q": "很 多 人 怎么 了？|hěn duō rén zěnme le?|Nhiều người làm sao?",
+      "o": [
+       "感冒 了|gǎnmào le",
+       "住院 了|zhùyuàn le",
+       "胖 了|pàng le"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 很多人感冒了.",
+       "n": [
+        "Đoạn nói không nhắc tới nằm viện.",
+        "Đoạn nói không nhắc tới béo."
+       ],
+       "g": "最近 = dạo này · 感冒 = cảm · 注意 = chú ý"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "41": {
+  "texts": [
+   {
+    "id": "n41-1",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 参加 运动会 吗？|Dàmíng, nǐ cānjiā yùndònghuì ma?|Đại Minh, cậu tham gia hội thao không?",
+     "B|参加， 我 参加 网球 比赛。|cānjiā, wǒ cānjiā wǎngqiú bǐsài.|Có, mình tham gia thi quần vợt."
+    ],
+    "qs": [
+     {
+      "id": "n41-1-c1",
+      "q": "大明 参加 什么 比赛？|Dàmíng cānjiā shénme bǐsài?|Đại Minh tham gia thi môn gì?",
+      "o": [
+       "网球|wǎngqiú",
+       "羽毛球|yǔmáoqiú",
+       "足球|zúqiú"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 我参加网球比赛.",
+       "n": [
+        "Hội thoại không nhắc tới cầu lông.",
+        "Hội thoại không nhắc tới bóng đá."
+       ],
+       "g": "参加 = tham gia · 运动会 = hội thao · 网球 = quần vợt"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n41-2",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 昨天 的 比赛 成绩 怎么样？|Xiǎo Wén, zuótiān de bǐsài chéngjì zěnmeyàng?|Tiểu Văn, thành tích trận đấu hôm qua thế nào?",
+     "B|很 好， 我们 得分 最 多。|hěn hǎo, wǒmen défēn zuì duō.|Rất tốt, chúng mình ghi điểm nhiều nhất."
+    ],
+    "qs": [
+     {
+      "id": "n41-2-c1",
+      "q": "昨天 比赛 的 成绩 怎么样？|zuótiān bǐsài de chéngjì zěnmeyàng?|Thành tích trận đấu hôm qua thế nào?",
+      "o": [
+       "很 好|hěn hǎo",
+       "不 好|bù hǎo",
+       "还 没有 成绩|hái méiyǒu chéngjì"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 很好，我们得分最多.",
+       "n": [
+        "Ngược nghĩa với 很好.",
+        "Trận đấu là hôm qua và đã có kết quả."
+       ],
+       "g": "成绩 = thành tích · 得分 = ghi điểm"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n41-3",
+    "d": "hoi",
+    "lines": [
+     "A|球场 上 好多 人 啊！|qiúchǎng shang hǎoduō rén a!|Trên sân bóng đông người quá!",
+     "B|对， 校园 里 的 网球 比赛 开始 了。|duì, xiàoyuán li de wǎngqiú bǐsài kāishǐ le.|Ừ, giải quần vợt trong trường bắt đầu rồi."
+    ],
+    "qs": [
+     {
+      "id": "n41-3-c1",
+      "q": "球场 上 为什么 人 很 多？|qiúchǎng shang wèishénme rén hěn duō?|Vì sao trên sân bóng đông người?",
+      "o": [
+       "网球 比赛 开始 了|wǎngqiú bǐsài kāishǐ le",
+       "运动会 结束 了|yùndònghuì jiéshù le",
+       "在 上 体育 课|zài shàng tǐyù kè"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Người thứ hai nói 网球比赛开始了.",
+       "n": [
+        "Hội thoại nói bắt đầu, không phải kết thúc.",
+        "Hội thoại không nhắc tới giờ thể dục."
+       ],
+       "g": "好多 = rất nhiều · 球场 = sân bóng · 校园 = khuôn viên trường"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n41-4",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 明天 比赛， 你 紧张 吗？|Dàmíng, míngtiān bǐsài, nǐ jǐnzhāng ma?|Đại Minh, mai thi đấu rồi, cậu có căng thẳng không?",
+     "B|很 紧张， 我 昨天 几乎 没 睡觉。|hěn jǐnzhāng, wǒ zuótiān jīhū méi shuìjiào.|Căng thẳng lắm, hôm qua mình gần như không ngủ."
+    ],
+    "qs": [
+     {
+      "id": "n41-4-c1",
+      "q": "大明 怎么样？|Dàmíng zěnmeyàng?|Đại Minh thế nào?",
+      "o": [
+       "很 紧张|hěn jǐnzhāng",
+       "不 紧张|bù jǐnzhāng",
+       "睡 得 很 好|shuì de hěn hǎo"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 很紧张.",
+       "n": [
+        "Ngược nghĩa với 很紧张.",
+        "Đại Minh nói 几乎没睡觉."
+       ],
+       "g": "紧张 = căng thẳng · 几乎 = gần như"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n41-5",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 你 每 天 练 多 长 时间 网球？|Xiǎo Wén, nǐ měi tiān liàn duō cháng shíjiān wǎngqiú?|Tiểu Văn, mỗi ngày cậu tập quần vợt bao lâu?",
+     "B|两 个 小时。|liǎng ge xiǎoshí.|Hai tiếng.",
+     "A|为什么 每 天 练 两 个 小时？|wèishénme měi tiān liàn liǎng ge xiǎoshí?|Sao ngày nào cũng tập hai tiếng?",
+     "B|为了 参加 下 个 月 的 比赛。|wèile cānjiā xià ge yuè de bǐsài.|Để tham gia giải đấu tháng sau."
+    ],
+    "qs": [
+     {
+      "id": "n41-5-c1",
+      "q": "小文 为什么 每 天 练 网球？|Xiǎo Wén wèishénme měi tiān liàn wǎngqiú?|Vì sao ngày nào Tiểu Văn cũng tập quần vợt?",
+      "o": [
+       "为了 参加 比赛|wèile cānjiā bǐsài",
+       "为了 锻炼 身体|wèile duànliàn shēntǐ",
+       "为了 认识 朋友|wèile rènshi péngyou"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Tiểu Văn nói 为了参加下个月的比赛.",
+       "n": [
+        "Hội thoại không nhắc tới rèn luyện sức khỏe.",
+        "Hội thoại không nhắc tới làm quen bạn."
+       ],
+       "g": "练 = tập · 为了 = để (mục đích)"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n41-6",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 比赛 以后 我们 去 喝 啤酒 吧。|Dàmíng, bǐsài yǐhòu wǒmen qù hē píjiǔ ba.|Đại Minh, thi đấu xong mình đi uống bia nhé.",
+     "B|不行， 明天 还 有 比赛。|bùxíng, míngtiān hái yǒu bǐsài.|Không được, mai còn có trận đấu.",
+     "A|只是 喝 一点儿。|zhǐshì hē yìdiǎnr.|Chỉ uống một chút thôi mà.",
+     "B|也 不行， 这 会 影响 成绩。|yě bùxíng, zhè huì yǐngxiǎng chéngjì.|Cũng không được, việc này sẽ ảnh hưởng thành tích."
+    ],
+    "qs": [
+     {
+      "id": "n41-6-c1",
+      "q": "大明 为什么 不 去 喝 啤酒？|Dàmíng wèishénme bú qù hē píjiǔ?|Vì sao Đại Minh không đi uống bia?",
+      "o": [
+       "明天 还 有 比赛|míngtiān hái yǒu bǐsài",
+       "不 喜欢 啤酒|bù xǐhuan píjiǔ",
+       "身体 不 舒服|shēntǐ bù shūfu"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 明天还有比赛.",
+       "n": [
+        "Hội thoại không nói Đại Minh không thích bia.",
+        "Hội thoại không nhắc tới sức khỏe."
+       ],
+       "g": "啤酒 = bia · 只是 = chỉ là · 影响 = ảnh hưởng"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n41-7",
+    "d": "hoi",
+    "lines": [
+     "A|你 知道 刘长春 吗？|nǐ zhīdào Liú Chángchūn ma?|Bạn có biết Lưu Trường Xuân không?",
+     "B|知道， 他 是 很 早 以前 的 中国 运动员。|zhīdào, tā shì hěn zǎo yǐqián de Zhōngguó yùndòngyuán.|Biết, ông ấy là vận động viên Trung Quốc từ rất lâu trước đây.",
+     "A|他 参加 过 奥运会 吗？|tā cānjiā guo Àoyùnhuì ma?|Ông ấy từng tham gia Thế vận hội chưa?",
+     "B|参加 过， 很 多 人 都 知道 他。|cānjiā guo, hěn duō rén dōu zhīdào tā.|Từng tham gia rồi, nhiều người biết ông ấy."
+    ],
+    "qs": [
+     {
+      "id": "n41-7-c1",
+      "q": "刘长春 是 什么 人？|Liú Chángchūn shì shénme rén?|Lưu Trường Xuân là người thế nào?",
+      "o": [
+       "运动员|yùndòngyuán",
+       "老师|lǎoshī",
+       "医生|yīshēng"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Người thứ hai nói 他是很早以前的中国运动员.",
+       "n": [
+        "Hội thoại không nhắc tới 老师.",
+        "Hội thoại không nhắc tới 医生."
+       ],
+       "g": "运动员 = vận động viên · 奥运会 = Thế vận hội · 以前 = trước đây"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n41-8",
+    "d": "cau",
+    "lines": [
+     "|我们 学校 的 运动会 主要 有 跑步、 游泳 和 网球， 好多 同学 都 参加 了。|wǒmen xuéxiào de yùndònghuì zhǔyào yǒu pǎobù, yóuyǒng hé wǎngqiú, hǎoduō tóngxué dōu cānjiā le.|Hội thao trường chúng tôi chủ yếu có chạy, bơi và quần vợt, rất nhiều bạn đã tham gia."
+    ],
+    "qs": [
+     {
+      "id": "n41-8-c1",
+      "q": "运动会 主要 有 什么？|yùndònghuì zhǔyào yǒu shénme?|Hội thao chủ yếu có những gì?",
+      "o": [
+       "跑步、 游泳 和 网球|pǎobù, yóuyǒng hé wǎngqiú",
+       "足球 和 篮球|zúqiú hé lánqiú",
+       "羽毛球 和 网球|yǔmáoqiú hé wǎngqiú"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 主要有跑步、游泳和网球.",
+       "n": [
+        "Đoạn nói không nhắc tới bóng đá và bóng rổ.",
+        "Có 网球 nhưng đoạn nói không nhắc tới cầu lông."
+       ],
+       "g": "主要 = chủ yếu · 好多 = rất nhiều"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n41-9",
+    "d": "cau",
+    "lines": [
+     "|这 次 比赛 我 很 紧张， 成绩 不 太 好， 但是 我 学 到 了 很 多。|zhè cì bǐsài wǒ hěn jǐnzhāng, chéngjì bú tài hǎo, dànshì wǒ xué dào le hěn duō.|Lần thi đấu này tôi rất căng thẳng, thành tích không tốt lắm, nhưng tôi học được rất nhiều."
+    ],
+    "qs": [
+     {
+      "id": "n41-9-c1",
+      "q": "说话 人 这 次 的 成绩 怎么样？|shuōhuà rén zhè cì de chéngjì zěnmeyàng?|Thành tích lần này của người nói thế nào?",
+      "o": [
+       "不 太 好|bú tài hǎo",
+       "很 好|hěn hǎo",
+       "比 以前 好|bǐ yǐqián hǎo"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 成绩不太好.",
+       "n": [
+        "Ngược nghĩa với 不太好.",
+        "Đoạn nói không so với trước đây."
+       ],
+       "g": "紧张 = căng thẳng · 成绩 = thành tích"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n41-10",
+    "d": "cau",
+    "lines": [
+     "|为了 参加 世界 比赛， 这 个 运动员 每 天 练习 五 个 小时。|wèile cānjiā shìjiè bǐsài, zhè ge yùndòngyuán měi tiān liànxí wǔ ge xiǎoshí.|Để tham gia giải đấu thế giới, vận động viên này mỗi ngày luyện tập năm tiếng."
+    ],
+    "qs": [
+     {
+      "id": "n41-10-c1",
+      "q": "运动员 每 天 练习 几 个 小时？|yùndòngyuán měi tiān liànxí jǐ ge xiǎoshí?|Vận động viên mỗi ngày luyện tập mấy tiếng?",
+      "o": [
+       "五 个 小时|wǔ ge xiǎoshí",
+       "两 个 小时|liǎng ge xiǎoshí",
+       "十 个 小时|shí ge xiǎoshí"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 每天练习五个小时.",
+       "n": [
+        "Đoạn nói không nhắc tới 两个小时.",
+        "Đoạn nói không nhắc tới 十个小时."
+       ],
+       "g": "为了 = để · 世界 = thế giới · 练习 = luyện tập"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "42": {
+  "texts": [
+   {
+    "id": "n42-1",
+    "d": "hoi",
+    "lines": [
+     "A|王 老师， 今天 的 作业 是 什么？|Wáng lǎoshī, jīntiān de zuòyè shì shénme?|Cô Vương, bài tập hôm nay là gì ạ?",
+     "B|把 黑板 上 的 句子 写 三 遍。|bǎ hēibǎn shang de jùzi xiě sān biàn.|Viết các câu trên bảng ba lượt."
+    ],
+    "qs": [
+     {
+      "id": "n42-1-c1",
+      "q": "今天 的 作业 是 什么？|jīntiān de zuòyè shì shénme?|Bài tập hôm nay là gì?",
+      "o": [
+       "写 黑板 上 的 句子|xiě hēibǎn shang de jùzi",
+       "复习 数学|fùxí shùxué",
+       "写 对话|xiě duìhuà"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Cô Vương nói 把黑板上的句子写三遍.",
+       "n": [
+        "Hội thoại không nhắc tới toán.",
+        "Phải viết câu trên bảng, không phải viết hội thoại."
+       ],
+       "g": "作业 = bài tập · 把 = đem (câu chữ 把) · 遍 = lượt"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n42-2",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 去 哪儿？|Dàmíng, nǐ qù nǎr?|Đại Minh, cậu đi đâu?",
+     "B|去 办公室 找 王 老师， 我 有 问题 不 清楚。|qù bàngōngshì zhǎo Wáng lǎoshī, wǒ yǒu wèntí bù qīngchu.|Đến văn phòng tìm cô Vương, mình có chỗ chưa rõ."
+    ],
+    "qs": [
+     {
+      "id": "n42-2-c1",
+      "q": "大明 去 办公室 做 什么？|Dàmíng qù bàngōngshì zuò shénme?|Đại Minh đến văn phòng làm gì?",
+      "o": [
+       "找 王 老师|zhǎo Wáng lǎoshī",
+       "打 电话|dǎ diànhuà",
+       "写 作业|xiě zuòyè"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 去办公室找王老师.",
+       "n": [
+        "Hội thoại không nhắc tới gọi điện.",
+        "Hội thoại không nhắc tới làm bài tập."
+       ],
+       "g": "办公室 = văn phòng · 清楚 = rõ ràng"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n42-3",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 你 几 年级 了？|Xiǎo Wén, nǐ jǐ niánjí le?|Tiểu Văn, em học lớp mấy rồi?",
+     "B|三 年级， 我 最 喜欢 历史 课。|sān niánjí, wǒ zuì xǐhuan lìshǐ kè.|Lớp ba, em thích nhất môn lịch sử."
+    ],
+    "qs": [
+     {
+      "id": "n42-3-c1",
+      "q": "小文 最 喜欢 什么 课？|Xiǎo Wén zuì xǐhuan shénme kè?|Tiểu Văn thích nhất môn gì?",
+      "o": [
+       "历史|lìshǐ",
+       "数学|shùxué",
+       "体育|tǐyù"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 我最喜欢历史课.",
+       "n": [
+        "Hội thoại không nhắc tới toán.",
+        "Hội thoại không nhắc tới thể dục."
+       ],
+       "g": "年级 = lớp, khối · 历史 = lịch sử"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n42-4",
+    "d": "hoi",
+    "lines": [
+     "A|这 个 字 你 认识 吗？|zhè ge zì nǐ rènshi ma?|Chữ này bạn có biết không?",
+     "B|不 认识， 我们 看 一下儿 字典 吧。|bú rènshi, wǒmen kàn yíxiàr zìdiǎn ba.|Không biết, mình xem từ điển đi."
+    ],
+    "qs": [
+     {
+      "id": "n42-4-c1",
+      "q": "他们 要 看 什么？|tāmen yào kàn shénme?|Họ định xem gì?",
+      "o": [
+       "字典|zìdiǎn",
+       "笔记|bǐjì",
+       "黑板|hēibǎn"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Người thứ hai nói 我们看一下儿字典吧.",
+       "n": [
+        "Hội thoại không nhắc tới 笔记.",
+        "Hội thoại không nhắc tới 黑板."
+       ],
+       "g": "字典 = từ điển (chữ) · 认识 = biết, nhận ra"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n42-5",
+    "d": "hoi",
+    "lines": [
+     "A|王 老师， 我 的 汉语 水平 怎么 提高？|Wáng lǎoshī, wǒ de Hànyǔ shuǐpíng zěnme tígāo?|Cô Vương, làm sao nâng cao trình độ tiếng Trung của em ạ?",
+     "B|你 要 多 听， 多 说。|nǐ yào duō tīng, duō shuō.|Em phải nghe nhiều, nói nhiều.",
+     "A|我 一般 只 看 书。|wǒ yìbān zhǐ kàn shū.|Em thường chỉ đọc sách.",
+     "B|看 书 也 好， 但是 还 要 多 跟 中国 人 说话。|kàn shū yě hǎo, dànshì hái yào duō gēn Zhōngguó rén shuōhuà.|Đọc sách cũng tốt, nhưng còn phải nói chuyện nhiều với người Trung Quốc."
+    ],
+    "qs": [
+     {
+      "id": "n42-5-c1",
+      "q": "王 老师 说 还 要 多 做 什么？|Wáng lǎoshī shuō hái yào duō zuò shénme?|Cô Vương nói còn phải làm nhiều gì?",
+      "o": [
+       "跟 中国 人 说话|gēn Zhōngguó rén shuōhuà",
+       "看 书|kàn shū",
+       "写 句子|xiě jùzi"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Cô Vương nói 还要多跟中国人说话.",
+       "n": [
+        "Đọc sách là việc người học vẫn làm; cô nói còn phải làm thêm việc khác.",
+        "Hội thoại không nhắc tới viết câu."
+       ],
+       "g": "提高 = nâng cao · 水平 = trình độ · 一般 = thường"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n42-6",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 你 前年 就 来 中国 了 吗？|Xiǎo Wén, nǐ qiánnián jiù lái Zhōngguó le ma?|Tiểu Văn, từ năm kia cậu đã sang Trung Quốc rồi à?",
+     "B|对， 前年 九 月 来 的。|duì, qiánnián jiǔ yuè lái de.|Ừ, tháng chín năm kia mình sang.",
+     "A|你 打算 什么 时候 回 国？|nǐ dǎsuàn shénme shíhou huí guó?|Cậu định khi nào về nước?",
+     "B|后年， 我 要 先 学 好 语言。|hòunián, wǒ yào xiān xué hǎo yǔyán.|Năm sau nữa, mình phải học giỏi ngôn ngữ trước đã."
+    ],
+    "qs": [
+     {
+      "id": "n42-6-c1",
+      "q": "小文 什么 时候 回 国？|Xiǎo Wén shénme shíhou huí guó?|Khi nào Tiểu Văn về nước?",
+      "o": [
+       "后年|hòunián",
+       "前年|qiánnián",
+       "明年|míngnián"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Tiểu Văn nói 后年.",
+       "n": [
+        "前年 là năm Tiểu Văn sang Trung Quốc.",
+        "Hội thoại không nhắc tới 明年."
+       ],
+       "g": "前年 = năm kia · 后年 = năm sau nữa · 语言 = ngôn ngữ"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n42-7",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 遇到 问题 一般 怎么 办？|Dàmíng, nǐ yùdào wèntí yìbān zěnme bàn?|Đại Minh, gặp vấn đề cậu thường làm thế nào?",
+     "B|先 看 笔记， 再 问 老师。|xiān kàn bǐjì, zài wèn lǎoshī.|Xem vở ghi trước, rồi hỏi thầy cô.",
+     "A|老师 讲 得 清楚 吗？|lǎoshī jiǎng de qīngchu ma?|Thầy cô giảng có rõ không?",
+     "B|当然 清楚， 王 老师 讲 得 很 好。|dāngrán qīngchu, Wáng lǎoshī jiǎng de hěn hǎo.|Đương nhiên rõ, cô Vương giảng rất hay."
+    ],
+    "qs": [
+     {
+      "id": "n42-7-c1",
+      "q": "大明 遇到 问题 先 做 什么？|Dàmíng yùdào wèntí xiān zuò shénme?|Gặp vấn đề Đại Minh làm gì trước?",
+      "o": [
+       "看 笔记|kàn bǐjì",
+       "问 老师|wèn lǎoshī",
+       "看 字典|kàn zìdiǎn"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 先看笔记.",
+       "n": [
+        "问老师 là việc làm sau (再).",
+        "Hội thoại không nhắc tới 字典."
+       ],
+       "g": "遇到 = gặp phải · 笔记 = vở ghi · 讲 = giảng · 当然 = đương nhiên"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n42-8",
+    "d": "cau",
+    "lines": [
+     "|王 老师 要求 我们 每 天 复习 一 个 小时， 把 新 句子 读 五 遍。|Wáng lǎoshī yāoqiú wǒmen měi tiān fùxí yí ge xiǎoshí, bǎ xīn jùzi dú wǔ biàn.|Cô Vương yêu cầu chúng tôi mỗi ngày ôn tập một tiếng, đọc câu mới năm lượt."
+    ],
+    "qs": [
+     {
+      "id": "n42-8-c1",
+      "q": "新 句子 要 读 几 遍？|xīn jùzi yào dú jǐ biàn?|Câu mới phải đọc mấy lượt?",
+      "o": [
+       "五 遍|wǔ biàn",
+       "一 遍|yí biàn",
+       "三 遍|sān biàn"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 把新句子读五遍.",
+       "n": [
+        "一 là 一个小时 ôn tập, không phải số lượt đọc.",
+        "Đoạn nói không nhắc tới 三遍."
+       ],
+       "g": "要求 = yêu cầu · 复习 = ôn tập · 遍 = lượt"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n42-9",
+    "d": "cau",
+    "lines": [
+     "|我 弟弟 上 二 年级， 他 学习 很 努力， 数学 成绩 特别 好。|wǒ dìdi shàng èr niánjí, tā xuéxí hěn nǔlì, shùxué chéngjì tèbié hǎo.|Em trai tôi học lớp hai, em ấy học rất chăm, điểm toán đặc biệt tốt."
+    ],
+    "qs": [
+     {
+      "id": "n42-9-c1",
+      "q": "弟弟 什么 成绩 特别 好？|dìdi shénme chéngjì tèbié hǎo?|Môn nào của em trai đặc biệt tốt?",
+      "o": [
+       "数学|shùxué",
+       "历史|lìshǐ",
+       "体育|tǐyù"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 数学成绩特别好.",
+       "n": [
+        "Đoạn nói không nhắc tới lịch sử.",
+        "Đoạn nói không nhắc tới thể dục."
+       ],
+       "g": "努力 = chăm chỉ · 数学 = toán · 成绩 = thành tích, điểm"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n42-10",
+    "d": "cau",
+    "lines": [
+     "|上课 的 时候 我 用 铅笔 写 笔记， 下课 以后 再 写 在 本子 上。|shàngkè de shíhou wǒ yòng qiānbǐ xiě bǐjì, xiàkè yǐhòu zài xiě zài běnzi shang.|Lúc lên lớp tôi ghi chép bằng bút chì, tan học rồi mới chép vào vở."
+    ],
+    "qs": [
+     {
+      "id": "n42-10-c1",
+      "q": "说话 人 上课 的 时候 用 什么 写 笔记？|shuōhuà rén shàngkè de shíhou yòng shénme xiě bǐjì?|Lúc lên lớp người nói ghi chép bằng gì?",
+      "o": [
+       "铅笔|qiānbǐ",
+       "电脑|diànnǎo",
+       "手机|shǒujī"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 用铅笔写笔记.",
+       "n": [
+        "Đoạn nói không nhắc tới máy tính.",
+        "Đoạn nói không nhắc tới điện thoại."
+       ],
+       "g": "铅笔 = bút chì · 笔记 = ghi chép"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "43": {
+  "texts": [
+   {
+    "id": "n43-1",
+    "d": "hoi",
+    "lines": [
+     "A|老张， 明天 的 会议 几 点 开始？|Lǎo Zhāng, míngtiān de huìyì jǐ diǎn kāishǐ?|Anh Trương, cuộc họp ngày mai mấy giờ bắt đầu?",
+     "B|九 点， 在 三 层 的 会议 室。|jiǔ diǎn, zài sān céng de huìyì shì.|Chín giờ, ở phòng họp tầng ba."
+    ],
+    "qs": [
+     {
+      "id": "n43-1-c1",
+      "q": "会议 几 点 开始？|huìyì jǐ diǎn kāishǐ?|Cuộc họp mấy giờ bắt đầu?",
+      "o": [
+       "九 点|jiǔ diǎn",
+       "三 点|sān diǎn",
+       "十 点|shí diǎn"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Anh Trương nói 九点.",
+       "n": [
+        "三 là tầng ba (三层), không phải ba giờ.",
+        "Hội thoại không nhắc tới 十点."
+       ],
+       "g": "会议 = cuộc họp · 室 = phòng · 老张 = anh Trương"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n43-2",
+    "d": "hoi",
+    "lines": [
+     "A|经理， 我 想 下 个 星期 休假。|jīnglǐ, wǒ xiǎng xià ge xīngqī xiūjià.|Thưa giám đốc, tôi muốn nghỉ phép tuần sau.",
+     "B|可以， 你 给 我 发 一 个 邮件 吧。|kěyǐ, nǐ gěi wǒ fā yí ge yóujiàn ba.|Được, anh gửi cho tôi một email nhé."
+    ],
+    "qs": [
+     {
+      "id": "n43-2-c1",
+      "q": "经理 说 要 做 什么？|jīnglǐ shuō yào zuò shénme?|Giám đốc nói phải làm gì?",
+      "o": [
+       "发 邮件|fā yóujiàn",
+       "打 电话|dǎ diànhuà",
+       "写 信|xiě xìn"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Giám đốc nói 你给我发一个邮件吧.",
+       "n": [
+        "Hội thoại không nhắc tới gọi điện.",
+        "邮件 là email, không phải thư viết tay (信)."
+       ],
+       "g": "经理 = giám đốc · 休假 = nghỉ phép · 发 = gửi"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n43-3",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 你 愿意 离开 北京 吗？|Xiǎo Wén, nǐ yuànyì líkāi Běijīng ma?|Tiểu Văn, cậu có muốn rời Bắc Kinh không?",
+     "B|愿意， 我 想 去 一 个 新 城市 生活。|yuànyì, wǒ xiǎng qù yí ge xīn chéngshì shēnghuó.|Muốn, mình muốn đến sống ở một thành phố mới."
+    ],
+    "qs": [
+     {
+      "id": "n43-3-c1",
+      "q": "小文 愿意 离开 北京 吗？|Xiǎo Wén yuànyì líkāi Běijīng ma?|Tiểu Văn có muốn rời Bắc Kinh không?",
+      "o": [
+       "愿意|yuànyì",
+       "不 愿意|bú yuànyì",
+       "还 没 决定|hái méi juédìng"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 愿意.",
+       "n": [
+        "Ngược nghĩa với 愿意.",
+        "Tiểu Văn trả lời rõ là muốn."
+       ],
+       "g": "愿意 = muốn, bằng lòng · 离开 = rời khỏi · 生活 = sống"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n43-4",
+    "d": "hoi",
+    "lines": [
+     "A|电脑 的 声音 太 难听 了。|diànnǎo de shēngyīn tài nántīng le.|Tiếng máy tính khó nghe quá.",
+     "B|看来 电脑 坏 了， 我们 找 人 来 看 一下儿 吧。|kànlái diànnǎo huài le, wǒmen zhǎo rén lái kàn yíxiàr ba.|Xem ra máy tính hỏng rồi, mình tìm người đến xem nhé."
+    ],
+    "qs": [
+     {
+      "id": "n43-4-c1",
+      "q": "电脑 怎么 了？|diànnǎo zěnme le?|Máy tính làm sao?",
+      "o": [
+       "声音 很 难听|shēngyīn hěn nántīng",
+       "太 旧 了|tài jiù le",
+       "丢 了|diū le"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Người thứ nhất nói 电脑的声音太难听了.",
+       "n": [
+        "Hội thoại không nói máy tính cũ.",
+        "Hội thoại không nói máy tính bị mất."
+       ],
+       "g": "声音 = âm thanh · 难听 = khó nghe · 看来 = xem ra"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n43-5",
+    "d": "hoi",
+    "lines": [
+     "A|老张， 你 的 笔记本 电脑 呢？|Lǎo Zhāng, nǐ de bǐjìběn diànnǎo ne?|Anh Trương, máy tính xách tay của anh đâu?",
+     "B|我 忘 在 办公室 了。|wǒ wàng zài bàngōngshì le.|Tôi để quên ở văn phòng rồi.",
+     "A|那 你 只能 用 我 的 了。|nà nǐ zhǐnéng yòng wǒ de le.|Vậy anh chỉ có thể dùng của tôi thôi.",
+     "B|谢谢， 我 用 完 就 给 你。|xièxie, wǒ yòng wán jiù gěi nǐ.|Cảm ơn, tôi dùng xong sẽ trả anh."
+    ],
+    "qs": [
+     {
+      "id": "n43-5-c1",
+      "q": "老张 的 电脑 在 哪儿？|Lǎo Zhāng de diànnǎo zài nǎr?|Máy tính của anh Trương ở đâu?",
+      "o": [
+       "办公室|bàngōngshì",
+       "家 里|jiā li",
+       "会议 室|huìyì shì"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Anh Trương nói 我忘在办公室了.",
+       "n": [
+        "Hội thoại không nhắc tới nhà.",
+        "Hội thoại không nhắc tới phòng họp."
+       ],
+       "g": "笔记本电脑 = máy tính xách tay · 只能 = chỉ có thể"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n43-6",
+    "d": "hoi",
+    "lines": [
+     "A|经理， 这 个 问题 怎么 解决？|jīnglǐ, zhè ge wèntí zěnme jiějué?|Thưa giám đốc, vấn đề này giải quyết thế nào?",
+     "B|你 有 什么 办法？|nǐ yǒu shénme bànfǎ?|Anh có cách gì không?",
+     "A|我们 可以 问 一下儿 其他 同事。|wǒmen kěyǐ wèn yíxiàr qítā tóngshì.|Chúng ta có thể hỏi các đồng nghiệp khác.",
+     "B|好， 或者 你 给 老张 打 个 电话。|hǎo, huòzhě nǐ gěi Lǎo Zhāng dǎ ge diànhuà.|Được, hoặc anh gọi điện cho anh Trương."
+    ],
+    "qs": [
+     {
+      "id": "n43-6-c1",
+      "q": "经理 说 可以 给 谁 打 电话？|jīnglǐ shuō kěyǐ gěi shéi dǎ diànhuà?|Giám đốc nói có thể gọi điện cho ai?",
+      "o": [
+       "老张|Lǎo Zhāng",
+       "经理|jīnglǐ",
+       "王 老师|Wáng lǎoshī"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Giám đốc nói 或者你给老张打个电话.",
+       "n": [
+        "Người gợi ý là giám đốc, không phải người được gọi.",
+        "Hội thoại không nhắc tới cô Vương."
+       ],
+       "g": "解决 = giải quyết · 办法 = cách · 或者 = hoặc · 同事 = đồng nghiệp"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n43-7",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 在 城市 里 生活 习惯 吗？|Dàmíng, nǐ zài chéngshì li shēnghuó xíguàn ma?|Đại Minh, cậu sống ở thành phố có quen không?",
+     "B|不 太 习惯， 城市 里 人 太 多 了。|bú tài xíguàn, chéngshì li rén tài duō le.|Không quen lắm, thành phố đông người quá.",
+     "A|那 你 为什么 不 离开？|nà nǐ wèishénme bù líkāi?|Thế sao cậu không đi?",
+     "B|我 在 这儿 有 很 好 的 工作 机会。|wǒ zài zhèr yǒu hěn hǎo de gōngzuò jīhuì.|Ở đây mình có cơ hội làm việc rất tốt."
+    ],
+    "qs": [
+     {
+      "id": "n43-7-c1",
+      "q": "大明 为什么 不 离开 城市？|Dàmíng wèishénme bù líkāi chéngshì?|Vì sao Đại Minh không rời thành phố?",
+      "o": [
+       "有 好 的 工作 机会|yǒu hǎo de gōngzuò jīhuì",
+       "喜欢 人 多|xǐhuan rén duō",
+       "家 在 这儿|jiā zài zhèr"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Đại Minh nói 我在这儿有很好的工作机会.",
+       "n": [
+        "Đại Minh nói 人太多了 là điều không quen.",
+        "Hội thoại không nhắc tới nhà ở đây."
+       ],
+       "g": "习惯 = quen · 机会 = cơ hội · 离开 = rời đi"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n43-8",
+    "d": "cau",
+    "lines": [
+     "|我 给 经理 发 了 邮件， 但是 经理 一直 没有 回。 看来 经理 很 忙， 我 只能 明天 去 办公室 找 经理。|wǒ gěi jīnglǐ fā le yóujiàn, dànshì jīnglǐ yìzhí méiyǒu huí. kànlái jīnglǐ hěn máng, wǒ zhǐnéng míngtiān qù bàngōngshì zhǎo jīnglǐ.|Tôi gửi email cho giám đốc, nhưng giám đốc mãi không trả lời. Xem ra giám đốc rất bận, tôi chỉ có thể mai đến văn phòng tìm giám đốc."
+    ],
+    "qs": [
+     {
+      "id": "n43-8-c1",
+      "q": "说话 人 明天 要 做 什么？|shuōhuà rén míngtiān yào zuò shénme?|Ngày mai người nói định làm gì?",
+      "o": [
+       "去 办公室 找 经理|qù bàngōngshì zhǎo jīnglǐ",
+       "再 发 邮件|zài fā yóujiàn",
+       "给 经理 打 电话|gěi jīnglǐ dǎ diànhuà"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 明天去办公室找经理.",
+       "n": [
+        "Email đã gửi rồi, đoạn nói không nói gửi lại.",
+        "Đoạn nói không nhắc tới gọi điện."
+       ],
+       "g": "看来 = xem ra · 只能 = chỉ có thể · 回 = trả lời (thư)"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n43-9",
+    "d": "cau",
+    "lines": [
+     "|老张 下 个 星期 休假， 有 问题 可以 发 到 他 的 邮箱， 或者 给 我 打 电话。|Lǎo Zhāng xià ge xīngqī xiūjià, yǒu wèntí kěyǐ fā dào tā de yóuxiāng, huòzhě gěi wǒ dǎ diànhuà.|Anh Trương tuần sau nghỉ phép, có vấn đề có thể gửi vào hộp thư của anh ấy, hoặc gọi điện cho tôi."
+    ],
+    "qs": [
+     {
+      "id": "n43-9-c1",
+      "q": "老张 什么 时候 休假？|Lǎo Zhāng shénme shíhou xiūjià?|Khi nào anh Trương nghỉ phép?",
+      "o": [
+       "下 个 星期|xià ge xīngqī",
+       "这 个 星期|zhè ge xīngqī",
+       "下 个 月|xià ge yuè"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 下个星期休假.",
+       "n": [
+        "Đoạn nói tuần sau, không phải tuần này.",
+        "Đoạn nói không nhắc tới tháng sau."
+       ],
+       "g": "休假 = nghỉ phép · 邮箱 = hộp thư · 或者 = hoặc"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n43-10",
+    "d": "cau",
+    "lines": [
+     "|我 怕 在 会议 上 说话， 因为 我 的 声音 很 小。|wǒ pà zài huìyì shang shuōhuà, yīnwèi wǒ de shēngyīn hěn xiǎo.|Tôi sợ nói trong cuộc họp, vì giọng tôi rất nhỏ."
+    ],
+    "qs": [
+     {
+      "id": "n43-10-c1",
+      "q": "说话 人 怕 什么？|shuōhuà rén pà shénme?|Người nói sợ gì?",
+      "o": [
+       "在 会议 上 说话|zài huìyì shang shuōhuà",
+       "见 经理|jiàn jīnglǐ",
+       "声音 太 大|shēngyīn tài dà"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 我怕在会议上说话.",
+       "n": [
+        "Đoạn nói không nhắc tới giám đốc.",
+        "Đoạn nói giọng 很小 (rất nhỏ), không phải to."
+       ],
+       "g": "怕 = sợ · 声音 = giọng, âm thanh · 会议 = cuộc họp"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "44": {
+  "texts": [
+   {
+    "id": "n44-1",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 你 最 喜欢 哪 个 季节？|Xiǎo Wén, nǐ zuì xǐhuan nǎ ge jìjié?|Tiểu Văn, cậu thích mùa nào nhất?",
+     "B|秋天， 天气 很 凉快。|qiūtiān, tiānqì hěn liángkuai.|Mùa thu, trời rất mát."
+    ],
+    "qs": [
+     {
+      "id": "n44-1-c1",
+      "q": "小文 最 喜欢 哪 个 季节？|Xiǎo Wén zuì xǐhuan nǎ ge jìjié?|Tiểu Văn thích mùa nào nhất?",
+      "o": [
+       "秋天|qiūtiān",
+       "春天|chūntiān",
+       "夏天|xiàtiān"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 秋天.",
+       "n": [
+        "Hội thoại không nhắc tới mùa xuân.",
+        "Hội thoại không nhắc tới mùa hè."
+       ],
+       "g": "季节 = mùa · 秋天 = mùa thu · 凉快 = mát mẻ"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n44-2",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 刚才 下雨 了 吗？|Dàmíng, gāngcái xiàyǔ le ma?|Đại Minh, vừa nãy trời mưa à?",
+     "B|下 了， 我 没 带 伞， 跟 同事 借 了 一 把。|xià le, wǒ méi dài sǎn, gēn tóngshì jiè le yì bǎ.|Mưa rồi, mình không mang ô, mượn của đồng nghiệp một cái."
+    ],
+    "qs": [
+     {
+      "id": "n44-2-c1",
+      "q": "大明 带 伞 了 吗？|Dàmíng dài sǎn le ma?|Đại Minh có mang ô không?",
+      "o": [
+       "没 带|méi dài",
+       "带 了|dài le",
+       "带 了 雨衣|dài le yǔyī"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 我没带伞.",
+       "n": [
+        "Ngược nghĩa với 没带.",
+        "Hội thoại không nhắc tới áo mưa."
+       ],
+       "g": "刚才 = vừa nãy · 伞 = ô · 借 = mượn · 把 = cái (lượng từ)"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n44-3",
+    "d": "hoi",
+    "lines": [
+     "A|这儿 的 冬天 冷 吗？|zhèr de dōngtiān lěng ma?|Mùa đông ở đây có lạnh không?",
+     "B|不 冷， 这儿 在 西南， 四季 都 差不多。|bù lěng, zhèr zài xīnán, sìjì dōu chàbuduō.|Không lạnh, ở đây là vùng tây nam, bốn mùa đều gần như nhau."
+    ],
+    "qs": [
+     {
+      "id": "n44-3-c1",
+      "q": "这儿 的 冬天 怎么样？|zhèr de dōngtiān zěnmeyàng?|Mùa đông ở đây thế nào?",
+      "o": [
+       "不 冷|bù lěng",
+       "很 冷|hěn lěng",
+       "很 热|hěn rè"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Người thứ hai nói 不冷.",
+       "n": [
+        "Ngược nghĩa với 不冷.",
+        "Hội thoại nói bốn mùa gần như nhau, không nói nóng."
+       ],
+       "g": "冬天 = mùa đông · 西南 = tây nam · 四季 = bốn mùa"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n44-4",
+    "d": "hoi",
+    "lines": [
+     "A|你 看 新闻 了 吗？ 明天 天气 怎么样？|nǐ kàn xīnwén le ma? míngtiān tiānqì zěnmeyàng?|Bạn xem tin tức chưa? Mai thời tiết thế nào?",
+     "B|新闻 说 明天 下雨， 你 要 带 伞。|xīnwén shuō míngtiān xiàyǔ, nǐ yào dài sǎn.|Tin tức nói mai mưa, bạn phải mang ô."
+    ],
+    "qs": [
+     {
+      "id": "n44-4-c1",
+      "q": "明天 天气 怎么样？|míngtiān tiānqì zěnmeyàng?|Ngày mai thời tiết thế nào?",
+      "o": [
+       "下雨|xiàyǔ",
+       "很 热|hěn rè",
+       "很 凉快|hěn liángkuai"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Người thứ hai nói 新闻说明天下雨.",
+       "n": [
+        "Hội thoại không nhắc tới nóng.",
+        "Hội thoại không nhắc tới mát."
+       ],
+       "g": "新闻 = tin tức · 伞 = ô"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n44-5",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 工作日 你 一般 几 点 起床？|Xiǎo Wén, gōngzuòrì nǐ yìbān jǐ diǎn qǐchuáng?|Tiểu Văn, ngày làm việc cậu thường mấy giờ dậy?",
+     "B|六 点 半。|liù diǎn bàn.|Sáu rưỡi.",
+     "A|不 上班 的 时候 呢？|bú shàngbān de shíhou ne?|Còn hôm không đi làm?",
+     "B|九 点， 起床 以后 去 公园。|jiǔ diǎn, qǐchuáng yǐhòu qù gōngyuán.|Chín giờ, dậy rồi đi công viên."
+    ],
+    "qs": [
+     {
+      "id": "n44-5-c1",
+      "q": "工作日 小文 几 点 起床？|gōngzuòrì Xiǎo Wén jǐ diǎn qǐchuáng?|Ngày làm việc Tiểu Văn mấy giờ dậy?",
+      "o": [
+       "六 点 半|liù diǎn bàn",
+       "九 点|jiǔ diǎn",
+       "七 点|qī diǎn"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 六点半.",
+       "n": [
+        "九点 là giờ dậy hôm không đi làm.",
+        "Hội thoại không nhắc tới 七点."
+       ],
+       "g": "工作日 = ngày làm việc · 一般 = thường · 公园 = công viên"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n44-6",
+    "d": "hoi",
+    "lines": [
+     "A|春天 到 了， 公园 里 的 花 都 开 了。|chūntiān dào le, gōngyuán li de huā dōu kāi le.|Mùa xuân đến rồi, hoa trong công viên nở hết rồi.",
+     "B|是 啊， 我们 去 公园 照相 吧。|shì a, wǒmen qù gōngyuán zhàoxiàng ba.|Đúng thế, mình đi công viên chụp ảnh đi.",
+     "A|好， 但是 你 刚才 说 你 很 累。|hǎo, dànshì nǐ gāngcái shuō nǐ hěn lèi.|Được, nhưng vừa nãy cậu nói cậu rất mệt mà.",
+     "B|看到 开花， 我 就 不 累 了。|kàndào kāihuā, wǒ jiù bú lèi le.|Thấy hoa nở là mình hết mệt."
+    ],
+    "qs": [
+     {
+      "id": "n44-6-c1",
+      "q": "他们 要 去 公园 做 什么？|tāmen yào qù gōngyuán zuò shénme?|Họ định đến công viên làm gì?",
+      "o": [
+       "照相|zhàoxiàng",
+       "看 船|kàn chuán",
+       "跑步|pǎobù"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Người thứ hai nói 我们去公园照相吧.",
+       "n": [
+        "Hội thoại không nhắc tới thuyền.",
+        "Hội thoại không nhắc tới chạy bộ."
+       ],
+       "g": "春天 = mùa xuân · 开花 = nở hoa · 刚才 = vừa nãy"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n44-7",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 关注 天气 变化 吗？|Dàmíng, nǐ guānzhù tiānqì biànhuà ma?|Đại Minh, cậu có theo dõi thời tiết thay đổi không?",
+     "B|很 关注， 我 每 天 看 天气 新闻。|hěn guānzhù, wǒ měi tiān kàn tiānqì xīnwén.|Theo dõi lắm, ngày nào mình cũng xem dự báo thời tiết.",
+     "A|为什么？|wèishénme?|Sao vậy?",
+     "B|我 每 天 要 坐 船 去 上班。|wǒ měi tiān yào zuò chuán qù shàngbān.|Ngày nào mình cũng phải đi thuyền đi làm."
+    ],
+    "qs": [
+     {
+      "id": "n44-7-c1",
+      "q": "大明 为什么 关注 天气？|Dàmíng wèishénme guānzhù tiānqì?|Vì sao Đại Minh theo dõi thời tiết?",
+      "o": [
+       "要 坐 船 上班|yào zuò chuán shàngbān",
+       "喜欢 下雨|xǐhuan xiàyǔ",
+       "要 去 公园|yào qù gōngyuán"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Đại Minh nói 我每天要坐船去上班.",
+       "n": [
+        "Hội thoại không nói Đại Minh thích mưa.",
+        "Hội thoại không nhắc tới công viên."
+       ],
+       "g": "关注 = theo dõi, chú ý · 变化 = sự thay đổi · 船 = thuyền"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n44-8",
+    "d": "cau",
+    "lines": [
+     "|北京 的 秋天 很 短。 天气 变化 很 快， 刚才 还 很 热， 现在 就 凉快 了。|Běijīng de qiūtiān hěn duǎn. tiānqì biànhuà hěn kuài, gāngcái hái hěn rè, xiànzài jiù liángkuai le.|Mùa thu Bắc Kinh rất ngắn. Thời tiết thay đổi rất nhanh, vừa nãy còn nóng, bây giờ đã mát rồi."
+    ],
+    "qs": [
+     {
+      "id": "n44-8-c1",
+      "q": "北京 的 秋天 怎么样？|Běijīng de qiūtiān zěnmeyàng?|Mùa thu Bắc Kinh thế nào?",
+      "o": [
+       "很 短|hěn duǎn",
+       "很 长|hěn cháng",
+       "很 热|hěn rè"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 北京的秋天很短.",
+       "n": [
+        "Ngược nghĩa với 很短.",
+        "很热 chỉ là lúc vừa nãy, không phải cả mùa thu."
+       ],
+       "g": "秋天 = mùa thu · 变化 = thay đổi · 凉快 = mát"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n44-9",
+    "d": "cau",
+    "lines": [
+     "|夏天 下雨 的 时候， 我 不 喜欢 打 伞， 一般 穿 雨衣。|xiàtiān xiàyǔ de shíhou, wǒ bù xǐhuan dǎ sǎn, yìbān chuān yǔyī.|Mùa hè lúc trời mưa, tôi không thích che ô, thường mặc áo mưa."
+    ],
+    "qs": [
+     {
+      "id": "n44-9-c1",
+      "q": "说话 人 下雨 的 时候 一般 穿 什么？|shuōhuà rén xiàyǔ de shíhou yìbān chuān shénme?|Lúc trời mưa người nói thường mặc gì?",
+      "o": [
+       "雨衣|yǔyī",
+       "大衣|dàyī",
+       "衬衫|chènshān"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 一般穿雨衣.",
+       "n": [
+        "Đoạn nói không nhắc tới áo khoác dài.",
+        "Đoạn nói không nhắc tới áo sơ mi."
+       ],
+       "g": "夏天 = mùa hè · 打伞 = che ô · 雨衣 = áo mưa"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n44-10",
+    "d": "cau",
+    "lines": [
+     "|东北 的 冬天 很 冷， 东南 的 冬天 不 太 冷， 我 喜欢 住 在 东南。|dōngběi de dōngtiān hěn lěng, dōngnán de dōngtiān bú tài lěng, wǒ xǐhuan zhù zài dōngnán.|Mùa đông vùng đông bắc rất lạnh, mùa đông vùng đông nam không lạnh lắm, tôi thích sống ở đông nam."
+    ],
+    "qs": [
+     {
+      "id": "n44-10-c1",
+      "q": "说话 人 喜欢 住 在 哪儿？|shuōhuà rén xǐhuan zhù zài nǎr?|Người nói thích sống ở đâu?",
+      "o": [
+       "东南|dōngnán",
+       "东北|dōngběi",
+       "西南|xīnán"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 我喜欢住在东南.",
+       "n": [
+        "东北 là nơi mùa đông rất lạnh.",
+        "Đoạn nói không nhắc tới tây nam."
+       ],
+       "g": "东北 = đông bắc · 东南 = đông nam · 冬天 = mùa đông"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "45": {
+  "texts": [
+   {
+    "id": "n45-1",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 你 的 新 邻居 是 哪 国 人？|Xiǎo Wén, nǐ de xīn línjū shì nǎ guó rén?|Tiểu Văn, hàng xóm mới của cậu là người nước nào?",
+     "B|他们 来自 英国， 是 一 对 夫妻。|tāmen láizì Yīngguó, shì yí duì fūqī.|Họ đến từ nước Anh, là một cặp vợ chồng."
+    ],
+    "qs": [
+     {
+      "id": "n45-1-c1",
+      "q": "小文 的 邻居 来自 哪儿？|Xiǎo Wén de línjū láizì nǎr?|Hàng xóm của Tiểu Văn đến từ đâu?",
+      "o": [
+       "英国|Yīngguó",
+       "中国|Zhōngguó",
+       "越南|Yuènán"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 他们来自英国.",
+       "n": [
+        "Hội thoại không nói họ là người Trung Quốc.",
+        "Hội thoại không nhắc tới Việt Nam."
+       ],
+       "g": "邻居 = hàng xóm · 来自 = đến từ · 夫妻 = vợ chồng"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n45-2",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 是 北方 人 还是 南方 人？|Dàmíng, nǐ shì běifāng rén háishi nánfāng rén?|Đại Minh, cậu là người miền bắc hay miền nam?",
+     "B|我 是 南方 人， 但是 我 爱人 是 北方 人。|wǒ shì nánfāng rén, dànshì wǒ àiren shì běifāng rén.|Mình là người miền nam, nhưng vợ mình là người miền bắc."
+    ],
+    "qs": [
+     {
+      "id": "n45-2-c1",
+      "q": "大明 是 哪儿 的 人？|Dàmíng shì nǎr de rén?|Đại Minh là người ở đâu?",
+      "o": [
+       "南方|nánfāng",
+       "北方|běifāng",
+       "西方|xīfāng"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 我是南方人.",
+       "n": [
+        "北方人 là vợ của Đại Minh (爱人).",
+        "Hội thoại không nhắc tới 西方."
+       ],
+       "g": "北方 = miền bắc · 南方 = miền nam · 爱人 = vợ, chồng"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n45-3",
+    "d": "hoi",
+    "lines": [
+     "A|今天 晚上 我 请客， 你们 来 我 家 做客 吧。|jīntiān wǎnshang wǒ qǐngkè, nǐmen lái wǒ jiā zuòkè ba.|Tối nay mình mời, các cậu đến nhà mình chơi nhé.",
+     "B|太 好 了， 我们 带 什么 礼物 呢？|tài hǎo le, wǒmen dài shénme lǐwù ne?|Tuyệt quá, bọn mình mang quà gì đây?"
+    ],
+    "qs": [
+     {
+      "id": "n45-3-c1",
+      "q": "今天 晚上 他们 去 哪儿？|jīntiān wǎnshang tāmen qù nǎr?|Tối nay họ đi đâu?",
+      "o": [
+       "去 朋友 家|qù péngyou jiā",
+       "去 饭馆|qù fànguǎn",
+       "去 晚会|qù wǎnhuì"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Người thứ nhất nói 你们来我家做客吧.",
+       "n": [
+        "请客 ở đây là mời đến nhà, không nói đi quán.",
+        "Hội thoại không nhắc tới dạ hội."
+       ],
+       "g": "请客 = mời khách · 做客 = làm khách · 礼物 = quà"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n45-4",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 这 个 菜 的 做法 难 吗？|Xiǎo Wén, zhè ge cài de zuòfǎ nán ma?|Tiểu Văn, cách làm món này có khó không?",
+     "B|不 难， 加 一点儿 糖 就 好 了。|bù nán, jiā yìdiǎnr táng jiù hǎo le.|Không khó, thêm chút đường là được."
+    ],
+    "qs": [
+     {
+      "id": "n45-4-c1",
+      "q": "做 这 个 菜 要 加 什么？|zuò zhè ge cài yào jiā shénme?|Làm món này cần thêm gì?",
+      "o": [
+       "糖|táng",
+       "酒|jiǔ",
+       "水|shuǐ"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 加一点儿糖就好了.",
+       "n": [
+        "Hội thoại không nhắc tới rượu.",
+        "Hội thoại không nhắc tới nước."
+       ],
+       "g": "做法 = cách làm · 加 = thêm"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n45-5",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 昨天 的 晚会 怎么样？|Dàmíng, zuótiān de wǎnhuì zěnmeyàng?|Đại Minh, buổi dạ hội hôm qua thế nào?",
+     "B|很 有意思， 来 了 好多 客人。|hěn yǒu yìsi, lái le hǎoduō kèrén.|Rất thú vị, có rất nhiều khách đến.",
+     "A|你们 玩儿 到 几 点？|nǐmen wánr dào jǐ diǎn?|Các cậu chơi đến mấy giờ?",
+     "B|直到 十二 点 才 回 家。|zhídào shí'èr diǎn cái huí jiā.|Mãi đến mười hai giờ mới về nhà."
+    ],
+    "qs": [
+     {
+      "id": "n45-5-c1",
+      "q": "大明 几 点 回 家？|Dàmíng jǐ diǎn huí jiā?|Đại Minh về nhà lúc mấy giờ?",
+      "o": [
+       "十二 点|shí'èr diǎn",
+       "十 点|shí diǎn",
+       "两 点|liǎng diǎn"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Đại Minh nói 直到十二点才回家.",
+       "n": [
+        "Hội thoại không nhắc tới 十点.",
+        "十二 là mười hai, không phải hai."
+       ],
+       "g": "晚会 = dạ hội · 客人 = khách · 直到 = mãi đến"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n45-6",
+    "d": "hoi",
+    "lines": [
+     "A|你 去 邻居 家 做客， 带 了 什么 礼物？|nǐ qù línjū jiā zuòkè, dài le shénme lǐwù?|Cậu đến nhà hàng xóm chơi, mang quà gì?",
+     "B|我 带 了 一 盘 水果。|wǒ dài le yì pán shuǐguǒ.|Mình mang một đĩa hoa quả.",
+     "A|他们 喜欢 吗？|tāmen xǐhuan ma?|Họ có thích không?",
+     "B|很 喜欢， 他们 说 下 次 请 我 喝 茶。|hěn xǐhuan, tāmen shuō xià cì qǐng wǒ hē chá.|Rất thích, họ nói lần sau mời mình uống trà."
+    ],
+    "qs": [
+     {
+      "id": "n45-6-c1",
+      "q": "邻居 下 次 请 喝 什么？|línjū xià cì qǐng hē shénme?|Lần sau hàng xóm mời uống gì?",
+      "o": [
+       "茶|chá",
+       "酒|jiǔ",
+       "咖啡|kāfēi"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Người thứ hai nói 他们说下次请我喝茶.",
+       "n": [
+        "Hội thoại không nhắc tới rượu.",
+        "Hội thoại không nhắc tới cà phê."
+       ],
+       "g": "做客 = làm khách · 盘 = đĩa (lượng từ) · 礼物 = quà"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n45-7",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 你 有 几 个 姐妹？|Xiǎo Wén, nǐ yǒu jǐ ge jiěmèi?|Tiểu Văn, cậu có mấy chị em gái?",
+     "B|两 个， 一 个 姐姐， 一 个 妹妹。|liǎng ge, yí ge jiějie, yí ge mèimei.|Hai người, một chị gái, một em gái.",
+     "A|她们 做 什么 工作？|tāmen zuò shénme gōngzuò?|Họ làm nghề gì?",
+     "B|姐姐 是 画家， 妹妹 还 在 上 大学。|jiějie shì huàjiā, mèimei hái zài shàng dàxué.|Chị gái là họa sĩ, em gái còn đang học đại học."
+    ],
+    "qs": [
+     {
+      "id": "n45-7-c1",
+      "q": "小文 的 姐姐 做 什么 工作？|Xiǎo Wén de jiějie zuò shénme gōngzuò?|Chị gái Tiểu Văn làm nghề gì?",
+      "o": [
+       "画家|huàjiā",
+       "老师|lǎoshī",
+       "学生|xuésheng"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Tiểu Văn nói 姐姐是画家.",
+       "n": [
+        "Hội thoại không nhắc tới giáo viên.",
+        "Người đang đi học là em gái, không phải chị gái."
+       ],
+       "g": "姐妹 = chị em gái · 画家 = họa sĩ"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n45-8",
+    "d": "cau",
+    "lines": [
+     "|我 的 邻居 是 一 对 英国 夫妻， 他们 对 中国 文化 很 感兴趣， 常常 来 我 家 聊天儿。|wǒ de línjū shì yí duì Yīngguó fūqī, tāmen duì Zhōngguó wénhuà hěn gǎn xìngqù, chángcháng lái wǒ jiā liáotiānr.|Hàng xóm của tôi là một cặp vợ chồng người Anh, họ rất thích văn hóa Trung Quốc, thường đến nhà tôi nói chuyện."
+    ],
+    "qs": [
+     {
+      "id": "n45-8-c1",
+      "q": "邻居 对 什么 感兴趣？|línjū duì shénme gǎn xìngqù?|Hàng xóm có hứng thú với cái gì?",
+      "o": [
+       "中国 文化|Zhōngguó wénhuà",
+       "中国 菜|Zhōngguó cài",
+       "音乐|yīnyuè"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 对中国文化很感兴趣.",
+       "n": [
+        "Đoạn nói không nhắc tới món ăn.",
+        "Đoạn nói không nhắc tới âm nhạc."
+       ],
+       "g": "文化 = văn hóa · 夫妻 = vợ chồng · 聊天儿 = nói chuyện"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n45-9",
+    "d": "cau",
+    "lines": [
+     "|南方 人 和 北方 人 的 习惯 不同。 我 是 北方 人， 喜欢 吃 饺子， 我 爱人 是 南方 人， 喜欢 吃 米饭。|nánfāng rén hé běifāng rén de xíguàn bùtóng. wǒ shì běifāng rén, xǐhuan chī jiǎozi, wǒ àiren shì nánfāng rén, xǐhuan chī mǐfàn.|Thói quen của người miền nam và miền bắc khác nhau. Tôi là người miền bắc, thích ăn sủi cảo, vợ tôi là người miền nam, thích ăn cơm."
+    ],
+    "qs": [
+     {
+      "id": "n45-9-c1",
+      "q": "说话 人 的 爱人 喜欢 吃 什么？|shuōhuà rén de àiren xǐhuan chī shénme?|Vợ của người nói thích ăn gì?",
+      "o": [
+       "米饭|mǐfàn",
+       "饺子|jiǎozi",
+       "鸡蛋|jīdàn"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 我爱人是南方人，喜欢吃米饭.",
+       "n": [
+        "饺子 là món người nói thích.",
+        "Đoạn nói không nhắc tới trứng."
+       ],
+       "g": "不同 = khác nhau · 习惯 = thói quen · 爱人 = vợ, chồng"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n45-10",
+    "d": "cau",
+    "lines": [
+     "|明天 有 雨 的话， 晚会 就 在 家 里 开。 你 放心， 客人 都 知道 了。|míngtiān yǒu yǔ dehuà, wǎnhuì jiù zài jiā li kāi. nǐ fàngxīn, kèrén dōu zhīdào le.|Nếu mai có mưa thì dạ hội tổ chức ở trong nhà. Bạn yên tâm, khách đều biết rồi."
+    ],
+    "qs": [
+     {
+      "id": "n45-10-c1",
+      "q": "下雨 的话， 晚会 在 哪儿 开？|xiàyǔ dehuà, wǎnhuì zài nǎr kāi?|Nếu trời mưa, dạ hội tổ chức ở đâu?",
+      "o": [
+       "在 家 里|zài jiā li",
+       "在 公园|zài gōngyuán",
+       "在 饭馆|zài fànguǎn"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 明天有雨的话，晚会就在家里开.",
+       "n": [
+        "Đoạn nói không nhắc tới công viên.",
+        "Đoạn nói không nhắc tới quán ăn."
+       ],
+       "g": "…的话 = nếu… thì · 放心 = yên tâm · 客人 = khách"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "46": {
+  "texts": [
+   {
+    "id": "n46-1",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 我 的 词典 呢？|Dàmíng, wǒ de cídiǎn ne?|Đại Minh, từ điển của mình đâu?",
+     "B|对不起， 被 我 的 同学 借 走 了。|duìbuqǐ, bèi wǒ de tóngxué jiè zǒu le.|Xin lỗi, bị bạn học của mình mượn mất rồi."
+    ],
+    "qs": [
+     {
+      "id": "n46-1-c1",
+      "q": "词典 怎么 了？|cídiǎn zěnme le?|Cuốn từ điển làm sao?",
+      "o": [
+       "被 同学 借 走 了|bèi tóngxué jiè zǒu le",
+       "丢 了|diū le",
+       "在 大明 家|zài Dàmíng jiā"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 被我的同学借走了.",
+       "n": [
+        "Từ điển bị mượn, không phải mất.",
+        "Hội thoại không nói từ điển ở nhà Đại Minh."
+       ],
+       "g": "被 = bị (câu bị động) · 词典 = từ điển · 借走 = mượn đi"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n46-2",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 你 每 天 看 报纸 吗？|Xiǎo Wén, nǐ měi tiān kàn bàozhǐ ma?|Tiểu Văn, ngày nào cậu cũng đọc báo à?",
+     "B|不 看 报纸， 我 一般 在 网站 上 看 新闻。|bú kàn bàozhǐ, wǒ yìbān zài wǎngzhàn shang kàn xīnwén.|Không đọc báo, mình thường xem tin trên trang web."
+    ],
+    "qs": [
+     {
+      "id": "n46-2-c1",
+      "q": "小文 一般 在 哪儿 看 新闻？|Xiǎo Wén yìbān zài nǎr kàn xīnwén?|Tiểu Văn thường xem tin tức ở đâu?",
+      "o": [
+       "网站 上|wǎngzhàn shang",
+       "报纸 上|bàozhǐ shang",
+       "电视 上|diànshì shang"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 我一般在网站上看新闻.",
+       "n": [
+        "Tiểu Văn nói 不看报纸.",
+        "Hội thoại không nhắc tới tivi."
+       ],
+       "g": "报纸 = báo · 网站 = trang web · 新闻 = tin tức"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n46-3",
+    "d": "hoi",
+    "lines": [
+     "A|晚会 上 你们 班级 表演 什么 节目？|wǎnhuì shang nǐmen bānjí biǎoyǎn shénme jiémù?|Ở dạ hội lớp các cậu biểu diễn tiết mục gì?",
+     "B|我们 先 唱歌， 然后 跳舞。|wǒmen xiān chànggē, ránhòu tiàowǔ.|Bọn mình hát trước, sau đó nhảy."
+    ],
+    "qs": [
+     {
+      "id": "n46-3-c1",
+      "q": "他们 先 表演 什么？|tāmen xiān biǎoyǎn shénme?|Họ biểu diễn gì trước?",
+      "o": [
+       "唱歌|chànggē",
+       "跳舞|tiàowǔ",
+       "讲 故事|jiǎng gùshi"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Người thứ hai nói 我们先唱歌.",
+       "n": [
+        "跳舞 là tiết mục sau (然后).",
+        "Hội thoại không nhắc tới kể chuyện."
+       ],
+       "g": "表演 = biểu diễn · 节目 = tiết mục · 然后 = sau đó"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n46-4",
+    "d": "hoi",
+    "lines": [
+     "A|校长 要 来 我们 班 听 课， 我 很 紧张。|xiàozhǎng yào lái wǒmen bān tīng kè, wǒ hěn jǐnzhāng.|Hiệu trưởng sắp đến lớp mình dự giờ, mình căng thẳng lắm.",
+     "B|别 怕， 我 相信 你 能 讲 好。|bié pà, wǒ xiāngxìn nǐ néng jiǎng hǎo.|Đừng sợ, mình tin cậu giảng tốt được."
+    ],
+    "qs": [
+     {
+      "id": "n46-4-c1",
+      "q": "谁 要 来 听 课？|shéi yào lái tīng kè?|Ai sắp đến dự giờ?",
+      "o": [
+       "校长|xiàozhǎng",
+       "留学生|liúxuéshēng",
+       "经理|jīnglǐ"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Người thứ nhất nói 校长要来我们班听课.",
+       "n": [
+        "Hội thoại không nhắc tới lưu học sinh.",
+        "Hội thoại không nhắc tới giám đốc."
+       ],
+       "g": "校长 = hiệu trưởng · 相信 = tin · 听课 = dự giờ"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n46-5",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 在 看 什么 书？|Dàmíng, nǐ zài kàn shénme shū?|Đại Minh, cậu đang đọc sách gì?",
+     "B|一 本 名人 的 故事。|yì běn míngrén de gùshi.|Một cuốn chuyện về người nổi tiếng.",
+     "A|是 纸 书 吗？|shì zhǐ shū ma?|Là sách giấy à?",
+     "B|不 是， 是 电子书， 在 手机 上 看 很 方便。|bú shì, shì diànzǐshū, zài shǒujī shang kàn hěn fāngbiàn.|Không, là sách điện tử, đọc trên điện thoại rất tiện."
+    ],
+    "qs": [
+     {
+      "id": "n46-5-c1",
+      "q": "大明 看 的 是 什么 书？|Dàmíng kàn de shì shénme shū?|Đại Minh đọc loại sách gì?",
+      "o": [
+       "电子书|diànzǐshū",
+       "纸 书|zhǐ shū",
+       "词典|cídiǎn"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Đại Minh nói 是电子书.",
+       "n": [
+        "Đại Minh nói 不是 khi được hỏi có phải sách giấy không.",
+        "Hội thoại không nhắc tới từ điển."
+       ],
+       "g": "名人 = người nổi tiếng · 故事 = câu chuyện · 电子书 = sách điện tử"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n46-6",
+    "d": "hoi",
+    "lines": [
+     "A|我 的 自行车 被 人 骑 走 了， 怎么办？|wǒ de zìxíngchē bèi rén qí zǒu le, zěnmebàn?|Xe đạp của mình bị người ta đạp đi mất rồi, làm sao đây?",
+     "B|别 着急， 先 去 问 一下儿 学校 的 服务台。|bié zháojí, xiān qù wèn yíxiàr xuéxiào de fúwùtái.|Đừng sốt ruột, trước tiên đi hỏi quầy phục vụ của trường.",
+     "A|好， 然后 呢？|hǎo, ránhòu ne?|Được, sau đó thì sao?",
+     "B|然后 给 校长 发 个 邮件。|ránhòu gěi xiàozhǎng fā ge yóujiàn.|Sau đó gửi email cho hiệu trưởng."
+    ],
+    "qs": [
+     {
+      "id": "n46-6-c1",
+      "q": "先 要 做 什么？|xiān yào zuò shénme?|Trước tiên phải làm gì?",
+      "o": [
+       "去 问 服务台|qù wèn fúwùtái",
+       "给 校长 发 邮件|gěi xiàozhǎng fā yóujiàn",
+       "买 新 自行车|mǎi xīn zìxíngchē"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Người thứ hai nói 先去问一下儿学校的服务台.",
+       "n": [
+        "Gửi email cho hiệu trưởng là việc làm sau (然后).",
+        "Hội thoại không nhắc tới mua xe mới."
+       ],
+       "g": "被 = bị · 怎么办 = làm sao đây · 然后 = sau đó"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n46-7",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 你们 班级 有 留学生 吗？|Xiǎo Wén, nǐmen bānjí yǒu liúxuéshēng ma?|Tiểu Văn, lớp các cậu có lưu học sinh không?",
+     "B|有 五 个， 都 来自 英国。|yǒu wǔ ge, dōu láizì Yīngguó.|Có năm bạn, đều đến từ nước Anh.",
+     "A|他们 汉语 怎么样？|tāmen Hànyǔ zěnmeyàng?|Tiếng Trung của họ thế nào?",
+     "B|说 得 很 好， 还 会 讲 中国 故事。|shuō de hěn hǎo, hái huì jiǎng Zhōngguó gùshi.|Nói rất giỏi, còn biết kể chuyện Trung Quốc."
+    ],
+    "qs": [
+     {
+      "id": "n46-7-c1",
+      "q": "小文 班 里 有 几 个 留学生？|Xiǎo Wén bān li yǒu jǐ ge liúxuéshēng?|Lớp Tiểu Văn có mấy lưu học sinh?",
+      "o": [
+       "五 个|wǔ ge",
+       "两 个|liǎng ge",
+       "十 个|shí ge"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 有五个.",
+       "n": [
+        "Hội thoại không nhắc tới 两个.",
+        "Hội thoại không nhắc tới 十个."
+       ],
+       "g": "班级 = lớp · 留学生 = lưu học sinh · 讲故事 = kể chuyện"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n46-8",
+    "d": "cau",
+    "lines": [
+     "|昨天 我 在 网站 上 看 了 一 个 视频， 一 个 小 孩子 在 很 多 人 面前 跳舞， 跳 得 非常 好。|zuótiān wǒ zài wǎngzhàn shang kàn le yí ge shìpín, yí ge xiǎo háizi zài hěn duō rén miànqián tiàowǔ, tiào de fēicháng hǎo.|Hôm qua tôi xem một video trên mạng, một em bé nhảy trước rất nhiều người, nhảy rất hay."
+    ],
+    "qs": [
+     {
+      "id": "n46-8-c1",
+      "q": "视频 里 的 孩子 在 做 什么？|shìpín li de háizi zài zuò shénme?|Đứa trẻ trong video đang làm gì?",
+      "o": [
+       "跳舞|tiàowǔ",
+       "唱歌|chànggē",
+       "讲 故事|jiǎng gùshi"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 一个小孩子在很多人面前跳舞.",
+       "n": [
+        "Đoạn nói không nhắc tới hát.",
+        "Đoạn nói không nhắc tới kể chuyện."
+       ],
+       "g": "视频 = video · 面前 = trước mặt · 跳 = nhảy"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n46-9",
+    "d": "cau",
+    "lines": [
+     "|我 的 书 被 弟弟 拿 走 了， 我 只能 先 看 电子书。|wǒ de shū bèi dìdi ná zǒu le, wǒ zhǐnéng xiān kàn diànzǐshū.|Sách của tôi bị em trai lấy mất rồi, tôi chỉ có thể đọc sách điện tử trước."
+    ],
+    "qs": [
+     {
+      "id": "n46-9-c1",
+      "q": "说话 人 的 书 怎么 了？|shuōhuà rén de shū zěnme le?|Sách của người nói làm sao?",
+      "o": [
+       "被 弟弟 拿 走 了|bèi dìdi ná zǒu le",
+       "丢 了|diū le",
+       "被 同学 借 走 了|bèi tóngxué jiè zǒu le"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 我的书被弟弟拿走了.",
+       "n": [
+        "Sách bị em trai lấy, không phải mất.",
+        "Đoạn nói em trai, không phải bạn học."
+       ],
+       "g": "被 = bị · 只能 = chỉ có thể · 电子书 = sách điện tử"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n46-10",
+    "d": "cau",
+    "lines": [
+     "|校长 说， 留学生 晚会 下 个 星期 开， 每 个 班级 要 表演 一 个 节目。|xiàozhǎng shuō, liúxuéshēng wǎnhuì xià ge xīngqī kāi, měi ge bānjí yào biǎoyǎn yí ge jiémù.|Hiệu trưởng nói dạ hội lưu học sinh tuần sau tổ chức, mỗi lớp phải biểu diễn một tiết mục."
+    ],
+    "qs": [
+     {
+      "id": "n46-10-c1",
+      "q": "每 个 班级 要 做 什么？|měi ge bānjí yào zuò shénme?|Mỗi lớp phải làm gì?",
+      "o": [
+       "表演 一 个 节目|biǎoyǎn yí ge jiémù",
+       "看 一 个 视频|kàn yí ge shìpín",
+       "写 一 个 故事|xiě yí ge gùshi"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 每个班级要表演一个节目.",
+       "n": [
+        "Đoạn nói không nhắc tới xem video.",
+        "Đoạn nói không nhắc tới viết truyện."
+       ],
+       "g": "校长 = hiệu trưởng · 晚会 = dạ hội · 节目 = tiết mục"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "47": {
+  "texts": [
+   {
+    "id": "n47-1",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 是 南京 人 吗？|Dàmíng, nǐ shì Nánjīng rén ma?|Đại Minh, cậu là người Nam Kinh à?",
+     "B|差不多 吧， 我 在 南京 住 了 十 年。|chàbuduō ba, wǒ zài Nánjīng zhù le shí nián.|Gần như vậy, mình sống ở Nam Kinh mười năm rồi."
+    ],
+    "qs": [
+     {
+      "id": "n47-1-c1",
+      "q": "大明 在 南京 住 了 多 长 时间？|Dàmíng zài Nánjīng zhù le duō cháng shíjiān?|Đại Minh sống ở Nam Kinh bao lâu?",
+      "o": [
+       "十 年|shí nián",
+       "半 年|bàn nián",
+       "两 年|liǎng nián"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 我在南京住了十年.",
+       "n": [
+        "Hội thoại không nhắc tới nửa năm.",
+        "Hội thoại không nhắc tới 两年."
+       ],
+       "g": "南京 = Nam Kinh · 差不多 = gần như"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n47-2",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 南京 附近 有 什么 景点？|Xiǎo Wén, Nánjīng fùjìn yǒu shénme jǐngdiǎn?|Tiểu Văn, gần Nam Kinh có điểm tham quan nào?",
+     "B|有 很 多， 平时 游客 也 很 多。|yǒu hěn duō, píngshí yóukè yě hěn duō.|Có nhiều lắm, ngày thường du khách cũng đông."
+    ],
+    "qs": [
+     {
+      "id": "n47-2-c1",
+      "q": "南京 附近 的 景点 怎么样？|Nánjīng fùjìn de jǐngdiǎn zěnmeyàng?|Các điểm tham quan gần Nam Kinh thế nào?",
+      "o": [
+       "有 很 多|yǒu hěn duō",
+       "很 少|hěn shǎo",
+       "没有 游客|méiyǒu yóukè"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 有很多.",
+       "n": [
+        "Ngược nghĩa với 很多.",
+        "Tiểu Văn nói 游客也很多 (du khách cũng đông)."
+       ],
+       "g": "附近 = gần đây, xung quanh · 景点 = điểm tham quan · 游客 = du khách · 平时 = ngày thường"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n47-3",
+    "d": "hoi",
+    "lines": [
+     "A|你 去 过 黄河 吗？|nǐ qù guo Huáng Hé ma?|Bạn đã đến sông Hoàng Hà chưa?",
+     "B|去 过， 我们 经过 一 段 黄河， 河 边 有 很 大 的 草地。|qù guo, wǒmen jīngguò yí duàn Huáng Hé, hé biān yǒu hěn dà de cǎodì.|Đến rồi, chúng tôi đi qua một đoạn Hoàng Hà, bên sông có bãi cỏ rất rộng."
+    ],
+    "qs": [
+     {
+      "id": "n47-3-c1",
+      "q": "河 边 有 什么？|hé biān yǒu shénme?|Bên sông có gì?",
+      "o": [
+       "草地|cǎodì",
+       "公园|gōngyuán",
+       "学校|xuéxiào"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Người thứ hai nói 河边有很大的草地.",
+       "n": [
+        "Hội thoại không nhắc tới công viên.",
+        "Hội thoại không nhắc tới trường học."
+       ],
+       "g": "黄河 = sông Hoàng Hà · 经过 = đi qua · 段 = đoạn · 草地 = bãi cỏ"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n47-4",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 平时 喜欢 玩儿 游戏 吗？|Dàmíng, nǐ píngshí xǐhuan wánr yóuxì ma?|Đại Minh, ngày thường cậu có thích chơi trò chơi không?",
+     "B|不 太 喜欢， 我 喜欢 跟 朋友 聊天儿。|bú tài xǐhuan, wǒ xǐhuan gēn péngyou liáotiānr.|Không thích lắm, mình thích tán gẫu với bạn bè."
+    ],
+    "qs": [
+     {
+      "id": "n47-4-c1",
+      "q": "大明 平时 喜欢 做 什么？|Dàmíng píngshí xǐhuan zuò shénme?|Ngày thường Đại Minh thích làm gì?",
+      "o": [
+       "跟 朋友 聊天儿|gēn péngyou liáotiānr",
+       "玩儿 游戏|wánr yóuxì",
+       "看 视频|kàn shìpín"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 我喜欢跟朋友聊天儿.",
+       "n": [
+        "Đại Minh nói 不太喜欢 chơi trò chơi.",
+        "Hội thoại không nhắc tới video."
+       ],
+       "g": "平时 = ngày thường · 游戏 = trò chơi · 聊天儿 = tán gẫu"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n47-5",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 听说 你 在 外地 工作？|Xiǎo Wén, tīngshuō nǐ zài wàidì gōngzuò?|Tiểu Văn, nghe nói cậu làm việc ở tỉnh khác?",
+     "B|对， 在 西北。|duì, zài xīběi.|Ừ, ở vùng tây bắc.",
+     "A|那儿 冷 不 冷？|nàr lěng bu lěng?|Ở đó có lạnh không?",
+     "B|冬天 很 冷， 夏天 很 凉快。|dōngtiān hěn lěng, xiàtiān hěn liángkuai.|Mùa đông rất lạnh, mùa hè rất mát."
+    ],
+    "qs": [
+     {
+      "id": "n47-5-c1",
+      "q": "小文 在 哪儿 工作？|Xiǎo Wén zài nǎr gōngzuò?|Tiểu Văn làm việc ở đâu?",
+      "o": [
+       "西北|xīběi",
+       "东北|dōngběi",
+       "南京|Nánjīng"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 在西北.",
+       "n": [
+        "Hội thoại không nhắc tới đông bắc.",
+        "Hội thoại không nhắc tới Nam Kinh."
+       ],
+       "g": "外地 = nơi khác, tỉnh khác · 西北 = tây bắc"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n47-6",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 在 南京 遇见 谁 了？|Dàmíng, nǐ zài Nánjīng yùjiàn shéi le?|Đại Minh, ở Nam Kinh cậu tình cờ gặp ai?",
+     "B|遇见 了 我 的 中学 同学。|yùjiàn le wǒ de zhōngxué tóngxué.|Gặp bạn học cấp hai cấp ba của mình.",
+     "A|你们 关系 好 吗？|nǐmen guānxi hǎo ma?|Hai cậu thân không?",
+     "B|很 好， 我们 聊 了 三 个 小时。|hěn hǎo, wǒmen liáo le sān ge xiǎoshí.|Thân lắm, bọn mình nói chuyện ba tiếng liền."
+    ],
+    "qs": [
+     {
+      "id": "n47-6-c1",
+      "q": "他们 聊 了 多 长 时间？|tāmen liáo le duō cháng shíjiān?|Họ nói chuyện bao lâu?",
+      "o": [
+       "三 个 小时|sān ge xiǎoshí",
+       "一 个 小时|yí ge xiǎoshí",
+       "半 个 小时|bàn ge xiǎoshí"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Đại Minh nói 我们聊了三个小时.",
+       "n": [
+        "Hội thoại không nhắc tới một tiếng.",
+        "Hội thoại không nhắc tới nửa tiếng."
+       ],
+       "g": "遇见 = tình cờ gặp · 关系 = quan hệ · 聊 = nói chuyện"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n47-7",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 你 了解 南京 吗？|Xiǎo Wén, nǐ liǎojiě Nánjīng ma?|Tiểu Văn, cậu có hiểu về Nam Kinh không?",
+     "B|不 太 了解， 我 只 去 过 一 次。|bú tài liǎojiě, wǒ zhǐ qù guo yí cì.|Không hiểu lắm, mình mới đi một lần.",
+     "A|我 在 那儿 住 过， 可以 给 你 介绍 一下儿。|wǒ zài nàr zhù guo, kěyǐ gěi nǐ jièshào yíxiàr.|Mình từng sống ở đó, có thể giới thiệu cho cậu.",
+     "B|太 好 了， 可是 我 下 个 月 才 去。|tài hǎo le, kěshì wǒ xià ge yuè cái qù.|Tốt quá, nhưng tháng sau mình mới đi."
+    ],
+    "qs": [
+     {
+      "id": "n47-7-c1",
+      "q": "小文 什么 时候 去 南京？|Xiǎo Wén shénme shíhou qù Nánjīng?|Khi nào Tiểu Văn đi Nam Kinh?",
+      "o": [
+       "下 个 月|xià ge yuè",
+       "下 个 星期|xià ge xīngqī",
+       "明天|míngtiān"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Tiểu Văn nói 我下个月才去.",
+       "n": [
+        "Hội thoại không nhắc tới tuần sau.",
+        "Hội thoại không nhắc tới ngày mai."
+       ],
+       "g": "了解 = hiểu, tìm hiểu · 可是 = nhưng · 介绍 = giới thiệu"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n47-8",
+    "d": "cau",
+    "lines": [
+     "|我 家 附近 有 一 条 河， 河 水 很 蓝， 平时 很 多 人 在 河 边 的 草地 上 玩儿。|wǒ jiā fùjìn yǒu yì tiáo hé, hé shuǐ hěn lán, píngshí hěn duō rén zài hé biān de cǎodì shang wánr.|Gần nhà tôi có một con sông, nước sông rất xanh, ngày thường nhiều người chơi trên bãi cỏ ven sông."
+    ],
+    "qs": [
+     {
+      "id": "n47-8-c1",
+      "q": "河 水 是 什么 颜色 的？|hé shuǐ shì shénme yánsè de?|Nước sông màu gì?",
+      "o": [
+       "蓝 的|lán de",
+       "绿色 的|lǜsè de",
+       "黄色 的|huángsè de"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 河水很蓝.",
+       "n": [
+        "绿 có thể là màu cỏ, đoạn nói không nói nước màu xanh lá.",
+        "Đoạn nói không nhắc tới màu vàng."
+       ],
+       "g": "附近 = gần · 河 = sông · 蓝 = xanh lam · 草地 = bãi cỏ"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n47-9",
+    "d": "cau",
+    "lines": [
+     "|根据 新闻， 今年 来 南京 的 游客 比 去年 多， 很 多 人 是 从 外地 来 的。|gēnjù xīnwén, jīnnián lái Nánjīng de yóukè bǐ qùnián duō, hěn duō rén shì cóng wàidì lái de.|Theo tin tức, du khách đến Nam Kinh năm nay đông hơn năm ngoái, nhiều người đến từ tỉnh khác."
+    ],
+    "qs": [
+     {
+      "id": "n47-9-c1",
+      "q": "今年 来 南京 的 游客 怎么样？|jīnnián lái Nánjīng de yóukè zěnmeyàng?|Du khách đến Nam Kinh năm nay thế nào?",
+      "o": [
+       "比 去年 多|bǐ qùnián duō",
+       "比 去年 少|bǐ qùnián shǎo",
+       "跟 去年 一样|gēn qùnián yíyàng"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 今年来南京的游客比去年多.",
+       "n": [
+        "Ngược nghĩa với 多.",
+        "Đoạn nói nhiều hơn, không phải bằng năm ngoái."
+       ],
+       "g": "根据 = căn cứ vào, theo · 游客 = du khách · 外地 = tỉnh khác"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n47-10",
+    "d": "cau",
+    "lines": [
+     "|我 是 外地 人， 可是 在 南京 生活 了 很 久， 所以 朋友 都 说 我 是 半 个 南京 人。|wǒ shì wàidì rén, kěshì zài Nánjīng shēnghuó le hěn jiǔ, suǒyǐ péngyou dōu shuō wǒ shì bàn ge Nánjīng rén.|Tôi là người tỉnh khác, nhưng sống ở Nam Kinh rất lâu rồi, nên bạn bè đều nói tôi là nửa người Nam Kinh."
+    ],
+    "qs": [
+     {
+      "id": "n47-10-c1",
+      "q": "朋友 说 说话 人 是 什么 人？|péngyou shuō shuōhuà rén shì shénme rén?|Bạn bè nói người nói là người thế nào?",
+      "o": [
+       "半 个 南京 人|bàn ge Nánjīng rén",
+       "外地 人|wàidì rén",
+       "南京 人|Nánjīng rén"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 朋友都说我是半个南京人.",
+       "n": [
+        "外地人 là người nói tự nhận, không phải lời bạn bè.",
+        "Bạn bè nói \"một nửa\", không nói hẳn là người Nam Kinh."
+       ],
+       "g": "外地 = tỉnh khác · 可是 = nhưng · 半个 = một nửa"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "48": {
+  "texts": [
+   {
+    "id": "n48-1",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 周末 我们 去 动物园 吧。|Xiǎo Wén, zhōumò wǒmen qù dòngwùyuán ba.|Tiểu Văn, cuối tuần mình đi vườn thú nhé.",
+     "B|好 啊， 我 想 看 大熊猫。|hǎo a, wǒ xiǎng kàn dàxióngmāo.|Hay đấy, mình muốn xem gấu trúc."
+    ],
+    "qs": [
+     {
+      "id": "n48-1-c1",
+      "q": "小文 想 看 什么？|Xiǎo Wén xiǎng kàn shénme?|Tiểu Văn muốn xem gì?",
+      "o": [
+       "大熊猫|dàxióngmāo",
+       "马|mǎ",
+       "羊|yáng"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 我想看大熊猫.",
+       "n": [
+        "Hội thoại không nhắc tới ngựa.",
+        "Hội thoại không nhắc tới cừu."
+       ],
+       "g": "周末 = cuối tuần · 动物园 = vườn thú · 大熊猫 = gấu trúc"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n48-2",
+    "d": "hoi",
+    "lines": [
+     "A|大熊猫 吃 什么？|dàxióngmāo chī shénme?|Gấu trúc ăn gì?",
+     "B|主要 吃 竹子， 一 天 要 吃 很 多。|zhǔyào chī zhúzi, yì tiān yào chī hěn duō.|Chủ yếu ăn tre, một ngày phải ăn rất nhiều."
+    ],
+    "qs": [
+     {
+      "id": "n48-2-c1",
+      "q": "大熊猫 主要 吃 什么？|dàxióngmāo zhǔyào chī shénme?|Gấu trúc chủ yếu ăn gì?",
+      "o": [
+       "竹子|zhúzi",
+       "草|cǎo",
+       "水果|shuǐguǒ"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Người thứ hai nói 主要吃竹子.",
+       "n": [
+        "Hội thoại không nhắc tới cỏ.",
+        "Hội thoại không nhắc tới hoa quả."
+       ],
+       "g": "竹子 = tre, trúc · 主要 = chủ yếu"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n48-3",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 的 脸 很 脏， 怎么 了？|Dàmíng, nǐ de liǎn hěn zāng, zěnme le?|Đại Minh, mặt cậu bẩn quá, sao thế?",
+     "B|我 刚才 在 草地 上 跟 孩子 玩儿 了。|wǒ gāngcái zài cǎodì shang gēn háizi wánr le.|Vừa nãy mình chơi với lũ trẻ trên bãi cỏ."
+    ],
+    "qs": [
+     {
+      "id": "n48-3-c1",
+      "q": "大明 的 脸 为什么 脏？|Dàmíng de liǎn wèishénme zāng?|Vì sao mặt Đại Minh bẩn?",
+      "o": [
+       "在 草地 上 玩儿 了|zài cǎodì shang wánr le",
+       "吃饭 了|chīfàn le",
+       "下雨 了|xiàyǔ le"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 我刚才在草地上跟孩子玩儿了.",
+       "n": [
+        "Hội thoại không nhắc tới ăn cơm.",
+        "Hội thoại không nhắc tới mưa."
+       ],
+       "g": "脸 = mặt · 脏 = bẩn · 草地 = bãi cỏ"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n48-4",
+    "d": "hoi",
+    "lines": [
+     "A|这 只 大熊猫 真 可爱！|zhè zhī dàxióngmāo zhēn kě'ài!|Con gấu trúc này đáng yêu thật!",
+     "B|是 啊， 它 是 中国 的 国宝， 大家 都 很 喜爱 它。|shì a, tā shì Zhōngguó de guóbǎo, dàjiā dōu hěn xǐ'ài tā.|Đúng vậy, nó là quốc bảo của Trung Quốc, ai cũng rất yêu thích nó."
+    ],
+    "qs": [
+     {
+      "id": "n48-4-c1",
+      "q": "大熊猫 是 什么？|dàxióngmāo shì shénme?|Gấu trúc là gì?",
+      "o": [
+       "中国 的 国宝|Zhōngguó de guóbǎo",
+       "英国 的 动物|Yīngguó de dòngwù",
+       "很 脏 的 动物|hěn zāng de dòngwù"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Người thứ hai nói 它是中国的国宝.",
+       "n": [
+        "Hội thoại không nhắc tới nước Anh.",
+        "Hội thoại nói gấu trúc đáng yêu, không nói bẩn."
+       ],
+       "g": "可爱 = đáng yêu · 国宝 = quốc bảo · 喜爱 = yêu thích"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n48-5",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 你 认得 这 个 动物 吗？|Xiǎo Wén, nǐ rènde zhè ge dòngwù ma?|Tiểu Văn, cậu có nhận ra con vật này không?",
+     "B|不 认得， 它 的 嘴 很 奇怪。|bú rènde, tā de zuǐ hěn qíguài.|Không nhận ra, miệng nó rất lạ.",
+     "A|我 也 不 认得， 我们 问 一下儿 动物园 的 人 吧。|wǒ yě bú rènde, wǒmen wèn yíxiàr dòngwùyuán de rén ba.|Mình cũng không nhận ra, mình hỏi người của vườn thú đi.",
+     "B|好， 我 去 问。|hǎo, wǒ qù wèn.|Được, mình đi hỏi."
+    ],
+    "qs": [
+     {
+      "id": "n48-5-c1",
+      "q": "他们 认得 这 个 动物 吗？|tāmen rènde zhè ge dòngwù ma?|Họ có nhận ra con vật này không?",
+      "o": [
+       "都 不 认得|dōu bú rènde",
+       "都 认得|dōu rènde",
+       "一 个 人 认得|yí ge rén rènde"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Tiểu Văn nói 不认得, người kia cũng nói 我也不认得.",
+       "n": [
+        "Cả hai đều không nhận ra.",
+        "Không ai trong hai người nhận ra."
+       ],
+       "g": "认得 = nhận ra · 嘴 = miệng · 奇怪 = kỳ lạ"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n48-6",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 周末 你 做 什么？|Dàmíng, zhōumò nǐ zuò shénme?|Đại Minh, cuối tuần cậu làm gì?",
+     "B|在 家 照顾 奶奶， 奶奶 的 脚 疼。|zài jiā zhàogù nǎinai, nǎinai de jiǎo téng.|Ở nhà chăm sóc bà, chân bà bị đau.",
+     "A|奶奶 全 好 了 吗？|nǎinai quán hǎo le ma?|Bà khỏi hẳn chưa?",
+     "B|差不多 好 了， 谢谢 你 关心。|chàbuduō hǎo le, xièxie nǐ guānxīn.|Gần khỏi rồi, cảm ơn cậu quan tâm."
+    ],
+    "qs": [
+     {
+      "id": "n48-6-c1",
+      "q": "大明 周末 做 什么？|Dàmíng zhōumò zuò shénme?|Cuối tuần Đại Minh làm gì?",
+      "o": [
+       "照顾 奶奶|zhàogù nǎinai",
+       "去 动物园|qù dòngwùyuán",
+       "去 体育馆|qù tǐyùguǎn"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 在家照顾奶奶.",
+       "n": [
+        "Hội thoại không nhắc tới vườn thú.",
+        "Hội thoại không nhắc tới nhà thi đấu."
+       ],
+       "g": "照顾 = chăm sóc · 脚 = bàn chân · 全 = hoàn toàn"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n48-7",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 你 吃 饱 了 吗？|Xiǎo Wén, nǐ chī bǎo le ma?|Tiểu Văn, cậu ăn no chưa?",
+     "B|吃 饱 了， 菜 太 多 了。|chī bǎo le, cài tài duō le.|No rồi, nhiều món quá.",
+     "A|再 吃 一点儿 吧。|zài chī yìdiǎnr ba.|Ăn thêm chút nữa đi.",
+     "B|真 的 不 能 再 吃 了， 我 已经 吃 了 三 碗 米饭。|zhēn de bù néng zài chī le, wǒ yǐjīng chī le sān wǎn mǐfàn.|Thật sự không ăn nổi nữa, mình đã ăn ba bát cơm rồi."
+    ],
+    "qs": [
+     {
+      "id": "n48-7-c1",
+      "q": "小文 吃 了 几 碗 米饭？|Xiǎo Wén chī le jǐ wǎn mǐfàn?|Tiểu Văn ăn mấy bát cơm?",
+      "o": [
+       "三 碗|sān wǎn",
+       "两 碗|liǎng wǎn",
+       "一 碗|yì wǎn"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Tiểu Văn nói 我已经吃了三碗米饭.",
+       "n": [
+        "Hội thoại không nhắc tới hai bát.",
+        "Hội thoại không nhắc tới một bát."
+       ],
+       "g": "饱 = no · 碗 = bát"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n48-8",
+    "d": "cau",
+    "lines": [
+     "|关于 大熊猫 的 书， 我 已经 看 了 很 多。 大熊猫 的 脸 是 白色 的， 眼睛 和 耳朵 是 黑色 的。|guānyú dàxióngmāo de shū, wǒ yǐjīng kàn le hěn duō. dàxióngmāo de liǎn shì báisè de, yǎnjing hé ěrduo shì hēisè de.|Sách về gấu trúc tôi đã đọc rất nhiều. Mặt gấu trúc màu trắng, mắt và tai màu đen."
+    ],
+    "qs": [
+     {
+      "id": "n48-8-c1",
+      "q": "大熊猫 的 耳朵 是 什么 颜色 的？|dàxióngmāo de ěrduo shì shénme yánsè de?|Tai gấu trúc màu gì?",
+      "o": [
+       "黑色|hēisè",
+       "白色|báisè",
+       "黄色|huángsè"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 眼睛和耳朵是黑色的.",
+       "n": [
+        "白色 là màu mặt gấu trúc.",
+        "Đoạn nói không nhắc tới màu vàng."
+       ],
+       "g": "关于 = về · 脸 = mặt · 耳朵 = tai"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n48-9",
+    "d": "cau",
+    "lines": [
+     "|我 弟弟 很 喜爱 动物， 每 个 周末 都 要 大人 带 他 去 动物园。|wǒ dìdi hěn xǐ'ài dòngwù, měi ge zhōumò dōu yào dàren dài tā qù dòngwùyuán.|Em trai tôi rất yêu thích động vật, cuối tuần nào cũng đòi người lớn đưa đi vườn thú."
+    ],
+    "qs": [
+     {
+      "id": "n48-9-c1",
+      "q": "弟弟 每 个 周末 去 哪儿？|dìdi měi ge zhōumò qù nǎr?|Cuối tuần nào em trai cũng đi đâu?",
+      "o": [
+       "动物园|dòngwùyuán",
+       "公园|gōngyuán",
+       "学校|xuéxiào"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 每个周末都要大人带他去动物园.",
+       "n": [
+        "Đoạn nói không nhắc tới công viên.",
+        "Đoạn nói không nhắc tới trường học."
+       ],
+       "g": "喜爱 = yêu thích · 大人 = người lớn · 动物园 = vườn thú"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n48-10",
+    "d": "cau",
+    "lines": [
+     "|很 多 人 以为 大熊猫 很 安静， 其实 大熊猫 也 很 喜欢 玩儿。|hěn duō rén yǐwéi dàxióngmāo hěn ānjìng, qíshí dàxióngmāo yě hěn xǐhuan wánr.|Nhiều người tưởng gấu trúc rất trầm lặng, thực ra gấu trúc cũng rất thích chơi."
+    ],
+    "qs": [
+     {
+      "id": "n48-10-c1",
+      "q": "其实 大熊猫 怎么样？|qíshí dàxióngmāo zěnmeyàng?|Thực ra gấu trúc thế nào?",
+      "o": [
+       "很 喜欢 玩儿|hěn xǐhuan wánr",
+       "很 安静|hěn ānjìng",
+       "不 喜欢 人|bù xǐhuan rén"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 其实大熊猫也很喜欢玩儿.",
+       "n": [
+        "很安静 là điều nhiều người tưởng (以为), không phải sự thật.",
+        "Đoạn nói không nhắc tới chuyện không thích người."
+       ],
+       "g": "以为 = tưởng (mà sai) · 其实 = thực ra"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "49": {
+  "texts": [
+   {
+    "id": "n49-1",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 你 认为 汉语 难 吗？|Xiǎo Wén, nǐ rènwéi Hànyǔ nán ma?|Tiểu Văn, cậu cho rằng tiếng Trung có khó không?",
+     "B|我 认为 说 很 容易， 写 字 比较 难。|wǒ rènwéi shuō hěn róngyì, xiě zì bǐjiào nán.|Mình cho rằng nói thì dễ, viết chữ khá khó."
+    ],
+    "qs": [
+     {
+      "id": "n49-1-c1",
+      "q": "小文 认为 什么 比较 难？|Xiǎo Wén rènwéi shénme bǐjiào nán?|Tiểu Văn cho rằng cái gì khá khó?",
+      "o": [
+       "写 字|xiě zì",
+       "说 汉语|shuō Hànyǔ",
+       "听 汉语|tīng Hànyǔ"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 写字比较难.",
+       "n": [
+        "Tiểu Văn nói 说很容易.",
+        "Hội thoại không nhắc tới nghe."
+       ],
+       "g": "认为 = cho rằng · 容易 = dễ"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n49-2",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 的 手机 为什么 关机 了？|Dàmíng, nǐ de shǒujī wèishénme guānjī le?|Đại Minh, sao điện thoại cậu tắt máy thế?",
+     "B|我 在 图书馆 学习， 怕 有 人 打 电话。|wǒ zài túshūguǎn xuéxí, pà yǒu rén dǎ diànhuà.|Mình học ở thư viện, sợ có người gọi điện."
+    ],
+    "qs": [
+     {
+      "id": "n49-2-c1",
+      "q": "大明 为什么 关机？|Dàmíng wèishénme guānjī?|Vì sao Đại Minh tắt máy?",
+      "o": [
+       "在 图书馆 学习|zài túshūguǎn xuéxí",
+       "手机 坏 了|shǒujī huài le",
+       "在 开 会|zài kāi huì"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 我在图书馆学习.",
+       "n": [
+        "Hội thoại không nói điện thoại hỏng.",
+        "Hội thoại không nhắc tới họp."
+       ],
+       "g": "关机 = tắt máy · 怕 = sợ"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n49-3",
+    "d": "hoi",
+    "lines": [
+     "A|请 问， 电梯 在 哪儿？|qǐng wèn, diàntī zài nǎr?|Xin hỏi, thang máy ở đâu?",
+     "B|电梯 坏 了， 只有 走 楼梯。|diàntī huài le, zhǐyǒu zǒu lóutī.|Thang máy hỏng rồi, chỉ có thể đi cầu thang bộ."
+    ],
+    "qs": [
+     {
+      "id": "n49-3-c1",
+      "q": "电梯 怎么 了？|diàntī zěnme le?|Thang máy làm sao?",
+      "o": [
+       "坏 了|huài le",
+       "人 太 多|rén tài duō",
+       "在 前面|zài qiánmiàn"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Người thứ hai nói 电梯坏了.",
+       "n": [
+        "Hội thoại không nói đông người.",
+        "Hội thoại không nói thang máy ở phía trước."
+       ],
+       "g": "只有 = chỉ có (cách) · 楼梯 = cầu thang"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n49-4",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 同意 我 去 留学 吗？|Dàmíng, nǐ tóngyì wǒ qù liúxué ma?|Đại Minh, cậu có đồng ý cho mình đi du học không?",
+     "B|当然 同意， 这 是 很 好 的 机会。|dāngrán tóngyì, zhè shì hěn hǎo de jīhuì.|Đương nhiên đồng ý, đây là cơ hội rất tốt."
+    ],
+    "qs": [
+     {
+      "id": "n49-4-c1",
+      "q": "大明 同意 吗？|Dàmíng tóngyì ma?|Đại Minh có đồng ý không?",
+      "o": [
+       "同意|tóngyì",
+       "不 同意|bù tóngyì",
+       "还 没 想 好|hái méi xiǎng hǎo"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 当然同意.",
+       "n": [
+        "Ngược nghĩa với 同意.",
+        "Đại Minh trả lời rõ là đồng ý."
+       ],
+       "g": "同意 = đồng ý · 留学 = du học · 当然 = đương nhiên"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n49-5",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 这 个 难题 你 会 做 吗？|Xiǎo Wén, zhè ge nántí nǐ huì zuò ma?|Tiểu Văn, bài khó này cậu có làm được không?",
+     "B|会， 我 查 了 一下儿 书。|huì, wǒ chá le yíxiàr shū.|Được, mình đã tra sách một chút.",
+     "A|你 真 聪明！|nǐ zhēn cōngming!|Cậu thông minh thật!",
+     "B|不 是 聪明， 只是 很 努力。|bú shì cōngming, zhǐshì hěn nǔlì.|Không phải thông minh, chỉ là rất chăm chỉ."
+    ],
+    "qs": [
+     {
+      "id": "n49-5-c1",
+      "q": "小文 做 难题 以前 做 了 什么？|Xiǎo Wén zuò nántí yǐqián zuò le shénme?|Trước khi làm bài khó, Tiểu Văn đã làm gì?",
+      "o": [
+       "查 了 书|chá le shū",
+       "问 了 老师|wèn le lǎoshī",
+       "看 了 视频|kàn le shìpín"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 我查了一下儿书.",
+       "n": [
+        "Hội thoại không nhắc tới hỏi thầy cô.",
+        "Hội thoại không nhắc tới video."
+       ],
+       "g": "难题 = vấn đề khó · 查 = tra · 聪明 = thông minh"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n49-6",
+    "d": "hoi",
+    "lines": [
+     "A|我们 向 哪 个 方向 走？|wǒmen xiàng nǎ ge fāngxiàng zǒu?|Chúng ta đi về hướng nào?",
+     "B|向 东方。|xiàng dōngfāng.|Về hướng đông.",
+     "A|你 怎么 知道？|nǐ zěnme zhīdào?|Sao cậu biết?",
+     "B|早上 太阳 在 东方， 我们 向 太阳 走 就 对 了。|zǎoshang tàiyáng zài dōngfāng, wǒmen xiàng tàiyáng zǒu jiù duì le.|Buổi sáng mặt trời ở hướng đông, mình đi về phía mặt trời là đúng."
+    ],
+    "qs": [
+     {
+      "id": "n49-6-c1",
+      "q": "他们 向 哪 个 方向 走？|tāmen xiàng nǎ ge fāngxiàng zǒu?|Họ đi về hướng nào?",
+      "o": [
+       "东方|dōngfāng",
+       "西方|xīfāng",
+       "北方|běifāng"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Người thứ hai nói 向东方.",
+       "n": [
+        "Hội thoại không nhắc tới hướng tây.",
+        "Hội thoại không nhắc tới hướng bắc."
+       ],
+       "g": "向 = về phía · 方向 = phương hướng · 东方 = phía đông"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n49-7",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 的 屋子 里 怎么 到处 都 是 书？|Dàmíng, nǐ de wūzi li zěnme dàochù dōu shì shū?|Đại Minh, sao trong phòng cậu chỗ nào cũng là sách thế?",
+     "B|我 在 找 一 本 有关 历史 的 书。|wǒ zài zhǎo yì běn yǒuguān lìshǐ de shū.|Mình đang tìm một cuốn sách liên quan đến lịch sử.",
+     "A|找到 了 吗？|zhǎodào le ma?|Tìm thấy chưa?",
+     "B|还 没有， 我 要 继续 找。|hái méiyǒu, wǒ yào jìxù zhǎo.|Chưa, mình phải tìm tiếp."
+    ],
+    "qs": [
+     {
+      "id": "n49-7-c1",
+      "q": "大明 在 找 什么？|Dàmíng zài zhǎo shénme?|Đại Minh đang tìm gì?",
+      "o": [
+       "有关 历史 的 书|yǒuguān lìshǐ de shū",
+       "数学 书|shùxué shū",
+       "词典|cídiǎn"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 我在找一本有关历史的书.",
+       "n": [
+        "Hội thoại không nhắc tới sách toán.",
+        "Hội thoại không nhắc tới từ điển."
+       ],
+       "g": "屋子 = căn phòng · 到处 = khắp nơi · 有关 = liên quan · 继续 = tiếp tục"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n49-8",
+    "d": "cau",
+    "lines": [
+     "|学 汉语 没有 容易 的 方法， 只有 每 天 继续 学习， 才 能 真正 提高 水平。|xué Hànyǔ méiyǒu róngyì de fāngfǎ, zhǐyǒu měi tiān jìxù xuéxí, cái néng zhēnzhèng tígāo shuǐpíng.|Học tiếng Trung không có cách nào dễ, chỉ có ngày nào cũng tiếp tục học mới thật sự nâng cao được trình độ."
+    ],
+    "qs": [
+     {
+      "id": "n49-8-c1",
+      "q": "怎么 才 能 提高 汉语 水平？|zěnme cái néng tígāo Hànyǔ shuǐpíng?|Làm thế nào mới nâng cao được trình độ tiếng Trung?",
+      "o": [
+       "每 天 继续 学习|měi tiān jìxù xuéxí",
+       "找 容易 的 方法|zhǎo róngyì de fāngfǎ",
+       "多 玩儿 游戏|duō wánr yóuxì"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 只有每天继续学习，才能真正提高水平.",
+       "n": [
+        "Đoạn nói 没有容易的方法.",
+        "Đoạn nói không nhắc tới trò chơi."
+       ],
+       "g": "只有…才… = chỉ có… mới… · 继续 = tiếp tục · 真正 = thật sự"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n49-9",
+    "d": "cau",
+    "lines": [
+     "|我 弟弟 很 聪明， 可 不 太 努力， 所以 成绩 一般。|wǒ dìdi hěn cōngming, kě bú tài nǔlì, suǒyǐ chéngjì yìbān.|Em trai tôi rất thông minh, nhưng không chăm lắm, nên thành tích bình thường."
+    ],
+    "qs": [
+     {
+      "id": "n49-9-c1",
+      "q": "弟弟 的 成绩 怎么样？|dìdi de chéngjì zěnmeyàng?|Thành tích của em trai thế nào?",
+      "o": [
+       "一般|yìbān",
+       "很 好|hěn hǎo",
+       "特别 好|tèbié hǎo"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 所以成绩一般.",
+       "n": [
+        "Em trai thông minh nhưng không chăm, nên thành tích không tốt.",
+        "Đoạn nói không nhắc tới đặc biệt tốt."
+       ],
+       "g": "聪明 = thông minh · 可 = nhưng (khẩu ngữ) · 一般 = bình thường"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n49-10",
+    "d": "cau",
+    "lines": [
+     "|我 小时候 害怕 一 个 人 在 屋子 里， 现在 长 大 了， 就 不 害怕 了。|wǒ xiǎoshíhou hàipà yí ge rén zài wūzi li, xiànzài zhǎng dà le, jiù bú hàipà le.|Hồi nhỏ tôi sợ ở một mình trong phòng, bây giờ lớn rồi thì không sợ nữa."
+    ],
+    "qs": [
+     {
+      "id": "n49-10-c1",
+      "q": "说话 人 小时候 害怕 什么？|shuōhuà rén xiǎoshíhou hàipà shénme?|Hồi nhỏ người nói sợ gì?",
+      "o": [
+       "一 个 人 在 屋子 里|yí ge rén zài wūzi li",
+       "走 楼梯|zǒu lóutī",
+       "动物|dòngwù"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 小时候害怕一个人在屋子里.",
+       "n": [
+        "Đoạn nói không nhắc tới cầu thang.",
+        "Đoạn nói không nhắc tới động vật."
+       ],
+       "g": "害怕 = sợ · 屋子 = căn phòng · 长大 = lớn lên"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "50": {
+  "texts": [
+   {
+    "id": "n50-1",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 春节 你 回 家 过节 吗？|Xiǎo Wén, Chūnjié nǐ huí jiā guòjié ma?|Tiểu Văn, Tết cậu có về nhà ăn Tết không?",
+     "B|回， 我 后天 就 出发。|huí, wǒ hòutiān jiù chūfā.|Có, ngày kia mình xuất phát."
+    ],
+    "qs": [
+     {
+      "id": "n50-1-c1",
+      "q": "小文 什么 时候 出发？|Xiǎo Wén shénme shíhou chūfā?|Khi nào Tiểu Văn xuất phát?",
+      "o": [
+       "后天|hòutiān",
+       "明天|míngtiān",
+       "春节 那 天|Chūnjié nà tiān"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 我后天就出发.",
+       "n": [
+        "Hội thoại không nhắc tới ngày mai.",
+        "Tiểu Văn về trước Tết, không phải đúng ngày Tết."
+       ],
+       "g": "过节 = ăn Tết, đón lễ · 出发 = xuất phát · 后天 = ngày kia"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n50-2",
+    "d": "hoi",
+    "lines": [
+     "A|阿姨， 饺子 怎样 包？|āyí, jiǎozi zěnyàng bāo?|Cô ơi, sủi cảo gói thế nào ạ?",
+     "B|很 简单， 只要 看 我 做 一 次， 你 就 会 了。|hěn jiǎndān, zhǐyào kàn wǒ zuò yí cì, nǐ jiù huì le.|Đơn giản lắm, chỉ cần xem cô làm một lần là cháu biết."
+    ],
+    "qs": [
+     {
+      "id": "n50-2-c1",
+      "q": "学 包 饺子 难 吗？|xué bāo jiǎozi nán ma?|Học gói sủi cảo có khó không?",
+      "o": [
+       "不 难|bù nán",
+       "很 难|hěn nán",
+       "要 学 很 久|yào xué hěn jiǔ"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Người thứ hai nói 很简单，只要看我做一次，你就会了.",
+       "n": [
+        "Ngược nghĩa với 简单.",
+        "Chỉ cần xem một lần, không phải học lâu."
+       ],
+       "g": "阿姨 = cô, dì · 怎样 = thế nào · 只要…就… = chỉ cần… là…"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n50-3",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 什么 时候 毕业？|Dàmíng, nǐ shénme shíhou bìyè?|Đại Minh, khi nào cậu tốt nghiệp?",
+     "B|这 个 学期 完成 以后 就 毕业 了。|zhè ge xuéqī wánchéng yǐhòu jiù bìyè le.|Xong học kỳ này là tốt nghiệp."
+    ],
+    "qs": [
+     {
+      "id": "n50-3-c1",
+      "q": "大明 什么 时候 毕业？|Dàmíng shénme shíhou bìyè?|Khi nào Đại Minh tốt nghiệp?",
+      "o": [
+       "这 个 学期 以后|zhè ge xuéqī yǐhòu",
+       "明年|míngnián",
+       "后年|hòunián"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 这个学期完成以后就毕业了.",
+       "n": [
+        "Hội thoại không nhắc tới năm sau.",
+        "Hội thoại không nhắc tới năm sau nữa."
+       ],
+       "g": "毕业 = tốt nghiệp · 学期 = học kỳ · 完成 = hoàn thành"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n50-4",
+    "d": "hoi",
+    "lines": [
+     "A|叔叔， 刚才 发生 了 什么 事？|shūshu, gāngcái fāshēng le shénme shì?|Chú ơi, vừa nãy xảy ra chuyện gì vậy?",
+     "B|有 人 的 箱子 丢 了， 但是 刚刚 找到 了。|yǒu rén de xiāngzi diū le, dànshì gānggāng zhǎodào le.|Có người bị mất va li, nhưng vừa mới tìm thấy rồi."
+    ],
+    "qs": [
+     {
+      "id": "n50-4-c1",
+      "q": "箱子 现在 怎么样？|xiāngzi xiànzài zěnmeyàng?|Cái va li bây giờ thế nào?",
+      "o": [
+       "找到 了|zhǎodào le",
+       "还 没 找到|hái méi zhǎodào",
+       "被 人 拿 走 了|bèi rén ná zǒu le"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Người thứ hai nói 但是刚刚找到了.",
+       "n": [
+        "Va li đã tìm thấy.",
+        "Hội thoại không nói bị người lấy."
+       ],
+       "g": "叔叔 = chú · 发生 = xảy ra · 刚刚 = vừa mới"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n50-5",
+    "d": "hoi",
+    "lines": [
+     "A|大明， 你 今年 的 目标 是 什么？|Dàmíng, nǐ jīnnián de mùbiāo shì shénme?|Đại Minh, mục tiêu năm nay của cậu là gì?",
+     "B|我 想 坚持 每 天 跑步 一 个 小时。|wǒ xiǎng jiānchí měi tiān pǎobù yí ge xiǎoshí.|Mình muốn kiên trì mỗi ngày chạy bộ một tiếng.",
+     "A|能 坚持 吗？|néng jiānchí ma?|Kiên trì được không?",
+     "B|只要 天气 好， 我 总 会 去 的。|zhǐyào tiānqì hǎo, wǒ zǒng huì qù de.|Chỉ cần trời đẹp, mình lúc nào cũng sẽ đi."
+    ],
+    "qs": [
+     {
+      "id": "n50-5-c1",
+      "q": "大明 的 目标 是 什么？|Dàmíng de mùbiāo shì shénme?|Mục tiêu của Đại Minh là gì?",
+      "o": [
+       "每 天 跑步 一 个 小时|měi tiān pǎobù yí ge xiǎoshí",
+       "每 天 游泳|měi tiān yóuyǒng",
+       "每 天 早 睡|měi tiān zǎo shuì"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Đại Minh nói 坚持每天跑步一个小时.",
+       "n": [
+        "Hội thoại không nhắc tới bơi.",
+        "Hội thoại không nhắc tới ngủ sớm."
+       ],
+       "g": "目标 = mục tiêu · 坚持 = kiên trì · 总 = luôn"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n50-6",
+    "d": "hoi",
+    "lines": [
+     "A|小文， 你 是 哪 天 出生 的？|Xiǎo Wén, nǐ shì nǎ tiān chūshēng de?|Tiểu Văn, cậu sinh ngày nào?",
+     "B|我 是 春节 那 天 出生 的。|wǒ shì Chūnjié nà tiān chūshēng de.|Mình sinh vào ngày Tết.",
+     "A|真 的？ 那 你 的 生日 是 节日！|zhēn de? nà nǐ de shēngrì shì jiérì!|Thật à? Vậy sinh nhật cậu là ngày lễ!",
+     "B|对， 每 年 过 生日 都 很 开心。|duì, měi nián guò shēngrì dōu hěn kāixīn.|Đúng, năm nào sinh nhật cũng rất vui."
+    ],
+    "qs": [
+     {
+      "id": "n50-6-c1",
+      "q": "小文 是 哪 天 出生 的？|Xiǎo Wén shì nǎ tiān chūshēng de?|Tiểu Văn sinh ngày nào?",
+      "o": [
+       "春节 那 天|Chūnjié nà tiān",
+       "周末|zhōumò",
+       "晚会 那 天|wǎnhuì nà tiān"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Tiểu Văn nói 我是春节那天出生的.",
+       "n": [
+        "Hội thoại không nhắc tới cuối tuần.",
+        "Hội thoại không nhắc tới dạ hội."
+       ],
+       "g": "出生 = ra đời · 节日 = ngày lễ · 春节 = Tết"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n50-7",
+    "d": "hoi",
+    "lines": [
+     "A|联欢 会 几 点 开始？|liánhuān huì jǐ diǎn kāishǐ?|Buổi liên hoan mấy giờ bắt đầu?",
+     "B|大概 七 点。|dàgài qī diǎn.|Khoảng bảy giờ.",
+     "A|要 带 什么 吗？|yào dài shénme ma?|Có cần mang gì không?",
+     "B|带 矿泉水 就 可以 了。|dài kuàngquánshuǐ jiù kěyǐ le.|Mang nước khoáng là được."
+    ],
+    "qs": [
+     {
+      "id": "n50-7-c1",
+      "q": "要 带 什么？|yào dài shénme?|Phải mang gì?",
+      "o": [
+       "矿泉水|kuàngquánshuǐ",
+       "礼物|lǐwù",
+       "水果|shuǐguǒ"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Người thứ hai nói 带矿泉水就可以了.",
+       "n": [
+        "Hội thoại không nhắc tới quà.",
+        "Hội thoại không nhắc tới hoa quả."
+       ],
+       "g": "联欢 = liên hoan · 大概 = khoảng · 矿泉水 = nước khoáng"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n50-8",
+    "d": "cau",
+    "lines": [
+     "|来 中国 不久， 我 就 懂得 了 春节 是 中国 最 重要 的 节日。|lái Zhōngguó bùjiǔ, wǒ jiù dǒngde le Chūnjié shì Zhōngguó zuì zhòngyào de jiérì.|Đến Trung Quốc không lâu, tôi đã hiểu Tết là ngày lễ quan trọng nhất của Trung Quốc."
+    ],
+    "qs": [
+     {
+      "id": "n50-8-c1",
+      "q": "中国 最 重要 的 节日 是 什么？|Zhōngguó zuì zhòngyào de jiérì shì shénme?|Ngày lễ quan trọng nhất của Trung Quốc là gì?",
+      "o": [
+       "春节|Chūnjié",
+       "周末|zhōumò",
+       "生日|shēngrì"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 春节是中国最重要的节日.",
+       "n": [
+        "周末 là cuối tuần, không phải ngày lễ.",
+        "Đoạn nói không nhắc tới sinh nhật."
+       ],
+       "g": "不久 = không lâu · 懂得 = hiểu · 节日 = ngày lễ"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n50-9",
+    "d": "cau",
+    "lines": [
+     "|这 几 年 我们 城市 发展 得 很 快， 刚 毕业 的 年轻 人 都 想 来 这儿 工作。|zhè jǐ nián wǒmen chéngshì fāzhǎn de hěn kuài, gāng bìyè de niánqīng rén dōu xiǎng lái zhèr gōngzuò.|Mấy năm nay thành phố chúng tôi phát triển rất nhanh, thanh niên mới tốt nghiệp đều muốn đến đây làm việc."
+    ],
+    "qs": [
+     {
+      "id": "n50-9-c1",
+      "q": "什么 人 想 来 这儿 工作？|shénme rén xiǎng lái zhèr gōngzuò?|Những ai muốn đến đây làm việc?",
+      "o": [
+       "刚 毕业 的 年轻 人|gāng bìyè de niánqīng rén",
+       "外地 的 游客|wàidì de yóukè",
+       "留学生|liúxuéshēng"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 刚毕业的年轻人都想来这儿工作.",
+       "n": [
+        "Đoạn nói không nhắc tới du khách.",
+        "Đoạn nói không nhắc tới lưu học sinh."
+       ],
+       "g": "发展 = phát triển · 刚 = vừa mới · 毕业 = tốt nghiệp"
+      }
+     }
+    ]
+   },
+   {
+    "id": "n50-10",
+    "d": "cau",
+    "lines": [
+     "|这 个 学期 我 完成 了 三 个 目标： 每 天 跑步， 每 天 看 书， 还 学 会 了 包 饺子。|zhè ge xuéqī wǒ wánchéng le sān ge mùbiāo: měi tiān pǎobù, měi tiān kàn shū, hái xué huì le bāo jiǎozi.|Học kỳ này tôi hoàn thành ba mục tiêu: ngày nào cũng chạy bộ, ngày nào cũng đọc sách, còn học được cách gói sủi cảo."
+    ],
+    "qs": [
+     {
+      "id": "n50-10-c1",
+      "q": "说话 人 完成 了 几 个 目标？|shuōhuà rén wánchéng le jǐ ge mùbiāo?|Người nói hoàn thành mấy mục tiêu?",
+      "o": [
+       "三 个|sān ge",
+       "两 个|liǎng ge",
+       "四 个|sì ge"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Đoạn nói 我完成了三个目标.",
+       "n": [
+        "Đoạn nói ba, không phải hai.",
+        "Đoạn nói ba, không phải bốn."
+       ],
+       "g": "学期 = học kỳ · 完成 = hoàn thành · 目标 = mục tiêu"
+      }
+     }
+    ]
+   }
+  ]
  }
 };

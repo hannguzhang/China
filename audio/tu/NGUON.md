@@ -26,3 +26,15 @@ Bảng đầy đủ từng từ: `KIEM-KE.csv`. File `.m4a` là nguồn bổ sun
 - **红色, 绿茶: Luilui6666** (Lingua Libre, CC-BY-SA 4.0), file `.m4a`. Chi tiết trong `nguon.json`.
 - 9 từ không tìm thấy ở audio-cmn, Shtooka Congcong và Lingua Libre, nên dùng giọng máy: 小时候 白色 黑色 绿色 奶茶 公交车 出国 药店 快要.
 - Ngày tải: 07/12/2026. Chưa có người nghe lại; danh sách cần nghe ở `CAN-NGHE.md`.
+
+## HSK 3 (bước 5, 11/12/2026)
+
+- **381 file `.mp3` của Yue Tan**, cùng nguồn audio-cmn `64k/hsk/`, cùng giấy phép và cách xử lý (`tools/chuan-hoa-ghi-am.py --theo-hien-co`, không ghi đè file cũ).
+- audio-cmn có 393/448 từ HSK 3. Không dùng 12 chữ có nhiều cách đọc, vì bản ghi không cho biết đọc âm nào: 扫 更 角 种 卡 把 发 为 节 脏 查 可. Các chữ này dùng ghi âm âm tiết của Chen Wang, theo đúng pinyin trên thẻ (ví dụ 发 → fā, 为 → wèi), giống 长 ở HSK 2.
+- **12 file Lingua Libre** (Wikimedia Commons), xử lý bằng `tools/them-ghi-am.py` (AAC `.m4a`). Chi tiết từng file trong `nguon.json`.
+  - **CanonNi** (CC0): 冰激凌 冰箱 卫生间 信用卡 受到 网站 视频 黄河.
+  - **Luilui6666** (CC-BY-SA 4.0): 分开 笔记本 英国 南京.
+  - Không dùng 除了: bản duy nhất là của một người đọc chưa từng dùng ở đây, và 了 đọc thanh nhẹ.
+- **43 từ dùng giọng máy**, vì không có ở audio-cmn và Lingua Libre (hoặc chưa tải được): 身高 服务台 方便面 外卖 小区 搬家 银行卡 除了 晚点 相机 收到 邮件 高铁 耳机 红绿灯 检票 路边 充电宝 北京南站 短裤 开机 得分 奥运会 刘长春 难听 休假 邮箱 老张 工作日 关注 开花 的话 姐妹 聊天儿 班级 电子书 怎么办 景点 大熊猫 国宝 关机 过节 矿泉水.
+  - Lingua Libre có 矿泉水 (CanonNi), nhưng Commons chặn tải vì gửi quá nhiều yêu cầu (lỗi 429), nên tạm dùng giọng máy.
+- Ngày tải: 11/12/2026. Chưa có người nghe lại; danh sách cần nghe ở `CAN-NGHE.md`.

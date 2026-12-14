@@ -1,15 +1,21 @@
-/* ================= Luyện riêng HSK 2: Hội thoại · Đọc hiểu · Shadowing =================
-   Chỉ chạy khi đang học HSK 2: các trang #hoithoai, #dochieu, #shadow chuyển sang đây; HSK 1 giữ nguyên module cũ.
-   Dữ liệu: data-hoithoai-hsk2.js, data-doc-hsk2.js, data-shadow-hsk2.js (tự soạn, CHƯA CÓ NGƯỜI BẢN NGỮ DUYỆT).
-   Tiến độ: S.best / S.done với mã bài 'h2hk-…', 'h2doc-…', 'h2sd-…'. Firebase đã gộp hai bảng này theo giá trị lớn nhất,
-   nên không đổi cấu trúc dữ liệu và không bắt buộc đăng nhập. Bài đang học, tùy chọn hiển thị, từ đánh dấu: S.h2l.
+/* ================= Luyện riêng HSK 2 và HSK 3: Hội thoại · Đọc hiểu · Shadowing =================
+   Chỉ chạy khi đang học HSK 2 hoặc HSK 3: các trang #hoithoai, #dochieu, #shadow chuyển sang đây; HSK 1 giữ nguyên module cũ.
+   Dữ liệu HSK 2: data-hoithoai-hsk2.js, data-doc-hsk2.js, data-shadow-hsk2.js; HSK 3: data-hoithoai-hsk3.js, data-doc-hsk3.js,
+   data-shadow-hsk3.js (tự soạn, CHƯA CÓ NGƯỜI BẢN NGỮ DUYỆT). Trang của HSK 3 chỉ mở khi đã có dữ liệu.
+   Tiến độ: S.best / S.done với mã bài 'h2hk-…', 'h2doc-…', 'h2sd-…' (HSK 3: 'h3hk-…', 'h3doc-…', 'h3sd-…'). Firebase đã gộp
+   hai bảng này theo giá trị lớn nhất, nên không đổi cấu trúc dữ liệu và không bắt buộc đăng nhập.
+   Bài đang học, tùy chọn hiển thị, từ đánh dấu: S.h2l, dùng chung cho hai cấp; bài đang học của HSK 3 lưu ở khóa hk3, doc3, sd3, dg3.
    Nhận diện giọng nói chỉ so CHỮ trình duyệt nghe được với câu mẫu (speech.js). KHÔNG chấm phát âm hay thanh điệu.
    Bản ghi âm tự nghe lại chỉ ở trong trang, không lưu, không gửi đi. */
 (function(){
 const A=window.App; if(!A)return;
 const {S,save,$,$$,esc,ICON,speak,shuffle}=A;
-const D0=window.DIALOGS2||[], R0=window.READINGS2||[], G=window.DOC2_GROUPS||[], SH0=window.SHADOW2||[];
-A.levelOnly('hoithoai',[1,2]); A.levelOnly('dochieu',[1,2]);
+const has3=k=>(window[k]||[]).length>0;
+A.levelOnly('hoithoai',[1,2].concat(has3('DIALOGS3')?[3]:[])); A.levelOnly('dochieu',[1,2].concat(has3('READINGS3')?[3]:[])); A.levelOnly('shadow',[1,2].concat(has3('SHADOW3')?[3]:[]));
+
+/* một bộ module cho mỗi cấp. LV: cấp; K: hậu tố khóa bài đang học trong S.h2l ('' cho HSK 2); NCH: độ dài bài đọc */
+function make(LV,D0,R0,G,SH0,NCH){
+const K=LV===2?'':String(LV), TAG='HSK '+LV;
 
 /* ---------- dữ liệu ---------- */
 const sent=(s,p,m)=>A.mkSent(s,p,m,0);
@@ -55,9 +61,9 @@ function badge(id,part){
   return '<span class="h2st">Chưa học</span>';
 }
 const MODS=[['hoithoai','Hội thoại'],['dochieu','Đọc hiểu'],['shadow','Shadowing']];
-const head=(cur,title,lead)=>`<nav class="tabs h2mods" aria-label="Luyện HSK 2">${MODS.map(([r,l])=>`<a class="tab ${r===cur?'on':''}" href="#${r}" ${r===cur?'aria-current="page"':''}>${l}</a>`).join('')}</nav>
-  <h2 class="sect">${title} <small class="h2lv">HSK 2</small></h2><p class="lead">${lead}</p>
-  <p class="note h2rv">Nội dung tự soạn cho web, <b>chưa có người bản ngữ duyệt</b>. Câu chỉ dùng từ HSK 1, HSK 2 và một ít từ mở rộng (gạch chấm, chạm để xem nghĩa).</p>`;
+const head=(cur,title,lead)=>`<nav class="tabs h2mods" aria-label="Luyện ${TAG}">${MODS.map(([r,l])=>`<a class="tab ${r===cur?'on':''}" href="#${r}" ${r===cur?'aria-current="page"':''}>${l}</a>`).join('')}</nav>
+  <h2 class="sect">${title} <small class="h2lv">${TAG}</small></h2><p class="lead">${lead}</p>
+  <p class="note h2rv">Nội dung tự soạn cho web, <b>chưa có người bản ngữ duyệt</b>. Câu chỉ dùng từ ${LV===2?'HSK 1, HSK 2':'HSK 1–'+LV} và một ít từ mở rộng (gạch chấm, chạm để xem nghĩa).</p>`;
 function summary(items,key,part){
   const done=items.filter(x=>nDone(x.id)).length, last=items.find(x=>x.id===st()[key]);
   const t=+st().at[key], when=t?new Date(t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):'';
@@ -100,11 +106,11 @@ const sayBtn=h=>`<button class="say" type="button" data-sayh="${esc(h)}" aria-la
 function hkHome(root){
   view();
   root.innerHTML=head('hoithoai','Hội thoại','Hội thoại theo tình huống. Nghe cả bài hoặc từng câu, chạm từ để xem nghĩa, rồi luyện nghe hiểu, sắp xếp lượt lời, chọn câu đáp, điền từ và đóng vai.')
-    +summary(DL,'hk')+`<div class="dlist">${DL.map(d=>card(d,`${esc(d.chu)} · ${d.L.length} lượt lời`)).join('')}</div>`;
-  bindHome(root,DL,'hk',hkOpen);
+    +summary(DL,'hk'+K)+`<div class="dlist">${DL.map(d=>card(d,`${esc(d.chu)} · ${d.L.length} lượt lời`)).join('')}</div>`;
+  bindHome(root,DL,'hk'+K,hkOpen);
 }
 function hkOpen(root,d){
-  view(); const o=st(); o.hk=d.id; o.at.hk=Date.now(); save();
+  view(); const o=st(); o['hk'+K]=d.id; o.at['hk'+K]=Date.now(); save();
   root.innerHTML=`<button class="back" type="button" id="hb">← Tất cả hội thoại</button>
   <div class="rdhead"><h2 class="sect"><span class="hz">${esc(d.hz)}</span> ${esc(d.t)}</h2></div>
   <p class="h2sit"><b>Tình huống:</b> ${esc(d.sit)}<br><b>Mục tiêu:</b> ${esc(d.goal)}<br><b>Vai:</b> ${Object.keys(d.who).map(k=>`${k}: ${esc(d.who[k])}`).join(' · ')}</p>
@@ -163,7 +169,7 @@ function hkPractice(root,d){
   }
   function finish(){
     const pct=Math.round(c/Q.length*100);
-    record(d.id,pct,2+c*2,'Hội thoại HSK 2',`${d.t} · đúng ${c}/${Q.length}`);
+    record(d.id,pct,2+c*2,'Hội thoại '+TAG,`${d.t} · đúng ${c}/${Q.length}`);
     root.innerHTML=`<button class="back" type="button" id="hb">← ${esc(d.t)}</button><h2 class="sect">Kết quả · ${esc(d.t)}</h2>
       <div class="note">Đúng <b>${c}/${Q.length}</b> câu (${pct}%). ${c===Q.length?'Rất tốt!':'Nghe lại hội thoại rồi làm lại để nhớ chắc hơn.'}</div>
       <div class="row l"><button class="btn primary" type="button" id="hag">Làm lại</button><button class="btn" type="button" id="hrole">Đóng vai</button><button class="btn" type="button" id="hhome">Hội thoại khác</button></div>`;
@@ -241,34 +247,34 @@ function hkRole(root,d,me){
     $('#rnext').onclick=()=>{stop();i++;step()};
     const say=$('#rsay'); if(say)say.onclick=async()=>{
       say.disabled=true; const alts=await hear($('#rstat'),$('#rstop')); say.disabled=false; say.innerHTML=`${ICON.mic} Nói lại`;
-      if(alts){$('#rfb').innerHTML=A.speech.feedbackHTML(l.h,l.tokens,alts);A.speech.credit('h2vai',d.id+':'+me+':'+i,'Đóng vai HSK 2',d.t)}
+      if(alts){$('#rfb').innerHTML=A.speech.feedbackHTML(l.h,l.tokens,alts);A.speech.credit('h'+LV+'vai',d.id+':'+me+':'+i,'Đóng vai '+TAG,d.t)}
     };
   }
   $('#rgo').onclick=()=>{started=true;step()};
 }
 
 /* =================== ĐỌC HIỂU =================== */
-const LV=['','Dễ','Vừa','Khó hơn'];
+const LVN=['','Dễ','Vừa','Khó hơn'];
 const KQ={mc:'Chọn đáp án',ds:'Đúng hay sai',dien:'Điền thông tin',y:'Ý chính',sl:'Suy luận'};
 const minutes=r=>Math.max(1,Math.round(r.n/45));
 const gname=k=>(G.find(g=>g.k===k)||{}).name||'';
 function docHome(root){
-  view(); const o=st(); const g=G.find(x=>x.k===o.dg)?o.dg:'';
+  view(); const o=st(); const g=G.find(x=>x.k===o['dg'+K])?o['dg'+K]:'';
   const list=g?RL.filter(r=>r.g===g):RL;
-  root.innerHTML=head('dochieu','Đọc hiểu','Đoạn văn 80–150 chữ chia theo chủ đề. Bật hoặc tắt pinyin và bản dịch, chạm từ để xem nghĩa, đánh dấu từ mới, nghe đoạn văn, rồi trả lời câu hỏi có giải thích và câu căn cứ.')
-    +summary(RL,'doc')
+  root.innerHTML=head('dochieu','Đọc hiểu',`Đoạn văn ${NCH} chữ chia theo chủ đề. Bật hoặc tắt pinyin và bản dịch, chạm từ để xem nghĩa, đánh dấu từ mới, nghe đoạn văn, rồi trả lời câu hỏi có giải thích và câu căn cứ.`)
+    +summary(RL,'doc'+K)
     +`<nav class="tabs" id="dgs"><button class="tab ${g?'':'on'}" type="button" data-g="">Tất cả <small>${RL.length}</small></button>${G.map(x=>`<button class="tab ${x.k===g?'on':''}" type="button" data-g="${x.k}">${esc(x.name)} <small>${RL.filter(r=>r.g===x.k).length}</small></button>`).join('')}</nav>
-    <div class="dlist">${list.map(r=>card(r,`${esc(gname(r.g))} · ${LV[r.lv]} · ${r.n} chữ · khoảng ${minutes(r)} phút`)).join('')}</div>`;
-  $$('#dgs .tab').forEach(b=>b.onclick=()=>{o.dg=b.dataset.g;save();docHome(root)});
-  bindHome(root,RL,'doc',docOpen);
+    <div class="dlist">${list.map(r=>card(r,`${esc(gname(r.g))} · ${LVN[r.lv]} · ${r.n} chữ · khoảng ${minutes(r)} phút`)).join('')}</div>`;
+  $$('#dgs .tab').forEach(b=>b.onclick=()=>{o['dg'+K]=b.dataset.g;save();docHome(root)});
+  bindHome(root,RL,'doc'+K,docOpen);
 }
 function docOpen(root,r){
-  view(); const o=st(); o.doc=r.id; o.at.doc=Date.now(); save(); let mark=false;
+  view(); const o=st(); o['doc'+K]=r.id; o.at['doc'+K]=Date.now(); save(); let mark=false;
   const Q=r.qs.map(q=>q.k==='ds'?{...q,opts:[{t:'Đúng',ok:q.a===true},{t:'Sai',ok:q.a===false}]}:{...q,opts:shuffle(q.o.map((t,i)=>({t,ok:i===0})))});
   const ans=new Array(Q.length).fill(null);
   root.innerHTML=`<button class="back" type="button" id="db">← Tất cả bài đọc</button>
   <div class="rdhead"><h2 class="sect"><span class="hz">${esc(r.hz)}</span> ${esc(r.t)}</h2>
-    <div class="h2info"><span>${esc(gname(r.g))}</span><span>Chủ đề: ${esc(r.chu)}</span><span>Độ khó: ${LV[r.lv]}</span><span>${r.n} chữ Hán</span><span>Đọc khoảng ${minutes(r)} phút</span></div>
+    <div class="h2info"><span>${esc(gname(r.g))}</span><span>Chủ đề: ${esc(r.chu)}</span><span>Độ khó: ${LVN[r.lv]}</span><span>${r.n} chữ Hán</span><span>Đọc khoảng ${minutes(r)} phút</span></div>
     <div class="row l h2ctl"><button class="btn sm" type="button" id="dall">${ICON.play} Nghe cả đoạn</button><button class="btn sm" type="button" id="dstop">Dừng</button>${rateSel('drate')}
       <label class="rtog"><input type="checkbox" id="dpy" ${o.dpy?'checked':''}> Pinyin</label><label class="rtog"><input type="checkbox" id="dvi" ${o.dvi?'checked':''}> Dịch</label>
       <label class="rtog"><input type="checkbox" id="dmk"> Đánh dấu từ mới</label></div></div>
@@ -304,7 +310,7 @@ function docOpen(root,r){
   function showEv(es){$$('.rline',tx).forEach((x,k)=>x.classList.toggle('ev',es.includes(k)));const f=$('#hl'+es[0]);if(f)f.scrollIntoView({block:'center',behavior:'smooth'})}
   function finish(){
     const c=ans.filter(Boolean).length, pct=Math.round(c/Q.length*100);
-    record(r.id,pct,2+c*2,'Đọc hiểu HSK 2',`${r.t} · đúng ${c}/${Q.length}`);
+    record(r.id,pct,2+c*2,'Đọc hiểu '+TAG,`${r.t} · đúng ${c}/${Q.length}`);
     const wrong=ans.map((x,i)=>x?null:i+1).filter(Boolean), here=marks(), nx=RL[(RL.indexOf(r)+1)%RL.length];
     $('#dres').innerHTML=`<div class="note h2res"><b>Kết quả: ${c}/${Q.length} câu đúng (${pct}%)</b><br>Sai ${Q.length-c} câu${wrong.length?`: câu ${wrong.join(', ')}. Đọc lại phần giải thích và câu căn cứ được tô vàng trong bài.`:'. Rất tốt!'}
       ${here.length?`<br>Từ mới đã đánh dấu (${here.length}): <span class="hz">${here.join('、')}</span>`:''}</div>
@@ -317,19 +323,19 @@ function docOpen(root,r){
 /* =================== SHADOWING =================== */
 function sdHome(root){
   view();
-  root.innerHTML=head('shadow','Shadowing','Câu lấy từ các hội thoại và bài đọc HSK 2. Mỗi câu đi 5 bước: nghe mẫu, nghe chậm và đọc theo, nói hoặc ghi âm, đối chiếu chữ nhận diện được, rồi luyện lại.')
+  root.innerHTML=head('shadow','Shadowing',`Câu lấy từ các hội thoại và bài đọc ${TAG}. Mỗi câu đi 5 bước: nghe mẫu, nghe chậm và đọc theo, nói hoặc ghi âm, đối chiếu chữ nhận diện được, rồi luyện lại.`)
     +`<p class="note">Web <b>không chấm phát âm hay thanh điệu</b>. Phần đối chiếu chỉ so chữ mà trình duyệt nghe được với câu mẫu; hãy dùng thêm bản ghi âm để tự nghe và so với mẫu.</p>`
-    +summary(SL,'sd',true)+`<div class="dlist">${SL.map(s=>card(s,`Từ: ${esc(s.from.t)} · ${s.L.length} câu`,true)).join('')}</div>`;
-  bindHome(root,SL,'sd',sdOpen);
+    +summary(SL,'sd'+K,true)+`<div class="dlist">${SL.map(s=>card(s,`Từ: ${esc(s.from.t)} · ${s.L.length} câu`,true)).join('')}</div>`;
+  bindHome(root,SL,'sd'+K,sdOpen);
 }
 function sdOpen(root,s,at){
-  view(); const o=st(); o.sd=s.id; o.at.sd=Date.now(); save();
+  view(); const o=st(); o['sd'+K]=s.id; o.at['sd'+K]=Date.now(); save();
   const sp=o.sp[s.id]=Array.isArray(o.sp[s.id])?o.sp[s.id]:[];
   let i=Math.min(at||0,s.L.length-1), busy=false;
   const CAN_REC=A.speech.CAN_REC;
   root.innerHTML=`<button class="back" type="button" id="sb">← Tất cả bài shadowing</button>
     <div class="rdhead"><h2 class="sect"><span class="hz">${esc(s.hz)}</span> ${esc(s.t)}</h2></div>
-    <p class="meta">Lấy từ ${s.from.id.startsWith('h2hk')?'hội thoại':'bài đọc'}: ${esc(s.from.t)}</p>
+    <p class="meta">Lấy từ ${/^h\dhk-/.test(s.from.id)?'hội thoại':'bài đọc'}: ${esc(s.from.t)}</p>
     <p class="h2sit"><b>Chú ý:</b> ${tapMix(s.tip)}</p>
     ${A.SR?(A.speech.consentNeeded()?A.speech.consentHTML():''):`<div class="note warn">${A.speech.errorHelp('unsupported')}</div>`}
     <div class="row l h2ctl">${rateSel('srate')}<label class="rtog"><input type="checkbox" id="spy" ${o.py?'checked':''}> Pinyin</label><label class="rtog"><input type="checkbox" id="svi" ${o.vi?'checked':''}> Dịch</label></div>
@@ -345,9 +351,9 @@ function sdOpen(root,s,at){
     if(sp.includes(i))return; sp.push(i); save();
     const pct=Math.round(sp.length/s.L.length*100);
     if(!S.best||typeof S.best!=='object')S.best={};
-    if(pct>=100){record(s.id,100,4,'Shadowing HSK 2',`${s.t} · luyện đủ ${s.L.length} câu`)}
+    if(pct>=100){record(s.id,100,4,'Shadowing '+TAG,`${s.t} · luyện đủ ${s.L.length} câu`)}
     else{S.best[s.id]=Math.max(S.best[s.id]||0,pct);save()}
-    A.speech.credit('h2sd',s.id+':'+i,'Shadowing HSK 2',s.t);
+    A.speech.credit('h'+LV+'sd',s.id+':'+i,'Shadowing '+TAG,s.t);
     nav();
   }
   function nav(){
@@ -415,9 +421,15 @@ function extraHTML(target,alts){
   return extra.length?`<p class="sfmiss">Chữ thừa hoặc khác với câu mẫu: <span class="hz">${esc(extra.join(' '))}</span>. Có thể do máy nghe nhầm, hãy nghe lại mẫu và thử lại.</p>`:'';
 }
 
+return {hkHome,docHome,sdHome,data:{DL,RL,SL,st}};
+}
+
 /* ---------- vào trang ---------- */
-A.hk2=root=>{A.setMain(root);hkHome(root)};
-A.doc2=root=>{A.setMain(root);docHome(root)};
-A.sd2=root=>{A.setMain(root);sdHome(root)};
-A.luyen2={DL,RL,SL,st};
+const M2=make(2,window.DIALOGS2||[],window.READINGS2||[],window.DOC2_GROUPS||[],window.SHADOW2||[],'80–150');
+const M3=make(3,window.DIALOGS3||[],window.READINGS3||[],window.DOC3_GROUPS||[],window.SHADOW3||[],'120–220');
+const cur=()=>A.LEVEL===3?M3:M2;
+A.hk2=root=>{A.setMain(root);cur().hkHome(root)};
+A.doc2=root=>{A.setMain(root);cur().docHome(root)};
+A.sd2=root=>{A.setMain(root);cur().sdHome(root)};
+A.luyen2=M2.data; A.luyen3=M3.data;
 })();

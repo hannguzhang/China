@@ -12,6 +12,9 @@
   thi + bổ trợ + mở rộng = số thẻ HSK 1; ../docs/HSK1-300-TU-DOI-CHIEU.csv khớp dữ liệu (STT 1–300 đủ, không trùng);
 - HSK 2 (nếu có js/data-hsk2.js): mỗi thẻ ở MOI2 là thẻ của data-hsk2.js, cấp 2; số mục HSK 2 được phủ
   (thẻ cấp 2, tính theo dạng đề cương) + mục ở THEM2 = 200 (đề cương HSK 2 có 200 từ);
+- HSK 3 (nếu có js/data-hsk3.js, 11/12/2026): MOI3 (từ thi, cấp 3), GT3 (theo giáo trình, cấp 0) và NP3 (theo đề cương ngữ pháp, cấp 0) chia đúng các thẻ của
+  data-hsk3.js, không thẻ nào trùng chữ với thẻ HSK 1/2; số mục HSK 3 phủ được đếm và in ra (đủ 500 chỉ bắt buộc khi xong 18 bài,
+  việc này do tools/tao-hsk3.py kiểm);
 - nếu có thư mục docs/ cạnh web/: file khớp với bảng đối chiếu (tools/tao-cap30.py --kiem).
 
 Chạy: python3 tools/kiem-tra-cap30.py
@@ -34,8 +37,13 @@ p2 = os.path.join(WEB, 'js', 'data-hsk2.js')
 if os.path.exists(p2):
     for b in re.findall(r'\["[^"]*","[^"]*",`\n?(.*?)`,`', open(p2, encoding='utf-8').read(), re.S):
         the2 += [l.split('|')[0] for l in b.strip().split('\n')]
+the3 = []
+p3 = os.path.join(WEB, 'js', 'data-hsk3.js')
+if os.path.exists(p3):
+    for b in re.findall(r'\["[^"]*","[^"]*",`\n?(.*?)`,`', open(p3, encoding='utf-8').read(), re.S):
+        the3 += [l.split('|')[0] for l in b.strip().split('\n')]
 the1 = the[:]
-the += the2
+the += the2 + the3
 c30 = open(os.path.join(WEB, 'js', 'data-cap30.js'), encoding='utf-8').read()
 m = re.search(r'MOI: "(.*?)"', c30)
 moi = m.group(1).split() if m else []
@@ -45,6 +53,12 @@ TONG_THE = 506 + len(moi)
 if len(the1) != TONG_THE or len(set(the1)) != TONG_THE:
     loi.append('data-hsk1.js phải có %d thẻ khác nhau (506 + %d thẻ B3), có %d (%d khác nhau)' % (TONG_THE, len(moi), len(the1), len(set(the1))))
 if moi2 != the2: loi.append('MOI2 phải đúng là các thẻ của data-hsk2.js theo thứ tự (%d / %d thẻ)' % (len(moi2), len(the2)))
+m3 = re.search(r'MOI3: "(.*?)"', c30); moi3 = m3.group(1).split() if m3 else []
+m3 = re.search(r'GT3: "(.*?)"', c30); gt3 = m3.group(1).split() if m3 else []
+m3 = re.search(r'NP3: "(.*?)"', c30); np3 = m3.group(1).split() if m3 else []
+if sorted(moi3 + gt3 + np3) != sorted(the3) or [h for h in the3 if h in moi3] != moi3: loi.append('MOI3 + GT3 + NP3 phải chia đúng các thẻ của data-hsk3.js theo thứ tự (%d + %d + %d / %d thẻ)' % (len(moi3), len(gt3), len(np3), len(the3)))
+if (set(the1) | set(the2)) & set(the3): loi.append('Thẻ HSK 3 trùng chữ với thẻ HSK 1/2 (khóa SRS): %s' % ' '.join(sorted((set(the1) | set(the2)) & set(the3))))
+if len(set(the3)) != len(the3): loi.append('Thẻ HSK 3 bị trùng')
 if set(the1) & set(the2): loi.append('Thẻ HSK 2 trùng chữ với thẻ HSK 1 (khóa SRS): %s' % ' '.join(sorted(set(the1) & set(the2))))
 def khoi(ten):
     m = re.search(ten + r': `\n(.*?)\n`', c30, re.S)
@@ -123,6 +137,17 @@ print('%d thẻ (thêm %d ở B3): HSK 1 thi %d + bổ trợ %d · HSK 2 %d · H
 print('HSK 1 thi: %d mục đề cương có thẻ + %d chưa có thẻ = %d/%d (%s); %d thẻ bổ trợ ngữ pháp (không tính vào 300): %s' % (len(phu), len(thieu), tong, TONG_HSK1, nguon, len(theo_qd), ' '.join(theo_qd)))
 if the2:
     print('HSK 2: %d thẻ mới ở data-hsk2.js; %d mục đề cương có thẻ cấp 2 + %d mục phủ thêm (%s) = %d/%d' % (len(the2), len(phu2), len(them2), ' '.join(x[0] for x in them2), tong2, TONG_HSK2))
+if the3:
+    phu3 = {x[0] for x in lv if len(x) == 4 and x[1] == '3'}
+    print('HSK 3: %d thẻ mới ở data-hsk3.js (%d từ thi + %d theo giáo trình + %d theo đề cương ngữ pháp); %d mục cấp 3 có thẻ (gồm thẻ HSK 1 có sẵn), đề cương có 500' % (len(the3), len(moi3), len(gt3), len(np3), len(phu3)))
+    them3 = [l.split('|') for l in khoi('THEM3')]
+    for x in them3:
+        if len(x) != 3 or x[1] not in S or x[1] in the3: loi.append('Dòng THEM3 sai hoặc không trỏ tới thẻ HSK 1/2: %s' % '|'.join(x))
+    print('HSK 3: %d mục phủ bằng nghĩa thêm vào thẻ cũ: %s' % (len(them3), ' '.join(x[0] for x in them3)))
+    for h in gt3 + np3:
+        if cap_cua.get(h) != '0': loi.append('Thẻ theo giáo trình / đề cương ngữ pháp %s phải là cấp 0' % h)
+    for h in moi3:
+        if cap_cua.get(h) != '3': loi.append('Thẻ HSK 3 mới %s phải là cấp 3' % h)
 if loi:
     print('LỖI:'); [print('  - ' + l) for l in loi]; sys.exit(1)
 print('HSK 1 (%d thẻ): %d thi + %d bổ trợ + %d mở rộng' % (len(the1), len(the_thi), len(the_bt), so_mr))

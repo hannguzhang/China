@@ -153,7 +153,7 @@ window.HSK1_RAW = [
 猫|māo|con mèo
 它|tā|nó (con vật, đồ vật)
 它们|tā men|chúng nó (con vật, đồ vật)
-只|zhī|con, chiếc (lượng từ)
+只|zhī|con, chiếc (lượng từ); zhǐ: chỉ
 些|xiē|một vài, những (đi sau 一, 这, 那, 哪)`,`
 这 是 我 爸爸 和 妈妈。|zhè shì wǒ bàba hé māma.|Đây là bố và mẹ tôi.
 我 有 一 个 哥哥。|wǒ yǒu yí ge gēge.|Tôi có một anh trai.
@@ -277,10 +277,10 @@ window.HSK1_RAW = [
 时候|shí hou|lúc, khi
 时间|shí jiān|thời gian
 小时|xiǎo shí|giờ, tiếng đồng hồ
-点|diǎn|giờ; chấm; gọi (món)
+点|diǎn|giờ; chấm; gọi (món); điểm (两点要注意)
 分|fēn|phút; chia
 半天|bàn tiān|nửa ngày; mãi
-一会儿|yí huìr|một lát
+一会儿|yí huìr|một lát; 一会儿…一会儿…: lúc thì… lúc thì…
 分钟|fēn zhōng|phút (khoảng thời gian)`,`
 现在 几 点？|xiànzài jǐ diǎn?|Bây giờ mấy giờ?
 我 明天 上午 有 时间。|wǒ míngtiān shàngwǔ yǒu shíjiān.|Sáng mai tôi rảnh.
@@ -459,7 +459,7 @@ window.HSK1_RAW = [
 忘记|wàng jì|quên
 认真|rèn zhēn|chăm chỉ, nghiêm túc
 试|shì|thử
-会|huì|biết (làm); sẽ
+会|huì|biết (làm); sẽ; cuộc họp
 能|néng|có thể
 问题|wèn tí|câu hỏi; vấn đề`,`
 你 说 汉语 吗？|nǐ shuō Hànyǔ ma?|Bạn có nói tiếng Hán không?
@@ -610,7 +610,7 @@ window.HSK1_RAW = [
 ["Đi lại","去来",`
 来到|lái dào|đến nơi
 到|dào|đến
-回|huí|về
+回|huí|về; lần, hồi (lượng từ)
 回到|huí dào|trở về
 回家|huí jiā|về nhà
 回来|huí lai|quay về
@@ -838,7 +838,7 @@ window.HSK1_RAW = [
 干什么|gàn shén me|làm gì
 事|shì|việc
 打开|dǎ kāi|mở ra
-开|kāi|mở; lái
+开|kāi|mở; lái; nở (hoa)
 关|guān|đóng; tắt
 关上|guān shang|đóng lại
 放|fàng|đặt, để
@@ -937,7 +937,7 @@ window.HSK1_RAW = [
 一样|yí yàng|giống nhau
 对|duì|đúng; đối với
 不对|bú duì|không đúng
-错|cuò|sai
+错|cuò|sai; lỗi (是我的错)
 差|chà|kém
 行|xíng|được, ổn
 重|zhòng|nặng
@@ -998,7 +998,7 @@ window.HSK1_RAW = [
 树|shù|cây
 山|shān|núi
 别|bié|đừng
-地|de|một cách (trợ từ)
+地|de|một cách (trợ từ); dì: đất, mặt đất
 有点儿|yǒu diǎnr|hơi, có chút
 雪|xuě|tuyết`,`
 你 身体 好 吗？|nǐ shēntǐ hǎo ma?|Bạn có khỏe không?
@@ -1025,7 +1025,7 @@ window.HSK1_RAW = [
 
 ["Phó từ thường dùng","很",`
 没|méi|không, chưa
-还|hái|còn, vẫn
+还|hái|còn, vẫn; huán: trả lại
 再|zài|lại, nữa
 就|jiù|thì, liền
 常|cháng|thường
@@ -1049,7 +1049,7 @@ window.HSK1_RAW = [
 最好|zuì hǎo|tốt nhất là
 一点儿|yì diǎnr|một chút
 一些|yì xiē|một số
-有些|yǒu xiē|có một số
+有些|yǒu xiē|có một số; hơi, có phần
 有一些|yǒu yì xiē|có một vài
 有的|yǒu de|có cái, có người`,`
 这 是 什么？|zhè shì shénme?|Đây là cái gì?

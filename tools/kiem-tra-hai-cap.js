@@ -1,4 +1,4 @@
-/* Hồi quy hai cấp trên TRANG THẬT (bước 7 HSK 2): ở cấp đang mở, vẽ mọi trang và (ở HSK 2) mọi phần của 10 bài,
+/* Hồi quy hai cấp trên TRANG THẬT (bước 7 HSK 2): ở cấp đang mở, vẽ mọi trang và (ở HSK 2, HSK 3) mọi phần của từng bài,
    bấm vào từng bài luyện tập, ghi lỗi JS, trang trống và tràn ngang ở cỡ màn hình hiện tại.
    Chỉ chạy ở bản sao thử http://127.0.0.1:8769 (ghi tạm dữ liệu học của địa chỉ đó rồi trả lại như cũ). Chạy ở từng cỡ màn hình:
    await (await fetch('tools/kiem-tra-hai-cap.js',{cache:'reload'})).text().then(eval); await kiemTraHaiCap() */
@@ -23,7 +23,7 @@ window.kiemTraHaiCap=async()=>{
     if(e.length||txt.length<40)fails.push(`#${r}: ${e[0]||'trang trống'}`);const o=wide();if(o)over.push(`#${r} (+${o}px ${culprit()})`)}
   ok(`${tag}: ${ROUTES.length} trang vẽ được, không lỗi JS`,!fails.length,fails);
   ok(`${tag}: ${ROUTES.length} trang không tràn ngang`,!over.length,over);
-  if(lv===2){
+  if(lv>=2){
    const US=A.UNITS, F=[], O=[]; let nItems=0;
    /* mở được mọi phần: đánh dấu bỏ qua mọi phần bắt buộc (chỉ trong lúc kiểm tra) */
    S.skipSteps=Object.assign({},S.skipSteps,...US.flatMap(u=>['vocab','khoa','gram'].map(k=>({[`u${u.n}-${k}`]:1}))));
@@ -39,9 +39,9 @@ window.kiemTraHaiCap=async()=>{
      nItems++;if(e.length)F.push(`bài ${u.n} luyện tập #${i+1}: ${e[0]}`);const o=wide();if(o)O.push(`bài ${u.n} luyện tập #${i+1} (+${o}px ${culprit()})`)}
     A.cleanup&&A.cleanup();A.stopSpeak&&A.stopSpeak();
    }
-   ok(`${tag}: 10 bài × 5 phần (từ vựng, bài khóa, ngữ pháp, luyện tập, tổng kết) mở được, không lỗi JS`,!F.filter(x=>!/luyện tập #/.test(x)).length,F.filter(x=>!/luyện tập #/.test(x)).slice(0,5));
-   ok(`${tag}: ${nItems} bài luyện tập trong 10 bài (trò chơi, nghe, nói, kiểm tra cuối bài) mở được, không lỗi JS`,!F.filter(x=>/luyện tập #/.test(x)).length,F.filter(x=>/luyện tập #/.test(x)).slice(0,5));
-   ok(`${tag}: các phần của bài HSK 2 không tràn ngang`,!O.length,O.slice(0,6));
+   ok(`${tag}: ${US.length} bài × 5 phần (từ vựng, bài khóa, ngữ pháp, luyện tập, tổng kết) mở được, không lỗi JS`,!F.filter(x=>!/luyện tập #/.test(x)).length,F.filter(x=>!/luyện tập #/.test(x)).slice(0,5));
+   ok(`${tag}: ${nItems} bài luyện tập trong ${US.length} bài (trò chơi, nghe, nói, kiểm tra cuối bài) mở được, không lỗi JS`,!F.filter(x=>/luyện tập #/.test(x)).length,F.filter(x=>/luyện tập #/.test(x)).slice(0,5));
+   ok(`${tag}: các phần của bài HSK ${lv} không tràn ngang`,!O.length,O.slice(0,6));
   }
  }finally{A.cleanup&&A.cleanup();A.stopSpeak&&A.stopSpeak();const s=JSON.parse(s0);for(const k of Object.keys(S))delete S[k];Object.assign(S,s);A.save();await go('home')}
  ok(`${tag}: trả lại dữ liệu học như cũ`,JSON.stringify(S)===s0);

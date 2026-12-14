@@ -3,12 +3,12 @@
 const W = window;
 
 /* ---------- dữ liệu ----------
-   Cấp độ: HSK1_RAW (js/data-hsk1.js) và HSK2_RAW (js/data-hsk2.js, có thể chưa có). Số bài n đánh TOÀN CỤC:
-   HSK 1 là bài 1–22, HSK 2 nối tiếp từ 23. Mọi khóa tiến độ (S.lesson[n], khoa-n, final-n…) nhờ vậy không trùng giữa hai cấp
+   Cấp độ: HSK1_RAW (js/data-hsk1.js), HSK2_RAW (js/data-hsk2.js) và HSK3_RAW (js/data-hsk3.js, có thể chưa có). Số bài n đánh TOÀN CỤC:
+   HSK 1 là bài 1–22, HSK 2 nối tiếp từ 23, HSK 3 nối tiếp sau bài cuối của HSK 2 (33). Mọi khóa tiến độ (S.lesson[n], khoa-n, final-n…) nhờ vậy không trùng giữa hai cấp
    và không phải đổi tên khóa cũ. Mỗi bài có thêm k (số thứ tự trong cấp, hiển thị "Bài k") và L (cấp).
    UNITS / ALLWORDS / ALLSENTS: chỉ cấp đang học (S.level) — các mô-đun cũ dùng như trước, ở HSK 1 chạy y hệt.
    ALL_UNITS / ALL_WORDS: mọi cấp (SRS, kiểm tra dữ liệu). KNOWN_WORDS / KNOWN_SENTS: các cấp đến cấp đang học (tra nghĩa khi chạm từ). */
-const LEVELS=[{L:1,name:'HSK 1',raw:W.HSK1_RAW||[]},{L:2,name:'HSK 2',raw:W.HSK2_RAW||[]}];
+const LEVELS=[{L:1,name:'HSK 1',raw:W.HSK1_RAW||[]},{L:2,name:'HSK 2',raw:W.HSK2_RAW||[]},{L:3,name:'HSK 3',raw:W.HSK3_RAW||[]}];
 let unitOff=0;
 const ALL_UNITS=LEVELS.flatMap(lv=>{const us=lv.raw.map((r,i)=>mkUnit(r,unitOff+i+1,lv.L,i+1));unitOff+=us.length;return us});
 function mkUnit(r,n,L,k){
@@ -451,8 +451,9 @@ function navBind(){
 const ONLY={thi:[1],hoithoai:[1],dochieu:[1]};
 const levelName=L=>(LEVELS.find(x=>x.L===L)||{}).name||('HSK '+L);
 function levelNotice(root,name){
-  const it=NAV.find(x=>x[0]===name), L=ONLY[name][0];
-  root.innerHTML=`<section class="lvnote"><h2 class="sect">${esc(it?it[1]:name)}</h2><p>Phần này hiện chỉ có nội dung ${levelName(L)}. Nội dung ${levelName(LEVEL)} đang được biên soạn.</p>
+  /* nhiều cấp có nội dung (ví dụ HSK 1, HSK 2 khi đang học HSK 3): liệt kê đủ, nút chuyển về cấp cao nhất có nội dung */
+  const it=NAV.find(x=>x[0]===name), ls=ONLY[name].filter(hasLevel), L=ls.length?ls[ls.length-1]:ONLY[name][0];
+  root.innerHTML=`<section class="lvnote"><h2 class="sect">${esc(it?it[1]:name)}</h2><p>Phần này hiện chỉ có nội dung ${ls.length>1?ls.map(levelName).join(', '):levelName(L)}. Nội dung ${levelName(LEVEL)} đang được biên soạn.</p>
     <div class="row l"><button class="btn primary" type="button" id="lvgo">Chuyển sang ${levelName(L)}</button><a class="btn" href="#home">Về trang chủ</a></div></section>`;
   $('#lvgo',root).onclick=()=>setLevel(L);
 }
@@ -492,16 +493,16 @@ const MODS=[
   ['viet','写','Luyện viết chữ Hán','Xem thứ tự nét và tự viết trên ô Mễ tự cách, báo nét sai.'],
   ['pinyin','拼','Lộ trình Pinyin','Thanh điệu, thanh mẫu, vận mẫu có âm thanh và bài luyện nghe.'],
   ['noi','说','Luyện nói','Đọc to câu mẫu, xem chữ nào máy nhận diện được; ghi âm giọng mình để so với mẫu.'],
-  ['shadow','跟','Shadowing',LEVEL===2?`${(W.SHADOW2||[]).length} bài HSK 2, mỗi câu 5 bước: nghe, đọc theo, nói hoặc ghi âm, đối chiếu chữ nhận diện được, luyện lại.`:'Nghe từng câu rồi nói đuổi theo ngay, có ngắt chờ, lặp câu, nghe chay và đối chiếu chữ nhận diện được.','Mới'],
-  ['hoithoai','话','Hội thoại',LEVEL===2?`${(W.DIALOGS2||[]).length} hội thoại HSK 2 theo tình huống: nghe, chạm từ xem nghĩa, luyện tập và đóng vai.`:'10 hội thoại theo tình huống, nghe từng câu và đóng vai.'],
-  ['nguphap','语','Lượng từ & ngữ pháp',LEVEL===2?`${(W.GRAMMAR||[]).filter(g=>(+g.lv||1)===2).length} thẻ ngữ pháp HSK 2 theo đề cương thi HSK 2025, ôn lại thẻ HSK 1 liên quan, 20 lượng từ thông dụng, kèm bài tập.`:`${(W.GRAMMAR||[]).filter(g=>(+g.lv||1)===1).length} thẻ ngữ pháp theo 48 điểm cấp 1 của GF0025-2021 (kèm thẻ bổ sung), 20 lượng từ thông dụng, kèm bài tập.`],
+  ['shadow','跟','Shadowing',LEVEL>2&&!(W['SHADOW'+LEVEL]||[]).length?'Nội dung HSK '+LEVEL+' đang được biên soạn. Hiện có bản HSK 1 và HSK 2.':LEVEL>=2?`${(W['SHADOW'+LEVEL]||[]).length} bài HSK ${LEVEL}, mỗi câu 5 bước: nghe, đọc theo, nói hoặc ghi âm, đối chiếu chữ nhận diện được, luyện lại.`:'Nghe từng câu rồi nói đuổi theo ngay, có ngắt chờ, lặp câu, nghe chay và đối chiếu chữ nhận diện được.','Mới'],
+  ['hoithoai','话','Hội thoại',LEVEL>2&&!(W['DIALOGS'+LEVEL]||[]).length?'Nội dung HSK '+LEVEL+' đang được biên soạn. Hiện có bản HSK 1 và HSK 2.':LEVEL>=2?`${(W['DIALOGS'+LEVEL]||[]).length} hội thoại HSK ${LEVEL} theo tình huống: nghe, chạm từ xem nghĩa, luyện tập và đóng vai.`:'10 hội thoại theo tình huống, nghe từng câu và đóng vai.'],
+  ['nguphap','语','Lượng từ & ngữ pháp',LEVEL>2&&!(W.GRAMMAR||[]).some(g=>+g.lv===LEVEL)?'Thẻ ngữ pháp HSK '+LEVEL+' đang được biên soạn. Hiện có bản HSK 1 và HSK 2.':LEVEL===2?`${(W.GRAMMAR||[]).filter(g=>(+g.lv||1)===2).length} thẻ ngữ pháp HSK 2 theo đề cương thi HSK 2025, ôn lại thẻ HSK 1 liên quan, 20 lượng từ thông dụng, kèm bài tập.`:`${(W.GRAMMAR||[]).filter(g=>(+g.lv||1)===1).length} thẻ ngữ pháp theo 48 điểm cấp 1 của GF0025-2021 (kèm thẻ bổ sung), 20 lượng từ thông dụng, kèm bài tập.`],
   ['quiz','测','Mini quiz','Chọn phạm vi, dạng bài và số câu: Trung → Việt, Việt → Trung, đúng/sai, nhìn hình, điền từ, đối đáp.','Mới'],
-  ['dochieu','读','Đọc hiểu',LEVEL===2?`${(W.READINGS2||[]).length} bài đọc HSK 2 theo chủ đề, câu hỏi có giải thích và câu căn cứ trong bài.`:'Đoạn văn ngắn chỉ dùng từ cấp 1, nghe từng câu, chạm từ xem nghĩa và trả lời câu hỏi.','Mới'],
+  ['dochieu','读','Đọc hiểu',LEVEL>2&&!(W['READINGS'+LEVEL]||[]).length?'Nội dung HSK '+LEVEL+' đang được biên soạn. Hiện có bản HSK 1 và HSK 2.':LEVEL>=2?`${(W['READINGS'+LEVEL]||[]).length} bài đọc HSK ${LEVEL} theo chủ đề, câu hỏi có giải thích và câu căn cứ trong bài.`:'Đoạn văn ngắn chỉ dùng từ cấp 1, nghe từng câu, chạm từ xem nghĩa và trả lời câu hỏi.','Mới'],
   ['chinhta','听','Chép chính tả','Nghe câu rồi gõ lại bằng chữ Hán hoặc pinyin, web so từng chữ.','Mới'],
   ['sodo','词','Sơ đồ từ ghép','Một chữ Hán nối với các từ chứa nó, kèm bài điền chữ còn thiếu.','Mới'],
   ['tukho','典','Kho từ',`Tra ${ALLWORDS.length} từ theo chữ, pinyin hoặc nghĩa; xem câu ví dụ, bộ thủ, thứ tự nét và từ cùng chữ.`,'Mới'],
   ['bothu','部','214 bộ thủ','Tra bộ thủ theo số nét, xem ví dụ trong từ HSK và chơi đoán nghĩa.'],
-  ['thi','考','Kiểm tra tổng hợp cấp 1','Đề luyện tập nội bộ 40 câu nghe và đọc từ các thẻ của web, bấm giờ, chấm điểm, xem lại câu sai.'],
+  ['thi','考',LEVEL>2?'Kiểm tra tổng hợp HSK '+LEVEL:'Kiểm tra tổng hợp cấp 1',LEVEL>2?'Kiểm tra nhanh 40 câu từ vựng của các bài HSK '+LEVEL+', bấm giờ, chấm điểm. Đề mô phỏng đang được biên soạn.':'Đề luyện tập nội bộ 40 câu nghe và đọc từ các thẻ của web, bấm giờ, chấm điểm, xem lại câu sai.'],
   ['lichsu','历','Lịch sử học','Lịch các ngày đã học, số phút, XP, từ mới mỗi ngày và nhật ký từng bài. Sao lưu tiến độ sang máy khác.'],
 ];
 function ago(t){

@@ -1243,3 +1243,13 @@ body.h2rec{overflow:hidden;touch-action:none;overscroll-behavior:none}
 .gotulist summary{cursor:pointer;font-weight:600}
 .gotuchips{font-size:20px;line-height:1.7;word-break:break-all}
 @media (max-width:520px){.gotu.play{gap:10px}.gotu .prompt{padding:14px 14px;border-radius:18px;gap:4px}.gotu .prompt .vbig{font-size:20px}.gotu .gohint{font-size:19px}.gotuform{gap:8px}.gofield input{padding:9px 12px;font-size:18px}.gofield input.hz{font-size:22px}.gochoose{grid-template-columns:1fr 1fr}.gochoose .opt{min-height:46px}}
+/* Đề mô phỏng HSK 3 (bước 6 HSK 3, đợt 5) */
+.e3pyt{display:inline-flex;align-items:center;gap:6px;margin:8px 0 0;font-size:14px;color:var(--muted);cursor:pointer}
+.e3wrap.nopy .htx small{display:none}
+.e3doc{line-height:1.7}
+.w1b{display:inline-flex;flex-direction:column;align-items:center;vertical-align:bottom;margin:0 2px}
+.w1b small{display:block!important;font-size:13px;color:var(--cinnabar);line-height:1.1}
+.w3in textarea{width:100%;max-width:520px;font-size:18px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-family:inherit}
+.qitem.selfq{border-style:dashed}
+[data-self].sel{border-color:var(--ink);font-weight:700}
+.e3dl{display:flex;gap:6px;align-items:baseline}

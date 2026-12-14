@@ -22,6 +22,8 @@
 - HSK 2: bài khóa dùng mọi thẻ HSK 1 và thẻ HSK 2 đến bài đó. Ở bài HSK 1, thẻ HSK 2 không tính là đã học: từ mở rộng
   nay là thẻ HSK 2 (鱼, 舒服…) vẫn là từ mở rộng như trước. Câu hỏi bài khóa HSK 2 soạn ở bước 3: khi chưa có, chỉ báo
   số bài khóa chưa có câu hỏi; chạy với --du để coi đó là lỗi.
+- HSK 3 (js/data-hsk3.js, bước 2 của kế hoạch HSK 3, 11/12/2026): giống HSK 2, dùng thêm thẻ HSK 3 đến bài đó; bài HSK 1–2
+  không thấy thẻ HSK 3. Bài khóa soạn theo đợt: bài HSK 3 chưa có bài khóa chỉ được liệt kê; --du coi đó là lỗi.
 
 Chạy: python3 tools/kiem-tra-bai-khoa.py   (thoát với mã 1 nếu có lỗi)
 """
@@ -33,15 +35,19 @@ units = re.findall(PAT, (root / 'data-hsk1.js').read_text(encoding='utf8'), re.S
 N1 = len(units)
 if (root / 'data-hsk2.js').exists():
     units += re.findall(PAT, (root / 'data-hsk2.js').read_text(encoding='utf8'), re.S)
+N2 = len(units)
+if (root / 'data-hsk3.js').exists():
+    units += re.findall(PAT, (root / 'data-hsk3.js').read_text(encoding='utf8'), re.S)
 DU = '--du' in sys.argv
 first = {}
 for i, (_, words, _) in enumerate(units, 1):
     for line in words.strip().splitlines():
         first.setdefault(line.split('|')[0].strip(), i)
 def known(t, n):
-    """Bài đầu tiên dạy thẻ t, nếu thẻ thuộc cấp mà bài n học được (bài HSK 1 không thấy thẻ HSK 2)."""
+    """Bài đầu tiên dạy thẻ t, nếu thẻ thuộc cấp mà bài n học được (bài HSK 1 không thấy thẻ HSK 2, bài HSK 1–2 không thấy thẻ HSK 3)."""
     u = first.get(t)
-    return u if u is not None and (u <= N1 or n > N1) else None
+    cap = lambda x: 1 if x <= N1 else 2 if x <= N2 else 3
+    return u if u is not None and cap(u) <= cap(n) else None
 ext_src = (root / 'data-mo-rong.js').read_text(encoding='utf8')
 ext_block = re.search(r'window\.EXT_WORDS\s*=\s*`(.*?)`', ext_src, re.S).group(1)
 EXT = {l.split('|')[0].strip() for l in ext_block.strip().splitlines() if '|' in l}
@@ -55,7 +61,7 @@ K = json.loads(raw[raw.index('window.KHOA = ') + len('window.KHOA = '):].rstrip(
 
 DIGITS = '零一二三四五六七八九十百'
 VOWEL = re.compile('[aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]+', re.I)
-errors, ntext, nq, nset, chua_q = [], 0, 0, 0, []
+errors, ntext, nq, nset, chua_q, chua_k = [], 0, 0, 0, [], []
 tids, qids, seen = set(), set(), {}
 toks = lambda s: re.sub(r'[，。？！、：]', ' ', s).split()
 
@@ -77,7 +83,7 @@ def check(n, s, where, tid=None):
 
 def pinyin(n, han, py, where):
     """Số âm tiết pinyin phải bằng số chữ Hán (儿 viết liền vào âm tiết trước)."""
-    chars = re.findall('[㐀-鿿]', re.sub('(?<=[哪那这会点孩块事条下玩])儿', '', han))
+    chars = re.findall('[㐀-鿿]', re.sub('(?<=[哪那这会点孩块事条下玩天])儿', '', han))
     syl = [s for w in re.split(r"[\s']+", py) for s in VOWEL.findall(w)]
     if '?' in re.sub(r'\?(?=\s|$)', '', py) or len(syl) != len(chars):
         errors.append(f'Bài {n} ({where}): {len(chars)} chữ nhưng {len(syl)} âm tiết — {han} / {py}')
@@ -85,6 +91,7 @@ def pinyin(n, han, py, where):
 for n in range(1, len(units) + 1):
     k = K.get(str(n))
     if not k or not k['texts']:
+        if n > N2 and not DU: chua_k.append(n - N2); continue
         errors.append(f'Bài {n}: chưa có bài khóa'); continue
     used = []
     for ti, t in enumerate(k['texts']):
@@ -134,8 +141,9 @@ for n in range(1, len(units) + 1):
             if sig in seen and seen[sig] != tid: errors.append(f'Bài {n} ({where}): trùng câu hỏi của bài khóa {seen[sig]}')
             seen.setdefault(sig, tid)
 
-print(f'{len(units)} bài (HSK 1: {N1}, HSK 2: {len(units) - N1}), {ntext} bài khóa, {nset} bộ câu hỏi riêng, {nq} câu hỏi')
-if chua_q: print(f'Bài khóa HSK 2 chưa có câu hỏi (bước 3): {len(chua_q)} — ' + ' '.join(chua_q))
+print(f'{len(units)} bài (HSK 1: {N1}, HSK 2: {N2 - N1}, HSK 3: {len(units) - N2}), {ntext} bài khóa, {nset} bộ câu hỏi riêng, {nq} câu hỏi')
+if chua_q: print(f'Bài khóa HSK 2–3 chưa có câu hỏi (bước 3): {len(chua_q)} — ' + ' '.join(chua_q))
+if chua_k: print(f'Bài HSK 3 chưa có bài khóa (soạn theo đợt): {len(chua_k)} — Bài ' + ' '.join(map(str, chua_k)))
 if ext_used: print('Từ mở rộng (EXT_WORDS) đã dùng: ' + ', '.join(f'{w} ×{c}' for w, c in sorted(ext_used.items(), key=lambda a: -a[1])))
 if som_used: print('Ngoại lệ dùng sớm (SOM): ' + ', '.join(f'{k} ×{c}' for k, c in som_used.items()))
 for e in errors: print('LỖI', e)

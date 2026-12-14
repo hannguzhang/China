@@ -22,6 +22,11 @@ core2 = {}
 if (js / 'data-hsk2.js').exists():
     for u in re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`', rd('data-hsk2.js'), re.S):
         for l in u.strip().splitlines(): core2[l.split('|')[0]] = l.split('|')
+# HSK 3 (bước 1b, 11/12/2026): từ mở rộng nâng thành thẻ HSK 3 cũng giữ trong EXT_WORDS; chỉ so pinyin
+core3 = {}
+if (js / 'data-hsk3.js').exists():
+    for u in re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`', rd('data-hsk3.js'), re.S):
+        for l in u.strip().splitlines(): core3[l.split('|')[0]] = l.split('|')
 ext_src = rd('data-mo-rong.js')
 block = lambda n: re.search(n + r' = `\n(.*?)`', ext_src, re.S).group(1).strip().splitlines()
 err, ext = [], {}
@@ -33,6 +38,8 @@ for l in block('EXT_WORDS'):
     if len(c[1].split()) != len(c[0]): err.append('pinyin lệch số âm tiết: ' + l)
     if c[0] in core2 and c[1].replace(' ', '') != core2[c[0]][1].replace(' ', ''):
         err.append('pinyin từ mở rộng %s (%s) khác thẻ HSK 2 (%s)' % (c[0], c[1], core2[c[0]][1]))
+    if c[0] in core3 and c[1].replace(' ', '') != core3[c[0]][1].replace(' ', ''):
+        err.append('pinyin từ mở rộng %s (%s) khác thẻ HSK 3 (%s)' % (c[0], c[1], core3[c[0]][1]))
     ext[c[0]] = c
 for l in block('WORD_NOTES'):
     if l.split('|')[0] not in core: err.append('ghi chú cho từ không phải thẻ học: ' + l.split('|')[0])
@@ -54,7 +61,8 @@ def seg(t, known=known):
 
 kraw = rd('data-khoa.js'); K = json.loads(kraw[kraw.index('window.KHOA = ') + 14:].rstrip().rstrip(';'))
 khoa1 = json.dumps({n: k for n, k in K.items() if int(n) <= 22}, ensure_ascii=False)
-khoa2 = json.dumps({n: k for n, k in K.items() if int(n) > 22}, ensure_ascii=False)
+khoa2 = json.dumps({n: k for n, k in K.items() if 22 < int(n) <= 32}, ensure_ascii=False)
+khoa3 = json.dumps({n: k for n, k in K.items() if int(n) > 32}, ensure_ascii=False)
 cau2 = '\n'.join(re.findall(r'`,`(.*?)`', rd('data-hsk2.js'), re.S)) if (js / 'data-hsk2.js').exists() else ''
 extra = rd('data-extra.js')
 between = lambda a, b: extra[extra.index(a):extra.index(b)]
@@ -71,8 +79,15 @@ parts2 = {'Bài khóa HSK 2': khoa2, 'Câu mẫu HSK 2': cau2, 'Ngữ pháp HSK 
 # 3 module luyện riêng HSK 2 (Hội thoại, Đọc hiểu, Shadowing): kiểm tra chi tiết ở tools/kiem-tra-luyen-hsk2.py
 for f, n in (('data-hoithoai-hsk2.js', 'Hội thoại HSK 2'), ('data-doc-hsk2.js', 'Đọc hiểu HSK 2'), ('data-shadow-hsk2.js', 'Shadowing HSK 2')):
     if (js / f).exists(): parts2[n] = rd(f)
-for name, txt in list(parts.items()) + list(parts2.items()):
-    kn = known2 if name in parts2 else known
+# HSK 3 (bước ngữ pháp HSK 3): thẻ ngữ pháp và phần chi tiết tách bằng thẻ HSK 1–3 (bài cụ thể của từng câu do js/grammar.js kiểm tra)
+known3 = known2 | set(core3)
+g3 = rd('data-gram-hsk3.js') if (js / 'data-gram-hsk3.js').exists() else ''
+if 'const C3=[' in g3: g3 = g3[g3.index('const C3=['):g3.index('/* cấp theo đề cương')]
+g3 = re.sub(r'([㐀-鿿])\1([㐀-鿿])\2', lambda m: m.group(1) + m.group(2) if m.group(1) + m.group(2) in known3 else m.group(0), g3)
+parts3 = {'Ngữ pháp HSK 3': g3} if g3 else {}
+parts3['Bài khóa HSK 3'] = khoa3   # bài khóa HSK 3 (bước 2): tách bằng thẻ HSK 1–3; bài cụ thể do tools/kiem-tra-bai-khoa.py kiểm
+for name, txt in list(parts.items()) + list(parts2.items()) + list(parts3.items()):
+    kn = known3 if name in parts3 else known2 if name in parts2 else known
     for run in re.findall('[㐀-鿿][㐀-鿿 ]*', txt):
         for w, miss in seg(run.replace(' ', ''), kn):
             if miss and w != '儿': err.append(f'{name}: "{w}" chưa phân loại — {run.strip()}')

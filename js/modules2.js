@@ -9,6 +9,7 @@ A.register('thi',root=>{A.setMain(root);examHome(root)});
 function examHome(root){
   /* ở HSK 2 trang này do js/exam-hsk2.js vẽ (bước 6 HSK 2); HSK 1 giữ nguyên như dưới */
   if(A.LEVEL===2&&A.examHome2)return A.examHome2(root);
+  if(A.LEVEL===3&&A.examHome3)return A.examHome3(root);
   A.cleanup();
   const hist=(S.exams||[]).filter(h=>!h.lv||h.lv===1).slice(-8).reverse();
   root.innerHTML=`<h2 class="sect">Kiểm tra tổng hợp cấp 1</h2>
@@ -114,7 +115,7 @@ function examRun(root,thi){
       $('#x'+i).innerHTML=`${ok?'<b style="color:var(--ok)">Đúng</b>':ans[i]<0?'<b style="color:var(--cinnabar)">Bỏ trống</b>':'<b style="color:var(--cinnabar)">Sai</b>'}${quickExp(q,ans[i],ok)}`;
     });
     const s=Math.round((l+r)*2.5);
-    S.exams=(S.exams||[]).concat({d:new Date().toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'}),l,r,s,mode:'quick',max:100,pass:60,...(thi?{thi:1}:{}),...(A.LEVEL===2?{lv:2}:{})}).slice(-30); save();
+    S.exams=(S.exams||[]).concat({d:new Date().toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'}),l,r,s,mode:'quick',max:100,pass:60,...(thi?{thi:1}:{}),...(A.LEVEL>1?{lv:A.LEVEL}:{})}).slice(-30); save();
     A.addXP(10+(l+r),"Kiểm tra nhanh từ vựng",`${s} điểm · Nghe ${l}/20 · Đọc ${r}/20`);
     const pass=s>=60;
     $('#eres').innerHTML=`<div class="result" style="margin-top:24px"><div class="seal ${pass?'':'long'}">${pass?'良':'加油'}</div>
@@ -460,7 +461,7 @@ function radGame(root){
    HỘI THOẠI
    ================================================================= */
 const DLG=window.DIALOGS.map(d=>({...d,lines:d.lines.map(([who,s,p,m])=>({who,...A.mkSent(s,p,m,0)}))}));
-A.register('hoithoai',root=>{if(A.LEVEL===2&&A.hk2)return A.hk2(root);A.setMain(root);dlgView(root,S.dlg||0)});
+A.register('hoithoai',root=>{if(A.LEVEL>=2&&A.hk2)return A.hk2(root);A.setMain(root);dlgView(root,S.dlg||0)});
 function dlgView(root,idx){
   A.cleanup(); S.dlg=idx; save();
   const d=DLG[idx]; let role=null, running=false;
@@ -515,7 +516,7 @@ A.register('nguphap',root=>{gramView(root,S.gTab||'g')});
 function gramView(root,tab){
   A.cleanup(); S.gTab=tab; save();
   root.innerHTML=`<h2 class="sect">Lượng từ & ngữ pháp</h2>
-  <p class="lead">${A.LEVEL===2?'Các điểm ngữ pháp HSK 2 theo phần ngữ pháp của đề cương thi HSK 2025, kèm phần ôn lại các thẻ HSK 1 có liên quan và những lượng từ hay gặp':'Các điểm ngữ pháp cấp 1 (GF0025-2021), vài thẻ bổ sung và những lượng từ hay gặp'}. Giải thích do web biên soạn, chưa có giáo viên bản ngữ duyệt. Mỗi phần đều có bài tập ngắn.</p>
+  <p class="lead">${A.LEVEL===3?'Các điểm ngữ pháp HSK 3 theo giáo trình 新HSK教程3 (tài liệu Hương Phạm) và phần ngữ pháp của đề cương thi HSK 2025, kèm phần ôn lại các thẻ HSK 1–2 có liên quan và những lượng từ hay gặp':A.LEVEL===2?'Các điểm ngữ pháp HSK 2 theo phần ngữ pháp của đề cương thi HSK 2025, kèm phần ôn lại các thẻ HSK 1 có liên quan và những lượng từ hay gặp':'Các điểm ngữ pháp cấp 1 (GF0025-2021), vài thẻ bổ sung và những lượng từ hay gặp'}. Giải thích do web biên soạn, chưa có giáo viên bản ngữ duyệt. Mỗi phần đều có bài tập ngắn.</p>
   <nav class="tabs" id="gtabs">${[['g','Ngữ pháp'],['m','Lượng từ'],['q','Bài tập']].map(([k,l])=>`<button class="tab ${k===tab?'on':''}" data-t="${k}">${l}</button>`).join('')}</nav><div id="gmain"></div>`;
   $('#gtabs').onclick=e=>{const b=e.target.closest('.tab');if(b)gramView(root,b.dataset.t)};
   const M=$('#gmain'); A.setMain(M);
@@ -523,8 +524,8 @@ function gramView(root,tab){
     /* "học ở Bài N": bài được gán tự động trong js/grammar.js, bấm để mở tab Ngữ pháp của bài đó */
     const gu=gramView.u||0, gl=A.gram.list.filter(x=>!gu||x.unit===gu), gus=[...new Set(A.gram.list.map(x=>x.unit))].sort((a,b)=>a-b);
     M.innerHTML=`<div class="ctrl kctrl"><label>Học ở <select id="gfu"><option value="0">Tất cả (${A.gram.list.length} thẻ)</option>${gus.map(n=>`<option value="${n}" ${n===gu?'selected':''}>Bài ${A.bn(n)} (${A.gram.forUnit(n).length} thẻ)</option>`).join('')}</select></label></div>
-      <div class="gpoints">${gl.map(x=>A.gram.card(x,{num:A.LEVEL===2?A.gram.list.indexOf(x)+1:x.i+1,unitLink:true})).join('')}</div>
-      ${!gu&&A.gram.review&&A.gram.review.length?`<h3 class="sect" style="margin-top:22px">Ôn lại từ HSK 1 (${A.gram.review.length} thẻ)</h3><p class="meta">Các thẻ này đã học ở HSK 1. Đề cương thi xếp toàn bộ hoặc một phần của chúng vào HSK 2, nên cần nắm chắc khi học HSK 2.</p>
+      <div class="gpoints">${gl.map(x=>A.gram.card(x,{num:A.LEVEL>=2?A.gram.list.indexOf(x)+1:x.i+1,unitLink:true})).join('')}</div>
+      ${!gu&&A.gram.review&&A.gram.review.length?`<h3 class="sect" style="margin-top:22px">Ôn lại từ ${A.LEVEL===3?'HSK 1–2':'HSK 1'} (${A.gram.review.length} thẻ)</h3><p class="meta">Các thẻ này đã học ở ${A.LEVEL===3?'HSK 1 hoặc HSK 2':'HSK 1'}. Đề cương thi xếp toàn bộ hoặc một phần của chúng vào HSK ${A.LEVEL}, nên cần nắm chắc khi học HSK ${A.LEVEL}.</p>
       <div class="gpoints">${A.gram.review.map(x=>A.gram.card(x,{from1:true})).join('')}</div>`:''}`;
     $('#gfu').onchange=e=>{gramView.u=+e.target.value;gramView(root,'g')};
   } else if(tab==='m'){

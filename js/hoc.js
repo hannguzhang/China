@@ -88,7 +88,7 @@ function exampleFor(w){
 function flashHead(scope){
   const R=A.srs, c=R.counts(A.thiFilter(scope==='every'?A.ALL_WORDS:scope==='all'?A.ALLWORDS:scope==='weak'?R.weakWords():A.unitWords()));
   return `<div class="frow">
-      <div class="seg" id="fscope"><button data-sc="unit" class="${scope==='unit'?'on':''}">${S.prev&&S.unit>A.FIRST?`Bài 1–${A.bn(S.unit)}`:`Bài ${A.bn(S.unit)}`}</button><button data-sc="all" class="${scope==='all'?'on':''}">Ôn tổng hợp</button>${A.hasLevel(2)?`<button data-sc="every" class="${scope==='every'?'on':''}">Cả HSK 1 + 2</button>`:''}${R.weakWords().length?`<button data-sc="weak" class="${scope==='weak'?'on':''}">Từ hay quên</button>`:''}</div>
+      <div class="seg" id="fscope"><button data-sc="unit" class="${scope==='unit'?'on':''}">${S.prev&&S.unit>A.FIRST?`Bài 1–${A.bn(S.unit)}`:`Bài ${A.bn(S.unit)}`}</button><button data-sc="all" class="${scope==='all'?'on':''}">Ôn tổng hợp</button>${A.hasLevel(2)?`<button data-sc="every" class="${scope==='every'?'on':''}">${A.hasLevel(3)?'Cả HSK 1–3':'Cả HSK 1 + 2'}</button>`:''}${R.weakWords().length?`<button data-sc="weak" class="${scope==='weak'?'on':''}">Từ hay quên</button>`:''}</div>
       <label class="thitoggle" title="Chỉ hiện thẻ thuộc ${A.soTuThi} từ ${A.thiName} của đề cương thi HSK 2025. Lựa chọn lưu trên máy này."><input type="checkbox" id="fthi" ${A.thiOnly()?'checked':''}> Chỉ từ thi ${A.thiName}</label>
       <label class="fnew">Từ mới/ngày <input type="number" id="fnpd" min="0" max="50" step="1" value="${R.newPerDay()}" inputmode="numeric"></label></div>
     <div class="srsbar" aria-label="Tình trạng ghi nhớ">

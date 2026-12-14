@@ -21,6 +21,19 @@ THIEU = os.path.join(DOCS, 'HSK3-0-TU-CAP1-MOI-CHUA-CO.csv')
 RA = os.path.join(WEB, 'js', 'data-cap30.js')
 HSK1 = os.path.join(WEB, 'js', 'data-hsk1.js')
 HSK2 = os.path.join(WEB, 'js', 'data-hsk2.js')
+HSK3 = os.path.join(WEB, 'js', 'data-hsk3.js')
+BANG3 = os.path.join(DOCS, 'HSK3-DOI-CHIEU-TU-VUNG.csv')
+
+# HSK 3: thẻ "theo đề cương ngữ pháp" (NP3 của tools/tao-hsk3.py, duyệt 11/12/2026): ngoài 500 từ thi, cấp 0
+NP3 = ('不必', '盘', '所')
+
+def the_hsk3():
+    """(từ thi, từ theo giáo trình, từ theo đề cương ngữ pháp) của data-hsk3.js theo thứ tự; từ theo giáo trình = từ không có STT đề cương trong bảng HSK 3."""
+    if not os.path.exists(HSK3): return [], [], []
+    src = open(HSK3, encoding='utf-8').read()
+    the = [l.split('|')[0] for u in re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`', src, re.S) for l in u.strip().splitlines()]
+    gt = {r['Mục từ'] for r in csv.DictReader(open(BANG3, encoding='utf-8-sig')) if not r['STT đề cương 2025']}
+    return [h for h in the if h not in gt and h not in NP3], [h for h in the if h in gt], [h for h in the if h in NP3]
 
 def the_hsk2():
     """Chữ của các thẻ trong data-hsk2.js (bước 1b của HSK 2), theo thứ tự; rỗng nếu chưa có file."""
@@ -30,6 +43,16 @@ def the_hsk2():
 
 # HSK 2 (bước 1b, 04/12/2026): thẻ web ↔ mục đề cương viết có số; và các mục HSK 2 được phủ mà không có dòng cấp riêng
 DANG2 = {'面': '面1', '过去': '过去1'}
+# HSK 3 (phương án A, duyệt 11/12/2026): mục HSK 3 trùng chữ với thẻ HSK 1/2, phủ bằng nghĩa thêm vào thẻ cũ (khóa SRS giữ nguyên)
+THEM3 = [
+    ('长', '长', 'zhǎng "mọc, lớn lên" thêm vào thẻ HSK 2 长 cháng'),
+    ('只', '只', 'zhǐ "chỉ" thêm vào thẻ HSK 1 只 zhī'),
+    ('还', '还', 'huán "trả lại" thêm vào thẻ HSK 1 还 hái'),
+    ('会2', '会', 'danh từ "cuộc họp" thêm vào thẻ HSK 1 会'),
+    ('得', '得', 'dé "được", děi "phải" thêm vào thẻ HSK 2 得 de'),
+    ('地', '地', 'dì "đất, mặt đất" thêm vào thẻ HSK 1 地 de'),
+    ('过去2', '过去', 'danh từ "quá khứ" thêm vào thẻ HSK 2 过去'),
+]
 THEM2 = [
     ('点2', '点', 'nghĩa "gọi (món)" thêm vào thẻ HSK 1 点 (quyết định B6)'),
     ('过 guo', '过', 'cùng thẻ 过 với mục 过 guò'),
@@ -78,6 +101,8 @@ def tao():
     dong += ['%s|1||' % h for h in moi]
     moi2 = the_hsk2()
     dong += ['%s|2|%s|' % (h, DANG2.get(h, '')) for h in moi2]
+    moi3, gt3, np3 = the_hsk3()
+    dong += ['%s|3||' % h for h in moi3] + ['%s|0||' % h for h in gt3] + ['%s|0||' % h for h in np3]
     t = ['%s|%s|%s' % (r['Chữ Hán'], r['Pinyin'], r['STT đề cương 2025']) for r in thieu if r['Chữ Hán'] not in co]
     so1 = sum(1 for d in dong if d.split('|')[1] == '1' and not d.split('|')[3])   # thẻ thi HSK 1, không đếm thẻ bổ trợ
     bo_tro = [d.split('|')[0] for d in dong if d.split('|')[1] == '1' and d.split('|')[3]]
@@ -93,6 +118,10 @@ def tao():
         '   MOI: thẻ HSK 1 thêm ở giai đoạn B3 (04/12/2026), không có trong bảng đối chiếu 506 thẻ.\n'
         '   MOI2: thẻ HSK 2 mới của js/data-hsk2.js (bước 1b, 04/12/2026), cấp 2.\n'
         '   THEM2: mục HSK 2 của đề cương được phủ mà không có dòng cấp riêng: mục|thẻ|ghi chú.\n'
+        '   MOI3: thẻ HSK 3 mới (từ thi) của js/data-hsk3.js (bước 1b, 11/12/2026), cấp 3.\n'
+        '   THEM3: mục HSK 3 trùng chữ với thẻ HSK 1/2, phủ bằng nghĩa thêm vào thẻ cũ: mục|thẻ|ghi chú.\n'
+        '   GT3: thẻ HSK 3 "theo giáo trình" (新HSK教程3, ngoài đề cương), cấp 0, nhãn "Mở rộng · theo giáo trình".\n'
+        '   NP3: thẻ HSK 3 "theo đề cương ngữ pháp" (có trong phần ngữ pháp của đề cương, ngoài 500 từ thi), cấp 0.\n'
         '   THIEU: từ HSK 1 của đề cương web chưa có thẻ: chữ|pinyin|STT đề cương. */\n'
         'window.CAP30 = {\n'
         '  ten: "中文水平考试 HSK 考试大纲",\n'
@@ -106,9 +135,13 @@ def tao():
         '  MOI: "%s",\n'
         '  MOI2: "%s",\n'
         '  THEM2: `\n%s\n`,\n'
+        '  MOI3: "%s",\n'
+        '  GT3: "%s",\n'
+        '  NP3: "%s",\n'
+        '  THEM3: `\n%s\n`,\n'
         '  THIEU: `\n%s\n`\n'
         '};\n'
-    ) % (len(dong), so1, ' '.join(bo_tro), '\n'.join(dong), ' '.join(moi), ' '.join(moi2), '\n'.join('|'.join(x) for x in THEM2), '\n'.join(t))
+    ) % (len(dong), so1, ' '.join(bo_tro), '\n'.join(dong), ' '.join(moi), ' '.join(moi2), '\n'.join('|'.join(x) for x in THEM2), ' '.join(moi3), ' '.join(gt3), ' '.join(np3), '\n'.join('|'.join(x) for x in THEM3), '\n'.join(t))
     return out, so1, len(t), len(dong), len(moi)
 
 if __name__ == '__main__':

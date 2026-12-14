@@ -62,7 +62,7 @@ window.HSK2_RAW = [
 红色|hóng sè|màu đỏ|名
 绿色|lǜ sè|màu xanh lá|名
 裤子|kù zi|quần|名
-长|cháng|dài|形
+长|cháng|dài; zhǎng: mọc, lớn lên|形
 不错|bú cuò|khá tốt, không tệ|形
 这么|zhè me|như thế này, thế này|代
 那么|nà me|như thế kia; vậy thì|代、连
@@ -137,7 +137,7 @@ window.HSK2_RAW = [
 下来|xià lái|xuống (về phía người nói)|动
 下去|xià qù|xuống (ra xa người nói)|动
 过来|guò lái|qua đây, lại đây|动
-过去|guò qù|qua đó, sang đó|动
+过去|guò qù|qua đó, sang đó; quá khứ, trước đây|动
 `,`
 我 坐 地铁 去 上班。|wǒ zuò dìtiě qù shàngbān.|Tôi đi tàu điện ngầm đi làm.
 我们 坐 公交车 去 吧。|wǒmen zuò gōngjiāochē qù ba.|Chúng ta đi xe buýt đi.
@@ -161,7 +161,7 @@ window.HSK2_RAW = [
 游|yóu|bơi|动
 跳舞|tiào wǔ|nhảy, khiêu vũ|动
 画|huà|vẽ; bức tranh|动、名
-得|de|(trợ từ nối bổ ngữ trình độ: 说得很好 nói rất giỏi)|助
+得|de|(trợ từ nối bổ ngữ trình độ: 说得很好 nói rất giỏi); dé: được; děi: phải|助
 完|wán|xong, hết|动
 `,`
 你 喜欢 什么 运动？|nǐ xǐhuan shénme yùndòng?|Bạn thích môn thể thao nào?

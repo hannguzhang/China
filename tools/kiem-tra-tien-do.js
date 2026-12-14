@@ -142,6 +142,11 @@ function tests(){
   ok('HSK 2: tùy chọn theo máy hiện tại, lần học gần nhất lấy mốc mới hơn',gh.rate==='0.6'&&gh.at.hk===500&&gh.at.sd===900,gh);
   ok('HSK 2: bài đang học theo máy có lần học gần hơn của từng module',gh.hk==='h2hk-09'&&gh.sd==='h2sd-04',gh);
   ok('HSK 2: máy chưa có S.h2l nhận đủ dữ liệu của máy kia',JSON.stringify(m({},JSON.parse(JSON.stringify(hB))).h2l)===JSON.stringify(Object.assign({},hB.h2l,{at:hB.h2l.at})),m({},hB).h2l);
+  /* --- luyện HSK 3: cùng S.h2l, bài đang học ở khóa hk3/doc3/sd3, không đè bài đang học của HSK 2 --- */
+  var tA={h2l:{hk:'h2hk-01',hk3:'h3hk-02',at:{hk:200,hk3:100}},best:{'h3hk-02':50}}, tB={h2l:{hk:'h2hk-05',hk3:'h3hk-04',at:{hk:100,hk3:900}},best:{'h3hk-02':80}};
+  var t3=m(JSON.parse(JSON.stringify(tA)),JSON.parse(JSON.stringify(tB)));
+  ok('HSK 3: bài đang học HSK 3 theo máy có lần học HSK 3 gần hơn, HSK 2 theo mốc riêng',t3.h2l.hk3==='h3hk-04'&&t3.h2l.hk==='h2hk-01'&&t3.h2l.at.hk3===900&&t3.h2l.at.hk===200,t3.h2l);
+  ok('HSK 3: điểm bài HSK 3 theo giá trị lớn nhất',t3.best['h3hk-02']===80,t3.best);
   /* --- Gõ từ theo nghĩa: mỗi từ giữ lần sai và lần đúng mới nhất của hai máy; chế độ theo máy hiện tại --- */
   var gA={gotu:{mode:'chon',n:20,sai:{'老师':[100,50],'学生':[10,80]}}}, gB={gotu:{mode:'han',n:10,sai:{'老师':[90,200],'朋友':[30,0]}}};
   var gm=m(JSON.parse(JSON.stringify(gA)),JSON.parse(JSON.stringify(gB))).gotu;

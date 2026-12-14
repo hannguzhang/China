@@ -10,7 +10,7 @@ const GAMES=[['match','配对','Ghép cặp','Nối chữ Hán với nghĩa ti�
 const LIS=[['lword','Cấp 1','Nghe và chọn từ','Nghe một từ, chọn chữ Hán.'],['lsent','Cấp 2','Nghe và chọn nghĩa','Nghe một câu, chọn nghĩa tiếng Việt.'],['lfill','Cấp 3','Nghe và điền từ','Nghe câu, chọn từ còn thiếu.'],['lcomp','Cấp 4','Nghe và hiểu','Nghe bài khóa, trả lời câu hỏi.']];
 /* bài đã có bộ câu nghe dạng đề HSK 1 (js/data-nghe4.js): cấp 4 dùng bộ đó, bài chưa có bộ này vẫn nghe bài khóa như cũ */
 const N4=n=>!!(window.NGHE4&&window.NGHE4[n]);
-const lisDesc=(k,c,n)=>k==='lcomp'&&N4(n)?(n>22?'Câu ngắn, hội thoại hai lượt như đề HSK 2, nghe câu hỏi rồi chọn.':'Câu ngắn, hội thoại hai lượt như đề HSK 1, trả lời câu hỏi.'):c;
+const lisDesc=(k,c,n)=>k==='lcomp'&&N4(n)?(n>32?'Hội thoại hai hoặc bốn lượt và đoạn ngắn như đề HSK 3, nghe câu hỏi rồi chọn.':n>22?'Câu ngắn, hội thoại hai lượt như đề HSK 2, nghe câu hỏi rồi chọn.':'Câu ngắn, hội thoại hai lượt như đề HSK 1, trả lời câu hỏi.'):c;
 const SPK=[['word','Từ vựng của bài'],['sent','Câu ví dụ'],['khoa','Một đoạn bài khóa']];
 L.PRAC={GAMES:GAMES.map(x=>x[0]),LIS:LIS.map(x=>x[0])};
 const keyOf=k=>k==='order'?'lorder':k;
@@ -74,7 +74,7 @@ function nghe4Rounds(n){
     const os=shuffle(o.map((x,i)=>({...x,ok:i===0,i}))), right=o[0];
     /* sau khi trả lời hiện cả lời nghe (có vai A, B) làm "câu chứa thông tin" */
     const ev={raw:ls.map(l=>(l.who?l.who+'：':'')+l.raw).join(' '),p:ls.map(l=>l.p).join(' '),m:ls.map(l=>(l.who?l.who+': ':'')+l.m).join(' ')};
-    return {cat:'nghe',prompt:`<div class="q">${N4KIND[T.d]||'Nghe rồi trả lời'}</div>${A.listenBtns()}${q.h?`<div class="mid hz" style="font-size:20px">${esc(q.h)}</div><div class="meta">${esc(q.p)}</div>`:''}<div class="q">${esc(q.m)}</div>`,cols:'one',
+    return {cat:'nghe',prompt:`<div class="q">${n>32&&T.d==='cau'?'Nghe một đoạn rồi trả lời':N4KIND[T.d]||'Nghe rồi trả lời'}</div>${A.listenBtns()}${q.h?`<div class="mid hz" style="font-size:20px">${esc(q.h)}</div><div class="meta">${esc(q.p)}</div>`:''}<div class="q">${esc(q.m)}</div>`,cols:'one',
       options:os.map(x=>({ok:x.ok,html:`<span class="hz">${esc(x.h)}</span> <small class="xp">${esc(x.p)}</small>`})),
       onShow:()=>bind4(n>N1U?[...ls,{who:'Q',h:q.h}]:ls,n),explain:(k,ok)=>E().read(q,right,k>=0?os[k]:right,ev,ok||k<0,q0.x)}});
 }

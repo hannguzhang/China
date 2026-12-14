@@ -1,6 +1,6 @@
 # Hán Ngữ 3.0 Luyện Tập
 
-Web tự học tiếng Trung cho người mới bắt đầu, hai cấp **HSK 1** và **HSK 2** theo đề cương thi HSK mới 《中文水平考试 HSK 考试大纲》 (中外语言交流合作中心, phát hành 11/2025, áp dụng 07/2026). Thẻ HSK 1 gốc soạn từ danh sách cấp 1 của tiêu chuẩn GF0025-2021. GF0025-2021 là bộ tham chiếu khác, không thay cho đề cương thi.
+Web tự học tiếng Trung cho người mới bắt đầu, ba cấp **HSK 1**, **HSK 2** và **HSK 3** theo đề cương thi HSK mới 《中文水平考试 HSK 考试大纲》 (中外语言交流合作中心, phát hành 11/2025, áp dụng 07/2026). Thẻ HSK 1 gốc soạn từ danh sách cấp 1 của tiêu chuẩn GF0025-2021. GF0025-2021 là bộ tham chiếu khác, không thay cho đề cương thi.
 
 **Mở web:** https://hannguzhang.github.io/China/
 
@@ -28,6 +28,8 @@ Từ vựng HSK 1 chia thành ba nhóm loại trừ nhau, gắn ở `js/curricul
 | Shadowing | dùng chung bộ câu HSK 1 | 20 bộ câu lấy từ hội thoại và bài đọc HSK 2 |
 | Nghe cấp 4 (dạng câu đề thi) | 208 câu (bài 1–3: 6 câu, bài 4–22: 10 câu) | 100 câu (bài 23–32), đọc câu hỏi thành tiếng |
 | Kiểm tra tổng hợp | đề 40 câu (nghe 20, đọc 20) | đề mô phỏng 60 câu (nghe 25, đọc 25, viết 10) |
+
+**HSK 3** (phát hành 14/12/2026, phương án A: đề cương thi + giáo trình 新HSK教程3): 18 bài (bài 33–50, hiển thị Bài 1–18), 448 thẻ mới (500/500 mục HSK 3 của đề cương), 54 bài khóa, 162 câu hỏi bài khóa, 82 thẻ ngữ pháp (91/91 điểm ngữ pháp HSK 3 của đề cương), nghe cấp 4 180 câu, đề mô phỏng 70 câu (nghe 30, đọc 30, viết 10; thang 65 điểm, mốc 39 do web đặt), 15 hội thoại, 20 bài đọc, 20 bộ shadowing. **Toàn bộ nội dung tiếng Trung HSK 3 do web soạn, chưa có người bản ngữ duyệt.** Chưa thử trên iPhone thật. Báo cáo: `../docs/BAO-CAO-HSK3-*.md` (tổng kết kiểm thử ở `BAO-CAO-HSK3-BUOC-8.md`).
 
 Nguồn số liệu: `tools/kiem-tra-cap30.py`, `kiem-tra-cau-mau.py`, `kiem-tra-bai-khoa.py`, `kiem-tra-ngu-phap.py`, `kiem-tra-luyen-hsk2.py`, `kiem-tra-nghe-cap4.py` và đếm trực tiếp `js/data-read.js`, `js/data-extra.js`. Trên giao diện, mọi con số từ thi / bổ trợ / mở rộng lấy từ cùng một chỗ (`App.CURRICULUM.stats()`, `App.isThi`, `App.unitCap`).
 
@@ -117,6 +119,13 @@ tools/kiem-tra-hinh.js     kiểm tra hình (Gemini và ảnh đã duyệt) trê
 tools/kiem-tra-de-thi.js   kiểm tra đề luyện ở trang Kiểm tra, cả chế độ "Chỉ từ thi HSK 1" (chỉ ở 127.0.0.1:8768)
 tools/kiem-tra-hoi-quy.js  so chữ hiển thị của 46 trang HSK 1 và số liệu với bản chụp chuẩn (chỉ ở 127.0.0.1:8768)
 tools/kiem-tra-cap-do.js   kiểm tra chuyển cấp HSK 1 / HSK 2, cần bản sao thử có data-hsk2.js (chỉ ở 127.0.0.1:8769)
+tools/kiem-tra-hoi-quy-hsk2.js  như kiem-tra-hoi-quy.js nhưng cho HSK 2 (trang phải ở HSK 2; bản chuẩn ở khóa riêng; chỉ ở 127.0.0.1:8768)
+tools/kiem-tra-cap3.js     kiểm tra khung cấp 3, cần bản sao thử có js/data-hsk3.js, trang ở HSK 3 (chỉ ở 127.0.0.1:8769)
+tools/kiem-tra-dong-bo-hsk3.js  mô phỏng đồng bộ hai máy với HSK 1 + 2 + 3, máy chạy bản cũ lấy code ở ../China-repo nếu có (osascript -l JavaScript tools/kiem-tra-dong-bo-hsk3.js)
+js/data-hsk3.js    HSK 3: 448 thẻ, 18 bài (33–50); tạo bằng tools/tao-hsk3.py, không sửa tay
+js/data-gram-hsk3.js  thẻ ngữ pháp HSK 3 (lv:3) và bảng GRAM_DC3
+js/data-exam-hsk3.js, js/exam-hsk3.js  đề mô phỏng dạng HSK 3 (70 câu) và trang Kiểm tra ở HSK 3
+js/data-hoithoai-hsk3.js, js/data-doc-hsk3.js, js/data-shadow-hsk3.js  15 hội thoại (h3hk-), 20 bài đọc (h3doc-), 20 bộ shadowing (h3sd-) HSK 3, chạy bằng js/luyen-hsk2.js
 js/data-exam-hsk2.js   nội dung soạn riêng của đề mô phỏng dạng HSK 2 (nghe P3, câu ★, ghép bộ phận chữ, viết chữ, điền từ) và 100 书写字 HSK 1–2 của đề cương
 js/exam-hsk2.js        trang Kiểm tra ở HSK 2: đề mô phỏng 60 câu (nghe 25, đọc 25, viết 10), kiểm tra nhanh từ vựng; HSK 1 vẫn ở modules2.js
 tools/kiem-tra-de-hsk2.py  kiểm tra dữ liệu đề HSK 2: từ vựng thi HSK 1–2, 书写字, định dạng (python3 tools/kiem-tra-de-hsk2.py)
@@ -174,3 +183,4 @@ tools/kiem-tra-luyen-hsk2.js  mở mọi màn của 3 module ở khổ đang m�
 | 10/12/2026 | `c2d206e` … `ad5e9d9` | Game Gõ từ theo nghĩa, gỡ Mưa từ vựng, sửa nút Học tiếp |
 | 10/12/2026 | `aad6937`, `dbce8ba` | Nghe cấp 4 dạng đề HSK 1 (208 câu) và HSK 2 (100 câu); gỡ Nghe cả bài khóa |
 | 10/12/2026 | `8019194` | QA cuối: 一所大学 / 一所中学, pinyin 睡不好 shuì bu hǎo, sửa âm thanh Shadowing, README |
+| 14/12/2026 | (commit phát hành HSK 3) | Phát hành HSK 3: 18 bài, 448 thẻ, bài khóa, ngữ pháp, nghe cấp 4, đề mô phỏng, hội thoại, đọc hiểu, shadowing (chưa duyệt bản ngữ) |

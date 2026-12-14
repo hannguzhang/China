@@ -10,18 +10,20 @@ const A=window.App, G=window.GRAMMAR||[], UNITS=A.ALL_UNITS||A.UNITS, LEVEL=A.LE
 /* Mỗi thẻ thuộc một cấp (g.lv, mặc định 1) và chỉ được xếp vào bài của cấp đó: thẻ cấp 1 chỉ xét từ của bài 1–22
    (từ HSK 2 trong ví dụ cấp 1 vẫn tính là "ngoài danh sách", như trước khi có HSK 2), thẻ cấp 2 không xếp sớm hơn bài đầu của HSK 2. */
 const lvOf=g=>+(g&&g.lv)||1, LV=L=>{const us=UNITS.filter(u=>(u.L||1)===L);return us.length?{lo:us[0].n,hi:us[us.length-1].n}:null};
-const RANGE={}; [1,2].forEach(L=>{const r=LV(L);if(r)RANGE[L]=r});
+const RANGE={}; (A.LEVELS||[{L:1},{L:2}]).forEach(({L})=>{const r=LV(L);if(r)RANGE[L]=r});
 let LO=1, LAST=(RANGE[1]||{hi:UNITS.length}).hi;
 const inLv=(L,f)=>{const r=RANGE[L]||RANGE[1],a=LO,b=LAST;LO=r.lo;LAST=r.hi;try{return f()}finally{LO=a;LAST=b}};
 /* nhãn cấp theo 语法大纲 của đề cương thi HSK 2025 (js/data-gram-cap.js, B4): chỉ là nhãn, không đổi bài hay tiến độ */
 const capTxt=c=>({'1':'HSK 1 thi','1+':'HSK 1 thi · có phần mở rộng','2':'Mở rộng · HSK 2','3':'Mở rộng · HSK 3','2-3':'Mở rộng · HSK 2–3','gt':'Mở rộng · theo giáo trình'})[c]||'';
 /* khi học HSK 2 (bước 4 của HSK 2): thẻ cấp 2 là "HSK 2 thi"; thẻ HSK 1 hiện ở mục ôn lại ghi rõ là thẻ HSK 1 */
 const capTxt2=c=>({'1':'HSK 1 · ôn ở HSK 2','1+':'HSK 1 · có phần HSK 2','2':'HSK 2 thi','2-3':'HSK 2 thi · có phần HSK 3','gt':'Mở rộng · theo giáo trình'})[c]||'';
+/* khi học HSK 3 (bước ngữ pháp HSK 3): thẻ cấp 3 là "HSK 3 thi"; thẻ HSK 1–2 ở mục ôn lại ghi rõ thẻ thuộc cấp nào */
 A.gramTag=g=>{const c=g&&g.cap;if(!c)return '';const esc=A.esc;
+  if(LEVEL===3){const L=lvOf(g),t=L===3?({'3':'HSK 3 thi','gt':'Mở rộng · theo giáo trình'})[c.c]:`HSK ${L} · ôn ở HSK 3`;if(!t)return '';return ` <span class="ctag ${L===3&&c.c==='3'?'c-thi':'c-mr'}" title="${esc('语法大纲: '+c.dc)}">${t}</span>`}
   if(LEVEL===2){const t=capTxt2(c.c);if(!t)return '';return ` <span class="ctag ${c.c[0]==='2'?'c-thi':'c-mr'}" title="${esc('语法大纲: '+c.dc)}">${t}</span>`}
   if(!capTxt(c.c))return '';
   return ` <span class="ctag ${c.c[0]==='1'?'c-thi':'c-mr'}" title="${esc('语法大纲: '+c.dc+(c.mr?' · Ngoài HSK 1: '+c.mr:''))}">${capTxt(c.c)}</span>`};
-A.gramMr=g=>{const c=g&&g.cap;return c&&c.mr&&(c.c==='1+'||c.c==='gt')?`<p class="gmr">${c.c==='gt'?'Ngoài đề cương thi HSK':'Phần mở rộng (ngoài HSK 1 thi)'}: ${A.esc(c.mr)}.</p>`:''};
+A.gramMr=g=>{const c=g&&g.cap;if(LEVEL===3&&lvOf(g)<3)return '';return c&&c.mr&&(c.c==='1+'||c.c==='gt')?`<p class="gmr">${c.c==='gt'?'Ngoài đề cương thi HSK':'Phần mở rộng (ngoài HSK 1 thi)'}: ${A.esc(c.mr)}.</p>`:''};
 /* bài một từ được dạy = bài sớm nhất có từ đó trong danh sách từ vựng HOẶC trong câu mẫu.
    Lý do: ngữ pháp cần được giải thích ở chỗ người học gặp từ lần đầu. Hiện các hư từ 是 吗 的 有 了 在 đã nằm ở bài 1–3
    và ví dụ ngữ pháp chỉ dùng từ của bài 1–3, nên các điểm ngữ pháp cơ bản rơi vào bài 1–3.
@@ -58,22 +60,27 @@ const qFull=q=>q[0].includes('___')?q[0].replace('___',q[1][0]):q[1][0];
 
 const ALL=G.map((g,i)=>inLv(lvOf(g),()=>{
   const fRuns=runs(g.f).map(r=>sentUnit(r)), ex=g.ex.map(([h])=>({h,...sentUnit(h)}));
-  const unit=Math.max(1,...fRuns.map(x=>x.unit),...ex.map(x=>x.unit));
+  /* g.bai (thẻ HSK 3): bài giáo trình dạy điểm này (tài liệu Hương Phạm). Thẻ không xếp sớm hơn bài đó;
+     nếu ví dụ cần từ của bài sau thì vẫn lùi theo từ (auto lớn hơn), công cụ kiểm tra báo trường hợp này. */
+  const auto=Math.max(1,...fRuns.map(x=>x.unit),...ex.map(x=>x.unit)), minU=g.bai?(RANGE[lvOf(g)]||{lo:1}).lo+g.bai-1:1, unit=Math.max(auto,minU);
   /* từ làm số bài lớn nhất (để biết vì sao điểm ngữ pháp nằm ở bài đó) */
   const all=[...fRuns.flatMap(x=>x.words),...ex.flatMap(x=>x.words)], top=all.filter(w=>w.u===unit).map(w=>w.w);
   const qs=g.q.map(q=>{const full=qFull(q),r=sentUnit(full),opt=q[1].map(o=>({o,...sentUnit(o)}));
     return {s:q[0],full,unit:r.unit,unknown:r.unknown,later:r.words.filter(w=>w.u>unit).map(w=>`${w.w} (bài ${A.bn(w.u)})`),
       optLater:opt.filter(o=>o.unit>unit||o.unknown.length).map(o=>o.unknown.length?`${o.o} (ngoài danh sách)`:`${o.o} (bài ${A.bn(o.unit)})`)}});
-  return {i,g,unit,by:[...new Set(top)],
+  return {i,g,unit,auto,minU,by:[...new Set(top)],
     exUnknown:ex.filter(x=>x.unknown.length).map(x=>({h:x.h,unknown:x.unknown})),
     fUnknown:fRuns.flatMap(x=>x.unknown),
     qIssues:qs.filter(q=>q.later.length||q.unknown.length||q.optLater.length)};
 }));
 /* danh sách hiển thị: chỉ thẻ của cấp đang học */
 const LIST=ALL.filter(x=>lvOf(x.g)===LEVEL);
-/* HSK 2: thẻ HSK 1 mà bảng đối chiếu đề cương (window.GRAM_DC2, js/data-gram-hsk2.js) dùng cho một mục HSK 2, để ôn lại */
-const DC2T=new Set((window.GRAM_DC2||[]).flatMap(([,c])=>c));
-const REVIEW=LEVEL===2?ALL.filter(x=>lvOf(x.g)===1&&DC2T.has(x.g.t)):[];
+/* cấp chưa có thẻ ngữ pháp riêng (HSK 3 trước bước 4): trang #nguphap báo đang biên soạn thay vì hiện danh sách rỗng */
+if(LEVEL>2&&!LIST.length)A.levelOnly('nguphap',(A.LEVELS||[]).map(x=>x.L).filter(L=>L<LEVEL&&ALL.some(y=>lvOf(y.g)===L)));
+/* HSK 2 / HSK 3: thẻ cấp dưới mà bảng đối chiếu đề cương (window.GRAM_DC2 trong js/data-gram-hsk2.js, GRAM_DC3 trong
+   js/data-gram-hsk3.js) dùng cho một mục của cấp đang học, để ôn lại */
+const DCT=new Set((window['GRAM_DC'+LEVEL]||[]).flatMap(([,c])=>c));
+const REVIEW=LEVEL>=2?ALL.filter(x=>lvOf(x.g)<LEVEL&&DCT.has(x.g.t)):[];
 const forUnit=n=>ALL.filter(x=>x.unit===n);
 /* thẻ một điểm ngữ pháp (dùng chung cho tab Ngữ pháp trong bài và mục #nguphap) */
 function card(x,{num,unitLink,from1}={}){
@@ -84,7 +91,7 @@ function card(x,{num,unitLink,from1}={}){
     <div><dt>Vị trí trong câu</dt><dd>${esc(d.v)}</dd></div><div><dt>Khi nào dùng</dt><dd>${esc(d.k)}</dd></div><div><dt>Khi nào không dùng</dt><dd>${esc(d.x)}</dd></div><div><dt>Dễ nhầm với</dt><dd>${esc(d.s)}</dd></div>
     ${d.l&&d.l.length?`<div><dt>Lỗi người Việt hay mắc</dt><dd><ul class="gerr">${d.l.map(([a,b,w])=>`<li><span class="no hz">${esc(a)}</span> → <span class="yes hz">${tap(b)}</span>${late(b)}<br>${esc(w)}</li>`).join('')}</ul></dd></div>`:''}
     <div><dt>Bài tập</dt><dd>${g.q.length} câu, làm ở nút bài tập ngữ pháp.</dd></div></dl></details>`:'';
-  return `<div class="gp"><h3>${num!=null?num+'. ':''}${esc(g.t)}${unitLink?` <a class="gunit" href="#hoc" data-gu="${x.unit}">học ở Bài ${A.bn(x.unit)}</a>`:''}${from1?` <span class="meta">đã học ở HSK 1, bài ${x.unit}</span>`:''}${A.gramTag(g)}</h3><span class="f">${esc(g.f)}</span><p>${esc(g.d)}</p>${A.gramMr(g)}
+  return `<div class="gp"><h3>${num!=null?num+'. ':''}${esc(g.t)}${unitLink?` <a class="gunit" href="#hoc" data-gu="${x.unit}">học ở Bài ${A.bn(x.unit)}</a>`:''}${from1?` <span class="meta">đã học ở HSK ${lvOf(g)}, bài ${A.bn(x.unit)}</span>`:''}${A.gramTag(g)}</h3><span class="f">${esc(g.f)}</span><p>${esc(g.d)}</p>${A.gramMr(g)}
     <ul>${g.ex.map(([h,m])=>`<li><button class="btn sm" data-h="${esc(h)}" style="padding:2px 8px;margin-right:6px" aria-label="Nghe câu">${ICON.spk}</button><span class="hz">${tap(h)}</span> — ${esc(m)}${late(h)}</li>`).join('')}</ul>${det}</div>`;
 }
 /* câu bài tập điền từ, cùng cách hiển thị với bài tập ở mục #nguphap */

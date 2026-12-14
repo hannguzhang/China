@@ -23,7 +23,15 @@ VERSIONS['GF0025-2021-L2']={
   goal:'Học 200 từ HSK 2 của đề cương thi HSK 2025, nối tiếp HSK 1',
   note:'Đang biên soạn theo kế hoạch B6 (04/12/2026): 10 bài (bài 23–32), 104 thẻ mới và 93 thẻ HSK 2 đã học ở HSK 1 để ôn lại. Danh sách theo 《中文水平考试 HSK 考试大纲》 (phát hành 11/2025), không dùng danh sách GF0025-2021 cấp 2.'
 };
-const BY_LEVEL={1:'GF0025-2021-L1',2:'GF0025-2021-L2'};
+VERSIONS['GF0025-2021-L3']={
+  id:'GF0025-2021-L3',
+  name:'HSK 3 · theo đề cương thi HSK 2025',
+  standard:VERSIONS['GF0025-2021-L1'].standard,
+  level:3,
+  goal:'Học 500 từ HSK 3 của đề cương thi HSK 2025, nối tiếp HSK 2',
+  note:'Đang biên soạn theo kế hoạch HSK 3 (docs/HSK3-PHASE-0-KE-HOACH.md, 11/12/2026): 18 bài theo thứ tự giáo trình 新HSK教程3. Từ thi theo 《中文水平考试 HSK 考试大纲》 (phát hành 11/2025); từ chỉ có trong giáo trình là từ mở rộng "theo giáo trình".'
+};
+const BY_LEVEL={1:'GF0025-2021-L1',2:'GF0025-2021-L2',3:'GF0025-2021-L3'};
 const CURRENT=BY_LEVEL[A.LEVEL||1]||'GF0025-2021-L1';
 
 /* ---------- nguồn đối chiếu ----------
@@ -63,6 +71,10 @@ const NOTE_TEXT={'bien-dieu':'Ghi theo biến điệu của 一/不 khi đọc',
 const C30=window.CAP30||{LV:'',THIEU:''};
 const CAP30=new Map(C30.LV.trim().split('\n').filter(Boolean).map(l=>{const [h,lv,dg,cc]=l.split('|');return [h,{lv:+lv,dg,cc}]}));
 const CAP30_MOI=new Set((C30.MOI||'').split(/\s+/).filter(Boolean));
+/* HSK 3 (bước 1b, 11/12/2026): thẻ "theo giáo trình" 新HSK教程3, ngoài đề cương thi: cấp 0, nhãn riêng */
+const CAP30_GT=new Set((C30.GT3||'').split(/\s+/).filter(Boolean));
+/* HSK 3 (11/12/2026): thẻ "theo đề cương ngữ pháp" (所 盘 不必: có trong phần ngữ pháp của đề cương, ngoài 500 từ thi), cấp 0 */
+const CAP30_NP=new Set((C30.NP3||'').split(/\s+/).filter(Boolean));
 const CAP30_THIEU=C30.THIEU.trim().split('\n').filter(Boolean).map(l=>{const [h,p,n]=l.split('|');return {h,p,n:+n}});
 
 /* ---------- gắn metadata lên từng từ (giữ nguyên h, p, m, U) ---------- */
@@ -86,6 +98,8 @@ const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toLo
     if(c){w.cap30=c.lv; w.thi=c.lv===1&&!c.cc; w.boTro=c.lv===1&&!!c.cc; if(c.dg)w.cap30Dang=c.dg; else if(c.cc)w.cap30CanCu=c.cc;}
     w.moRong=!w.thi&&!w.boTro;
     if(CAP30_MOI.has(w.h))w.b3=true;
+    if(CAP30_GT.has(w.h))w.gt=true;
+    if(CAP30_NP.has(w.h))w.np=true;
   });
 });
 
@@ -117,13 +131,15 @@ const THI_KEY='hanngu30-chi-tu-thi';
 const capName=lv=>'HSK '+(lv===7?'7–9':lv);
 /* "từ thi" của cấp đang học (bước 1a của HSK 2): ở HSK 1 là w.thi như B2; ở HSK n là thẻ đề cương xếp ở cấp n.
    Thẻ HSK 1 thi vẫn giữ nhãn "HSK 1 thi" khi gặp ở HSK 2. */
-const LV=A.LEVEL||1, SO_TU={1:300,2:200};
+const LV=A.LEVEL||1, SO_TU={1:300,2:200,3:500};
 const isThi=w=>!!w&&(LV===1?!!w.thi:w.cap30===LV);
 const thiTag=w=>!!w&&(!!w.thi||isThi(w));
 A.isThi=isThi; A.thiName='HSK '+LV;
-function capLabel(w){if(!w||w.cap30===undefined)return ''; return w.thi?'HSK 1 thi':w.boTro?'Bổ trợ ngữ pháp':isThi(w)?capName(w.cap30)+' thi':w.cap30?'Mở rộng · '+capName(w.cap30):'Mở rộng'}
+function capLabel(w){if(!w||w.cap30===undefined)return ''; return w.gt?'Mở rộng · theo giáo trình':w.np?'Mở rộng · theo đề cương ngữ pháp':w.thi?'HSK 1 thi':w.boTro?'Bổ trợ ngữ pháp':isThi(w)?capName(w.cap30)+' thi':w.cap30?'Mở rộng · '+capName(w.cap30):'Mở rộng'}
 function capTitle(w){
   if(!w||w.cap30===undefined)return '';
+  if(w.gt)return 'Từ của giáo trình 新HSK教程3, không có trong đề cương thi HSK 2025; không tính vào 500 từ thi HSK 3';
+  if(w.np)return 'Có trong phần ngữ pháp HSK 3 của đề cương thi HSK 2025 nhưng không có trong 500 từ thi; không tính vào 500 từ thi HSK 3';
   if(w.thi)return 'Thuộc 300 từ HSK 1 của đề cương thi HSK 2025'+(w.cap30Dang?` (đề cương ghi ${w.cap30Dang})`:'');
   if(w.boTro)return 'Bổ trợ ngữ pháp: không có mục từ riêng trong đề cương thi HSK 2025, không tính vào 300 từ thi HSK 1. Căn cứ: '+w.cap30CanCu;
   if(isThi(w))return `Thuộc ${SO_TU[LV]||''} từ ${capName(LV)} của đề cương thi HSK 2025`+(w.cap30Dang?` (đề cương ghi ${w.cap30Dang})`:'');
