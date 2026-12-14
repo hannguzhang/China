@@ -10505,9 +10505,9 @@ window.KHOA = {
      "A|您 好， 这 是 服务台 吗？ 我 的 护照 不见 了。|nín hǎo, zhè shì fúwùtái ma? wǒ de hùzhào bú jiàn le.|Chào anh, đây là quầy phục vụ phải không? Hộ chiếu của tôi không thấy đâu nữa.",
      "B|别 着急。 您 是 在 哪儿 丢 的？|bié zháojí. nín shì zài nǎr diū de?|Chị đừng sốt ruột. Chị đánh rơi ở đâu?",
      "A|我 也 不 知道。 我 以为 在 包 里， 但是 包 里 没有。|wǒ yě bù zhīdào. wǒ yǐwéi zài bāo li, dànshì bāo li méiyǒu.|Tôi cũng không biết. Tôi tưởng nó ở trong túi, nhưng trong túi không có.",
-     "B|请 您 写 一下儿 姓名 和 手机 号码， 我们 会 帮助 您 找 一 找。|qǐng nín xiě yíxiàr xìngmíng hé shǒujī hàomǎ, wǒmen huì bāngzhù nín zhǎo yi zhǎo.|Chị viết họ tên và số điện thoại di động vào đây, chúng tôi sẽ giúp chị tìm.",
+     "B|请 您 写 一下儿 姓名 和 手机 号码， 我们 会 帮助 您 的。|qǐng nín xiě yíxiàr xìngmíng hé shǒujī hàomǎ, wǒmen huì bāngzhù nín de.|Chị viết họ tên và số điện thoại di động vào đây, chúng tôi sẽ giúp chị.",
      "A|好 的。 护照 里 的 照片 跟 我 现在 不 太 像， 那 时候 我 的 头发 很 短。|hǎo de. hùzhào li de zhàopiàn gēn wǒ xiànzài bú tài xiàng, nà shíhou wǒ de tóufa hěn duǎn.|Vâng. Ảnh trong hộ chiếu không giống tôi bây giờ lắm, hồi đó tóc tôi rất ngắn.",
-     "B|这 个 是 不 是 您 的？ 是 一 个 年轻 人 送 来 的。|zhè ge shì bu shì nín de? shì yí ge niánqīng rén sòng lái de.|Cái này có phải của chị không? Một người trẻ tuổi vừa mang đến.",
+     "B|您 看， 这 是 不 是 您 的 护照？ 是 一 个 年轻 人 送 来 的。|nín kàn, zhè shì bu shì nín de hùzhào? shì yí ge niánqīng rén sòng lái de.|Chị xem, đây có phải hộ chiếu của chị không? Là một người trẻ tuổi mang đến.",
      "A|是 我 的！ 太 谢谢 您 了！|shì wǒ de! tài xièxie nín le!|Là của tôi! Cảm ơn anh nhiều lắm!"
     ],
     "qs": [
@@ -10723,7 +10723,7 @@ window.KHOA = {
      "B|饮料 都 在 这儿， 您 选 一下儿。|yǐnliào dōu zài zhèr, nín xuǎn yíxiàr.|Đồ uống đều ở đây, chị chọn một chút.",
      "A|那 个 瓶子 里 是 什么？|nà ge píngzi li shì shénme?|Trong cái chai kia là gì?",
      "B|是 茶， 里面 没有 糖。|shì chá, lǐmiàn méiyǒu táng.|Là trà, bên trong không có đường.",
-     "A|好， 我们 要 这 个。 请 再 给 我们 一 双 筷子 和 两 个 勺子。|hǎo, wǒmen yào zhè ge. qǐng zài gěi wǒmen yì shuāng kuàizi hé liǎng ge sháozi.|Được, chúng tôi lấy cái này. Cho chúng tôi thêm một đôi đũa và hai cái thìa.",
+     "A|好， 我们 要 这 个。 请 给 我们 两 双 筷子 和 两 个 勺子。|hǎo, wǒmen yào zhè ge. qǐng gěi wǒmen liǎng shuāng kuàizi hé liǎng ge sháozi.|Được, chúng tôi lấy cái này. Cho chúng tôi hai đôi đũa và hai cái thìa.",
      "B|好 的， 马上 来。|hǎo de, mǎshàng lái.|Vâng, có ngay ạ.",
      "A|你们 的 服务 真 好。|nǐmen de fúwù zhēn hǎo.|Các anh phục vụ tốt thật.",
      "B|您 太 客气 了。|nín tài kèqi le.|Chị khách sáo quá."
@@ -10769,18 +10769,18 @@ window.KHOA = {
       "id": "b34-k2-c3",
       "q": "他们 还 要 了 什么？|tāmen hái yào le shénme?|Họ còn xin thêm gì?",
       "o": [
-       "一 双 筷子 和 两 个 勺子|yì shuāng kuàizi hé liǎng ge sháozi",
-       "两 双 筷子|liǎng shuāng kuàizi",
-       "一 个 勺子|yí ge sháozi"
+       "两 双 筷子 和 两 个 勺子|liǎng shuāng kuàizi hé liǎng ge sháozi",
+       "一 双 筷子 和 一 个 勺子|yì shuāng kuàizi hé yí ge sháozi",
+       "两 个 碗|liǎng ge wǎn"
       ],
       "e": 7,
       "x": {
-       "y": "Dòng 8: 请再给我们一双筷子和两个勺子.",
+       "y": "Dòng 8: 请给我们两双筷子和两个勺子: hai người, mỗi người một đôi đũa và một cái thìa.",
        "n": [
-        "Khách xin một đôi đũa, không phải hai đôi.",
-        "Khách xin hai cái thìa, không phải một."
+        "Khách xin hai đôi đũa và hai cái thìa, không phải một.",
+        "Bài không nói khách xin bát; cơm đã gọi theo bát ở dòng 4."
        ],
-       "g": "双 = đôi (lượng từ): 一双筷子. 勺子 = cái thìa."
+       "g": "双 = đôi (lượng từ): 两双筷子. 勺子 = cái thìa."
       }
      }
     ]

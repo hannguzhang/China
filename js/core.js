@@ -502,7 +502,7 @@ const MODS=[
   ['sodo','词','Sơ đồ từ ghép','Một chữ Hán nối với các từ chứa nó, kèm bài điền chữ còn thiếu.','Mới'],
   ['tukho','典','Kho từ',`Tra ${ALLWORDS.length} từ theo chữ, pinyin hoặc nghĩa; xem câu ví dụ, bộ thủ, thứ tự nét và từ cùng chữ.`,'Mới'],
   ['bothu','部','214 bộ thủ','Tra bộ thủ theo số nét, xem ví dụ trong từ HSK và chơi đoán nghĩa.'],
-  ['thi','考',LEVEL>2?'Kiểm tra tổng hợp HSK '+LEVEL:'Kiểm tra tổng hợp cấp 1',LEVEL>2?'Kiểm tra nhanh 40 câu từ vựng của các bài HSK '+LEVEL+', bấm giờ, chấm điểm. Đề mô phỏng đang được biên soạn.':'Đề luyện tập nội bộ 40 câu nghe và đọc từ các thẻ của web, bấm giờ, chấm điểm, xem lại câu sai.'],
+  ['thi','考',LEVEL>2?'Kiểm tra tổng hợp HSK '+LEVEL:'Kiểm tra tổng hợp cấp 1',LEVEL>2?'Đề mô phỏng 70 câu theo cấu trúc đề HSK '+LEVEL+' và kiểm tra nhanh 40 câu từ vựng, bấm giờ, chấm điểm.':'Đề luyện tập nội bộ 40 câu nghe và đọc từ các thẻ của web, bấm giờ, chấm điểm, xem lại câu sai.'],
   ['lichsu','历','Lịch sử học','Lịch các ngày đã học, số phút, XP, từ mới mỗi ngày và nhật ký từng bài. Sao lưu tiến độ sang máy khác.'],
 ];
 function ago(t){

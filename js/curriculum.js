@@ -29,7 +29,7 @@ VERSIONS['GF0025-2021-L3']={
   standard:VERSIONS['GF0025-2021-L1'].standard,
   level:3,
   goal:'Học 500 từ HSK 3 của đề cương thi HSK 2025, nối tiếp HSK 2',
-  note:'Đang biên soạn theo kế hoạch HSK 3 (docs/HSK3-PHASE-0-KE-HOACH.md, 11/12/2026): 18 bài theo thứ tự giáo trình 新HSK教程3. Từ thi theo 《中文水平考试 HSK 考试大纲》 (phát hành 11/2025); từ chỉ có trong giáo trình là từ mở rộng "theo giáo trình".'
+  note:'Hoàn thành 14/12/2026: 18 bài theo thứ tự giáo trình 新HSK教程3, đủ 500 từ thi HSK 3 (416 thẻ mới, phần còn lại đã có thẻ ở HSK 1–2). Nội dung chưa có giáo viên bản ngữ duyệt. Từ thi theo 《中文水平考试 HSK 考试大纲》 (phát hành 11/2025); từ chỉ có trong giáo trình là từ mở rộng "theo giáo trình".'
 };
 const BY_LEVEL={1:'GF0025-2021-L1',2:'GF0025-2021-L2',3:'GF0025-2021-L3'};
 const CURRENT=BY_LEVEL[A.LEVEL||1]||'GF0025-2021-L1';
