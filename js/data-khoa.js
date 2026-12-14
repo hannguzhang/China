@@ -10433,11 +10433,11 @@ window.KHOA = {
     "hz": "我到了",
     "lines": [
      "A|喂， 大明， 我 的 飞机 到 了。 你 来 机场 接 我 了 吗？|wèi, Dàmíng, wǒ de fēijī dào le. nǐ lái jīchǎng jiē wǒ le ma?|Alô, Đại Minh, máy bay của mình đến rồi. Cậu ra sân bay đón mình chưa?",
-     "B|我 已经 到 了， 在 外面 等 你。 你 的 行李 多 吗？|wǒ yǐjīng dào le, zài wàimiàn děng nǐ. nǐ de xíngli duō ma?|Mình đến rồi, đang đợi cậu ở bên ngoài. Hành lý của cậu có nhiều không?",
+     "B|小文， 我 已经 到 了， 在 外面 等 你。 你 的 行李 多 吗？|Xiǎo Wén, wǒ yǐjīng dào le, zài wàimiàn děng nǐ. nǐ de xíngli duō ma?|Tiểu Văn, mình đến rồi, đang đợi cậu ở bên ngoài. Hành lý của cậu có nhiều không?",
      "A|不 多， 就 一 个 箱子。 但是 我 还 没 看到 它。|bù duō, jiù yí ge xiāngzi. dànshì wǒ hái méi kàndào tā.|Không nhiều, chỉ một cái va li. Nhưng mình vẫn chưa thấy nó.",
      "B|别 着急， 你 再 等 一会儿。|bié zháojí, nǐ zài děng yíhuìr.|Đừng sốt ruột, cậu đợi thêm một lát nữa.",
      "A|我 发现 了！ 那 个 红色 的 箱子 就 是 我 的。|wǒ fāxiàn le! nà ge hóngsè de xiāngzi jiù shì wǒ de.|Mình thấy rồi! Cái va li màu đỏ kia chính là của mình.",
-     "B|好。 我 穿 着 白 衬衫， 站 在 门口 中间。|hǎo. wǒ chuānzhe bái chènshān, zhàn zài ménkǒu zhōngjiān.|Được. Mình mặc áo sơ mi trắng, đứng ở giữa cửa ra.",
+     "B|好。 我 穿 着 白 衬衫， 站 在 门口。|hǎo. wǒ chuānzhe bái chènshān, zhàn zài ménkǒu.|Được. Mình mặc áo sơ mi trắng, đứng ở cửa ra.",
      "A|我 看到 你 了！ 你 好像 瘦 了。|wǒ kàndào nǐ le! nǐ hǎoxiàng shòu le.|Mình thấy cậu rồi! Hình như cậu gầy đi."
     ],
     "qs": [
@@ -10454,7 +10454,7 @@ window.KHOA = {
        "y": "Dòng 2 Đại Minh nói 我已经到了，在外面等你: đã đến rồi, đang đợi ở bên ngoài.",
        "n": [
         "Đại Minh đã đến sân bay (dòng 2), không còn ở nhà.",
-        "Người đi máy bay là Tiểu Văn (dòng 1), không phải Đại Minh."
+        "Người đi máy bay là Tiểu Văn (dòng 1 và 2), không phải Đại Minh."
        ],
        "g": "接 = đón. 已经…了 = đã … rồi: 我已经到了."
       }
@@ -11506,8 +11506,8 @@ window.KHOA = {
      "B|我 打算 跟 大明 去 看 一 个 朋友。|wǒ dǎsuan gēn Dàmíng qù kàn yí ge péngyou.|Mình định cùng Đại Minh đi thăm một người bạn.",
      "A|你 坐 飞机 还是 坐 高铁？|nǐ zuò fēijī háishi zuò gāotiě?|Cậu đi máy bay hay đi tàu cao tốc?",
      "B|坐 高铁。 高铁 越 来 越 快， 又 安静 又 安全。|zuò gāotiě. gāotiě yuè lái yuè kuài, yòu ānjìng yòu ānquán.|Đi tàu cao tốc. Tàu cao tốc ngày càng nhanh, vừa yên tĩnh vừa an toàn.",
-     "A|如果 你 坐 高铁， 就 要 去 北京南站。|rúguǒ nǐ zuò gāotiě, jiù yào qù Běijīng Nánzhàn.|Nếu cậu đi tàu cao tốc thì phải đến ga Nam Bắc Kinh.",
-     "B|我 知道。 明天 早上 七 点 的 车， 我 必须 六 点 出门。|wǒ zhīdào. míngtiān zǎoshang qī diǎn de chē, wǒ bìxū liù diǎn chūmén.|Mình biết. Tàu bảy giờ sáng mai, mình phải ra khỏi nhà lúc sáu giờ.",
+     "A|如果 你 坐 高铁， 就 要 去 北京南站 吧？|rúguǒ nǐ zuò gāotiě, jiù yào qù Běijīng Nánzhàn ba?|Nếu cậu đi tàu cao tốc thì phải đến ga Nam Bắc Kinh nhỉ?",
+     "B|对。 明天 早上 七 点 的 车， 我 必须 六 点 出门。|duì. míngtiān zǎoshang qī diǎn de chē, wǒ bìxū liù diǎn chūmén.|Ừ. Tàu bảy giờ sáng mai, mình phải ra khỏi nhà lúc sáu giờ.",
      "A|别 迟到！ 但是 你 也 不必 太 早 去， 检票 很 快。|bié chídào! dànshì nǐ yě búbì tài zǎo qù, jiǎnpiào hěn kuài.|Đừng đến muộn! Nhưng cậu cũng không cần đi sớm quá, soát vé nhanh lắm."
     ],
     "qs": [
@@ -11539,7 +11539,7 @@ window.KHOA = {
       ],
       "e": 4,
       "x": {
-       "y": "Dòng 5: 如果你坐高铁，就要去北京南站.",
+       "y": "Dòng 5: 如果你坐高铁，就要去北京南站吧？ và dòng 6 B trả lời 对.",
        "n": [
         "Sân bay là nơi đi máy bay.",
         "Bài không nhắc trường học."
@@ -11790,9 +11790,9 @@ window.KHOA = {
      "A|你 好， 西瓜 怎么 卖？|nǐ hǎo, xīguā zěnme mài?|Chào anh, dưa hấu bán thế nào?",
      "B|三 块 五 一 斤。 这 是 今天 早上 来 的， 不但 新鲜， 而且 很 甜。|sān kuài wǔ yì jīn. zhè shì jīntiān zǎoshang lái de, búdàn xīnxiān, érqiě hěn tián.|Ba tệ rưỡi một cân. Dưa này sáng nay mới về, không những tươi mà còn rất ngọt.",
      "A|我 要 一 个 小 的。 香蕉 呢？|wǒ yào yí ge xiǎo de. xiāngjiāo ne?|Tôi lấy một quả nhỏ. Còn chuối?",
-     "B|香蕉 两 块 一 斤。 这 个 西瓜 四 公斤， 是 八 斤。|xiāngjiāo liǎng kuài yì jīn. zhè ge xīguā sì gōngjīn, shì bā jīn.|Chuối hai tệ một cân. Quả dưa này bốn ki-lô, là tám cân.",
+     "B|香蕉 两 块 二 一 斤。 这 个 西瓜 四 公斤， 是 八 斤。|xiāngjiāo liǎng kuài èr yì jīn. zhè ge xīguā sì gōngjīn, shì bā jīn.|Chuối hai tệ hai hào một cân. Quả dưa này bốn ki-lô, là tám cân.",
      "A|再 来 两 斤 香蕉。 一共 多少 钱？|zài lái liǎng jīn xiāngjiāo. yígòng duōshao qián?|Thêm hai cân chuối. Tổng cộng bao nhiêu tiền?",
-     "B|三十 二 块 五 角。 你 给 三十 二 吧。|sānshí'èr kuài wǔ jiǎo. nǐ gěi sānshí'èr ba.|Ba mươi hai tệ năm hào. Chị đưa ba mươi hai thôi.",
+     "B|三十 二 块 四 角。 你 给 三十 二 吧。|sānshí'èr kuài sì jiǎo. nǐ gěi sānshí'èr ba.|Ba mươi hai tệ bốn hào. Chị đưa ba mươi hai thôi.",
      "A|谢谢！ 西瓜 放 在 冰箱 里， 冰 的 更 好吃。|xièxie! xīguā fàng zài bīngxiāng li, bīng de gèng hǎochī.|Cảm ơn! Dưa hấu để trong tủ lạnh, ướp lạnh còn ngon hơn."
     ],
     "qs": [
@@ -11801,14 +11801,14 @@ window.KHOA = {
       "q": "西瓜 多少 钱 一 斤？|xīguā duōshao qián yì jīn?|Dưa hấu bao nhiêu tiền một cân?",
       "o": [
        "三 块 五|sān kuài wǔ",
-       "两 块|liǎng kuài",
+       "两 块 二|liǎng kuài èr",
        "八 块|bā kuài"
       ],
       "e": 1,
       "x": {
        "y": "Dòng 2: 三块五一斤.",
        "n": [
-        "Hai tệ một cân là giá chuối (dòng 4).",
+        "Hai tệ hai hào một cân là giá chuối (dòng 4).",
         "八 là số cân của quả dưa (八斤), không phải giá."
        ],
        "g": "斤 = cân (nửa ki-lô). 公斤 = ki-lô-gam: 四公斤是八斤."
@@ -11837,14 +11837,14 @@ window.KHOA = {
       "q": "一共 给 了 多少 钱？|yígòng gěi le duōshao qián?|Tổng cộng trả bao nhiêu tiền?",
       "o": [
        "三十 二 块|sānshí'èr kuài",
-       "三十 二 块 五 角|sānshí'èr kuài wǔ jiǎo",
+       "三十 二 块 四 角|sānshí'èr kuài sì jiǎo",
        "三十 块|sānshí kuài"
       ],
       "e": 5,
       "x": {
-       "y": "Dòng 6: 三十二块五角。你给三十二吧: người bán bớt năm hào, chỉ lấy 32 tệ.",
+       "y": "Dòng 6: 三十二块四角。你给三十二吧: người bán bớt bốn hào, chỉ lấy 32 tệ.",
        "n": [
-        "32 tệ 5 hào là giá tính ra, người bán đã bớt phần lẻ.",
+        "32 tệ 4 hào là giá tính ra (8 cân dưa × 3,5 + 2 cân chuối × 2,2), người bán đã bớt phần lẻ.",
         "Bài không nói 30 tệ."
        ],
        "g": "角 = hào (1/10 tệ). 吧 ở đây là gợi ý: 你给三十二吧."
@@ -12286,7 +12286,7 @@ window.KHOA = {
      "|在 校园 里， 体育 课 是 很 多 学生 喜欢 的 课。|zài xiàoyuán li, tǐyù kè shì hěn duō xuésheng xǐhuan de kè.|Trong trường, giờ thể dục là giờ học nhiều học sinh thích.",
      "|今天 体育 老师 给 我们 说 了 刘长春 的 事情。|jīntiān tǐyù lǎoshī gěi wǒmen shuō le Liú Chángchūn de shìqing.|Hôm nay thầy thể dục kể cho chúng tôi chuyện về Lưu Trường Xuân.",
      "|刘长春 是 中国 第 一 个 参加 奥运会 的 运动员， 奥运会 是 世界 上 最 大 的 运动会。|Liú Chángchūn shì Zhōngguó dì yī ge cānjiā Àoyùnhuì de yùndòngyuán, Àoyùnhuì shì shìjiè shang zuì dà de yùndònghuì.|Lưu Trường Xuân là vận động viên đầu tiên của Trung Quốc tham gia Thế vận hội, Thế vận hội là đại hội thể thao lớn nhất thế giới.",
-     "|那 次 比赛 他 的 成绩 不 太 好， 只是 他 太 累 了。|nà cì bǐsài tā de chéngjì bú tài hǎo, zhǐshì tā tài lèi le.|Lần thi đấu đó thành tích của ông ấy không tốt lắm, có điều là ông ấy quá mệt.",
+     "|那 次 比赛 他 的 成绩 不 太 好， 只是 因为 他 太 累 了。|nà cì bǐsài tā de chéngjì bú tài hǎo, zhǐshì yīnwèi tā tài lèi le.|Lần thi đấu đó thành tích của ông ấy không tốt lắm, chỉ là vì ông ấy quá mệt.",
      "|但是 他 受到 了 很 多 人 的 关心， 也 影响 了 很 多 中国 人。|dànshì tā shòudào le hěn duō rén de guānxīn, yě yǐngxiǎng le hěn duō Zhōngguó rén.|Nhưng ông ấy nhận được sự quan tâm của nhiều người, và cũng ảnh hưởng tới nhiều người Trung Quốc.",
      "|听 了 这 件 事， 我 也 想 认真 练习， 为了 健康， 也 为了 快乐。|tīng le zhè jiàn shì, wǒ yě xiǎng rènzhēn liànxí, wèile jiànkāng, yě wèile kuàilè.|Nghe chuyện này, tôi cũng muốn luyện tập chăm chỉ, vì sức khỏe, và cũng vì niềm vui.",
      "|我 每天 带 着 学校 的 卡 去 体育馆 跑步。|wǒ měitiān dài zhe xuéxiào de kǎ qù tǐyùguǎn pǎobù.|Ngày nào tôi cũng mang thẻ của trường đến nhà thi đấu chạy bộ."
@@ -12320,12 +12320,12 @@ window.KHOA = {
       ],
       "e": 3,
       "x": {
-       "y": "Dòng 4: 那次比赛他的成绩不太好，只是他太累了.",
+       "y": "Dòng 4: 那次比赛他的成绩不太好，只是因为他太累了.",
        "n": [
         "Dòng 4 nói thành tích không tốt lắm.",
         "Bài không nói ông ấy đứng nhất."
        ],
-       "g": "只是 = chỉ có điều (giải thích lý do). 成绩 = thành tích."
+       "g": "只是因为 = chỉ là vì (nêu lý do). 成绩 = thành tích."
       }
      },
      {
@@ -12924,7 +12924,7 @@ window.KHOA = {
      "|北京 有 四季， 秋天 的 时候， 树 上 的 叶子 变成 了 黄色。|Běijīng yǒu sìjì, qiūtiān de shíhou, shù shang de yèzi biànchéng le huángsè.|Bắc Kinh có bốn mùa, vào mùa thu, lá trên cây chuyển thành màu vàng.",
      "|我 每天 都 关注 天气 新闻， 工作日 早上 出门 以前 一定 看 一下儿。|wǒ měitiān dōu guānzhù tiānqì xīnwén, gōngzuòrì zǎoshang chūmén yǐqián yídìng kàn yíxiàr.|Ngày nào tôi cũng theo dõi tin thời tiết, sáng ngày làm việc trước khi ra khỏi nhà nhất định phải xem một chút.",
      "|在 北京 住 了 两 年， 我 也 喜欢 上 了 这儿 的 秋天。|zài Běijīng zhù le liǎng nián, wǒ yě xǐhuan shang le zhèr de qiūtiān.|Sống ở Bắc Kinh hai năm, tôi cũng đã thích mùa thu ở đây.",
-     "|春天 来 了， 公园 里 的 花 都 开花 了， 天气 也 热 起来 了。|chūntiān lái le, gōngyuán li de huā dōu kāihuā le, tiānqì yě rè qǐlái le.|Mùa xuân đến rồi, hoa trong công viên đều nở, trời cũng nóng dần lên."
+     "|春天 来 了， 公园 里 的 树 都 开花 了， 天气 也 热 起来 了。|chūntiān lái le, gōngyuán li de shù dōu kāihuā le, tiānqì yě rè qǐlái le.|Mùa xuân đến rồi, cây trong công viên đều ra hoa, trời cũng nóng dần lên."
     ],
     "qs": [
      {
@@ -13559,7 +13559,7 @@ window.KHOA = {
      "|去年 我 去 了 西北， 经过 黄河 的 时候， 我 看到 河 水 是 黄色 的。|qùnián wǒ qù le xīběi, jīngguò Huánghé de shíhou, wǒ kàndào hé shuǐ shì huángsè de.|Năm ngoái tôi đi vùng tây bắc, khi đi qua sông Hoàng Hà, tôi thấy nước sông màu vàng.",
      "|那儿 的 天 很 蓝， 草地 很 大， 那儿 的 人 养 了 很 多 牛 和 羊。|nàr de tiān hěn lán, cǎodì hěn dà, nàr de rén yǎng le hěn duō niú hé yáng.|Bầu trời ở đó rất xanh, bãi cỏ rất rộng, người ở đó nuôi rất nhiều bò và cừu.",
      "|有 一 段 路 很 难 走， 我们 走 了 两 个 小时。|yǒu yí duàn lù hěn nán zǒu, wǒmen zǒu le liǎng ge xiǎoshí.|Có một đoạn đường rất khó đi, chúng tôi đi mất hai tiếng.",
-     "|那儿 的 人 告诉 我， 十八 岁 以上 的 游客 可以 骑 马， 十二 岁 以下 的 孩子 要 有 爸爸 妈妈 带。|nàr de rén gàosu wǒ, shíbā suì yǐshàng de yóukè kěyǐ qí mǎ, shí'èr suì yǐxià de háizi yào yǒu bàba māma dài.|Người ở đó nói với tôi, du khách từ mười tám tuổi trở lên được cưỡi ngựa, trẻ em từ mười hai tuổi trở xuống phải có bố mẹ đi cùng.",
+     "|那儿 的 人 告诉 我， 十八 岁 以上 的 游客 可以 自己 骑 马， 十七 岁 以下 的 孩子 要 有 爸爸 妈妈 带。|nàr de rén gàosu wǒ, shíbā suì yǐshàng de yóukè kěyǐ zìjǐ qí mǎ, shíqī suì yǐxià de háizi yào yǒu bàba māma dài.|Người ở đó nói với tôi, du khách từ mười tám tuổi trở lên được tự cưỡi ngựa, trẻ em từ mười bảy tuổi trở xuống phải có bố mẹ đi cùng.",
      "|我 跟 那儿 的 孩子 玩儿 游戏， 我们 的 关系 很 好。|wǒ gēn nàr de háizi wánr yóuxì, wǒmen de guānxi hěn hǎo.|Tôi chơi trò chơi với trẻ em ở đó, chúng tôi rất thân nhau."
     ],
     "qs": [
@@ -13601,17 +13601,17 @@ window.KHOA = {
      },
      {
       "id": "b47-k3-c3",
-      "q": "多 大 的 游客 可以 骑 马？|duō dà de yóukè kěyǐ qí mǎ?|Du khách bao nhiêu tuổi thì được cưỡi ngựa?",
+      "q": "多 大 的 游客 可以 自己 骑 马？|duō dà de yóukè kěyǐ zìjǐ qí mǎ?|Du khách bao nhiêu tuổi thì được tự cưỡi ngựa?",
       "o": [
        "十八 岁 以上|shíbā suì yǐshàng",
-       "十二 岁 以下|shí'èr suì yǐxià",
+       "十七 岁 以下|shíqī suì yǐxià",
        "十二 岁 以上|shí'èr suì yǐshàng"
       ],
       "e": 4,
       "x": {
-       "y": "Dòng 5: 十八岁以上的游客可以骑马.",
+       "y": "Dòng 5: 十八岁以上的游客可以自己骑马.",
        "n": [
-        "Từ mười hai tuổi trở xuống là trẻ em phải có bố mẹ đi cùng.",
+        "Từ mười bảy tuổi trở xuống là trẻ em phải có bố mẹ đi cùng, không tự cưỡi.",
         "Bài nói mười tám tuổi, không phải mười hai."
        ],
        "g": "以上 = trở lên, 以下 = trở xuống. 多大 = bao nhiêu tuổi."
@@ -13771,7 +13771,7 @@ window.KHOA = {
      "|一 只 大熊猫 一 天 要 吃 很 多 竹子。|yì zhī dàxióngmāo yì tiān yào chī hěn duō zhúzi.|Một con gấu trúc một ngày phải ăn rất nhiều trúc.",
      "|很 多 国家 的 动物园 里 都 有 中国 的 大熊猫。|hěn duō guójiā de dòngwùyuán li dōu yǒu Zhōngguó de dàxióngmāo.|Vườn thú ở nhiều nước đều có gấu trúc của Trung Quốc.",
      "|大熊猫 出国 的 时候， 身边 也 有 中国 人 照顾 它们。|dàxióngmāo chūguó de shíhou, shēnbiān yě yǒu Zhōngguó rén zhàogù tāmen.|Khi gấu trúc ra nước ngoài, bên cạnh cũng có người Trung Quốc chăm sóc chúng.",
-     "|在 外国， 大熊猫 也 是 大家 最 喜爱 的 动物。|zài wàiguó, dàxióngmāo yě shì dàjiā zuì xǐ'ài de dòngwù.|Ở nước ngoài, gấu trúc cũng là con vật được mọi người yêu thích nhất."
+     "|在 外国， 大熊猫 也 是 大家 很 喜爱 的 动物。|zài wàiguó, dàxióngmāo yě shì dàjiā hěn xǐ'ài de dòngwù.|Ở nước ngoài, gấu trúc cũng là con vật được mọi người rất yêu thích."
     ],
     "qs": [
      {
@@ -14120,7 +14120,7 @@ window.KHOA = {
     "t": "Đón Tết",
     "hz": "过节",
     "lines": [
-     "A|叔叔， 中国 人 过 春节 一般 怎样 过？|shūshu, Zhōngguó rén guò Chūnjié yìbān zěnyàng guò?|Chú ơi, người Trung Quốc thường ăn Tết thế nào ạ?",
+     "A|叔叔， 中国 人 一般 怎样 过 春节？|shūshu, Zhōngguó rén yìbān zěnyàng guò Chūnjié?|Chú ơi, người Trung Quốc thường ăn Tết thế nào ạ?",
      "B|春节 是 中国 最 重要 的 节日。 过节 的 时候， 大家 都 回家， 一 家 人 一起 吃 饺子。|Chūnjié shì Zhōngguó zuì zhòngyào de jiérì. guòjié de shíhou, dàjiā dōu huíjiā, yì jiā rén yìqǐ chī jiǎozi.|Tết là ngày lễ quan trọng nhất của Trung Quốc. Khi đón Tết, mọi người đều về nhà, cả nhà cùng ăn sủi cảo.",
      "A|春节 一般 休息 几 天？|Chūnjié yìbān xiūxi jǐ tiān?|Tết thường được nghỉ mấy ngày ạ?",
      "B|大概 七八 天。 从 明天 起， 我们 就 开始 放假 了。|dàgài qī bā tiān. cóng míngtiān qǐ, wǒmen jiù kāishǐ fàngjià le.|Khoảng bảy tám ngày. Từ mai trở đi, chúng ta bắt đầu nghỉ rồi.",

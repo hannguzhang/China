@@ -408,7 +408,7 @@ window.DIALOGS3 = [
    'A|你 好！ 我 是 你 的 邻居， 住 在 你 家 旁边。 听说 你们 刚 搬 来。|nǐ hǎo! wǒ shì nǐ de línjū, zhù zài nǐ jiā pángbiān. tīngshuō nǐmen gāng bān lái.|Chào chị! Em là hàng xóm, ở ngay cạnh nhà chị. Nghe nói anh chị vừa chuyển đến.',
    'B|是 啊， 我们 上 个 星期 刚 搬 来。 请 进， 请 进！|shì a, wǒmen shàng ge xīngqī gāng bān lái. qǐng jìn, qǐng jìn!|Đúng rồi, tuần trước chúng tôi mới chuyển đến. Mời vào, mời vào!',
    'A|这 是 我 做 的 蛋糕， 送 给 你们。 欢迎 你们 来 我们 这儿！|zhè shì wǒ zuò de dàngāo, sòng gěi nǐmen. huānyíng nǐmen lái wǒmen zhèr!|Đây là bánh em tự làm, tặng anh chị. Chào mừng anh chị đến chỗ chúng em!',
-   'B|你 太 客气 了， 谢谢！ 我们 夫妻 都 来自 英国， 我 爱人 在 这儿 的 大学 工作。|nǐ tài kèqi le, xièxie! wǒmen fūqī dōu láizì Yīngguó, wǒ àiren zài zhèr de dàxué gōngzuò.|Em khách sáo quá, cảm ơn em! Vợ chồng chị đều đến từ nước Anh, chồng chị làm việc ở trường đại học ở đây.',
+   'B|你 太 客气 了， 谢谢！ 我们 夫妻 都 来自 英国， 我 在 这儿 的 大学 工作。|nǐ tài kèqi le, xièxie! wǒmen fūqī dōu láizì Yīngguó, wǒ zài zhèr de dàxué gōngzuò.|Em khách sáo quá, cảm ơn em! Vợ chồng chị đều đến từ nước Anh, chị làm việc ở trường đại học ở đây.',
    'A|你 的 汉语 说 得 真 好！ 你 在 中国 住 了 多 久 了？|nǐ de Hànyǔ shuō de zhēn hǎo! nǐ zài Zhōngguó zhù le duō jiǔ le?|Chị nói tiếng Trung giỏi thật! Chị sống ở Trung Quốc bao lâu rồi?',
    'B|以前 在 北方 住 了 两 年， 这 是 第 一 次 来 南方。 南方 和 北方 很 不同。|yǐqián zài běifāng zhù le liǎng nián, zhè shì dì yī cì lái nánfāng. nánfāng hé běifāng hěn bùtóng.|Trước đây chị sống ở miền Bắc hai năm, đây là lần đầu đến miền Nam. Miền Nam và miền Bắc khác nhau nhiều.',
    'A|哪儿 不同？|nǎr bùtóng?|Khác ở đâu ạ?',
@@ -475,7 +475,7 @@ window.DIALOGS3 = [
   goal: 'Nhờ bạn giới thiệu điểm tham quan, hỏi thói quen của bạn, giải thích lý do, lên lịch trình trong ngày.',
   who: {A: 'Đại Minh', B: 'Tiểu Văn'},
   lines: [
-   'A|小文， 你 在 南京 住 了 这么 多 年， 带 我 去 几 个 好玩儿 的 景点 吧。|Xiǎowén, nǐ zài Nánjīng zhù le zhème duō nián, dài wǒ qù jǐ ge hǎowánr de jǐngdiǎn ba.|Tiểu Văn, cậu sống ở Nam Kinh bao nhiêu năm rồi, dẫn tớ đi mấy chỗ hay ho đi.',
+   'A|小文， 你 在 南京 住 了 这么 多 年， 带 我 去 几 个 好玩儿 的 景点 吧。|Xiǎowén, nǐ zài Nánjīng zhù le zhème duō nián, dài wǒ qù jǐ ge hǎowánr de jǐngdiǎn ba.|Tiểu Văn, cậu sống ở Nam Kinh nhiều năm thế rồi, dẫn tớ đi mấy chỗ hay ho đi.',
    'B|没 问题。 外地 的 游客 来 南京， 一般 都 先 去 老 街 走 一 走。|méi wèntí. wàidì de yóukè lái Nánjīng, yìbān dōu xiān qù lǎo jiē zǒu yi zǒu.|Không vấn đề gì. Du khách nơi khác đến Nam Kinh thường đi dạo phố cổ trước tiên.',
    'A|好 啊。 你 平时 也 常常 去 吗？|hǎo a. nǐ píngshí yě chángcháng qù ma?|Hay đấy. Bình thường cậu cũng hay đến đó à?',
    'B|很 少 去， 人 太 多 了。 平时 我 喜欢 在 家 附近 的 草地 上 看 书。|hěn shǎo qù, rén tài duō le. píngshí wǒ xǐhuan zài jiā fùjìn de cǎodì shang kàn shū.|Ít khi đi lắm, đông người quá. Bình thường tớ thích đọc sách trên bãi cỏ gần nhà.',

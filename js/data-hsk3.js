@@ -390,7 +390,7 @@ window.HSK3_RAW = [
 方法|fāng fǎ|phương pháp, cách|名
 感冒|gǎn mào|cảm cúm; bị cảm|名、动
 关心|guān xīn|quan tâm|动
-健康|jiàn kāng|khỏe mạnh; sức khỏe|形
+健康|jiàn kāng|khỏe mạnh; sức khỏe|形、名
 开心|kāi xīn|vui vẻ|形
 胖|pàng|béo|形
 其他|qí tā|khác, những … khác|代
@@ -642,7 +642,7 @@ window.HSK3_RAW = [
 我 每 天 都 关注 天气 新闻。|wǒ měi tiān dōu guānzhù tiānqì xīnwén.|Ngày nào tôi cũng theo dõi tin thời tiết.
 这 条 街 上 有 很 多 饭馆。|zhè tiáo jiē shang yǒu hěn duō fànguǎn.|Trên con phố này có rất nhiều quán ăn.
 下雨 了， 我 可以 借 一下儿 你 的 伞 吗？|xiàyǔ le, wǒ kěyǐ jiè yíxiàr nǐ de sǎn ma?|Mưa rồi, tôi mượn ô của bạn một chút được không?
-春天 公园 里 的 花 都 开花 了。|chūntiān gōngyuán lǐ de huā dōu kāihuā le.|Mùa xuân hoa trong công viên đều nở rồi.
+春天 公园 里 的 树 都 开花 了。|chūntiān gōngyuán lǐ de shù dōu kāihuā le.|Mùa xuân cây trong công viên đều ra hoa rồi.
 骑 自行车 的 时候 下雨， 要 穿 雨衣。|qí zìxíngchē de shíhou xiàyǔ, yào chuān yǔyī.|Đi xe đạp mà trời mưa thì phải mặc áo mưa.
 西南 和 东南 的 天气 不 一样。|xīnán hé dōngnán de tiānqì bù yíyàng.|Thời tiết ở tây nam và đông nam không giống nhau.
 中国 北 边 冷， 南 边 热。|Zhōngguó běi biān lěng, nán biān rè.|Phía bắc Trung Quốc lạnh, phía nam nóng.
@@ -727,7 +727,7 @@ window.HSK3_RAW = [
 视频|shì pín|video|名
 `,`
 这 本 书 被 别人 借 走 了。|zhè běn shū bèi biéren jiè zǒu le.|Quyển sách này bị người khác mượn mất rồi.
-我 的 自行车 被 弟弟 骑 走 了。|wǒ de zìxíngchē bèi dìdi qí zǒu le.|Xe đạp của tôi bị em trai đi mất rồi.
+我 的 自行车 被 弟弟 骑 走 了。|wǒ de zìxíngchē bèi dìdi qí zǒu le.|Xe đạp của tôi bị em trai đạp đi mất rồi.
 我们 班级 的 学生 都 很 努力。|wǒmen bānjí de xuésheng dōu hěn nǔlì.|Học sinh lớp chúng tôi đều rất chăm chỉ.
 爷爷 每 天 早上 看 报纸。|yéye měi tiān zǎoshang kàn bàozhǐ.|Sáng nào ông cũng đọc báo.
 新年 晚会 上 有 很 多 表演。|xīnnián wǎnhuì shang yǒu hěn duō biǎoyǎn.|Trong buổi liên hoan năm mới có nhiều tiết mục biểu diễn.
@@ -827,7 +827,7 @@ window.HSK3_RAW = [
 脏|zāng|bẩn|形
 照顾|zhào gù|chăm sóc|动
 周末|zhōu mò|cuối tuần|名
-全|quán|toàn bộ, cả; đều|
+全|quán|toàn bộ, cả; đều|形、副
 `,`
 我 听说 有的 大熊猫 出国 了。|wǒ tīngshuō yǒude dàxióngmāo chūguó le.|Tôi nghe nói có những con gấu trúc đã ra nước ngoài.
 大熊猫 是 中国 的 国宝。|dàxióngmāo shì Zhōngguó de guóbǎo.|Gấu trúc là quốc bảo của Trung Quốc.
@@ -875,7 +875,7 @@ window.HSK3_RAW = [
 有关|yǒu guān|có liên quan|动、介
 只有|zhǐ yǒu|chỉ có|连
 继续|jì xù|tiếp tục|动
-真正|zhēn zhèng|thật sự, chân chính|
+真正|zhēn zhèng|thật sự, chân chính|形、副
 `,`
 我 要 多 向 认真 的 人 学习。|wǒ yào duō xiàng rènzhēn de rén xuéxí.|Tôi phải học hỏi nhiều từ những người chăm chỉ.
 一直 向 前 走， 就 到 了。|yìzhí xiàng qián zǒu, jiù dào le.|Cứ đi thẳng về phía trước là đến.

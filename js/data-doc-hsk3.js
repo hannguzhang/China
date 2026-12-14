@@ -150,7 +150,7 @@ window.READINGS3 = [
   lines: [
    '大熊猫 是 中国 的 国宝， 全 世界 的 人 都 很 喜爱 它。|dàxióngmāo shì Zhōngguó de guóbǎo, quán shìjiè de rén dōu hěn xǐ\'ài tā.|Gấu trúc lớn là quốc bảo của Trung Quốc, người trên khắp thế giới đều yêu thích nó.',
    '大熊猫 的 脸 是 白色 的， 眼睛 和 耳朵 是 黑色 的， 看 起来 非常 可爱。|dàxióngmāo de liǎn shì báisè de, yǎnjing hé ěrduo shì hēisè de, kàn qǐlái fēicháng kě\'ài.|Mặt gấu trúc màu trắng, mắt và tai màu đen, trông rất đáng yêu.',
-   '野生 的 大熊猫 住 在 中国 西南 的 山 里， 现在 只有 一 千 多 只。|yěshēng de dàxióngmāo zhù zài Zhōngguó xīnán de shān li, xiànzài zhǐyǒu yì qiān duō zhī.|Gấu trúc hoang dã sống trong núi ở tây nam Trung Quốc, hiện chỉ có hơn một nghìn con.',
+   '野生 的 大熊猫 主要 住 在 中国 西南 的 山 里， 现在 只有 一 千 多 只。|yěshēng de dàxióngmāo zhǔyào zhù zài Zhōngguó xīnán de shān li, xiànzài zhǐyǒu yì qiān duō zhī.|Gấu trúc hoang dã chủ yếu sống trong núi ở tây nam Trung Quốc, hiện chỉ có hơn một nghìn con.',
    '大熊猫 主要 吃 竹子， 一 天 要 吃 十 多 个 小时 才 能 吃 饱。|dàxióngmāo zhǔyào chī zhúzi, yì tiān yào chī shí duō ge xiǎoshí cái néng chī bǎo.|Gấu trúc chủ yếu ăn tre trúc, mỗi ngày phải ăn hơn mười tiếng mới no.',
    '很 多 人 以为 大熊猫 很 胖， 跑 得 很 慢， 其实 它们 也 会 爬 树。|hěn duō rén yǐwéi dàxióngmāo hěn pàng, pǎo de hěn màn, qíshí tāmen yě huì pá shù.|Nhiều người tưởng gấu trúc rất béo, chạy rất chậm, thật ra chúng cũng biết trèo cây.',
    '中国 的 一些 动物园 里 也 有 大熊猫， 有 人 每天 照顾 它们。|Zhōngguó de yìxiē dòngwùyuán li yě yǒu dàxióngmāo, yǒu rén měitiān zhàogù tāmen.|Một số vườn thú ở Trung Quốc cũng có gấu trúc, có người chăm sóc chúng hằng ngày.',
@@ -325,7 +325,7 @@ window.READINGS3 = [
    '为了 这 个 晚会， 大家 准备 了 两 个 星期。|wèile zhè ge wǎnhuì, dàjiā zhǔnbèi le liǎng ge xīngqī.|Để có buổi dạ hội này, mọi người đã chuẩn bị hai tuần.',
    '每 个 国家 的 同学 都 要 表演 一 个 节目， 介绍 自己 国家 的 文化。|měi ge guójiā de tóngxué dōu yào biǎoyǎn yí ge jiémù, jièshào zìjǐ guójiā de wénhuà.|Các bạn của mỗi nước đều phải biểu diễn một tiết mục, giới thiệu văn hóa nước mình.',
    '越南 同学 唱 了 越南 的 歌， 英国 同学 讲 了 一 个 故事。|Yuènán tóngxué chàng le Yuènán de gē, Yīngguó tóngxué jiǎng le yí ge gùshi.|Các bạn Việt Nam hát bài hát Việt Nam, bạn người Anh kể một câu chuyện.',
-   '我 和 几 个 同学 一起 学 了 中国 的 跳舞， 在 晚会 上 表演。|wǒ hé jǐ ge tóngxué yìqǐ xué le Zhōngguó de tiàowǔ, zài wǎnhuì shang biǎoyǎn.|Tôi và mấy bạn cùng học một điệu múa Trung Quốc để biểu diễn ở dạ hội.',
+   '我 和 几 个 同学 一起 学 了 跳舞， 在 晚会 上 表演 了 一 个 中国 的 节目。|wǒ hé jǐ ge tóngxué yìqǐ xué le tiàowǔ, zài wǎnhuì shang biǎoyǎn le yí ge Zhōngguó de jiémù.|Tôi và mấy bạn cùng học nhảy, rồi biểu diễn một tiết mục Trung Quốc ở dạ hội.',
    '校长 也 来 了， 他 说 我们 的 节目 特别 好看。|xiàozhǎng yě lái le, tā shuō wǒmen de jiémù tèbié hǎokàn.|Hiệu trưởng cũng đến, thầy nói các tiết mục của chúng tôi rất hay.',
    '晚会 结束 的 时候， 老师 给 每 个 人 送 了 一 个 小 礼物。|wǎnhuì jiéshù de shíhou, lǎoshī gěi měi ge rén sòng le yí ge xiǎo lǐwù.|Lúc dạ hội kết thúc, cô giáo tặng mỗi người một món quà nhỏ.',
    '那 天 我 了解 了 很 多 国家 的 文化， 也 认识 了 很 多 新 朋友。|nà tiān wǒ liǎojiě le hěn duō guójiā de wénhuà, yě rènshi le hěn duō xīn péngyou.|Hôm đó tôi hiểu thêm văn hóa của nhiều nước, cũng quen thêm nhiều bạn mới.'
