@@ -21,7 +21,7 @@ VERSIONS['GF0025-2021-L2']={
   standard:VERSIONS['GF0025-2021-L1'].standard,
   level:2,
   goal:'Học 200 từ HSK 2 của đề cương thi HSK 2025, nối tiếp HSK 1',
-  note:'Đang biên soạn theo kế hoạch B6 (04/12/2026): 10 bài (bài 23–32), 104 thẻ mới và 93 thẻ HSK 2 đã học ở HSK 1 để ôn lại. Danh sách theo 《中文水平考试 HSK 考试大纲》 (phát hành 11/2025), không dùng danh sách GF0025-2021 cấp 2.'
+  note:'Hoàn thành 08/12/2026: 10 bài (bài 23–32), 104 thẻ mới và 93 thẻ HSK 2 đã học ở HSK 1 để ôn lại. Danh sách theo 《中文水平考试 HSK 考试大纲》 (phát hành 11/2025), không dùng danh sách GF0025-2021 cấp 2. Nội dung chưa có giáo viên bản ngữ duyệt.'
 };
 VERSIONS['GF0025-2021-L3']={
   id:'GF0025-2021-L3',
