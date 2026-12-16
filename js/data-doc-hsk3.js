@@ -91,7 +91,7 @@ window.READINGS3 = [
    '老师 讲 得 很 清楚， 我 一 听 就 明白 了。|lǎoshī jiǎng de hěn qīngchu, wǒ yì tīng jiù míngbai le.|Cô giảng rất rõ, tôi nghe một lần là hiểu.',
    '我 的 同学 小文 每天 晚上 还 跟 中国 朋友 练习 说 汉语。|wǒ de tóngxué Xiǎowén měitiān wǎnshang hái gēn Zhōngguó péngyou liànxí shuō Hànyǔ.|Bạn cùng lớp tôi là Tiểu Văn tối nào cũng luyện nói tiếng Trung với bạn Trung Quốc.',
    '她 说 这样 不但 能 复习， 而且 说 得 越 来 越 好。|tā shuō zhèyàng búdàn néng fùxí, érqiě shuō de yuè lái yuè hǎo.|Bạn ấy nói như vậy không những ôn được bài mà còn nói càng ngày càng giỏi.',
-   '我 想， 只要 努力， 考试 的 成绩 当然 会 好。|wǒ xiǎng, zhǐyào nǔlì, kǎoshì de chéngjì dāngrán huì hǎo.|Tôi nghĩ, chỉ cần chăm chỉ thì điểm thi đương nhiên sẽ tốt.'
+   '我 想， 只要 努力， 考试 的 成绩 就 一定 会 好。|wǒ xiǎng, zhǐyào nǔlì, kǎoshì de chéngjì jiù yídìng huì hǎo.|Tôi nghĩ, chỉ cần chăm chỉ thì điểm thi nhất định sẽ tốt.'
   ],
   qs: [
    {k: 'mc', q: 'Cô Vương yêu cầu gì?', o: ['Đọc các câu đã học ba lần', 'Viết chữ Hán mười lần', 'Nghe bài khóa hai lần'], e: [1], x: '把 学 过 的 句子 都 读 三 遍: đọc tất cả các câu đã học ba lần.'},
@@ -99,7 +99,7 @@ window.READINGS3 = [
    {k: 'dien', q: '我 一般 先 看 上 课 的 ___， 然后 做 作业。|wǒ yìbān xiān kàn shàng kè de ___, ránhòu zuò zuòyè.', o: ['笔记', '句子', '办公室'], e: [3], x: '先 看 上 课 的 笔记: xem vở ghi trên lớp trước.'},
    {k: 'mc', q: 'Tiểu Văn ôn bài thêm bằng cách nào?', o: ['Tối nào cũng luyện nói với bạn Trung Quốc', 'Đến thư viện đọc sách', 'Xem phim Trung Quốc'], e: [6], x: '每天 晚上 还 跟 中国 朋友 练习 说 汉语.'},
    {k: 'y', q: 'Đoạn văn chủ yếu nói về điều gì?', o: ['Cách người viết và bạn ôn bài trước kỳ thi', 'Kết quả thi của cả lớp', 'Cô Vương là người thế nào'], e: [0, 8], x: 'Câu đầu nói sắp thi và mọi người đang ôn; các câu sau kể từng cách ôn.'},
-   {k: 'sl', q: 'Từ đoạn văn có thể đoán điều gì?', o: ['Người viết tin chăm chỉ thì thi sẽ tốt', 'Người viết rất sợ kỳ thi', 'Cô Vương giảng khó hiểu'], e: [8], x: 'Câu cuối: 只要 努力， 成绩 当然 会 好. Cô giảng 很 清楚 nên ý thứ ba sai.'}
+   {k: 'sl', q: 'Từ đoạn văn có thể đoán điều gì?', o: ['Người viết tin chăm chỉ thì thi sẽ tốt', 'Người viết rất sợ kỳ thi', 'Cô Vương giảng khó hiểu'], e: [8], x: 'Câu cuối: 只要 努力， 考试 的 成绩 就 一定 会 好. Cô giảng 很 清楚 nên ý thứ ba sai.'}
   ]
  },
  {
@@ -134,7 +134,7 @@ window.READINGS3 = [
    '秋天 是 我 最 喜欢 的 季节， 不 冷 也 不 热， 很 凉快。|qiūtiān shì wǒ zuì xǐhuan de jìjié, bù lěng yě bú rè, hěn liángkuai.|Mùa thu là mùa tôi thích nhất, không lạnh cũng không nóng, rất mát mẻ.',
    '树 上 的 叶子 变成 了 黄色， 非常 漂亮。|shù shang de yèzi biànchéng le huángsè, fēicháng piàoliang.|Lá trên cây chuyển thành màu vàng, rất đẹp.',
    '冬天 很 冷， 有时候 还 下 雪。|dōngtiān hěn lěng, yǒushíhou hái xià xuě.|Mùa đông rất lạnh, có khi còn có tuyết.',
-   '我 每天 都 关注 天气 新闻， 根据 天气 决定 穿 什么 衣服。|wǒ měitiān dōu guānzhù tiānqì xīnwén, gēnjù tiānqì juédìng chuān shénme yīfu.|Ngày nào tôi cũng theo dõi tin thời tiết, dựa vào thời tiết để quyết định mặc gì.'
+   '我 每天 都 关注 天气 变化， 根据 天气 决定 穿 什么 衣服。|wǒ měitiān dōu guānzhù tiānqì biànhuà, gēnjù tiānqì juédìng chuān shénme yīfu.|Ngày nào tôi cũng theo dõi tin thời tiết, dựa vào thời tiết để quyết định mặc gì.'
   ],
   qs: [
    {k: 'mc', q: 'Người viết thích mùa nào nhất?', o: ['Mùa thu', 'Mùa xuân', 'Mùa đông'], e: [4], x: '秋天 是 我 最 喜欢 的 季节.'},
@@ -259,15 +259,15 @@ window.READINGS3 = [
    '从 那 以后， 我 总是 带 着 它， 到处 照相。|cóng nà yǐhòu, wǒ zǒngshì dài zhe tā, dàochù zhàoxiàng.|Từ đó trở đi, tôi luôn mang nó theo, đi đâu cũng chụp ảnh.',
    '刚 开始 的 时候， 我 的 水平 不 高， 照片 都 很 难看。|gāng kāishǐ de shíhou, wǒ de shuǐpíng bù gāo, zhàopiàn dōu hěn nánkàn.|Lúc mới bắt đầu, trình độ của tôi không cao, ảnh đều rất xấu.',
    '后来 我 在 网上 看 了 很 多 视频， 又 跟 朋友 学习， 水平 提高 了 不 少。|hòulái wǒ zài wǎngshang kàn le hěn duō shìpín, yòu gēn péngyou xuéxí, shuǐpíng tígāo le bù shǎo.|Sau đó tôi xem nhiều video trên mạng, lại học từ bạn bè, trình độ tiến bộ không ít.',
-   '我 最 喜欢 在 早上 照 太阳。|wǒ zuì xǐhuan zài zǎoshang zhào tàiyáng.|Tôi thích nhất là chụp mặt trời vào buổi sáng.',
-   '为了 照 好 太阳， 有时候 我 早上 四 点 就 起床 去 爬 山。|wèile zhào hǎo tàiyáng, yǒushíhou wǒ zǎoshang sì diǎn jiù qǐchuáng qù pá shān.|Để chụp mặt trời cho đẹp, có khi bốn giờ sáng tôi đã dậy đi leo núi.',
-   '上 个 月， 我 把 一 张 照片 发 给 了 一 个 比赛。 比赛 结束 以后， 我 终于 收到 了 他们 的 邮件： 我 得 了 第 三 名！|shàng ge yuè, wǒ bǎ yì zhāng zhàopiàn fā gěi le yí ge bǐsài. bǐsài jiéshù yǐhòu, wǒ zhōngyú shōudào le tāmen de yóujiàn: wǒ dé le dì sān míng!|Tháng trước, tôi gửi một bức ảnh đi dự thi. Cuộc thi kết thúc, cuối cùng tôi cũng nhận được thư của họ: tôi được giải ba!',
+   '我 最 喜欢 拍 早上 刚 出来 的 太阳。|wǒ zuì xǐhuan pāi zǎoshang gāng chūlai de tàiyáng.|Tôi thích nhất là chụp cảnh mặt trời vừa mọc buổi sáng.',
+   '为了 拍 到 刚 出来 的 太阳， 有时候 我 早上 四 点 就 起床 去 爬 山。|wèile pāi dào gāng chūlai de tàiyáng, yǒushíhou wǒ zǎoshang sì diǎn jiù qǐchuáng qù pá shān.|Để chụp được mặt trời vừa mọc, có khi bốn giờ sáng tôi đã dậy đi leo núi.',
+   '上 个 月， 我 用 一 张 照片 参加 了 一 个 比赛。 比赛 结束 以后， 我 终于 收到 了 他们 的 邮件： 我 得 了 第 三 名！|shàng ge yuè, wǒ yòng yì zhāng zhàopiàn cānjiā le yí ge bǐsài. bǐsài jiéshù yǐhòu, wǒ zhōngyú shōudào le tāmen de yóujiàn: wǒ dé le dì sān míng!|Tháng trước, tôi đem một bức ảnh đi dự một cuộc thi. Cuộc thi kết thúc, cuối cùng tôi cũng nhận được thư của họ: tôi được giải ba!',
    '我 觉得， 有 兴趣 的 事， 做 起来 一点儿 也 不 累。|wǒ juéde, yǒu xìngqù de shì, zuò qǐlái yìdiǎnr yě bú lèi.|Tôi thấy, việc mình có hứng thú thì làm không thấy mệt chút nào.'
   ],
   qs: [
    {k: 'mc', q: 'Ai tặng người viết máy ảnh?', o: ['Bố', 'Mẹ', 'Bạn'], e: [0], x: '爸爸 送 了 我 一 个 相机: bố tặng tôi một chiếc máy ảnh.'},
    {k: 'ds', q: '我 一 开始 就 照 得 很 好。|wǒ yì kāishǐ jiù zhào de hěn hǎo.', a: false, e: [2], x: 'Bài viết 刚 开始 的 时候， 我 的 水平 不 高， 照片 都 很 难看.'},
-   {k: 'dien', q: '为了 照 好 太阳， 有时候 我 早上 ___ 点 就 起床 去 爬 山。|wèile zhào hǎo tàiyáng, yǒushíhou wǒ zǎoshang ___ diǎn jiù qǐchuáng qù pá shān.', o: ['四', '六', '八'], e: [5], x: '早上 四 点 就 起床: bốn giờ sáng đã dậy.'},
+   {k: 'dien', q: '为了 拍 到 刚 出来 的 太阳， 有时候 我 早上 ___ 点 就 起床 去 爬 山。|wèile pāi dào gāng chūlai de tàiyáng, yǒushíhou wǒ zǎoshang ___ diǎn jiù qǐchuáng qù pá shān.', o: ['四', '六', '八'], e: [5], x: '早上 四 点 就 起床: bốn giờ sáng đã dậy.'},
    {k: 'mc', q: 'Người viết đạt kết quả gì trong cuộc thi ảnh?', o: ['Giải ba', 'Giải nhất', 'Không được giải'], e: [6], x: '我 得 了 第 三 名: tôi được giải ba.'},
    {k: 'y', q: 'Đoạn văn chủ yếu nói về điều gì?', o: ['Sở thích chụp ảnh của người viết', 'Cách leo núi buổi sáng', 'Cách gửi thư điện tử'], e: [0, 7], x: 'Bài kể từ lúc có máy ảnh, cách tiến bộ, đến giải thưởng và cảm nghĩ về sở thích.'},
    {k: 'sl', q: 'Từ đoạn văn có thể đoán điều gì?', o: ['Người viết chịu khó vì sở thích của mình', 'Người viết thấy chụp ảnh rất mệt', 'Bố người viết là thợ chụp ảnh'], e: [5, 7], x: 'Người viết dậy từ bốn giờ sáng để chụp, và nói việc có hứng thú thì 一点儿 也 不 累.'}
@@ -283,7 +283,7 @@ window.READINGS3 = [
    '我 和 阿姨 一起 包 饺子， 叔叔 打扫 房间。|wǒ hé āyí yìqǐ bāo jiǎozi, shūshu dǎsǎo fángjiān.|Tôi và cô cùng gói sủi cảo, chú dọn dẹp nhà cửa.',
    '晚上， 他们 的 儿子 和 女儿 刚刚 回来， 大家 一起 吃 了 饭。|wǎnshang, tāmen de érzi hé nǚ\'ér gānggāng huílái, dàjiā yìqǐ chī le fàn.|Buổi tối, con trai và con gái họ vừa về đến, mọi người cùng ăn cơm.',
    '吃 完 饭， 我们 一边 吃 水果， 一边 看 春节 晚会。|chī wán fàn, wǒmen yìbiān chī shuǐguǒ, yìbiān kàn Chūnjié wǎnhuì.|Ăn cơm xong, chúng tôi vừa ăn hoa quả vừa xem chương trình đón Tết.',
-   '叔叔 说， 这些 年 中国 发展 得 很 快， 生活 越 来 越 好， 可是 过节 吃 饺子 的 习惯 总 没有 变。|shūshu shuō, zhèxiē nián Zhōngguó fāzhǎn de hěn kuài, shēnghuó yuè lái yuè hǎo, kěshì guòjié chī jiǎozi de xíguàn zǒng méiyǒu biàn.|Chú nói, mấy năm nay Trung Quốc phát triển rất nhanh, cuộc sống càng ngày càng tốt, nhưng thói quen ăn sủi cảo ngày Tết thì chẳng bao giờ thay đổi.',
+   '叔叔 说， 这些 年 中国 发展 得 很 快， 生活 越 来 越 好， 可是 过节 吃 饺子 的 习惯 一直 没有 变。|shūshu shuō, zhèxiē nián Zhōngguó fāzhǎn de hěn kuài, shēnghuó yuè lái yuè hǎo, kěshì guòjié chī jiǎozi de xíguàn yìzhí méiyǒu biàn.|Chú nói, mấy năm nay Trung Quốc phát triển rất nhanh, cuộc sống càng ngày càng tốt, nhưng thói quen ăn sủi cảo ngày Tết thì chẳng bao giờ thay đổi.',
    '我 觉得， 节日 不 只是 吃 好 的、 玩儿 好 的， 更 重要 的 是 和 家人 在 一起。|wǒ juéde, jiérì bù zhǐshì chī hǎo de, wánr hǎo de, gèng zhòngyào de shì hé jiārén zài yìqǐ.|Tôi thấy, ngày lễ không chỉ là ăn ngon, chơi vui, quan trọng hơn là được ở bên người thân.'
   ],
   qs: [
@@ -347,7 +347,7 @@ window.READINGS3 = [
    '服务员 给 了 我们 菜单， 让 我们 先 选 菜。|fúwùyuán gěi le wǒmen càidān, ràng wǒmen xiān xuǎn cài.|Nhân viên đưa thực đơn, để chúng tôi chọn món trước.',
    '我们 点 了 鸡、 鱼 和 两 个 菜， 每 人 还 有 一 碗 米饭。|wǒmen diǎn le jī, yú hé liǎng ge cài, měi rén hái yǒu yì wǎn mǐfàn.|Chúng tôi gọi gà, cá và hai món nữa, mỗi người còn có một bát cơm.',
    '小文 不 喝 酒， 我们 给 她 点 了 饮料。|Xiǎowén bù hē jiǔ, wǒmen gěi tā diǎn le yǐnliào.|Tiểu Văn không uống rượu, chúng tôi gọi đồ uống cho cô ấy.',
-   '菜 很 快 就 来 了。 我 尝 了 一下 鸡， 又 好吃 又 不 贵。|cài hěn kuài jiù lái le. wǒ cháng le yíxià jī, yòu hǎochī yòu bú guì.|Món ăn mang ra rất nhanh. Tôi nếm thử món gà, vừa ngon vừa không đắt.',
+   '菜 很 快 就 来 了。 我 尝 了 一下， 这儿 的 菜 又 好吃 又 不 贵。|cài hěn kuài jiù lái le. wǒ cháng le yíxià, zhèr de cài yòu hǎochī yòu bú guì.|Món ăn mang ra rất nhanh. Tôi nếm thử, món ở đây vừa ngon vừa không đắt.',
    '吃 完 饭， 服务员 送 来 了 一 个 生日 蛋糕 和 冰激凌。|chī wán fàn, fúwùyuán sòng lái le yí ge shēngrì dàngāo hé bīngjīlíng.|Ăn xong, nhân viên mang đến một chiếc bánh sinh nhật và kem.',
    '小文 很 高兴， 说： 你们 太 客气 了， 谢谢 大家！|Xiǎowén hěn gāoxìng, shuō: nǐmen tài kèqi le, xièxie dàjiā!|Tiểu Văn rất vui, nói: Các bạn khách sáo quá, cảm ơn mọi người!'
   ],
@@ -367,7 +367,7 @@ window.READINGS3 = [
    '妈妈 的 衣服 都 很 旧 了， 我 决定 给 她 买 一 条 裙子。|māma de yīfu dōu hěn jiù le, wǒ juédìng gěi tā mǎi yì tiáo qúnzi.|Quần áo của mẹ đều cũ rồi, tôi quyết định mua cho mẹ một chiếc váy.',
    '星期天 我 去 了 商店， 那儿 的 裙子 很 多， 我 看 了 很 久。|xīngqītiān wǒ qù le shāngdiàn, nàr de qúnzi hěn duō, wǒ kàn le hěn jiǔ.|Chủ nhật tôi đến cửa hàng, ở đó có rất nhiều váy, tôi xem rất lâu.',
    '一 条 黄色 的 很 漂亮， 可是 有点儿 短。 还 有 一 条 蓝 的， 比 黄色 的 更 长， 大小 也 合适。|yì tiáo huángsè de hěn piàoliang, kěshì yǒudiǎnr duǎn. hái yǒu yì tiáo lán de, bǐ huángsè de gèng cháng, dàxiǎo yě héshì.|Một chiếc màu vàng rất đẹp nhưng hơi ngắn. Còn một chiếc màu xanh, dài hơn chiếc vàng, cỡ cũng vừa.',
-   '服务员 说， 这 条 蓝 的 是 今年 新 来 的， 卖 得 特别 好。|fúwùyuán shuō, zhè tiáo lán de shì jīnnián xīn lái de, mài de tèbié hǎo.|Nhân viên nói chiếc xanh này là hàng mới năm nay, bán rất chạy.',
+   '服务员 说， 这 条 蓝 的 是 今年 新 到 的， 卖 得 特别 好。|fúwùyuán shuō, zhè tiáo lán de shì jīnnián xīn dào de, mài de tèbié hǎo.|Nhân viên nói chiếc xanh này là hàng mới năm nay, bán rất chạy.',
    '一 条 三百 块， 有点儿 贵， 可是 我 觉得 妈妈 穿 一定 好看。|yì tiáo sānbǎi kuài, yǒudiǎnr guì, kěshì wǒ juéde māma chuān yídìng hǎokàn.|Một chiếc ba trăm tệ, hơi đắt, nhưng tôi thấy mẹ mặc chắc chắn sẽ đẹp.',
    '回家 以后， 我 把 裙子 送 给 了 妈妈。 妈妈 不但 很 喜欢， 而且 马上 就 穿 上 了。|huíjiā yǐhòu, wǒ bǎ qúnzi sòng gěi le māma. māma búdàn hěn xǐhuan, érqiě mǎshàng jiù chuān shang le.|Về nhà, tôi tặng váy cho mẹ. Mẹ không những rất thích mà còn mặc vào ngay.',
    '爸爸 也 说： 好看 极 了！|bàba yě shuō: hǎokàn jí le!|Bố cũng nói: Đẹp lắm!'

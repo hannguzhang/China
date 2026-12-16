@@ -11218,7 +11218,7 @@ window.NGHE4 = {
     "d": "hoi",
     "lines": [
      "A|大明， 你 去 哪儿？|Dàmíng, nǐ qù nǎr?|Đại Minh, cậu đi đâu?",
-     "B|去 办公室 找 王 老师， 我 有 问题 不 清楚。|qù bàngōngshì zhǎo Wáng lǎoshī, wǒ yǒu wèntí bù qīngchu.|Đến văn phòng tìm cô Vương, mình có chỗ chưa rõ."
+     "B|去 办公室 找 王 老师， 我 有 一 个 问题 不 清楚。|qù bàngōngshì zhǎo Wáng lǎoshī, wǒ yǒu yí ge wèntí bù qīngchu.|Đến văn phòng tìm cô Vương, mình có chỗ chưa rõ."
     ],
     "qs": [
      {
@@ -11908,7 +11908,7 @@ window.NGHE4 = {
      "A|春天 到 了， 公园 里 的 花 都 开 了。|chūntiān dào le, gōngyuán li de huā dōu kāi le.|Mùa xuân đến rồi, hoa trong công viên nở hết rồi.",
      "B|是 啊， 我们 去 公园 照相 吧。|shì a, wǒmen qù gōngyuán zhàoxiàng ba.|Đúng thế, mình đi công viên chụp ảnh đi.",
      "A|好， 但是 你 刚才 说 你 很 累。|hǎo, dànshì nǐ gāngcái shuō nǐ hěn lèi.|Được, nhưng vừa nãy cậu nói cậu rất mệt mà.",
-     "B|看到 开花， 我 就 不 累 了。|kàndào kāihuā, wǒ jiù bú lèi le.|Thấy hoa nở là mình hết mệt."
+     "B|看到 花 开 了， 我 就 不 累 了。|kàndào huā kāi le, wǒ jiù bú lèi le.|Thấy hoa nở là mình hết mệt."
     ],
     "qs": [
      {
@@ -11926,7 +11926,7 @@ window.NGHE4 = {
         "Hội thoại không nhắc tới thuyền.",
         "Hội thoại không nhắc tới chạy bộ."
        ],
-       "g": "春天 = mùa xuân · 开花 = nở hoa · 刚才 = vừa nãy"
+       "g": "春天 = mùa xuân · 花开了 = hoa nở rồi · 刚才 = vừa nãy"
       }
      }
     ]
@@ -11936,7 +11936,7 @@ window.NGHE4 = {
     "d": "hoi",
     "lines": [
      "A|大明， 你 关注 天气 变化 吗？|Dàmíng, nǐ guānzhù tiānqì biànhuà ma?|Đại Minh, cậu có theo dõi thời tiết thay đổi không?",
-     "B|很 关注， 我 每 天 看 天气 新闻。|hěn guānzhù, wǒ měi tiān kàn tiānqì xīnwén.|Theo dõi lắm, ngày nào mình cũng xem dự báo thời tiết.",
+     "B|很 关注， 我 每 天 都 看 手机 上 的 天气。|hěn guānzhù, wǒ měi tiān dōu kàn shǒujī shang de tiānqì.|Theo dõi lắm, ngày nào mình cũng xem thời tiết trên điện thoại.",
      "A|为什么？|wèishénme?|Sao vậy?",
      "B|我 每 天 要 坐 船 去 上班。|wǒ měi tiān yào zuò chuán qù shàngbān.|Ngày nào mình cũng phải đi thuyền đi làm."
     ],
@@ -13255,7 +13255,7 @@ window.NGHE4 = {
     "d": "hoi",
     "lines": [
      "A|请 问， 电梯 在 哪儿？|qǐng wèn, diàntī zài nǎr?|Xin hỏi, thang máy ở đâu?",
-     "B|电梯 坏 了， 只有 走 楼梯。|diàntī huài le, zhǐyǒu zǒu lóutī.|Thang máy hỏng rồi, chỉ có thể đi cầu thang bộ."
+     "B|电梯 坏 了， 只有 走 楼梯 了。|diàntī huài le, zhǐyǒu zǒu lóutī le.|Thang máy hỏng rồi, chỉ có thể đi cầu thang bộ."
     ],
     "qs": [
      {
@@ -13273,7 +13273,7 @@ window.NGHE4 = {
         "Hội thoại không nói đông người.",
         "Hội thoại không nói thang máy ở phía trước."
        ],
-       "g": "只有 = chỉ có (cách) · 楼梯 = cầu thang"
+       "g": "只有 + động từ + 了 = chỉ còn cách… · 楼梯 = cầu thang"
       }
      }
     ]
@@ -13542,7 +13542,7 @@ window.NGHE4 = {
     "d": "hoi",
     "lines": [
      "A|大明， 你 什么 时候 毕业？|Dàmíng, nǐ shénme shíhou bìyè?|Đại Minh, khi nào cậu tốt nghiệp?",
-     "B|这 个 学期 完成 以后 就 毕业 了。|zhè ge xuéqī wánchéng yǐhòu jiù bìyè le.|Xong học kỳ này là tốt nghiệp."
+     "B|完成 这 个 学期 的 学习 以后， 我 就 毕业 了。|wánchéng zhè ge xuéqī de xuéxí yǐhòu, wǒ jiù bìyè le.|Học xong học kỳ này là mình tốt nghiệp."
     ],
     "qs": [
      {
@@ -13555,7 +13555,7 @@ window.NGHE4 = {
       ],
       "e": 1,
       "x": {
-       "y": "Đại Minh nói 这个学期完成以后就毕业了.",
+       "y": "Đại Minh nói 完成这个学期的学习以后，我就毕业了.",
        "n": [
         "Hội thoại không nhắc tới năm sau.",
         "Hội thoại không nhắc tới năm sau nữa."

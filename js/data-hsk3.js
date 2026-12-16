@@ -371,7 +371,7 @@ window.HSK3_RAW = [
 手机 没 电 了， 不 能 开机。|shǒujī méi diàn le, bù néng kāijī.|Điện thoại hết pin, không bật máy được.
 你 先 开机， 再 打电话。|nǐ xiān kāijī, zài dǎ diànhuà.|Bạn bật máy trước rồi hãy gọi điện.
 门口 有 两 辆 汽车。|ménkǒu yǒu liǎng liàng qìchē.|Trước cửa có hai chiếc ô tô.
-我 听到 了 几 声 笑。|wǒ tīngdàole jǐ shēng xiào.|Tôi nghe thấy mấy tiếng cười.
+他 笑 了 两 声， 没 说话。|tā xiào le liǎng shēng, méi shuōhuà.|Anh ấy cười hai tiếng, không nói gì.
 这个 西瓜 很 甜。|zhège xīguā hěn tián.|Quả dưa hấu này rất ngọt.
 香蕉 一 斤 三 块 五 毛。|xiāngjiāo yì jīn sān kuài wǔ máo.|Chuối ba tệ rưỡi một cân.
 这儿 的 水果 都 很 新鲜。|zhèr de shuǐguǒ dōu hěn xīnxiān.|Hoa quả ở đây đều rất tươi.
@@ -429,7 +429,7 @@ window.HSK3_RAW = [
 天 冷 了， 注意 身体。|tiān lěng le, zhùyì shēntǐ.|Trời lạnh rồi, chú ý sức khỏe.
 这 张 桌子 太 低 了。|zhè zhāng zhuōzi tài dī le.|Cái bàn này thấp quá.
 医生 说 我 得 多 喝 水。|yīshēng shuō wǒ děi duō hē shuǐ.|Bác sĩ nói tôi phải uống nhiều nước.
-她 说 下去， 我们 都 听 着。|tā shuō xiàqu, wǒmen dōu tīngzhe.|Cô ấy nói tiếp, chúng tôi đều lắng nghe.
+你 说 下去， 我们 都 听 着。|nǐ shuō xiàqu, wǒmen dōu tīngzhe.|Bạn cứ nói tiếp đi, chúng tôi đều đang nghe.
 花 开 了， 很 好看。|huā kāi le, hěn hǎokàn.|Hoa nở rồi, rất đẹp.
 `,"病人 常 得"],
 ["Thi đấu thể thao","比赛",`
@@ -639,7 +639,7 @@ window.HSK3_RAW = [
 我们 坐 船 去 吧。|wǒmen zuò chuán qù ba.|Chúng ta đi thuyền nhé.
 刚才 外面 刮 了 很 大 的 风。|gāngcái wàimiàn guāle hěn dà de fēng.|Vừa nãy bên ngoài gió thổi rất to.
 工作日 我 没 时间 去 公园。|gōngzuòrì wǒ méi shíjiān qù gōngyuán.|Ngày làm việc tôi không có thời gian đi công viên.
-我 每 天 都 关注 天气 新闻。|wǒ měi tiān dōu guānzhù tiānqì xīnwén.|Ngày nào tôi cũng theo dõi tin thời tiết.
+我 每 天 都 关注 新闻。|wǒ měi tiān dōu guānzhù xīnwén.|Ngày nào tôi cũng theo dõi tin tức.
 这 条 街 上 有 很 多 饭馆。|zhè tiáo jiē shang yǒu hěn duō fànguǎn.|Trên con phố này có rất nhiều quán ăn.
 下雨 了， 我 可以 借 一下儿 你 的 伞 吗？|xiàyǔ le, wǒ kěyǐ jiè yíxiàr nǐ de sǎn ma?|Mưa rồi, tôi mượn ô của bạn một chút được không?
 春天 公园 里 的 树 都 开花 了。|chūntiān gōngyuán lǐ de shù dōu kāihuā le.|Mùa xuân cây trong công viên đều ra hoa rồi.
@@ -784,7 +784,7 @@ window.HSK3_RAW = [
 孩子 们 在 草地 上 玩儿。|háizimen zài cǎodì shang wánr.|Bọn trẻ chơi trên bãi cỏ.
 这 段 路 不 太 好 走。|zhè duàn lù bú tài hǎo zǒu.|Đoạn đường này không dễ đi lắm.
 我 家 附近 有 一 个 公园。|wǒ jiā fùjìn yǒu yí ge gōngyuán.|Gần nhà tôi có một công viên.
-根据 天气 新闻， 明天 会 下雨。|gēnjù tiānqì xīnwén, míngtiān huì xiàyǔ.|Theo bản tin thời tiết, ngày mai sẽ mưa.
+根据 老师 的 要求， 我们 每 天 都 要 读 课文。|gēnjù lǎoshī de yāoqiú, wǒmen měi tiān dōu yào dú kèwén.|Theo yêu cầu của thầy cô, ngày nào chúng tôi cũng phải đọc bài khóa.
 我 和 邻居 的 关系 很 好。|wǒ hé línjū de guānxì hěn hǎo.|Tôi và hàng xóm quan hệ rất tốt.
 放学 的 时候， 我 经过 那 条 马路。|fàngxué de shíhou, wǒ jīngguò nà tiáo mǎlù.|Lúc tan học, tôi đi qua con đường đó.
 我 想 去， 可是 没 时间。|wǒ xiǎng qù, kěshì méi shíjiān.|Tôi muốn đi nhưng không có thời gian.
@@ -902,7 +902,7 @@ window.HSK3_RAW = [
 你 不 是 去 过 北京 吗？|nǐ bú shì qùguo Běijīng ma?|Chẳng phải bạn đã đến Bắc Kinh rồi sao?
 前天 他 没 回答 我 的 问题， 我 有点儿 生气。|qiántiān tā méi huídá wǒ de wèntí, wǒ yǒudiǎnr shēngqì.|Hôm kia anh ấy không trả lời câu hỏi của tôi, tôi hơi giận.
 对不起， 这 是 我 的 错。|duìbuqǐ, zhè shì wǒ de cuò.|Xin lỗi, đây là lỗi của tôi.
-学 一 门 外语 对 工作 很 有用， 更 能 了解 别的 国家。|xué yì mén wàiyǔ duì gōngzuò hěn yǒuyòng, gèng néng liǎojiě biéde guójiā.|Học một ngoại ngữ rất có ích cho công việc, hơn nữa còn hiểu thêm các nước khác.
+学 一 门 外语 对 工作 很 有用， 还 能 帮助 我们 了解 别的 国家。|xué yì mén wàiyǔ duì gōngzuò hěn yǒuyòng, hái néng bāngzhù wǒmen liǎojiě biéde guójiā.|Học một ngoại ngữ rất có ích cho công việc, còn giúp chúng ta hiểu các nước khác.
 `,"国家 回答 前天 生气 有用"],
 ["Học gói sủi cảo","饺子",`
 出发|chū fā|xuất phát, khởi hành|动

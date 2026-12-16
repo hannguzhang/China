@@ -10575,7 +10575,7 @@ window.KHOA = {
      "|今天 我 去 机场 接 小文。|jīntiān wǒ qù jīchǎng jiē Xiǎo Wén.|Hôm nay tôi ra sân bay đón Tiểu Văn.",
      "|机场 里 人 很 多， 我 站 在 门口 等。|jīchǎng li rén hěn duō, wǒ zhàn zài ménkǒu děng.|Trong sân bay rất đông người, tôi đứng ở cửa ra đợi.",
      "|我 看到 一 个 年轻 的 女孩儿， 身高 一 米 六， 头发 很 短， 穿 着 红色 的 上衣。|wǒ kàndào yí ge niánqīng de nǚháir, shēngāo yì mǐ liù, tóufa hěn duǎn, chuānzhe hóngsè de shàngyī.|Tôi thấy một cô gái trẻ, cao một mét sáu, tóc rất ngắn, mặc áo màu đỏ.",
-     "|她 看 上去 很 像 小文， 我 以为 是 小文， 但是 不 是。|tā kàn shangqu hěn xiàng Xiǎo Wén, wǒ yǐwéi shì Xiǎo Wén, dànshì bú shì.|Cô ấy trông rất giống Tiểu Văn, tôi tưởng là Tiểu Văn, nhưng không phải.",
+     "|她 看 上去 很 像 小文， 我 以为 是 小文， 但是 不 是 她。|tā kàn shangqu hěn xiàng Xiǎo Wén, wǒ yǐwéi shì Xiǎo Wén, dànshì bú shì tā.|Cô ấy trông rất giống Tiểu Văn, tôi tưởng là Tiểu Văn, nhưng không phải.",
      "|过 了 一会儿， 小文 出来 了， 带 着 一 个 很 大 的 箱子。|guò le yíhuìr, Xiǎo Wén chūlai le, dàizhe yí ge hěn dà de xiāngzi.|Một lát sau, Tiểu Văn đi ra, mang theo một cái va li rất to.",
      "|小文 说， 箱子 里 有 很 多 重要 的 东西。|Xiǎo Wén shuō, xiāngzi li yǒu hěn duō zhòngyào de dōngxi.|Tiểu Văn nói trong va li có nhiều đồ quan trọng.",
      "|朋友 来 北京， 我 应该 去 接。|péngyou lái Běijīng, wǒ yīnggāi qù jiē.|Bạn đến Bắc Kinh thì tôi nên ra đón."
@@ -10609,9 +10609,9 @@ window.KHOA = {
       ],
       "e": 3,
       "x": {
-       "y": "Dòng 4: 她看上去很像小文，我以为是小文，但是不是: trông rất giống nhưng không phải.",
+       "y": "Dòng 4: 她看上去很像小文，我以为是小文，但是不是她: trông rất giống nhưng không phải.",
        "n": [
-        "但是不是 cho biết người đó không phải Tiểu Văn.",
+        "但是不是她 cho biết người đó không phải Tiểu Văn.",
         "Người kể biết rõ là không phải (dòng 4)."
        ],
        "g": "看上去 = trông có vẻ. 像 = giống. 以为 = tưởng (nhưng sai)."
@@ -10940,7 +10940,7 @@ window.KHOA = {
      "A|好， 你 扫 地， 我 打扫 卫生间。|hǎo, nǐ sǎo dì, wǒ dǎsǎo wèishēngjiān.|Được, cậu quét nhà, mình dọn nhà vệ sinh.",
      "B|地上 的 纸 太 多 了！|dìshang de zhǐ tài duō le!|Giấy dưới sàn nhiều quá!",
      "A|卫生间 的 灯 也 坏 了， 晚上 怎么 洗澡？|wèishēngjiān de dēng yě huài le, wǎnshang zěnme xǐzǎo?|Đèn nhà vệ sinh cũng hỏng rồi, tối nay tắm thế nào đây?",
-     "B|明天 再 换 一 个 吧。 今天 太 晚 了， 你 关 门 早 一点儿 休息 吧。|míngtiān zài huàn yí ge ba. jīntiān tài wǎn le, nǐ guān mén zǎo yìdiǎnr xiūxi ba.|Mai thay cái khác đi. Hôm nay muộn quá rồi, cậu đóng cửa nghỉ sớm một chút đi."
+     "B|明天 再 换 一 个 吧。 今天 太 晚 了， 你 早 一点儿 休息 吧。|míngtiān zài huàn yí ge ba. jīntiān tài wǎn le, nǐ zǎo yìdiǎnr xiūxi ba.|Mai thay cái khác đi. Hôm nay muộn quá rồi, cậu đóng cửa nghỉ sớm một chút đi."
     ],
     "qs": [
      {
@@ -12216,8 +12216,8 @@ window.KHOA = {
      "A|今天 球场 上 好多 人 啊！|jīntiān qiúchǎng shang hǎoduō rén a!|Hôm nay sân đông người quá!",
      "B|是 啊， 好多 同学 来 看 比赛。|shì a, hǎoduō tóngxué lái kàn bǐsài.|Đúng vậy, rất nhiều bạn đến xem thi đấu.",
      "A|现在 谁 得分 多？|xiànzài shéi défēn duō?|Bây giờ ai ghi điểm nhiều hơn?",
-     "B|大明 他们 班。 你 听 得 懂 他们 说 的 话 吗？|Dàmíng tāmen bān. nǐ tīng de dǒng tāmen shuō de huà ma?|Lớp của Đại Minh. Cậu có nghe hiểu họ nói gì không?",
-     "A|听 不 懂， 太 远 了。|tīng bu dǒng, tài yuǎn le.|Không nghe hiểu, xa quá.",
+     "B|大明 他们 班。 你 听 得 见 他们 说 的 话 吗？|Dàmíng tāmen bān. nǐ tīng de jiàn tāmen shuō de huà ma?|Lớp của Đại Minh. Cậu có nghe thấy họ nói gì không?",
+     "A|听 不 见， 太 远 了。|tīng bu jiàn, tài yuǎn le.|Không nghe thấy, xa quá.",
      "B|没关系， 你 看 那儿， 得分 都 写 在 那儿。|méi guānxi, nǐ kàn nàr, défēn dōu xiě zài nàr.|Không sao, cậu nhìn đằng kia, điểm số đều ghi ở đó.",
      "A|太 好 了！ 比赛 结束 以后， 咱们 去 喝 啤酒 吧！|tài hǎo le! bǐsài jiéshù yǐhòu, zánmen qù hē píjiǔ ba!|Hay quá! Trận đấu kết thúc xong, chúng mình đi uống bia nhé!"
     ],
@@ -12242,7 +12242,7 @@ window.KHOA = {
      },
      {
       "id": "b41-k2-c2",
-      "q": "为什么 听 不 懂？|wèishénme tīng bu dǒng?|Vì sao nghe không hiểu?",
+      "q": "为什么 听 不 见？|wèishénme tīng bu jiàn?|Vì sao không nghe thấy?",
       "o": [
        "太 远 了|tài yuǎn le",
        "人 太 多 了|rén tài duō le",
@@ -12250,12 +12250,12 @@ window.KHOA = {
       ],
       "e": 4,
       "x": {
-       "y": "Dòng 5: 听不懂，太远了.",
+       "y": "Dòng 5: 听不见，太远了.",
        "n": [
-        "Sân đông người (dòng 1), nhưng lý do nghe không hiểu là quá xa.",
+        "Sân đông người (dòng 1), nhưng lý do không nghe thấy là quá xa.",
         "Bài không nói họ nói nhanh."
        ],
-       "g": "Bổ ngữ khả năng: 听得懂 / 听不懂 = nghe hiểu được / không hiểu được."
+       "g": "Bổ ngữ khả năng: 听得见 / 听不见 = nghe thấy được / không nghe thấy (vì xa, vì ồn). Khác với 听得懂 / 听不懂 = hiểu được / không hiểu (vì khó)."
       }
      },
      {
@@ -12922,7 +12922,7 @@ window.KHOA = {
      "|东北 的 冬天 非常 冷， 很 多 水 都 变成 了 冰， 船 也 不 能 走 了。|dōngběi de dōngtiān fēicháng lěng, hěn duō shuǐ dōu biànchéng le bīng, chuán yě bù néng zǒu le.|Mùa đông vùng đông bắc rất lạnh, nhiều nơi nước biến thành băng, thuyền cũng không đi được.",
      "|东南 和 西南 的 很 多 地方， 冬天 也 不 太 冷， 草 还是 绿色 的。|dōngnán hé xīnán de hěn duō dìfang, dōngtiān yě bú tài lěng, cǎo háishi lǜsè de.|Nhiều nơi ở đông nam và tây nam, mùa đông cũng không lạnh lắm, cỏ vẫn xanh.",
      "|北京 有 四季， 秋天 的 时候， 树 上 的 叶子 变成 了 黄色。|Běijīng yǒu sìjì, qiūtiān de shíhou, shù shang de yèzi biànchéng le huángsè.|Bắc Kinh có bốn mùa, vào mùa thu, lá trên cây chuyển thành màu vàng.",
-     "|我 每天 都 关注 天气 新闻， 工作日 早上 出门 以前 一定 看 一下儿。|wǒ měitiān dōu guānzhù tiānqì xīnwén, gōngzuòrì zǎoshang chūmén yǐqián yídìng kàn yíxiàr.|Ngày nào tôi cũng theo dõi tin thời tiết, sáng ngày làm việc trước khi ra khỏi nhà nhất định phải xem một chút.",
+     "|我 每天 都 关注 天气， 工作日 早上 出门 以前 一定 在 手机 上 看 一下儿。|wǒ měitiān dōu guānzhù tiānqì, gōngzuòrì zǎoshang chūmén yǐqián yídìng zài shǒujī shang kàn yíxiàr.|Ngày nào tôi cũng theo dõi tin thời tiết, sáng ngày làm việc trước khi ra khỏi nhà nhất định phải xem một chút.",
      "|在 北京 住 了 两 年， 我 也 喜欢 上 了 这儿 的 秋天。|zài Běijīng zhù le liǎng nián, wǒ yě xǐhuan shang le zhèr de qiūtiān.|Sống ở Bắc Kinh hai năm, tôi cũng đã thích mùa thu ở đây.",
      "|春天 来 了， 公园 里 的 树 都 开花 了， 天气 也 热 起来 了。|chūntiān lái le, gōngyuán li de shù dōu kāihuā le, tiānqì yě rè qǐlái le.|Mùa xuân đến rồi, cây trong công viên đều ra hoa, trời cũng nóng dần lên."
     ],
@@ -12965,7 +12965,7 @@ window.KHOA = {
      },
      {
       "id": "b44-k3-c3",
-      "q": "说话 的 人 什么 时候 一定 看 天气 新闻？|shuōhuà de rén shénme shíhou yídìng kàn tiānqì xīnwén?|Người kể nhất định xem tin thời tiết khi nào?",
+      "q": "说话 的 人 什么 时候 一定 看 天气？|shuōhuà de rén shénme shíhou yídìng kàn tiānqì?|Người kể nhất định xem thời tiết khi nào?",
       "o": [
        "工作日 早上 出门 以前|gōngzuòrì zǎoshang chūmén yǐqián",
        "星期 天 晚上|xīngqī tiān wǎnshang",
@@ -12973,7 +12973,7 @@ window.KHOA = {
       ],
       "e": 4,
       "x": {
-       "y": "Dòng 5: 工作日早上出门以前一定看一下儿.",
+       "y": "Dòng 5: 工作日早上出门以前一定在手机上看一下儿.",
        "n": [
         "Bài nói ngày làm việc, không phải tối chủ nhật.",
         "Bài nói trước khi ra khỏi nhà, không phải sau khi về."
@@ -13136,7 +13136,7 @@ window.KHOA = {
      "|妈妈 和 她 的 姐妹 做 了 很 多 菜， 桌子 上 放 了 很 多 盘子。|māma hé tā de jiěmèi zuò le hěn duō cài, zhuōzi shang fàng le hěn duō pánzi.|Mẹ và các chị em của mẹ nấu rất nhiều món, trên bàn bày rất nhiều đĩa.",
      "|我们 边 吃 边 聊天儿， 像 开 了 一 个 小 晚会。|wǒmen biān chī biān liáotiānr, xiàng kāi le yí ge xiǎo wǎnhuì.|Chúng tôi vừa ăn vừa trò chuyện, giống như mở một buổi liên hoan nhỏ.",
      "|英国 邻居 说， 中国 北方 人 喜欢 吃 面， 南方 人 喜欢 吃 米饭， 他 都 喜欢。|Yīngguó línjū shuō, Zhōngguó běifāng rén xǐhuan chī miàn, nánfāng rén xǐhuan chī mǐfàn, tā dōu xǐhuan.|Người hàng xóm người Anh nói, người miền Bắc Trung Quốc thích ăn mì, người miền Nam thích ăn cơm, anh ấy đều thích cả.",
-     "|他们 一直 坐 到 十 点， 直到 很 晚 才 回家。|tāmen yìzhí zuò dào shí diǎn, zhídào hěn wǎn cái huíjiā.|Họ ngồi đến tận mười giờ, mãi đến rất khuya mới về.",
+     "|他们 一直 坐 着 聊天儿， 直到 晚上 十 点 才 回家。|tāmen yìzhí zuòzhe liáotiānr, zhídào wǎnshang shí diǎn cái huíjiā.|Họ ngồi trò chuyện mãi đến mười giờ tối mới về.",
      "|那 天 晚上 我 感到 很 快乐， 有 好 邻居 真 好。|nà tiān wǎnshang wǒ gǎndào hěn kuàilè, yǒu hǎo línjū zhēn hǎo.|Tối hôm đó tôi cảm thấy rất vui, có hàng xóm tốt thật tuyệt."
     ],
     "qs": [
@@ -13180,13 +13180,13 @@ window.KHOA = {
       "id": "b45-k3-c3",
       "q": "邻居 什么 时候 回家 的？|línjū shénme shíhou huíjiā de?|Hàng xóm về nhà lúc nào?",
       "o": [
-       "十 点， 很 晚 才 回家|shí diǎn, hěn wǎn cái huíjiā",
+       "晚上 十 点 才 回家|wǎnshang shí diǎn cái huíjiā",
        "吃 完 饭 就 回家 了|chī wán fàn jiù huíjiā le",
        "八 点|bā diǎn"
       ],
       "e": 4,
       "x": {
-       "y": "Dòng 5: 他们一直坐到十点，直到很晚才回家.",
+       "y": "Dòng 5: 他们一直坐着聊天儿，直到晚上十点才回家.",
        "n": [
         "Họ ngồi đến mười giờ, không về ngay sau khi ăn.",
         "Bài nói mười giờ, không phải tám giờ."
@@ -13210,7 +13210,7 @@ window.KHOA = {
      "A|怎么办？ 明天 第 一 节 课 就 要 用。|zěnme bàn? míngtiān dì yī jié kè jiù yào yòng.|Làm sao bây giờ? Tiết đầu tiên ngày mai đã phải dùng.",
      "B|没事儿， 你 用 手机 上 的 电子书 吧， 或者 去 图书馆 借 一 本。|méi shìr, nǐ yòng shǒujī shang de diànzǐshū ba, huòzhě qù túshūguǎn jiè yì běn.|Không sao, cậu dùng sách điện tử trên điện thoại đi, hoặc đến thư viện mượn một quyển.",
      "A|我 不 习惯 用 电子书。 我 先 给 大明 打 个 电话， 然后 再 去 图书馆。|wǒ bù xíguàn yòng diànzǐshū. wǒ xiān gěi Dàmíng dǎ ge diànhuà, ránhòu zài qù túshūguǎn.|Mình không quen dùng sách điện tử. Mình gọi cho Đại Minh trước, sau đó mới đến thư viện.",
-     "B|一 本 词典 有 什么， 别 着急！|yì běn cídiǎn yǒu shénme, bié zháojí!|Một quyển từ điển thì có gì đâu, đừng sốt ruột!"
+     "B|这 有 什么！ 别 着急。|zhè yǒu shénme! bié zháojí.|Có gì đâu! Đừng sốt ruột."
     ],
     "qs": [
      {

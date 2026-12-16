@@ -18,7 +18,7 @@ window.DIALOGS3 = [
   who: {A: 'Đại Minh', B: 'Tiểu Văn', C: 'Nhân viên'},
   lines: [
    'A|小文， 这儿！ 好久 不见！|Xiǎowén, zhèr! hǎojiǔ bú jiàn!|Tiểu Văn, ở đây! Lâu quá không gặp!',
-   'B|大明！ 你 来 接 我， 太 谢谢 你 了。 飞机 晚点 了， 你 等 了 很 久 吧？|Dàmíng! nǐ lái jiē wǒ, tài xièxie nǐ le. fēijī wǎndiǎn le, nǐ děng le hěn jiǔ ba?|Đại Minh! Cậu ra đón tớ, cảm ơn cậu quá. Máy bay bị trễ, cậu đợi lâu rồi phải không?',
+   'B|大明！ 谢谢 你 来 接 我！ 飞机 晚点 了， 你 等 了 很 久 吧？|Dàmíng! xièxie nǐ lái jiē wǒ! fēijī wǎndiǎn le, nǐ děng le hěn jiǔ ba?|Đại Minh! Cảm ơn cậu ra đón tớ! Máy bay bị trễ, cậu đợi lâu rồi phải không?',
    'A|没 等 多 久， 我 也 刚 到。 你 的 行李 呢？|méi děng duō jiǔ, wǒ yě gāng dào. nǐ de xíngli ne?|Không lâu đâu, tớ cũng vừa mới đến. Hành lý của cậu đâu?',
    'B|我 的 箱子 还 没 出来。 别人 的 箱子 都 拿 到 了， 我 有点儿 着急。|wǒ de xiāngzi hái méi chūlái. biérén de xiāngzi dōu ná dào le, wǒ yǒudiǎnr zháojí.|Vali của tớ vẫn chưa ra. Người khác đều lấy được vali rồi, tớ hơi sốt ruột.',
    'A|别 着急， 我们 再 等 一会儿。|bié zháojí, wǒmen zài děng yíhuìr.|Đừng sốt ruột, mình đợi thêm một lát.',
@@ -382,7 +382,7 @@ window.DIALOGS3 = [
    'B|去 城市 东南 的 那 个 公园 吧。 那儿 有 河， 还 可以 坐 船。|qù chéngshì dōngnán de nà ge gōngyuán ba. nàr yǒu hé, hái kěyǐ zuò chuán.|Đi công viên ở phía đông nam thành phố đi. Ở đó có sông, còn đi thuyền được nữa.',
    'A|太 好 了！ 我 还 没 在 中国 坐 过 船 呢。|tài hǎo le! wǒ hái méi zài Zhōngguó zuò guo chuán ne.|Tuyệt quá! Tớ chưa đi thuyền ở Trung Quốc bao giờ.',
    'B|那 就 这么 决定 了。 星期 六 早上 八 点 出发。 天气 不 好 的话， 我们 就 在 家 看 电影。|nà jiù zhème juédìng le. xīngqī liù zǎoshang bā diǎn chūfā. tiānqì bù hǎo dehuà, wǒmen jiù zài jiā kàn diànyǐng.|Vậy quyết định thế nhé. Tám giờ sáng thứ Bảy xuất phát. Nếu trời xấu thì mình ở nhà xem phim.',
-   'A|好！ 我 也 关注 一下 天气 新闻。|hǎo! wǒ yě guānzhù yíxià tiānqì xīnwén.|Được! Tớ cũng sẽ theo dõi tin thời tiết.'
+   'A|好！ 我 也 关注 一下 天气。|hǎo! wǒ yě guānzhù yíxià tiānqì.|Được! Tớ cũng sẽ theo dõi thời tiết.'
   ],
   gram: [
    {t: '刚才: vừa nãy', x: '我 刚才 看 了 新闻。 刚才 là từ chỉ thời gian, đứng trước được cả chủ ngữ; 刚 chỉ đứng trước động từ.'},
@@ -442,7 +442,7 @@ window.DIALOGS3 = [
   lines: [
    'A|您 好， 我 想 借 一 本 关于 中国 名人 的 书。|nín hǎo, wǒ xiǎng jiè yì běn guānyú Zhōngguó míngrén de shū.|Chào chị, tôi muốn mượn một cuốn sách về những người nổi tiếng của Trung Quốc.',
    'B|我 查 一下。 对不起， 这 本 书 被 借 走 了。|wǒ chá yíxià. duìbuqǐ, zhè běn shū bèi jiè zǒu le.|Để tôi tra. Xin lỗi, cuốn này đã bị mượn mất rồi.',
-   'A|什么 时候 能 还 回来？ 下 个 星期 我 要 给 班级 讲 一 个 名人 的 故事。|shénme shíhou néng huán huílái? xià ge xīngqī wǒ yào gěi bānjí jiǎng yí ge míngrén de gùshi.|Khi nào thì sách được trả lại ạ? Tuần sau tôi phải kể cho cả lớp nghe câu chuyện về một người nổi tiếng.',
+   'A|什么 时候 能 还 回来？ 下 个 星期 我 要 在 班 上 讲 一 个 名人 的 故事。|shénme shíhou néng huán huílái? xià ge xīngqī wǒ yào zài bān shang jiǎng yí ge míngrén de gùshi.|Khi nào thì sách được trả lại ạ? Tuần sau tôi phải kể cho cả lớp nghe câu chuyện về một người nổi tiếng.',
    'B|是 上 个 星期 被 一 个 留学生 借 走 的， 他 可以 借 一 个 月。|shì shàng ge xīngqī bèi yí ge liúxuéshēng jiè zǒu de, tā kěyǐ jiè yí ge yuè.|Sách được một lưu học sinh mượn từ tuần trước, cậu ấy được mượn một tháng.',
    'A|一 个 月？ 那 太 晚 了。 怎么办 呢？|yí ge yuè? nà tài wǎn le. zěnmebàn ne?|Một tháng ạ? Thế thì muộn quá. Làm sao bây giờ?',
    'B|别 着急。 这 本 书 有 电子书， 你 可以 在 我们 的 网站 上 看。|bié zháojí. zhè běn shū yǒu diànzǐshū, nǐ kěyǐ zài wǒmen de wǎngzhàn shang kàn.|Đừng lo. Cuốn này có bản sách điện tử, cậu có thể đọc trên trang web của chúng tôi.',

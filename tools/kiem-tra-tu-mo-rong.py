@@ -86,6 +86,9 @@ if 'const C3=[' in g3: g3 = g3[g3.index('const C3=['):g3.index('/* cấp theo đ
 g3 = re.sub(r'([㐀-鿿])\1([㐀-鿿])\2', lambda m: m.group(1) + m.group(2) if m.group(1) + m.group(2) in known3 else m.group(0), g3)
 parts3 = {'Ngữ pháp HSK 3': g3} if g3 else {}
 parts3['Bài khóa HSK 3'] = khoa3   # bài khóa HSK 3 (bước 2): tách bằng thẻ HSK 1–3; bài cụ thể do tools/kiem-tra-bai-khoa.py kiểm
+# 3 module luyện HSK 3 (kiểm tra chi tiết ở tools/kiem-tra-luyen-hsk2.py --cap 3)
+for f, n in (('data-hoithoai-hsk3.js', 'Hội thoại HSK 3'), ('data-doc-hsk3.js', 'Đọc hiểu HSK 3'), ('data-shadow-hsk3.js', 'Shadowing HSK 3')):
+    if (js / f).exists(): parts3[n] = rd(f)
 for name, txt in list(parts.items()) + list(parts2.items()) + list(parts3.items()):
     kn = known3 if name in parts3 else known2 if name in parts2 else known
     for run in re.findall('[㐀-鿿][㐀-鿿 ]*', txt):
