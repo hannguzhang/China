@@ -8761,7 +8761,7 @@ window.KHOA = {
      },
      {
       "id": "b25-k1-c2",
-      "q": "第 一 个 裤子 怎么样？|dì yī ge kùzi zěnmeyàng?|Cái quần đầu tiên thế nào?",
+      "q": "先 看 的 裤子 怎么样？|xiān kàn de kùzi zěnmeyàng?|Cái quần xem trước thế nào?",
       "o": [
        "太 长 了|tài cháng le",
        "太 贵 了|tài guì le",

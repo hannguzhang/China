@@ -20,7 +20,7 @@ window.READINGS3 = [
   id: 'h3doc-01', g: 'song', lv: 1, t: 'Nhà mới của tôi', hz: '我的新家', chu: 'Nhà ở',
   lines: [
    '上 个 月 我 搬家 了， 新 家 在 一 个 很 大 的 小区 里。|shàng ge yuè wǒ bānjiā le, xīn jiā zài yí ge hěn dà de xiǎoqū li.|Tháng trước tôi chuyển nhà, nhà mới ở trong một khu dân cư rất lớn.',
-   '我 家 在 十二 层， 坐 电梯 上 下 很 方便。|wǒ jiā zài shí\'èr céng, zuò diàntī shàng xià hěn fāngbiàn.|Nhà tôi ở tầng mười hai, đi thang máy lên xuống rất tiện.',
+   '我 住 在 十二 楼， 坐 电梯 上 下 很 方便。|wǒ zhù zài shí\'èr lóu, zuò diàntī shàng xià hěn fāngbiàn.|Tôi ở tầng mười hai, đi thang máy lên xuống rất tiện.',
    '小区 的 环境 挺 好 的， 中间 有 一 个 花园， 早上 很 多 老人 在 那儿 锻炼 身体。|xiǎoqū de huánjìng tǐng hǎo de, zhōngjiān yǒu yí ge huāyuán, zǎoshang hěn duō lǎorén zài nàr duànliàn shēntǐ.|Môi trường trong khu khá tốt, ở giữa có một vườn hoa, buổi sáng nhiều người già tập thể dục ở đó.',
    '房子 不 大， 有 两 个 房间 和 一 个 卫生间。|fángzi bú dà, yǒu liǎng ge fángjiān hé yí ge wèishēngjiān.|Căn nhà không lớn, có hai phòng và một nhà vệ sinh.',
    '家 里 有 冰箱、 洗衣机 和 空调， 都 是 新 的。|jiā li yǒu bīngxiāng, xǐyījī hé kōngtiáo, dōu shì xīn de.|Trong nhà có tủ lạnh, máy giặt và điều hòa, đều là đồ mới.',
@@ -30,7 +30,7 @@ window.READINGS3 = [
    '这 个 周末 我 想 请 朋友 来 我 家 做客。|zhè ge zhōumò wǒ xiǎng qǐng péngyou lái wǒ jiā zuòkè.|Cuối tuần này tôi muốn mời bạn bè đến nhà chơi.'
   ],
   qs: [
-   {k: 'mc', q: 'Nhà mới của người viết ở tầng mấy?', o: ['Tầng 12', 'Tầng 2', 'Tầng 20'], e: [1], x: '我 家 在 十二 层: nhà tôi ở tầng mười hai.'},
+   {k: 'mc', q: 'Nhà mới của người viết ở tầng mấy?', o: ['Tầng 12', 'Tầng 2', 'Tầng 20'], e: [1], x: '我 住 在 十二 楼: tôi ở tầng mười hai.'},
    {k: 'ds', q: '小区 里 没有 花园。|xiǎoqū li méiyǒu huāyuán.', a: false, e: [2], x: 'Bài viết 中间 有 一 个 花园 (ở giữa có một vườn hoa).'},
    {k: 'dien', q: '晚上 十 点 我们 才 ___ 完。|wǎnshang shí diǎn wǒmen cái ___ wán.', o: ['打扫', '搬家', '锻炼'], e: [6], x: '才 打扫 完: mới dọn dẹp xong. Việc chuyển đồ đã làm cả ngày trước đó.'},
    {k: 'mc', q: 'Vì sao hôm chuyển nhà người viết rất mệt?', o: ['Đồ đạc nhiều, chuyển cả một ngày', 'Phải leo cầu thang', 'Trời quá nóng'], e: [5], x: '东西 太 多 了， 我 和 朋友 搬 了 一 天: đồ quá nhiều, chuyển cả một ngày. Nhà có thang máy.'},
@@ -259,15 +259,15 @@ window.READINGS3 = [
    '从 那 以后， 我 总是 带 着 它， 到处 照相。|cóng nà yǐhòu, wǒ zǒngshì dài zhe tā, dàochù zhàoxiàng.|Từ đó trở đi, tôi luôn mang nó theo, đi đâu cũng chụp ảnh.',
    '刚 开始 的 时候， 我 的 水平 不 高， 照片 都 很 难看。|gāng kāishǐ de shíhou, wǒ de shuǐpíng bù gāo, zhàopiàn dōu hěn nánkàn.|Lúc mới bắt đầu, trình độ của tôi không cao, ảnh đều rất xấu.',
    '后来 我 在 网上 看 了 很 多 视频， 又 跟 朋友 学习， 水平 提高 了 不 少。|hòulái wǒ zài wǎngshang kàn le hěn duō shìpín, yòu gēn péngyou xuéxí, shuǐpíng tígāo le bù shǎo.|Sau đó tôi xem nhiều video trên mạng, lại học từ bạn bè, trình độ tiến bộ không ít.',
-   '我 最 喜欢 拍 早上 刚 出来 的 太阳。|wǒ zuì xǐhuan pāi zǎoshang gāng chūlai de tàiyáng.|Tôi thích nhất là chụp cảnh mặt trời vừa mọc buổi sáng.',
-   '为了 拍 到 刚 出来 的 太阳， 有时候 我 早上 四 点 就 起床 去 爬 山。|wèile pāi dào gāng chūlai de tàiyáng, yǒushíhou wǒ zǎoshang sì diǎn jiù qǐchuáng qù pá shān.|Để chụp được mặt trời vừa mọc, có khi bốn giờ sáng tôi đã dậy đi leo núi.',
+   '我 最 喜欢 拍 日出。|wǒ zuì xǐhuan pāi rìchū.|Tôi thích nhất là chụp cảnh bình minh.',
+   '为了 拍 到 日出， 有时候 我 早上 四 点 就 起床 去 爬 山。|wèile pāi dào rìchū, yǒushíhou wǒ zǎoshang sì diǎn jiù qǐchuáng qù pá shān.|Để chụp được cảnh bình minh, có khi bốn giờ sáng tôi đã dậy đi leo núi.',
    '上 个 月， 我 用 一 张 照片 参加 了 一 个 比赛。 比赛 结束 以后， 我 终于 收到 了 他们 的 邮件： 我 得 了 第 三 名！|shàng ge yuè, wǒ yòng yì zhāng zhàopiàn cānjiā le yí ge bǐsài. bǐsài jiéshù yǐhòu, wǒ zhōngyú shōudào le tāmen de yóujiàn: wǒ dé le dì sān míng!|Tháng trước, tôi đem một bức ảnh đi dự một cuộc thi. Cuộc thi kết thúc, cuối cùng tôi cũng nhận được thư của họ: tôi được giải ba!',
    '我 觉得， 有 兴趣 的 事， 做 起来 一点儿 也 不 累。|wǒ juéde, yǒu xìngqù de shì, zuò qǐlái yìdiǎnr yě bú lèi.|Tôi thấy, việc mình có hứng thú thì làm không thấy mệt chút nào.'
   ],
   qs: [
    {k: 'mc', q: 'Ai tặng người viết máy ảnh?', o: ['Bố', 'Mẹ', 'Bạn'], e: [0], x: '爸爸 送 了 我 一 个 相机: bố tặng tôi một chiếc máy ảnh.'},
    {k: 'ds', q: '我 一 开始 就 照 得 很 好。|wǒ yì kāishǐ jiù zhào de hěn hǎo.', a: false, e: [2], x: 'Bài viết 刚 开始 的 时候， 我 的 水平 不 高， 照片 都 很 难看.'},
-   {k: 'dien', q: '为了 拍 到 刚 出来 的 太阳， 有时候 我 早上 ___ 点 就 起床 去 爬 山。|wèile pāi dào gāng chūlai de tàiyáng, yǒushíhou wǒ zǎoshang ___ diǎn jiù qǐchuáng qù pá shān.', o: ['四', '六', '八'], e: [5], x: '早上 四 点 就 起床: bốn giờ sáng đã dậy.'},
+   {k: 'dien', q: '为了 拍 到 日出， 有时候 我 早上 ___ 点 就 起床 去 爬 山。|wèile pāi dào rìchū, yǒushíhou wǒ zǎoshang ___ diǎn jiù qǐchuáng qù pá shān.', o: ['四', '六', '八'], e: [5], x: '早上 四 点 就 起床: bốn giờ sáng đã dậy.'},
    {k: 'mc', q: 'Người viết đạt kết quả gì trong cuộc thi ảnh?', o: ['Giải ba', 'Giải nhất', 'Không được giải'], e: [6], x: '我 得 了 第 三 名: tôi được giải ba.'},
    {k: 'y', q: 'Đoạn văn chủ yếu nói về điều gì?', o: ['Sở thích chụp ảnh của người viết', 'Cách leo núi buổi sáng', 'Cách gửi thư điện tử'], e: [0, 7], x: 'Bài kể từ lúc có máy ảnh, cách tiến bộ, đến giải thưởng và cảm nghĩ về sở thích.'},
    {k: 'sl', q: 'Từ đoạn văn có thể đoán điều gì?', o: ['Người viết chịu khó vì sở thích của mình', 'Người viết thấy chụp ảnh rất mệt', 'Bố người viết là thợ chụp ảnh'], e: [5, 7], x: 'Người viết dậy từ bốn giờ sáng để chụp, và nói việc có hứng thú thì 一点儿 也 不 累.'}

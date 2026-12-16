@@ -15,6 +15,7 @@ window.EXT_WORDS = `
 服务员|fú wù yuán|người phục vụ|danh từ|mo
 自我|zì wǒ|bản thân, tự mình|đại từ|mo
 拍|pāi|chụp (ảnh), quay (phim); từ 拍照 (thẻ HSK 3) tách ra|động từ|mo
+日出|rì chū|mặt trời mọc, bình minh|danh từ|mo
 越南|Yuè nán|Việt Nam|tên riêng|bo
 小文|Xiǎo Wén|Tiểu Văn (tên người)|tên riêng|bo
 大明|Dà Míng|Đại Minh (tên người)|tên riêng|bo
