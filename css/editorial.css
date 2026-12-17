@@ -243,3 +243,79 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--red)
   .lvsw button{min-height:36px}
   .stat.syncchip{min-height:38px}
 }
+
+/* ================= Trang chủ theo bố cục demo (17/12/2026) =================
+   Thứ tự: mở đầu · 4 ô số liệu · 3 thẻ cấp HSK · [bài học | hôm nay học gì + lối tắt] · phần mở rộng.
+   Chữ Hán trong các khối này đều là .hz (giữ font --f-hz), chỉ đặt cỡ và màu. */
+.hed-home{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:0}
+.hed-home .hnamebar{margin-bottom:14px}
+.hed-home .hhero.hed{margin-bottom:28px}
+.hed-home .eyebrow{margin:0 0 4px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);font-weight:700}
+.hsh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:0 0 15px}
+.hsh h2{font-family:var(--f-ed);font-weight:500;font-size:clamp(22px,2.4vw,28px);line-height:1.2;margin:0;color:var(--ink)}
+.hsh a{font-size:13px;color:var(--red);font-weight:650;white-space:nowrap;text-decoration:none}
+.hsh a:hover{text-decoration:underline}
+/* 4 ô số liệu */
+.hkpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:36px}
+.hst1{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:17px 18px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.hst-l{font-size:12px;color:var(--muted);letter-spacing:.02em}
+.hst-v{font-family:var(--f-ed);font-size:28px;line-height:1.2;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.hst-v small{font-family:var(--f-ui);font-size:13px;color:var(--muted)}
+.hst-n{font-size:12px;color:var(--mint)}
+.hst-n a{color:var(--red);font-weight:650;text-decoration:none}
+/* 3 thẻ cấp */
+.hsecx{margin-bottom:36px}
+.hlvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hlv{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;transition:border-color .18s,box-shadow .18s,transform .18s;min-width:0}
+.hlv:hover{border-color:#d9c6bd;box-shadow:var(--shadow-hover);transform:translateY(-1px)}
+.hlv:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.hlv.on{border-color:#d7b8a8;box-shadow:inset 0 3px 0 var(--red)}
+.hlv-top{display:flex;justify-content:space-between;align-items:center}
+.hlv-tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mint);font-weight:750}
+.hlv.on .hlv-tag{color:var(--red)}
+.hlv-num{font-family:var(--f-ed);font-size:36px;line-height:1;color:#d9d4c9}
+.hlv-t{font-family:var(--f-ed);font-weight:500;font-size:20px;color:var(--ink)}
+.hlv-d{font-size:13px;color:var(--muted);line-height:1.5}
+.hlv-pr{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px}
+.hlv-pr strong{color:var(--ink)}
+.hlv-bar{height:5px;border-radius:10px;background:#eeece5;overflow:hidden;display:block}
+.hlv-bar i{display:block;height:100%;background:var(--mint);border-radius:10px}
+.hlv-ft{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:12px;font-size:12px;color:var(--muted)}
+.hlv-ft strong{color:var(--red);font-size:13px;white-space:nowrap}
+/* bài học + hôm nay học gì */
+.hgrid{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;align-items:start;margin-bottom:24px}
+.hpanel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
+.hlessons{display:flex;flex-direction:column}
+.hles{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 6px;border-bottom:1px solid var(--line);border-radius:8px;min-height:56px}
+.hles:last-child{border-bottom:0}
+.hles:hover{background:var(--surface-2)}
+.hles:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.hles-no{width:38px;height:38px;background:var(--surface-2);border-radius:10px;display:grid;place-items:center;color:var(--red);font-family:var(--f-ed);font-size:17px}
+.hles.on .hles-no{background:var(--red);color:#fff}
+.hles-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hles-tx b{font-size:14px;font-weight:650;color:var(--ink);overflow-wrap:anywhere}
+.hles-tx b .hz{font-size:16px;color:var(--red)}
+.hles-tx small{font-size:12px;color:var(--muted)}
+.hles-st{font-size:11px;padding:5px 9px;border-radius:20px;background:var(--mint-soft);color:var(--mint);font-weight:650;white-space:nowrap}
+.hles-st.now{background:var(--red-pale);color:var(--red)}
+.hles-st.pending{background:#f3f0e8;color:#7d6a46}
+.htipx{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.55}
+.htipx .eyebrow{display:block;margin-bottom:2px}
+.hrev{background:var(--red-pale);border:1px solid #ecd8d0;border-radius:13px;padding:16px;margin-bottom:13px}
+.hrev .cta,.hrev .entry{background:transparent;border:0;padding:0;margin:0;max-width:none;box-shadow:none}
+.hrev .bigbtn{width:100%;justify-content:center}
+.hrev .nexttitle{margin:10px 0 0}
+.hql{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.hqlk{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--surface);text-decoration:none;color:var(--ink);min-height:44px;transition:border-color .18s,background .18s;min-width:0}
+.hqlk:hover{border-color:#d9c6bd;background:#fffaf5}
+.hqlk b{font-size:13px;font-weight:650}
+.hqlk b .hz{color:var(--red)}
+.hqlk small{font-size:11.5px;color:var(--muted)}
+@media (max-width:900px){.hlvs{grid-template-columns:1fr}.hgrid{grid-template-columns:1fr}.hkpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  .hed-home .hhero.hed{margin-bottom:16px}
+  .hkpis{gap:9px;margin-bottom:26px} .hst1{padding:13px} .hst-v{font-size:24px}
+  .hsecx{margin-bottom:26px} .hlv{padding:17px} .hpanel{padding:17px}
+  .hsh h2{font-size:22px}
+}
+@media (max-width:380px){.hql{grid-template-columns:1fr}}

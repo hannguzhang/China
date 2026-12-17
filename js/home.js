@@ -43,16 +43,23 @@ register('home',root=>{
   const fmt=m=>m<60?`${m} phút`:`${Math.floor(m/60)} giờ${m%60?` ${m%60}p`:''}`;
   const tip=TIPS[Math.floor(Date.now()/864e5)%TIPS.length];
   const ns=D&&D.nextStep?D.nextStep():null;
-  /* nhãn chữ Hán nhỏ trên thẻ chuyên mục (giao diện editorial; hình minh họa nhiều màu ẩn bằng css/editorial.css) */
-  const ZH={vocab:'词汇',khoa:'课文',gram:'语法',prac:'练习',nghe:'听力'};
-  const card=(href,cls,t,sub,art)=>`<a class="hcardx ${cls}" href="${href}">${ART[art]}<span class="hcz hz" aria-hidden="true">${ZH[art]||''}</span><b>${t}</b><small>${sub}</small><span class="hgo">${ico('arrow')}</span></a>`;
-  root.innerHTML=`<div class="hwrap">
-  <aside class="hside" aria-label="Truy cập nhanh"><nav>${SIDE.map(([r,t,i])=>`<a href="#${r.split(':')[0]}" ${r.includes(':')?`data-tab="${r.split(':')[1]}"`:''} class="${r==='home'?'on':''}" ${r==='home'?'aria-current="page"':''}>${ico(i)}<span>${t}</span></a>`).join('')}</nav>
-    <div class="hside-art" aria-hidden="true">${P.LANTERNS||''}</div></aside>
-  <div class="hmain">
+  /* ---- bố cục theo bản demo editorial: mở đầu · 4 ô số liệu · 3 cấp HSK · bài học + hôm nay học gì · lối tắt ---- */
+  const L=A.lesson, cur=A.clampU(S.unit), ix=Math.max(0,UNITS.findIndex(u=>u.n===cur)), from=Math.max(0,Math.min(ix,UNITS.length-4));
+  const recent=UNITS.slice(from,from+4);
+  const uStat=n=>{if(!L)return ['pending','Chưa học'];if(L.completed(n))return ['','Hoàn thành'];if(L.finished(n))return ['','Đã qua'];if(L.started(n))return ['now','Đang học'];return ['pending','Chưa học']};
+  const uSub=u=>{if(!L)return `${u.words.length} từ`;const rq=L.required(u.n),d=rq.filter(s=>s.st==='done'||s.st==='skip').length;return `${u.words.length} từ · ${d}/${rq.length} phần`};
+  const LVD={1:['Nền tảng','Sơ cấp','Làm quen chữ Hán, pinyin và những mẫu câu đầu tiên.'],2:['Mở rộng','Sơ cấp','Mở rộng vốn từ và diễn đạt các tình huống quen thuộc.'],3:['Phát triển','Trung cấp đầu','Đọc hiểu dài hơn, giao tiếp và dùng ngữ pháp linh hoạt.']};
+  const lvs=(A.LEVELS||[]).filter(x=>A.hasLevel&&A.hasLevel(x.L));
+  const lvCard=x=>{const us=A.ALL_UNITS.filter(u=>u.L===x.L), nw=us.reduce((a,u)=>a+u.words.length,0), on=x.L===A.LEVEL, d=LVD[x.L]||['','',''];
+    return `<button type="button" class="hlv${on?' on':''}" data-lvc="${x.L}"${on?' aria-current="true"':''}><span class="hlv-top"><span class="hlv-tag">${on?'Đang học':d[0]}</span><span class="hlv-num">0${x.L}</span></span>
+      <b class="hlv-t">${esc(x.name)} · ${d[1]}</b><span class="hlv-d">${d[2]}</span>
+      ${on&&o?`<span class="hlv-pr"><span>Bài hoàn thành</span><strong>${o.unitsDone}/${o.units}</strong></span><span class="hlv-bar"><i style="width:${o.units?Math.round(o.unitsDone*100/o.units):0}%"></i></span>`:''}
+      <span class="hlv-ft"><span>${us.length} bài học · ${nw} thẻ từ</span><strong>${on?'Tiếp tục':'Chuyển sang'} →</strong></span></button>`};
+  const QL=[['bai','词汇','Học từ vựng','Theo bài, từng bước'],['hoc:khoa','课文','Bài khóa',`${khoa} bài khóa`],['nguphap','语法','Ngữ pháp',`${gram} thẻ ngữ pháp`],['quiz','练习','Luyện tập','Quiz, trò chơi, kiểm tra'],
+    ['shadow','听力','Luyện nghe','Nghe và nói đuổi theo'],['noi','口语','Luyện nói','Ghi âm, so giọng mẫu'],['dochieu','阅读','Đọc hiểu','Đoạn văn theo cấp'],['chinhta','听写','Chép chính tả','Nghe rồi viết lại']];
+  root.innerHTML=`<div class="hed-home">
    ${S.name?'':`<div class="hnamebar">${A.helloBlock?A.helloBlock():''}</div>`}
-   <div class="htop">
-    <section class="hhero hed">
+   <section class="hhero hed">
       <div class="hhero-txt">
         <p class="hhi">Chào ${S.name?esc(S.name):'bạn'}!${S.name?' <button class="linkbtn" id="rename" type="button">Đổi tên</button>':''}</p>
         <p class="eyebrow hed-eb"><span class="hz">学习</span> · Hán Ngữ 3.0 · ${esc(A.thiName||'HSK 1')}</p>
@@ -61,38 +68,36 @@ register('home',root=>{
         <div class="hacts"><button class="hcta" id="hgo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Bắt đầu học ngay</span>${ico('arrow')}</button><a class="btn h2nd" href="#bai">Xem bài học</a></div>
       </div>
       <div class="hed-art" aria-hidden="true"><span class="hed-stamp hz">汉语 · 学习</span><div class="hed-cap"><span class="hed-zi hz">你好<br>世界</span><p>Một hành trình · Ba cấp độ</p></div></div>
-    </section>
-    ${o?`<aside class="hprog" aria-labelledby="hpt"><h2 id="hpt">${ico('stat')} Tiến độ học tập</h2>
-      <div class="hring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#f1e4dc" stroke-width="11"/><circle class="hring-v" cx="60" cy="60" r="52" fill="none" stroke="#3f9f86" stroke-width="11" stroke-linecap="round" stroke-dasharray="${(R*pct/100).toFixed(1)} ${R.toFixed(1)}" transform="rotate(-90 60 60)"/></svg>
-        <div><b>${pct}%</b><small>${o.intro}/${o.total} từ đã học</small></div></div>
-      <dl class="hstat"><div><dt>Nhớ dài hạn</dt><dd>${o.mastered} <small>từ</small></dd></div><div><dt>Bài hoàn thành</dt><dd>${o.unitsDone}/${o.units}</dd></div>
-        <div><dt>Chuỗi ngày học</dt><dd>${o.streak} <small>ngày</small></dd></div><div><dt>Tổng thời gian</dt><dd>${fmt(o.minutes)}</dd></div></dl>
-      <a class="btn hmore" href="#lichsu">Xem chi tiết ${ico('arrow')}</a></aside>`:''}
-   </div>
-   <section class="hsec" aria-labelledby="hst"><div class="hsech"><h2 id="hst">Bắt đầu học ngay</h2><a href="#bai">Học theo bài ${ico('arrow')}</a></div>
-    <div class="hcards">
-     ${card('#bai','c1','Học từ vựng',`${ALLWORDS.length} từ ${A.thiName||'HSK 1'}, ${UNITS.length} bài`,'vocab')}
-     ${card('#hoc','c2','Bài khóa',`${khoa} bài khóa`,'khoa')}
-     ${card('#nguphap','c3','Ngữ pháp',`${gram} thẻ ngữ pháp`,'gram')}
-     ${card('#quiz','c4','Luyện tập','Quiz, trò chơi, kiểm tra','prac')}
-     ${card('#shadow','c5','Luyện nghe','Nghe và nói đuổi theo','nghe')}
-    </div></section>
-   <section class="hrow3">
-    <div class="hbox"><div class="hboxh"><h2>Thành tích của bạn</h2><a href="#lichsu">Xem chi tiết ${ico('arrow')}</a></div>
-      <ul class="hach"><li><b>${S.xp||0}</b><small>XP</small></li><li><b>${S.streak||0}</b><small>ngày liên tiếp</small></li><li><b>${o?o.mastered:0}</b><small>từ nhớ dài hạn</small></li>${best!=null?`<li><b>${best}</b><small>điểm kiểm tra cao nhất</small></li>`:''}</ul></div>
-    <div class="hbox htip"><div class="hboxh"><h2>Mẹo học hiệu quả</h2></div><p>“${esc(tip)}”</p></div>
-    <div class="hbox hnext"><div class="hboxh"><h2>Hôm nay học gì?</h2></div>
-      ${D?D.ctaBlock()||'<p>Bạn đã đi hết các bước gợi ý. Hãy ôn tập hoặc làm bài kiểm tra.</p>':''}</div>
+   </section>
+   ${o?`<section class="hkpis" aria-label="Tiến độ học tập">
+     <div class="hst1"><span class="hst-l">Ngày học liên tiếp</span><span class="hst-v">${o.streak} <small>ngày</small></span><span class="hst-n">${S.xp||0} XP tích lũy</span></div>
+     <div class="hst1"><span class="hst-l">Từ đã học</span><span class="hst-v">${o.intro} <small>/ ${o.total}</small></span><span class="hst-n">${pct}% · ${o.mastered} từ nhớ dài hạn</span></div>
+     <div class="hst1"><span class="hst-l">Bài hoàn thành</span><span class="hst-v">${o.unitsDone}<small>/${o.units}</small></span><span class="hst-n">${best!=null?`Điểm kiểm tra cao nhất ${best}`:esc(A.thiName||'HSK 1')}</span></div>
+     <div class="hst1"><span class="hst-l">Tổng thời gian</span><span class="hst-v">${fmt(o.minutes)}</span><span class="hst-n"><a href="#lichsu">Xem chi tiết →</a></span></div>
+   </section>`:''}
+   ${lvs.length?`<section class="hsecx" aria-labelledby="hlvh"><div class="hsh"><div><p class="eyebrow">Lộ trình của bạn</p><h2 id="hlvh">Chọn cấp độ học</h2></div><a href="#bai">Xem tất cả bài học →</a></div>
+     <div class="hlvs">${lvs.map(lvCard).join('')}</div></section>`:''}
+   <section class="hgrid">
+     <div class="hpanel" aria-labelledby="hlsh"><div class="hsh"><div><p class="eyebrow">Học tiếp</p><h2 id="hlsh">Bài học của bạn</h2></div><a href="#bai">Tất cả →</a></div>
+       <div class="hlessons">${recent.map(u=>{const [c,t]=uStat(u.n);return `<button type="button" class="hles${u.n===cur?' on':''}" data-hu="${u.n}"><span class="hles-no">${String(u.k).padStart(2,'0')}</span><span class="hles-tx"><b><span class="hz">${u.hz}</span> · ${esc(u.t)}</b><small>${uSub(u)}</small></span><span class="hles-st ${c}">${t}</span></button>`}).join('')}</div>
+       <p class="htipx"><span class="eyebrow">Mẹo học</span> “${esc(tip)}”</p></div>
+     <aside class="hpanel hnext" aria-labelledby="hnxh"><div class="hsh"><div><p class="eyebrow">Hôm nay</p><h2 id="hnxh">Hôm nay học gì?</h2></div></div>
+       <div class="hrev">${D?D.ctaBlock()||'<p>Bạn đã đi hết các bước gợi ý. Hãy ôn tập hoặc làm bài kiểm tra.</p>':''}</div>
+       <div class="hql">${QL.map(([r,z,t,d])=>`<a class="hqlk" href="#${r.split(':')[0]}"${r.includes(':')?` data-tab="${r.split(':')[1]}"`:''}><b><span class="hz">${z}</span> · ${t}</b><small>${esc(d)}</small></a>`).join('')}</div>
+     </aside>
    </section>
    ${D?`<details class="homemore"><summary>Việc cần làm hôm nay, lộ trình chi tiết, điểm cần cải thiện</summary>${D.todayBlock()}${D.pathBlock()}${D.weakBlock()}${A.curBlock?A.curBlock():''}</details>`:''}
-  </div></div>`;
-  $$('.hside a[data-tab]',root).forEach(a=>a.onclick=()=>{S.tab=a.dataset.tab;A.save()});
-  const c2=$('.hcardx.c2',root); if(c2)c2.onclick=()=>{S.tab='khoa';A.save()};
+  </div>`;
+  /* thẻ cấp: cấp đang học thì mở Học theo bài, cấp khác thì đổi cấp như nút HSK ở thanh trên (App.setLevel) */
+  $$('[data-lvc]',root).forEach(b=>b.onclick=()=>{const n=+b.dataset.lvc; if(n===A.LEVEL)location.hash='#bai'; else A.setLevel(n)});
+  /* bấm một bài: giống danh sách ở trang Học theo bài (js/lesson.js) */
+  $$('[data-hu]',root).forEach(b=>b.onclick=()=>{const n=+b.dataset.hu;S.unit=n;A.save();if(L&&!L.finished(n))L.resume(n);else location.hash='#bai'});
+  $$('.hqlk[data-tab]',root).forEach(a=>a.onclick=()=>{S.tab=a.dataset.tab;A.save()});
   /* nút ở banner dùng chung logic với nút "bước tiếp theo" (#dgo) trong ô Hôm nay học gì */
   const hg=$('#hgo',root), dg=$('#dgo',root);
   if(hg){ if(dg&&dg.textContent.trim()!=='Bắt đầu bài học tiếp theo')$('span',hg).textContent=dg.textContent.trim();
     hg.onclick=()=>{const b=$('#dgo',root); if(b){b.click();return}
-      const t=$('.hnext',root)||$('#hst',root); t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
+      const t=$('.hnext',root)||$('.hgrid',root); t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
       const f=$('.hnext [data-track], .hnext button, #nm',root); if(f)f.focus({preventScroll:true}); else location.hash='#bai'}}
   if(A.bindHello)A.bindHello(root);
   if(D)D.bind(root);
