@@ -16,6 +16,8 @@ window.EXT_WORDS = `
 自我|zì wǒ|bản thân, tự mình|đại từ|mo
 拍|pāi|chụp (ảnh), quay (phim); từ 拍照 (thẻ HSK 3) tách ra|động từ|mo
 日出|rì chū|mặt trời mọc, bình minh|danh từ|mo
+部|bù|bộ (lượng từ cho phim, sách dài)|lượng từ|mo
+份|fèn|phần, suất (lượng từ cho món ăn)|lượng từ|mo
 越南|Yuè nán|Việt Nam|tên riêng|bo
 小文|Xiǎo Wén|Tiểu Văn (tên người)|tên riêng|bo
 大明|Dà Míng|Đại Minh (tên người)|tên riêng|bo

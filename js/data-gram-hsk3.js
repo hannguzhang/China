@@ -52,7 +52,7 @@ const C3=[
  /* ---------- Bài 4 · Khách sạn và kỳ nghỉ ---------- */
  {t:'一…也 / 都 + 不 / 没: không… một… nào', bai:4, hp:'4.1', f:'一 + lượng từ + danh từ + 也 / 都 + 不 / 没 + động từ · 一点儿 + 也 / 都 + 不 + tính từ',
   d:'Phủ định hoàn toàn: "không… dù chỉ một…". 一 + lượng từ (hoặc 一点儿) là lượng nhỏ nhất; trong mẫu này nó đi với 也 / 都 và 不 / 没. 我一个人也不认识 (tôi không quen một ai). 一点儿也不冷 (chẳng lạnh chút nào).',
-  ex:[['我一个中国电影也没看过。','Tôi chưa xem một bộ phim Trung Quốc nào. (HP)'],['草原一点儿也不冷。','Thảo nguyên chẳng lạnh chút nào. (HP)'],['宾馆里一个人都没有。','Trong khách sạn không có một ai.'],['我一点儿也不累。','Tôi chẳng mệt chút nào.']],
+  ex:[['我一部中国电影也没看过。','Tôi chưa xem một bộ phim Trung Quốc nào. (HP)'],['草原一点儿也不冷。','Thảo nguyên chẳng lạnh chút nào. (HP)'],['宾馆里一个人都没有。','Trong khách sạn không có một ai.'],['我一点儿也不累。','Tôi chẳng mệt chút nào.']],
   q:[['我一口水___没喝。',['也','很','还'],'Tôi chưa uống một ngụm nước nào.'],['Câu nào đúng?',['这个菜一点儿也不好吃。','这个菜一点儿也好吃。','这个菜一点儿不也好吃。'],'Món này chẳng ngon chút nào.']]},
  {t:'A 跟 B 一样: A giống, bằng B', bai:4, hp:'4.2', f:'A + 跟 + B + 一样 (+ tính từ) · A + 跟 + B + 不一样',
   d:'So sánh bằng: A 跟 B 一样 (A giống B). Thêm tính từ sau 一样 để nói bằng nhau ở mặt nào: 这个房间跟那个房间一样大 (rộng bằng nhau). Phủ định: A 跟 B 不一样.',
@@ -390,7 +390,7 @@ const D3={
  l:[['我十点才起床了。','我十点才起床。','Câu với 才 kể việc đã xảy ra thường không có 了.']],
  q:[['就 cho thấy sớm; 7 rưỡi là muộn so với 7 giờ nên dùng 才.','都 không nói sớm hay muộn.'],['Câu với 才 kể việc đã xảy ra thường không có 了; câu nghĩa là "đã đến rồi" nên dùng 就.','就 đứng sau mốc thời gian, ngay trước động từ.']]},
 '一…也 / 都 + 不 / 没: không… một… nào':{v:'一 + lượng từ + danh từ đứng trước 也 / 都; nếu là tân ngữ thì đưa lên trước động từ: 我一个人也不认识. 不 / 没 đứng ngay trước động từ, tính từ.',k:'Khi muốn nhấn mạnh "hoàn toàn không, không chút nào".',x:'Không bỏ 不 / 没. Dùng 没 cho việc đã xảy ra và với 有; dùng 不 cho ý muốn, thói quen, tính từ.',s:'一点儿也不冷 (chẳng lạnh chút nào: phủ định hoàn toàn) – 有点儿冷 (hơi lạnh) – 冷一点儿 (lạnh hơn một chút).',
- l:[['我没看过一个中国电影也。','我一个中国电影也没看过。','Cụm 一个中国电影 đưa lên trước 也没.'],['今天一点儿也冷。','今天一点儿也不冷。','Mẫu này phải có 不 / 没.']],
+ l:[['我没看过一部中国电影也。','我一部中国电影也没看过。','Cụm 一部中国电影 đưa lên trước 也没.'],['今天一点儿也冷。','今天一点儿也不冷。','Mẫu này phải có 不 / 没.']],
  q:[['很 không dùng trong mẫu phủ định hoàn toàn; dùng 也 / 都.','还 không đi với 一口水 để phủ định hoàn toàn.'],['Mẫu này bắt buộc có 不 / 没.','不 đứng sau 也, ngay trước tính từ: 也不好吃.']]},
 'A 跟 B 一样: A giống, bằng B':{v:'跟 + B đứng trước 一样; tính từ đứng sau 一样. 不 đứng trước 一样: 跟…不一样.',k:'Khi so hai người, vật và thấy giống nhau, bằng nhau.',x:'Không thêm 很, 非常 trước tính từ sau 一样. Không dùng 没 để phủ định 一样. So hơn kém thì dùng 比.',s:'A 跟 B 一样高 (cao bằng nhau) – A 比 B 高 (cao hơn) – A 没有 B 高 (không cao bằng).',
  l:[['他跟我一样很高。','他跟我一样高。','Sau 一样 không thêm 很.'],['我的手机跟你的没一样。','我的手机跟你的不一样。','Phủ định 一样 dùng 不.']],

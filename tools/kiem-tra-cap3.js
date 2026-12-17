@@ -73,7 +73,9 @@ window.kiemTraCap3=async()=>{
     ok('danh sách ngữ pháp chỉ có thẻ HSK 3',G3.every(x=>x.g.lv===3));
     const lech=G3.filter(x=>x.unit!==u3[0].n+x.g.bai-1); ok('mỗi thẻ ngữ pháp HSK 3 xếp đúng bài giáo trình',!lech.length,lech.map(x=>`${x.g.t}: bài ${A.bn(x.unit)} ≠ ${x.g.bai}`).join(' | '));
     const muon=G3.filter(x=>x.auto>x.minU); ok('ví dụ, công thức chỉ dùng từ đã học đến bài của thẻ',!muon.length,muon.map(x=>`${x.g.t}: cần bài ${A.bn(x.auto)} (${x.by.join(' ')})`).join(' | '));
-    const la=G3.filter(x=>x.exUnknown.length||x.fUnknown.length); ok('ví dụ, công thức không có chữ ngoài danh sách thẻ',!la.length,la.map(x=>x.g.t+': '+[...x.fUnknown,...x.exUnknown.flatMap(e=>e.unknown)].join(' ')).join(' | '));
+    /* từ mở rộng đã khai trong js/data-mo-rong.js (gạch chấm, chạm xem nghĩa, không vào SRS) được phép trong ví dụ: 16/12/2026, 部 trong 我一部中国电影也没看过 */
+    const EXT=new Set((window.EXT_WORDS||'').trim().split('\n').map(l=>l.split('|')[0])), ngoai=u=>!EXT.has(u);
+    const la=G3.filter(x=>x.exUnknown.some(e=>e.unknown.some(ngoai))||x.fUnknown.some(ngoai)); ok('ví dụ, công thức không có chữ ngoài danh sách thẻ và từ mở rộng',!la.length,la.map(x=>x.g.t+': '+[...x.fUnknown,...x.exUnknown.flatMap(e=>e.unknown)].filter(ngoai).join(' ')).join(' | '));
     const bt=G3.filter(x=>x.qIssues.length); ok('bài tập chỉ dùng từ đã học đến bài của thẻ',!bt.length,bt.map(x=>x.g.t+': '+x.qIssues.map(q=>[...q.later,...q.unknown,...q.optLater].join(' ')).join(' / ')).join(' | '));
     const dc=new Set((window.GRAM_DC3||[]).flatMap(([,c])=>c)); ok('mục ôn lại = thẻ HSK 1–2 mà bảng GRAM_DC3 trỏ tới',A.gram.review.length&&A.gram.review.every(x=>(x.g.lv||1)<3&&dc.has(x.g.t)),A.gram.review.map(x=>x.g.t).join(' · '));
     history.replaceState(null,'','#nguphap');A.route();await new Promise(z=>setTimeout(z,80));

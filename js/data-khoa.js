@@ -10719,7 +10719,7 @@ window.KHOA = {
      "B|您 好， 几 位？|nín hǎo, jǐ wèi?|Xin chào, mấy người ạ?",
      "A|两 位。 我们 坐 那 张 桌子， 可以 吗？|liǎng wèi. wǒmen zuò nà zhāng zhuōzi, kěyǐ ma?|Hai người. Chúng tôi ngồi cái bàn kia được không?",
      "B|可以。 这 是 菜单， 您 先 看 一下儿。|kěyǐ. zhè shì càidān, nín xiān kàn yíxiàr.|Được ạ. Đây là thực đơn, chị xem trước một chút.",
-     "A|我们 要 这 个 鸡， 还 要 两 碗 米饭。 有 什么 饮料？|wǒmen yào zhè ge jī, hái yào liǎng wǎn mǐfàn. yǒu shénme yǐnliào?|Chúng tôi lấy món gà này, thêm hai bát cơm. Có đồ uống gì?",
+     "A|我们 要 这 份 鸡 肉， 还 要 两 碗 米饭。 有 什么 饮料？|wǒmen yào zhè fèn jīròu, hái yào liǎng wǎn mǐfàn. yǒu shénme yǐnliào?|Chúng tôi lấy phần thịt gà này, thêm hai bát cơm. Có đồ uống gì?",
      "B|饮料 都 在 这儿， 您 选 一下儿。|yǐnliào dōu zài zhèr, nín xuǎn yíxiàr.|Đồ uống đều ở đây, chị chọn một chút.",
      "A|那 个 瓶子 里 是 什么？|nà ge píngzi li shì shénme?|Trong cái chai kia là gì?",
      "B|是 茶， 里面 没有 糖。|shì chá, lǐmiàn méiyǒu táng.|Là trà, bên trong không có đường.",
@@ -10733,15 +10733,15 @@ window.KHOA = {
       "id": "b34-k2-c1",
       "q": "他们 要 了 什么？|tāmen yào le shénme?|Họ gọi gì?",
       "o": [
-       "鸡 和 两 碗 米饭|jī hé liǎng wǎn mǐfàn",
+       "鸡 肉 和 两 碗 米饭|jīròu hé liǎng wǎn mǐfàn",
        "鱼 和 一 碗 米饭|yú hé yì wǎn mǐfàn",
        "方便面|fāngbiànmiàn"
       ],
       "e": 3,
       "x": {
-       "y": "Dòng 4: 我们要这个鸡，还要两碗米饭.",
+       "y": "Dòng 4: 我们要这份鸡肉，还要两碗米饭.",
        "n": [
-        "Họ gọi gà, không phải cá, và hai bát cơm chứ không phải một.",
+        "Họ gọi thịt gà, không phải cá, và hai bát cơm chứ không phải một.",
         "Mì ăn liền xuất hiện ở bài khóa 3, không phải món gọi ở đây."
        ],
        "g": "碗 = bát (lượng từ mượn): 两碗米饭."
