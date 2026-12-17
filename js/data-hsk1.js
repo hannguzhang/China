@@ -629,7 +629,7 @@ window.HSK1_RAW = [
 坐下|zuò xia|ngồi xuống
 站|zhàn|đứng; trạm
 从|cóng|từ
-过|guò|đã từng; đi qua
+过|guò|đi qua; guo (trợ từ): đã từng
 跟|gēn|với, cùng`,`
 我 走路 去 学校。|wǒ zǒulù qù xuéxiào.|Tôi đi bộ đến trường.
 请 进来 坐 吧。|qǐng jìnlai zuò ba.|Mời vào ngồi nhé.

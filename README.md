@@ -196,4 +196,5 @@ tools/kiem-tra-luyen-hsk2.js  mở mọi màn của 3 module ở khổ đang m�
 | 14/12/2026 | `b463b61`, `3deafd0`, `b5c001a` | Sửa nội dung HSK 3 sau kiểm định (22 lỗi), thẻ 又…又…, mô tả trang, ghi chú chương trình HSK 2 |
 | 16/12/2026 | `1842366` | Hoàn thiện nội dung trước phát hành: sửa câu HSK 3 (h3hk-01, h3doc-12, 天气新闻…), thẻ 又…又…, bảng số liệu HSK 1–3 (`../docs/BAO-CAO-FINAL-POLISH-HSK3.md`) |
 | 16/12/2026 | `8171120` | Sửa nhỏ: h3doc-01 我住在十二楼, h3doc-12 拍日出 (thêm từ mở rộng 日出), bớt câu tuyệt đối trong 4 thẻ ngữ pháp HSK 3, câu hỏi b25 第一个裤子 → 先看的裤子 (`../docs/BAO-CAO-MICRO-FIX-HSK3.md`) |
-| 16/12/2026 | (chưa commit) | Sửa lượng từ: thẻ 一…也/都+不/没 我一部中国电影也没看过; b34-k2 我们要这份鸡肉 (thêm từ mở rộng 部, 份) (`../docs/BAO-CAO-MICRO-FIX-HSK3-20261216.md`) |
+| 16/12/2026 | `a19396a` | Sửa lượng từ: thẻ 一…也/都+不/没 我一部中国电影也没看过; b34-k2 我们要这份鸡肉 (thêm từ mở rộng 部, 份) (`../docs/BAO-CAO-MICRO-FIX-HSK3-20261216.md`) |
+| 17/12/2026 | (chưa commit) | Đối chiếu tài liệu giáo viên Trần Mỹ Hạnh HSK 1–3: nghĩa thẻ 过 ghi rõ guo (trợ từ): đã từng; GRAM_DC2 呢4, 的2 trỏ tới thẻ có sẵn theo tài liệu giáo viên (`../docs/BAO-CAO-DOI-CHIEU-TAI-LIEU-GIAO-VIEN-HSK1-3.md`) |

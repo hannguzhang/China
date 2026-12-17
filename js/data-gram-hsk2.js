@@ -328,9 +328,11 @@ window.GRAM_DC2=[
  ['结构助词 得、地',['Bổ ngữ trạng thái: 跑得很快','Trợ từ 地']],
  ['动态助词 过',['过: đã từng']],
  ['动态助词 着',['着: trạng thái còn đó, vừa … vừa']],
- ['语气助词 呢4',['cho:Đề cương chỉ ghi số nghĩa 呢4, văn bản trích không cho biết đó là cách dùng nào; chưa soạn để tránh đoán sai']],
+ /* 呢4, 的2: đề cương chỉ ghi số nghĩa. Cách hiểu theo tài liệu giáo viên Trần Mỹ Hạnh (Ngữ pháp HSK2, HSK 3.0, 11-2025), không phải văn bản đề cương:
+    呢 nhấn mạnh sự thật, trạng thái (外面下着雨呢); 的 cuối câu nhấn mạnh khẳng định (他会来的). Ánh xạ 17/12/2026. */
+ ['语气助词 呢4',['呢 cuối câu kể: xác nhận, "… đấy, … mà"']],
  ['语气助词 吧2、啊1',['Trợ từ 吧 khi đoán và 啊']],
- ['语气助词 的2',['cho:Đề cương chỉ ghi số nghĩa 的2; có thể là 的 cuối câu 是…的 (thẻ "Câu 是…的") nhưng chưa xác minh']],
+ ['语气助词 的2',['是…的 (2): khẳng định nhận định, thái độ']], /* thẻ này thuộc HSK 3 */
  ['基本结构类型 动补短语1',['Bổ ngữ kết quả: 写错, 听懂, 做好, 学会, 吃完']],
  ['其他结构类型 “的”字短语',['的 thay cho danh từ: 红色的, 我的']],
  ['其他结构类型 连谓短语',['Hai động từ liền nhau: 去商店买东西']],
