@@ -1,0 +1,245 @@
+/* ================= Giao diện Modern Chinese Editorial (redesign 12/2026) =================
+   Lớp phủ nạp SAU css/style.css: chỉ đổi màu, nền, viền, bo góc, bóng và chữ giao diện.
+   Theo bản mẫu han-ngu-3-modern-editorial-demo.html: nền trắng ngà, đỏ son trầm, xanh ngọc làm màu phụ,
+   card bo vừa phải, hầu như không bóng, không gradient trang trí.
+   QUY ĐỊNH: không đặt font-family / font-weight / line-height / font-size cho chữ Hán (.hz, .face .big, .prompt .big/.mid,
+   .tile.h, .tok, .chip, .gp .f, .wod .big, .xf, .heard, ...). Font chữ Hán giữ nguyên: var(--f-hz) = LXGW WenKai.
+   Bỏ lớp này = bỏ một dòng <link> trong index.html là về giao diện cũ. */
+
+/* ---------- G1. Màu, nền, chữ giao diện ---------- */
+:root{
+  --outer:#f8f7f3; --frame:#e7e5dc; --paper:#f8f7f3; --surface:#fffefa; --surface-2:#f1f0e9; --ivory:#fffefa;
+  --ink:#242923; --muted:#686e65; --line:#e7e5dc; --line-2:#d9d5c9;
+  /* --jade là màu nhấn chung của web (tên cũ): nay là đỏ son trầm */
+  --jade:#9b3937; --jade-ink:#fff; --jade-soft:#f5eae6; --deep:#792b2b;
+  --coral1:#9b3937; --coral2:#9b3937;
+  --red:#9b3937; --red-dark:#792b2b; --red-pale:#f5eae6;
+  /* màu phụ: xanh ngọc */
+  --mint:#52766b; --mint-soft:#eaf0eb; --teal:#52766b; --teal-pale:#eaf0eb;
+  --cinnabar:#a3372f; --cin-soft:#f6e6e2; --ok:#47695f; --ok-soft:#e6eee8; --gold:#8c6a3c; --gold-soft:#f3ece0;
+  --sky1:#f1f0e9; --sky2:#fffefa; --veil:#f8f7f3;
+  --shadow:0 1px 2px rgba(38,43,35,.04);
+  --shadow-hover:0 8px 28px rgba(38,43,35,.055);
+  --r-card:14px; --r-btn:10px;
+  --f-ed:"Noto Serif",Georgia,"Times New Roman",serif;   /* tiêu đề giao diện (chữ Việt); không dùng cho chữ Hán */
+}
+html,body,body::before,html:has(body.home-on),body.home-on::before{background:var(--paper)}
+body{color:var(--ink)}
+::selection{background:#ecd8d0}
+a{color:var(--red)}
+button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+/* khung: bỏ khung bo tròn nhiều lớp, trang trải phẳng trên nền ngà */
+.frame,body.lesson-on .frame,body.home-on .frame{max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;background:var(--paper)}
+@media (max-width:1320px){.frame{margin:0}}
+@media (max-width:860px){.frame{margin:0;border-width:0;border-radius:0}}
+
+/* tiêu đề trang: serif mảnh, gạch son nhỏ phía trên thay cho viền trái dày */
+/* h2.sect có thể chứa chữ Hán (tên điểm ngữ pháp, chữ của bài): GIỮ NGUYÊN font, cỡ, độ đậm, giãn chữ cũ;
+   chỉ đổi phần trang trí (bỏ viền trái dày, thêm gạch son nhỏ phía trên) */
+h2.sect{color:var(--ink);border-left:0;padding-left:0}
+h2.sect::before{content:"";display:block;width:28px;height:2px;background:var(--red);margin:0 0 12px}
+.sect2{font-family:var(--f-ed);font-weight:500;color:var(--ink)}
+.eyebrow{color:var(--red);letter-spacing:.16em;font-size:11px}
+.lead{color:var(--muted)}
+
+/* nút */
+.btn{border-radius:var(--r-btn);border-color:var(--line);background:var(--surface);color:var(--ink);transition:background .15s,border-color .15s,color .15s}
+.btn:hover{border-color:var(--line-2);background:#fff}
+.btn.primary,.bigbtn.primary,button.primary{background:var(--red);border-color:var(--red);color:#fff;box-shadow:none;text-shadow:none;filter:none}
+.btn.primary:hover{background:var(--red-dark);border-color:var(--red-dark);filter:none}
+.btn.ok{background:var(--ok-soft);color:var(--ok)}
+.btn.bad{background:var(--cin-soft);color:var(--cinnabar)}
+.seg,.lvsw{border-color:var(--line);background:var(--surface);border-radius:10px}
+.seg button.on,.lvsw button.on{background:var(--red-pale);color:var(--red)}
+select,input[type=text],input[type=search],input:not([type]),textarea{border-color:var(--line);background:var(--surface)}
+.linkbtn{color:var(--red)}
+input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--red)}
+
+/* thẻ chung: viền mảnh, bo vừa, không bóng */
+.gcard,.wcard,.gp,.slist,.note,.tcard,.hbox,.hprog,.mtable,.bub .body,.face,.namebox,.hnamebar .namebox{box-shadow:none}
+.gcard,.gp,.tcard,.hbox,.hprog{border-radius:var(--r-card);border-color:var(--line);background:var(--surface)}
+.gcard:hover,.wcard:hover{border-color:var(--line-2);transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.gcard .ghz{color:var(--red)}
+.note{border-color:var(--line);background:var(--surface)}
+.note.warn{border-color:#e3c2b8;background:var(--cin-soft)}
+.namebox{border:1px solid var(--line);border-radius:var(--r-card)}
+
+/* ---------- G2. Đầu trang, logo, menu ---------- */
+.top{background:rgba(255,254,250,.92);border-bottom:1px solid var(--line)}
+.brand>span:last-child{border-left:0;padding-left:0}
+.brand b{font-family:var(--f-ed);font-size:17px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.brand small{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+/* ô logo 汉: chỉ đổi khung và màu; chữ vẫn LXGW WenKai, cỡ và độ đậm của .mark .hz giữ như cũ */
+.mark{width:40px;height:40px;justify-content:center;border:1px solid #d7b8a8;border-radius:11px;background:#fffaf5}
+.mark .hz{color:var(--red)}
+.stat{border-color:var(--line);color:var(--muted);background:var(--surface);border-radius:999px}
+.stat b{color:var(--ink)}
+.syncchip.on{border-color:var(--ok);color:var(--ok)}
+/* máy tính: chữ xám, mục đang mở chữ son gạch chân (bỏ viên thuốc trắng) */
+.ngbtn{color:#5d635a}
+.ngbtn:hover{color:var(--red)}
+.ngmenu{border-color:var(--line);border-radius:12px;box-shadow:var(--shadow-hover);background:var(--surface)}
+.ngmenu a:hover{background:var(--surface-2);color:var(--red)}
+.ngmenu a.on{background:var(--red-pale);color:var(--red)}
+@media (min-width:768px){
+  a.ngbtn.on,.ng.on>.ngbtn{background:none;box-shadow:none;border-radius:0;padding:9px 12px;color:var(--red);font-weight:650}
+  .ng.on>.ngbtn .navl,a.ngbtn.on .navl{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+  .ngbtn[aria-expanded="true"]{background:var(--surface-2);border-radius:8px}
+}
+/* điện thoại: giữ thanh 5 nút cố định cuối màn hình, đổi sang tông mới; vùng chạm cả ô (62px) */
+@media (max-width:767.98px){
+  .top{background:var(--surface)}
+  .nav{background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -1px 0 rgba(38,43,35,.02)}
+  .ngbtn{color:#5d635a}
+  .ng.on .ngbtn,.ngbtn[aria-expanded="true"]{color:var(--red)}
+  .ng.on .ngic,.ngbtn[aria-expanded="true"] .ngic{background:var(--red-pale);color:var(--red)}
+  .ngmenu{border-radius:16px}
+  .navshade{background:rgba(36,41,35,.28)}
+}
+
+/* ---------- G3. Trang chủ ---------- */
+.hside nav{background:var(--surface);border-color:var(--line);border-radius:var(--r-card)}
+.hside a{border-radius:10px;font-size:14px}
+.hside a:hover{background:var(--surface-2)}
+.hside a.on{background:var(--red-pale);color:var(--red)}
+.hside .hic{color:#8a8f86} .hside a.on .hic{color:var(--red)}
+.hside-art{display:none}                                 /* bỏ đèn lồng trang trí */
+
+/* hero chữ (thay banner ảnh) */
+.hhero.hed{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px;align-items:stretch;min-height:0;border:0;border-radius:0;overflow:visible;background:none}
+.hed .hhero-txt{padding:10px 0 6px;gap:0;max-width:none}
+.hed .hhi{font-family:var(--f-ui);font-size:14px;font-weight:500;color:var(--muted);margin:0 0 14px}
+.hed .hhi .linkbtn{font-size:12.5px;margin-left:6px}
+.hed .hed-eb{margin:0}
+.hed .hh1{font-family:var(--f-ed);font-weight:500;font-size:clamp(34px,4.6vw,54px);line-height:1.1;letter-spacing:-.02em;color:var(--ink);margin:12px 0 14px;max-width:620px;text-shadow:none}
+.hed .hh1 em{font-style:normal;color:var(--red)}
+.hed .hslogan{font-family:var(--f-ui);font-style:normal;font-weight:400;font-size:15px;line-height:1.6;color:var(--muted);margin:0 0 22px;max-width:520px}
+.hed .hacts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hcta{background:var(--red);box-shadow:none;border-radius:var(--r-btn);padding:12px 18px;font-size:14px;font-weight:650;gap:8px;min-height:46px}
+.hcta:hover{background:var(--red-dark);box-shadow:none;transform:translateY(-1px)}
+.hcta svg:first-child{display:none}
+.hed .h2nd{min-height:46px;padding:12px 18px;font-size:14px}
+.hed-art{position:relative;overflow:hidden;background:#eee9df;border-radius:18px;min-height:240px;padding:24px;display:flex;align-items:flex-end}
+.hed-art::before,.hed-art::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hed-art::before{width:230px;height:230px;border:1px solid rgba(155,57,55,.22);right:40px;top:-72px}
+.hed-art::after{width:170px;height:170px;border:1px solid rgba(82,118,107,.30);right:70px;top:-40px}
+.hed-stamp{position:absolute;right:28px;top:24px;color:var(--red);writing-mode:vertical-rl;letter-spacing:5px}
+.hed-cap{position:relative;z-index:1}
+.hed-zi{color:#7f3d35;letter-spacing:8px;display:block}
+.hed-cap p{margin:10px 0 0;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#6f6e66}
+/* cỡ chữ Hán trang trí trong hero (phần tử mới, vẫn font LXGW WenKai, không ảnh hưởng chữ Hán cũ) */
+.hed-stamp.hz{font-size:30px}
+.hed-zi.hz{font-size:60px;line-height:1.05}
+
+.hprog{border-radius:var(--r-card)}
+.hprog h2,.hboxh h2,.hsech h2{font-family:var(--f-ed);font-weight:500;letter-spacing:-.01em}
+.hprog h2 .hic{color:var(--red)}
+.hring svg circle:first-child{stroke:#eeece5}
+.hring-v{stroke:var(--mint)}
+.hring b{font-family:var(--f-ed);font-weight:500}
+.hstat div{background:var(--surface-2);border-radius:10px}
+.hstat dd{font-family:var(--f-ed);font-weight:500;font-size:19px}
+.hsech h2{border-left:0;padding-left:0;font-size:22px}
+.hsech a,.hboxh a,.hmore{color:var(--red)}
+.hmore{border-radius:var(--r-btn)}
+
+/* thẻ chuyên mục: bỏ nền màu kẹo và hình minh họa nhiều màu, thay bằng nhãn chữ Hán nhỏ */
+.hcardx{background:var(--surface)!important;border:1px solid var(--line);border-radius:var(--r-card);min-height:132px;padding:16px 16px 18px;gap:4px}
+.hcardx>svg:first-child{display:none}
+.hcardx:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:var(--line-2)}
+.hcardx .hcz{color:var(--red);display:block;margin:0 0 10px}
+.hcardx .hcz.hz{font-size:22px}
+.hcardx b{font-size:15px;font-weight:650}
+.hcardx small{color:var(--muted);font-size:12.5px}
+.hcardx .hgo{background:none;box-shadow:none;color:var(--red);border:1px solid var(--line)}
+.hach b{font-family:var(--f-ed);font-weight:500;font-size:24px;color:var(--ink)}
+.htip p{color:var(--muted)}
+.homemore{border-color:var(--line);background:var(--surface);border-radius:var(--r-card)}
+@media (max-width:760px){
+  .hhero.hed{grid-template-columns:1fr;gap:14px}
+  .hed .hhero-txt{padding:4px 0 0}
+  .hed .hh1{font-size:clamp(30px,8.6vw,40px)}
+  .hed-art{min-height:150px;padding:18px}
+  .hed-zi.hz{font-size:46px}
+  .hed-stamp.hz{font-size:24px;right:20px;top:18px}
+  .hed .hacts>*{flex:1 1 auto;justify-content:center}
+  .hcardx{min-height:118px}
+}
+
+/* ---------- G4. Danh sách bài, màn học theo bài ---------- */
+.li{border-radius:10px}
+.li:hover{background:var(--surface-2)}
+.li.on{background:var(--surface);box-shadow:none;outline:1px solid var(--line)}
+.li .n{color:var(--red);font-family:var(--f-ed);font-weight:500}
+.mini i,.pbar i{background:var(--mint)}
+.mini,.pbar{background:#eeece5}
+.lnum{color:var(--red)}
+.lhead h1{font-family:var(--f-ed);font-weight:500}   /* chữ Hán trong h1 là span.hz có font, độ đậm riêng; không đặt letter-spacing để chữ Hán không bị kéo theo */
+.lhead h1 .hz{color:var(--red)}
+.tab.on{color:var(--red);border-bottom-color:var(--red)}
+.lvtop,body.lesson-on .lvtop{background:var(--paper)}
+.lvnav{background:linear-gradient(to top,var(--paper) 82%,rgba(248,247,243,0))}
+.curcard h2{font-family:var(--f-ed);font-weight:500}
+.dots i.f{background:var(--mint)}
+
+/* ---------- G5. Flashcard, SRS, kho từ ---------- */
+.face{border-radius:18px;border-color:var(--line);background:var(--surface)}
+.wcard{border-radius:12px;background:var(--surface)}
+.srow.on{background:var(--red-pale)}
+.say{background:var(--surface);border-color:var(--line)}
+.say:hover,.say.playing{border-color:var(--red);color:var(--red)}
+.ctag.c-thi{color:var(--ok);border-color:#b9cbc1;background:var(--ok-soft)}
+@media (max-width:600px){.flash .factions,.flash .rategrid{background:linear-gradient(to top,var(--paper) 72%,rgba(248,247,243,0))}}
+@media (max-height:480px) and (min-width:560px){.flash .factions,.flash .rategrid{background:linear-gradient(to top,var(--paper) 72%,rgba(248,247,243,0))}}
+
+/* ---------- G6. Bài khóa, ngữ pháp, hội thoại, đọc hiểu, Shadowing ---------- */
+.gp{border-radius:var(--r-card)}
+.gp .f{background:var(--red-pale);color:var(--red)}
+.bub .who{background:var(--red-pale);color:var(--red)}
+.bub.B .who{background:var(--mint-soft);color:var(--mint)}
+.bub .body{border-radius:12px;background:var(--surface)}
+.bub.on .body{border-color:var(--red);box-shadow:0 0 0 3px var(--red-pale)}
+.mtable th{background:var(--surface-2)}
+
+/* ---------- G9. Thông báo, trạng thái ---------- */
+.toast{background:var(--ink);color:var(--surface);border-radius:10px;box-shadow:var(--shadow-hover)}
+@media (prefers-reduced-motion:reduce){.hcta:hover,.hcardx:hover,.gcard:hover,.wcard:hover{transform:none}}
+
+/* bố cục khối đầu trang chủ: hero chiếm trọn chiều ngang, ô tiến độ thành một hàng bên dưới (như banner cũ) */
+@media (min-width:641px){
+  .htop:has(.hed){grid-template-columns:minmax(0,1fr)!important}
+  .htop:has(.hed) .hprog{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"h h h" "r s m";column-gap:22px;row-gap:8px;align-items:center}
+  .htop:has(.hed) .hprog h2{grid-area:h} .htop:has(.hed) .hring{grid-area:r;width:104px;height:104px;margin:0}
+  .htop:has(.hed) .hstat{grid-area:s;grid-template-columns:repeat(4,minmax(0,1fr))} .htop:has(.hed) .hmore{grid-area:m;padding:0 18px}
+}
+@media (min-width:641px) and (max-width:860px){.htop:has(.hed) .hprog{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"h h" "r s" "m m"} .htop:has(.hed) .hstat{grid-template-columns:1fr 1fr}}
+
+/* ---------- bổ sung G5–G9 ---------- */
+.hed-eb .hz{font-size:13px;letter-spacing:.08em}
+.rbtn{border-radius:12px}
+.rbtn.r-easy,.rsum .r-easy{background:#e9edf2}
+.srsbar span{border-color:var(--line);background:var(--surface)}
+.fex{background:var(--surface-2);border-color:var(--line)}
+.shdock{background:rgba(255,254,250,.96);border-radius:var(--r-card);box-shadow:var(--shadow-hover)}
+.entry{background:var(--surface);border-radius:var(--r-card)}
+/* G8. Tiến độ, lịch sử: ô số liệu serif như demo, lịch học theo thang xanh ngọc */
+.kpi{border-radius:var(--r-card);box-shadow:none;background:var(--surface)}
+.kpi small{color:var(--muted);letter-spacing:.1em}
+.kpi b{font-family:var(--f-ed);font-weight:500;color:var(--ink)}
+.hm-wrap{border-radius:var(--r-card)}
+.hm-cell{background:#eeece5}
+.hm-cell.l1{background:#cfdcd5}.hm-cell.l2{background:#9fb9ae}.hm-cell.l3{background:#6f9286}.hm-cell.l4{background:#47695f}
+.lg-day{color:var(--red)}
+@media (max-width:760px){
+  .hed-art{min-height:184px}
+  .hed-stamp.hz{font-size:20px;letter-spacing:3px}
+  .hed .hh1{font-size:clamp(28px,8vw,40px)}
+}
+
+/* G10. Vùng chạm trên điện thoại: nút chọn cấp HSK và nút Đồng bộ ở thanh trên cao tối thiểu 38px (trước: 30px, 34px).
+   Chỉ đổi chiều cao, không đổi chữ; chữ Hán không nằm trong các nút này. */
+@media (max-width:760px){
+  .lvsw button{min-height:36px}
+  .stat.syncchip{min-height:38px}
+}

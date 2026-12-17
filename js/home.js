@@ -43,20 +43,24 @@ register('home',root=>{
   const fmt=m=>m<60?`${m} phút`:`${Math.floor(m/60)} giờ${m%60?` ${m%60}p`:''}`;
   const tip=TIPS[Math.floor(Date.now()/864e5)%TIPS.length];
   const ns=D&&D.nextStep?D.nextStep():null;
-  const card=(href,cls,t,sub,art)=>`<a class="hcardx ${cls}" href="${href}">${ART[art]}<b>${t}</b><small>${sub}</small><span class="hgo">${ico('arrow')}</span></a>`;
+  /* nhãn chữ Hán nhỏ trên thẻ chuyên mục (giao diện editorial; hình minh họa nhiều màu ẩn bằng css/editorial.css) */
+  const ZH={vocab:'词汇',khoa:'课文',gram:'语法',prac:'练习',nghe:'听力'};
+  const card=(href,cls,t,sub,art)=>`<a class="hcardx ${cls}" href="${href}">${ART[art]}<span class="hcz hz" aria-hidden="true">${ZH[art]||''}</span><b>${t}</b><small>${sub}</small><span class="hgo">${ico('arrow')}</span></a>`;
   root.innerHTML=`<div class="hwrap">
   <aside class="hside" aria-label="Truy cập nhanh"><nav>${SIDE.map(([r,t,i])=>`<a href="#${r.split(':')[0]}" ${r.includes(':')?`data-tab="${r.split(':')[1]}"`:''} class="${r==='home'?'on':''}" ${r==='home'?'aria-current="page"':''}>${ico(i)}<span>${t}</span></a>`).join('')}</nav>
     <div class="hside-art" aria-hidden="true">${P.LANTERNS||''}</div></aside>
   <div class="hmain">
    ${S.name?'':`<div class="hnamebar">${A.helloBlock?A.helloBlock():''}</div>`}
    <div class="htop">
-    <section class="hhero hban-on"><img class="hban" src="img/banner.webp?v=20261213a" alt="" width="2000" height="750" decoding="async" fetchpriority="high">
+    <section class="hhero hed">
       <div class="hhero-txt">
         <p class="hhi">Chào ${S.name?esc(S.name):'bạn'}!${S.name?' <button class="linkbtn" id="rename" type="button">Đổi tên</button>':''}</p>
-        <h1 class="hh1">Hán Ngữ 3.0</h1>
-        <p class="hslogan">Học tiếng Trung dễ dàng hơn,<br>hiệu quả hơn mỗi ngày!</p>
-        <button class="hcta" id="hgo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Bắt đầu học ngay</span>${ico('arrow')}</button>
+        <p class="eyebrow hed-eb"><span class="hz">学习</span> · Hán Ngữ 3.0 · ${esc(A.thiName||'HSK 1')}</p>
+        <h1 class="hh1">Học tiếng Trung,<br><em>từng bước vững vàng.</em></h1>
+        <p class="hslogan">Từ vựng, ngữ pháp, bài khóa, nghe, đọc và nói theo lộ trình HSK 1–3, học đều mỗi ngày một chút.</p>
+        <div class="hacts"><button class="hcta" id="hgo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Bắt đầu học ngay</span>${ico('arrow')}</button><a class="btn h2nd" href="#bai">Xem bài học</a></div>
       </div>
+      <div class="hed-art" aria-hidden="true"><span class="hed-stamp hz">汉语 · 学习</span><div class="hed-cap"><span class="hed-zi hz">你好<br>世界</span><p>Một hành trình · Ba cấp độ</p></div></div>
     </section>
     ${o?`<aside class="hprog" aria-labelledby="hpt"><h2 id="hpt">${ico('stat')} Tiến độ học tập</h2>
       <div class="hring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#f1e4dc" stroke-width="11"/><circle class="hring-v" cx="60" cy="60" r="52" fill="none" stroke="#3f9f86" stroke-width="11" stroke-linecap="round" stroke-dasharray="${(R*pct/100).toFixed(1)} ${R.toFixed(1)}" transform="rotate(-90 60 60)"/></svg>
