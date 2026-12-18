@@ -319,3 +319,44 @@ input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--red)
   .hsh h2{font-size:22px}
 }
 @media (max-width:380px){.hql{grid-template-columns:1fr}}
+
+/* ================= Tinh chỉnh mobile (18/12/2026) =================
+   Chỉ trong media query màn hẹp: desktop không đổi. Không đụng font chữ Hán (.hz giữ --f-hz). */
+/* A. Tiêu đề hero: bỏ khoảng đệm phải 30% còn sót từ banner cũ (style.css, ≤640px) đã làm "vàng." rơi xuống một dòng riêng.
+   Đủ chỗ thì 2 dòng; màn quá hẹp thì 3 dòng cân đối, không để một từ đứng riêng (text-wrap:balance). */
+@media (max-width:640px){
+  .hed .hh1{padding-right:0}
+}
+@media (max-width:760px){
+  .hed .hh1{max-width:none;text-wrap:balance}
+}
+/* B. Ô minh họa: thấp hơn khoảng 18% (184px → 150px), chữ Hán, dấu dọc và hai vòng tròn thu nhỏ theo cùng tỷ lệ */
+@media (max-width:760px){
+  .hed-art{min-height:150px;padding:16px}
+  .hed-zi.hz{font-size:42px}
+  .hed-stamp.hz{top:14px;right:18px}
+  .hed-art::before{width:189px;height:189px;right:33px;top:-59px}
+  .hed-art::after{width:139px;height:139px;right:57px;top:-33px}
+}
+/* C. Ô số liệu: giữ 2 cột, số và dòng ghi chú co và xuống dòng trong ô thay vì tràn */
+@media (max-width:760px){
+  .hst1{min-width:0}
+  .hst-v{font-size:clamp(20px,6.2vw,24px);overflow-wrap:anywhere}
+  .hst-l,.hst-n{overflow-wrap:anywhere}
+}
+/* D. Thanh dưới và bàn phím: khi đang gõ vào ô chữ, ẩn thanh điều hướng cố định để nó không nổi lên che ô nhập phía trên bàn phím iPhone;
+   ô nhập khi cuộn tới chừa khoảng trống phía dưới bằng chiều cao thanh dưới + vùng an toàn. */
+@media (max-width:767.98px){
+  body:has(:is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=button]):not([type=submit]),textarea,select):focus) .nav{display:none}
+  input,textarea,select{scroll-margin-bottom:calc(var(--tabh,62px) + env(safe-area-inset-bottom,0px) + 16px)}
+  /* thanh dưới cao --tabh + 1px viền trên: chừa đủ để cuối trang không nằm dưới thanh (trước thiếu 1px) */
+  body{padding-bottom:calc(var(--tabh,62px) + 1px + env(safe-area-inset-bottom,0px))}
+}
+/* E. Thanh trên màn ≤400px: thu khoảng đệm ngang của các ô (12px → 8px) và khoảng cách (6px → 4px) để
+   "Đã đồng bộ · 45 ngày · 320 từ" vẫn nằm cùng hàng với logo; cỡ chữ và chiều cao vùng chạm giữ nguyên.
+   Số liệu rất lớn thì các ô tự xuống một hàng riêng, canh phải, không chồng, không tràn. */
+@media (max-width:400px){
+  .top .stats{gap:4px}
+  .top .stat{padding-left:8px;padding-right:8px}
+  .top .syncchip svg{width:13px;height:13px}
+}
