@@ -786,6 +786,7 @@ select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid 
 .ztype{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
 .ztype small{color:var(--muted)}
 .ztype.on{border-color:var(--jade);background:var(--jade-soft)}
+.ztype:disabled{opacity:.55;cursor:not-allowed}
 .dform{display:flex;flex-direction:column;gap:10px}
 .dform textarea{resize:vertical;font-size:20px}
 .dfb .msg{display:flex;flex-direction:column;gap:8px;min-width:0;overflow-wrap:anywhere}
@@ -1140,7 +1141,7 @@ h2.sect{font-weight:700;color:var(--ink);font-size:clamp(22px,2.8vw,28px);letter
 .wcard .ctag{margin-top:4px}
 .fcap,.lvcap{margin:6px 0 2px;text-align:center}
 .kcap{margin:6px 0 0}
-.kcard .ctag{margin-top:4px}
+.kcard .ctag{margin-top:4px;white-space:normal;max-width:100%}
 .gp h3 .ctag,.lvgram .sect .ctag{vertical-align:middle;margin-left:4px}
 .gmr{font-size:13px;color:var(--muted);margin:4px 0 0}
 .thitoggle{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;white-space:nowrap;flex-shrink:0}

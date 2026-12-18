@@ -139,6 +139,12 @@ function qaRounds(n){
 }
 const TYPES=[['mix','Tổng hợp','Trộn mọi dạng'],['cv','Trung → Việt','Nhìn chữ, chọn nghĩa'],['vc','Việt → Trung','Nhìn nghĩa, chọn chữ'],['tf','Đúng / Sai','Chữ và nghĩa có khớp không'],['pic','Nhìn hình','Nhìn hình, chọn chữ'],['fill','Điền từ','Chọn từ cho chỗ trống'],['qa','Đối đáp','Ghép câu hỏi với câu trả lời']];
 const Z={type:'mix',n:10,scope:'unit'};
+/* dạng không có dữ liệu ở cấp đang học: kho hình và câu điền từ hiện chỉ dựng từ từ vựng HSK 1 */
+let ZNA=null;
+function zNA(){
+  if(!ZNA){ZNA=new Set();if(!A.hskPools.PICT.length)ZNA.add('pic');if(!A.hskBuild().some(q=>q.sec==='r'&&q.part===3&&q.blank))ZNA.add('fill')}
+  return ZNA;
+}
 function zWords(){
   if(Z.scope==='all')return ALLWORDS;
   if(Z.scope==='unit')return A.unitWords();
@@ -160,17 +166,18 @@ A.register('quiz',root=>{A.setMain(root);quizHome(root)});
 function quizHome(root){
   A.cleanup();
   const us=A.unitSelect(()=>quizHome(root)), cnt=zWords().length;
+  const na=zNA(); if(na.has(Z.type))Z.type='mix';
   root.innerHTML=`<h2 class="sect">Mini quiz</h2><p class="lead">Chọn phạm vi, dạng bài và số câu. Trả lời ở đây chỉ để luyện: không đổi mức nhớ, trả lời sai một từ đã học thì từ đó được đưa vào hàng ôn.</p>
   <div class="ctrl"><span>Phạm vi</span><div class="seg" id="zs">${[['unit','Theo bài'],['all',`Cả ${ALLWORDS.length} từ`],['seen','Từ đã học và hay sai']].map(([k,l])=>`<button data-v="${k}" class="${Z.scope===k?'on':''}">${l}</button>`).join('')}</div></div>
   ${Z.scope==='unit'?us.html:''}
   <div class="ctrl"><span>Số câu</span><div class="seg" id="zn">${[5,10,20,50].map(k=>`<button data-v="${k}" class="${Z.n===k?'on':''}">${k}</button>`).join('')}</div></div>
-  <div class="ztypes" id="zt">${TYPES.map(([k,l,d])=>`<button class="ztype ${Z.type===k?'on':''}" data-v="${k}" aria-pressed="${Z.type===k}"><b>${l}</b><small>${d}</small></button>`).join('')}</div>
-  <p class="meta">${cnt} từ trong phạm vi.${['qa','mix'].includes(Z.type)&&Z.scope!=='all'?' Câu đối đáp luôn lấy từ toàn bộ cấp 1.':''} Nếu không đủ dữ liệu, số câu sẽ ít hơn.</p>
+  <div class="ztypes" id="zt">${TYPES.map(([k,l,d])=>`<button class="ztype ${Z.type===k?'on':''}" data-v="${k}" aria-pressed="${Z.type===k}"${na.has(k)?' disabled':''}><b>${l}</b><small>${na.has(k)?'Hiện chỉ có ở HSK 1':d}</small></button>`).join('')}</div>
+  <p class="meta">${cnt} từ trong phạm vi.${['qa','mix'].includes(Z.type)&&Z.scope!=='all'?' Câu đối đáp luôn lấy từ toàn bộ cấp 1.':''} Nếu không đủ dữ liệu, số câu sẽ ít hơn.${na.size?' Dạng Nhìn hình và Điền từ hiện chỉ có ở HSK 1, nên ở cấp này bị tắt.':''}</p>
   ${Z.scope==='seen'&&cnt<4?'<p class="note">Bạn chưa học đủ từ bằng flashcard. Hãy chọn phạm vi khác.</p>':''}
   <div class="row l"><button class="btn primary" id="zgo" ${cnt<4?'disabled':''}>${ICON.play} Bắt đầu</button></div>`;
   if(Z.scope==='unit')us.bind();
   const on=(id,f)=>$(id).onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;f(b.dataset.v);quizHome(root)};
-  on('#zs',v=>Z.scope=v); on('#zn',v=>Z.n=+v); on('#zt',v=>Z.type=v);
+  on('#zs',v=>Z.scope=v); on('#zn',v=>Z.n=+v); on('#zt',v=>{if(!na.has(v))Z.type=v});
   $('#zgo').onclick=()=>zStart(root);
 }
 function zStart(root){
