@@ -126,10 +126,34 @@ function fillRounds(n,inScope){
     out.push({word:right,xs:s,prompt:`<div class="q">Chọn từ điền vào chỗ trống</div><div class="mid">${esc(q.q.h)}</div><div class="q">${esc(s.m)}</div>`,
       options:shuffle([right,...ds]).map(x=>({ok:x.h===right.h,w:x,html:hz(x.h)})),reveal:`${hz(esc(s.h))} ${esc(s.p)}`,after:()=>speak(s.h)});
   }
+  /* phạm vi hẹp (một bài) ít khi có từ được đề chọn làm chỗ trống: lấy thêm thẳng từ các chỗ trống hợp lệ của phạm vi,
+     từ nhiễu thuộc 3 nhóm khác nhóm đáp án và không có sẵn trong câu, như bảng từ của đề */
+  if(out.length<n){const FL=A.hskPools.FILL;
+    for(const c of shuffle(A.hskFillCands(inScope))){if(out.length>=n)break;if(seen.has(c.s.h))continue;
+      const ds=[];for(const g of shuffle(FL.filter(g=>g.k!==c.cat))){if(ds.length>=3)break;
+        const d=shuffle(g.w.filter(x=>!c.s.h.includes(x.h)&&!shareHan(x.h,c.w.h)&&!ds.some(o=>shareHan(o.h,x.h))))[0];if(d)ds.push(d)}
+      if(ds.length<3)continue;seen.add(c.s.h);
+      let cur=0,at=0;c.s.tokens.forEach((x,k)=>{const p=c.s.h.indexOf(x,cur);if(k===c.i)at=p;cur=p+x.length});
+      const shown=c.s.h.slice(0,at)+'（　）'+c.s.h.slice(at+c.w.h.length), right=c.w, s=c.s;
+      out.push({word:right,xs:s,prompt:`<div class="q">Chọn từ điền vào chỗ trống</div><div class="mid">${esc(shown)}</div><div class="q">${esc(s.m)}</div>`,
+        options:shuffle([right,...ds]).map(x=>({ok:x.h===right.h,w:x,html:hz(x.h)})),reveal:`${hz(esc(s.h))} ${esc(s.p)}`,after:()=>speak(s.h)});
+    }}
   return out;
 }
+/* Đối đáp: kho hỏi – đáp của đúng cấp đang học. HSK 1: kho của đề HSK 1 (như trước). HSK 2: kho nối câu hỏi – câu trả lời
+   của đề HSK 2 (js/exam-hsk2.js). HSK 3: 23 cặp đọc P1 của đề HSK 3 (data-exam-hsk3.js), mỗi cặp có loại câu hỏi.
+   Câu nhiễu khác loại với câu hỏi; "怎么样" và hỏi ý kiến, câu có/không và câu nhờ vả coi là cùng loại vì câu trả lời dễ hợp lẫn nhau. */
+const FAM3={when:'time',where:'place',yn:'state'}, GRP3={opin:'state',ask:'yn'};
+let QAP=null;
+function qaPool(){
+  if(QAP)return QAP;
+  if(A.LEVEL===2&&A.hsk2Pools){const P=A.hsk2Pools();if(P.QA.length>=4)return QAP={QA:P.QA,clash:P.clash,src:'kho hỏi – đáp của đề HSK 2'}}
+  if(A.LEVEL===3&&A.hsk3Pools){const R=A.hsk3Pools().R1.map(x=>({q:x.q,a:x.a,g:GRP3[x.kind]||x.kind,fam:FAM3[x.kind]||x.kind,m:x.q.m+' → '+x.a.m}));
+    if(R.length>=4)return QAP={QA:R,clash:(x,y)=>x.g===y.g||x.a.h===y.a.h||x.q.h===y.q.h,src:'kho hỏi – đáp của đề HSK 3'}}
+  return QAP={QA:A.hskPools.QA,clash:A.hskPools.clash,src:'toàn bộ cấp 1'};
+}
 function qaRounds(n){
-  const {QA,clash}=A.hskPools;
+  const {QA,clash}=qaPool();
   return sample(QA,Math.min(n,QA.length)).map(x=>{const ds=[];
     for(const y of shuffle([...QA])){if(ds.length>=3)break;if(!clash(x,y)&&!ds.some(d=>d.a.h===y.a.h))ds.push(y)}
     let os=[];
@@ -167,14 +191,18 @@ function quizHome(root){
   A.cleanup();
   const us=A.unitSelect(()=>quizHome(root)), cnt=zWords().length;
   const na=zNA(); if(na.has(Z.type))Z.type='mix';
+  /* dạng Nhìn hình / Điền từ: báo trước nếu phạm vi đang chọn không có từ nào dùng được, thay vì để bấm Bắt đầu rồi mới báo */
+  const zk={pic:'Nhìn hình',fill:'Điền từ'}[Z.type];
+  const thieu=!!zk&&cnt>=4&&(()=>{const ws=zWords();if(Z.type==='pic')return !ws.some(w=>A.hskPools.PICT.includes(w));const set=new Set(ws.map(w=>w.h));return !A.hskFillCands(w=>set.has(w.h)).length})();
   root.innerHTML=`<h2 class="sect">Mini quiz</h2><p class="lead">Chọn phạm vi, dạng bài và số câu. Trả lời ở đây chỉ để luyện: không đổi mức nhớ, trả lời sai một từ đã học thì từ đó được đưa vào hàng ôn.</p>
   <div class="ctrl"><span>Phạm vi</span><div class="seg" id="zs">${[['unit','Theo bài'],['all',`Cả ${ALLWORDS.length} từ`],['seen','Từ đã học và hay sai']].map(([k,l])=>`<button data-v="${k}" class="${Z.scope===k?'on':''}">${l}</button>`).join('')}</div></div>
   ${Z.scope==='unit'?us.html:''}
   <div class="ctrl"><span>Số câu</span><div class="seg" id="zn">${[5,10,20,50].map(k=>`<button data-v="${k}" class="${Z.n===k?'on':''}">${k}</button>`).join('')}</div></div>
   <div class="ztypes" id="zt">${TYPES.map(([k,l,d])=>`<button class="ztype ${Z.type===k?'on':''}" data-v="${k}" aria-pressed="${Z.type===k}"${na.has(k)?' disabled':''}><b>${l}</b><small>${na.has(k)?'Hiện chỉ có ở HSK 1':d}</small></button>`).join('')}</div>
-  <p class="meta">${cnt} từ trong phạm vi.${['qa','mix'].includes(Z.type)&&Z.scope!=='all'?' Câu đối đáp luôn lấy từ toàn bộ cấp 1.':''} Nếu không đủ dữ liệu, số câu sẽ ít hơn.${na.size?' Dạng Nhìn hình và Điền từ hiện chỉ có ở HSK 1, nên ở cấp này bị tắt.':''}</p>
+  <p class="meta">${cnt} từ trong phạm vi.${['qa','mix'].includes(Z.type)&&Z.scope!=='all'?' Câu đối đáp luôn lấy từ '+qaPool().src+'.':''} Nếu không đủ dữ liệu, số câu sẽ ít hơn.${na.size?' Dạng Nhìn hình và Điền từ hiện chỉ có ở HSK 1, nên ở cấp này bị tắt.':''}</p>
   ${Z.scope==='seen'&&cnt<4?'<p class="note">Bạn chưa học đủ từ bằng flashcard. Hãy chọn phạm vi khác.</p>':''}
-  <div class="row l"><button class="btn primary" id="zgo" ${cnt<4?'disabled':''}>${ICON.play} Bắt đầu</button></div>`;
+  ${thieu?`<p class="note">Phạm vi này chưa có từ nào dùng được cho dạng ${zk}. Hãy chọn bài khác hoặc phạm vi “Cả ${ALLWORDS.length} từ”.</p>`:''}
+  <div class="row l"><button class="btn primary" id="zgo" ${cnt<4||thieu?'disabled':''}>${ICON.play} Bắt đầu</button></div>`;
   if(Z.scope==='unit')us.bind();
   const on=(id,f)=>$(id).onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;f(b.dataset.v);quizHome(root)};
   on('#zs',v=>Z.scope=v); on('#zn',v=>Z.n=+v); on('#zt',v=>{if(!na.has(v))Z.type=v});

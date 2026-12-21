@@ -255,7 +255,11 @@ E.more=(w,ex)=>{const e2=exampleOf(w.h,ex?[ex.h]:[]);
   const body=row('Ghi nhớ',wordNote(w.h))+(ex?row('Câu trên thẻ',`<div class="xgl">${gloss(ex.raw)}</div>`)+row('Cấu trúc',pointRow(ex.raw)):'')+(e2?row('Ví dụ khác',line(e2.raw,e2.p,e2.m)):'');
   return body?`<div class="xpl"><details><summary>Giải thích thêm</summary>${body}</details></div>`:''};
 /* hỏi – đáp: q, a có {h,p}; m nghĩa; fam loại câu hỏi */
-const FAM={time:'Câu hỏi về thời gian nên câu trả lời phải là thời gian.',place:'Câu hỏi về nơi chốn nên câu trả lời phải nói nơi chốn.',who:'Câu hỏi 谁 nên câu trả lời phải là người.',num:'Câu hỏi về số lượng, tuổi, giá nên câu trả lời phải có con số.',choice:'Câu hỏi lựa chọn 还是 nên trả lời bằng một trong hai bên.',what:'Câu hỏi 什么 nên câu trả lời phải nói rõ là gì.',which:'Câu hỏi 哪 nên câu trả lời phải chỉ ra cái nào.',state:'Câu hỏi có / không hoặc hỏi tình trạng, câu trả lời phải đáp đúng điều được hỏi.'};
+const FAM={time:'Câu hỏi về thời gian nên câu trả lời phải là thời gian.',place:'Câu hỏi về nơi chốn nên câu trả lời phải nói nơi chốn.',who:'Câu hỏi 谁 nên câu trả lời phải là người.',num:'Câu hỏi về số lượng, tuổi, giá nên câu trả lời phải có con số.',choice:'Câu hỏi lựa chọn 还是 nên trả lời bằng một trong hai bên.',what:'Câu hỏi 什么 nên câu trả lời phải nói rõ là gì.',which:'Câu hỏi 哪 nên câu trả lời phải chỉ ra cái nào.',state:'Câu hỏi có / không hoặc hỏi tình trạng, câu trả lời phải đáp đúng điều được hỏi.',
+  why:'Câu hỏi lý do (为什么, 怎么 + việc đã xảy ra) nên câu trả lời phải nêu lý do.',how:'Câu hỏi cách làm (怎么 + động từ) nên câu trả lời phải nói làm thế nào, đi bằng gì.',
+  how2:'Câu hỏi 怎么样 nên câu trả lời phải nhận xét, đánh giá.',ill:'Câu hỏi về sức khỏe nên câu trả lời phải nói bị làm sao.',name:'Câu hỏi họ tên nên câu trả lời phải nói họ hoặc tên.',
+  price:'Câu hỏi giá tiền nên câu trả lời phải có số tiền.',long:'Câu hỏi 多长时间 nên câu trả lời phải nói một khoảng thời gian.',
+  opin:'Câu hỏi ý kiến (你觉得…怎么样) nên câu trả lời phải nêu nhận xét.',ask:'Câu nhờ vả, đề nghị (能…吗) nên câu trả lời phải nhận lời hoặc từ chối.'};
 E.qa=(x,o={})=>{const pick=o.pick&&o.pick.h!==x.a.h?o.pick:null;
   return frame(o.ok,line(x.q.h,x.q.p,'')+line(x.a.h,x.a.p,x.m),
     row('Vì sao đúng',FAM[x.fam]||'')+(pick?row('Bạn chọn',`<span class="hz">${A.tap(pick.h)}</span><div class="xgl">${gloss(pick.h)}</div>Câu này không trả lời điều được hỏi.`):'')

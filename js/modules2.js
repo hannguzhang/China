@@ -214,6 +214,15 @@ function mkPools(thi){
   const STATE=SENTS.filter(s=>!/？/.test(s.h)&&!/^(没有|不|是|对|好|有|在|嗯|那|去过)/.test(s.h)).flatMap(s=>CATS.map(c=>{const hit=[...new Set(s.tokens.filter(t=>c.w.some(w=>w.h===t)))];return hit.length===1?{s,c,key:WMAP.get(hit[0])}:null}).filter(Boolean));
   return {WMAP,words,PICT,VERBISH,PSET,PKEY,CATS,FILL,FILLCAT,DLGS,okL,QA,WHO_W,personAns,FOODV,clash,pictIn,DPAIRS,SENTS,FSENTS,SPIC,STATE};
 }
+/* chỗ trống hợp lệ cho từ x ở vị trí i của câu s (Đọc P3): chỉ một từ trong nhóm của x đặt vừa chỗ đó */
+function fillSlot(FC,s,x,i){
+  return s.tokens.filter(y=>y===x).length===1
+    &&i>0&&!OPEN_PREV.has(s.tokens[i-1])&&!OPEN_NEXT.has(s.tokens[i+1])
+    /* ngay sau đại từ, cả danh từ lẫn từ chỉ thời gian đều đặt được (我爸爸是… / 我晚上是…) */
+    &&!(PRON.has(s.tokens[i-1])&&['noun','time'].includes(FC.get(x)))
+    /* trước 点/岁/个…, sau 星期: số và từ để hỏi (七 / 几) đều đặt được */
+    &&!(['number','qword'].includes(FC.get(x))&&(NUMSLOT.has(s.tokens[i+1])||s.tokens[i-1]==='星期'));
+}
 const POOLS={}, WALL=new Map(ALLWORDS.map(w=>[w.h,w]));
 /* buildHsk và các hàm phụ đọc kho qua các biến dưới đây; usePools(thi) đổi sang kho của chế độ đang làm */
 let WMAP,words,PICT,VERBISH,PSET,PKEY,CATS,FILL,FILLCAT,DLGS,okL,QA,WHO_W,personAns,FOODV,clash,pictIn,DPAIRS,SENTS,FSENTS,SPIC,STATE;
@@ -284,12 +293,7 @@ function buildHsk(thi){
     const items=[],cats=new Set();
     for(const s of shuffle(FSENTS.filter(s=>!used.has(s.h)))){
       if(items.length>=5)break;
-      const cand=s.tokens.map((x,i)=>[x,i]).filter(([x,i])=>FILLCAT.has(x)&&!cats.has(FILLCAT.get(x))&&s.tokens.filter(y=>y===x).length===1
-        &&i>0&&!OPEN_PREV.has(s.tokens[i-1])&&!OPEN_NEXT.has(s.tokens[i+1])
-        /* ngay sau đại từ, cả danh từ lẫn từ chỉ thời gian đều đặt được (我爸爸是… / 我晚上是…) */
-        &&!(PRON.has(s.tokens[i-1])&&['noun','time'].includes(FILLCAT.get(x)))
-        /* trước 点/岁/个…, sau 星期: số và từ để hỏi (七 / 几) đều đặt được */
-        &&!(['number','qword'].includes(FILLCAT.get(x))&&(NUMSLOT.has(s.tokens[i+1])||s.tokens[i-1]==='星期')));
+      const cand=s.tokens.map((x,i)=>[x,i]).filter(([x,i])=>FILLCAT.has(x)&&!cats.has(FILLCAT.get(x))&&fillSlot(FILLCAT,s,x,i));
       if(!cand.length)continue;
       const [x,i]=cand[rand(cand.length)];
       if(items.some(o=>o.s.h.includes(x)||s.h.includes(o.w.h)))continue;
@@ -331,6 +335,10 @@ function checkHsk(Q){
   ['l3','r1','r2','r3'].forEach(k=>{const qs=Q.filter(q=>q.sec+q.part===k),a=qs.map(q=>q.opts.findIndex(o=>o.ok));if(new Set(a).size!==a.length)err.push(`Phần ${k}: hai câu cùng một đáp án`)});
   return err;
 }
+/* mọi chỗ trống hợp lệ (cùng quy tắc Đọc P3) có từ được điền thỏa inScope; Mini quiz dùng khi một bài có ít câu điền từ */
+A.hskFillCands=inScope=>{const P=POOLS[false],out=[];
+  P.FSENTS.forEach(s=>s.tokens.forEach((x,i)=>{const w=P.WMAP.get(x);if(w&&P.FILLCAT.has(x)&&inScope(w)&&fillSlot(P.FILLCAT,s,x,i))out.push({s,w,i,cat:P.FILLCAT.get(x)})}));
+  return out};
 A.examBuild=buildExam; A.examRun=examRun; A.hskBuild=buildHsk; A.hskCheck=checkHsk; A.hskPools=POOLS[false]; A.hskPoolsFor=usePools; /* modules3.js (trò chơi) đọc A.hskPools: kho đầy đủ như trước */
 
 const PNAME={l1:'Nghe · Phần 1',l2:'Nghe · Phần 2',l3:'Nghe · Phần 3',l4:'Nghe · Phần 4',r1:'Đọc · Phần 1',r2:'Đọc · Phần 2',r3:'Đọc · Phần 3',r4:'Đọc · Phần 4'};
