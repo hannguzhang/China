@@ -79,7 +79,7 @@ function mergeState(L,R){
     o.gotu={...b,...a,sai}}
   const days={...(R.days||{})};
   for(const [d,v] of Object.entries(L.days||{})){
-    const r=days[d]; days[d]=r?{xp:Math.max(v.xp||0,r.xp||0),...mergeMin(v,r),k0:Math.min(v.k0??Infinity,r.k0??Infinity),k:Math.max(v.k||0,r.k||0)}:{...v};
+    const r=days[d]; days[d]=r?{xp:Math.max(v.xp||0,r.xp||0),...mergeMin(v,r),nw:Math.max(+v.nw||0,+r.nw||0),ms:Math.max(+v.ms||0,+r.ms||0),k0:Math.min(v.k0??Infinity,r.k0??Infinity),k:Math.max(v.k||0,r.k||0)}:{...v};
     if(!isFinite(days[d].k0))days[d].k0=days[d].k||0;
   }
   o.days=days;
@@ -130,7 +130,7 @@ const docRef=()=>db.collection('users').doc(SY.user.uid);
 /* đưa kết quả gộp vào S; gộp lại với S hiện tại vì người học có thể vừa học thêm trong lúc chờ mạng */
 function apply(m){const f=mergeState(S,m);if(JSON.stringify(f)===JSON.stringify(S))return;applying=true;try{for(const k of Object.keys(S))delete S[k];Object.assign(S,f);save()}finally{applying=false}A.renderStats()}
 async function pull(first){
-  if(!SY.user)return; lastPull=Date.now(); setStatus('syncing');
+  if(!SY.user||(A.isReplaced&&A.isReplaced()))return; lastPull=Date.now(); setStatus('syncing');
   try{
     const snap=await docRef().get();
     const remote=snap.exists?snap.data().state:null;
@@ -144,7 +144,7 @@ async function pull(first){
   }catch(e){applying=false;setStatus('error',friendly(e))}
 }
 async function push(now){
-  if(!SY.user)return;
+  if(!SY.user||(A.isReplaced&&A.isReplaced()))return;                  // vừa khôi phục / xóa tiến độ: không gửi bản cũ lên lại
   clearTimeout(pushT);
   const run=async()=>{
     setStatus('syncing');

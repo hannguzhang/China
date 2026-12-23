@@ -169,7 +169,7 @@ function overview(){
   const learning=c.learning+c['learning-due']+c.review+c.due+c.overdue;
   const minutes=Object.values(S.days||{}).reduce((a,d)=>a+(d.min||0),0);
   const intro=total-c.new;
-  return {streak:S.streak||0,minutes,learning,mastered:c.mastered,intro,total,pct:Math.round(intro/total*100),unitsDone:UNITS.filter(u=>unitDone(u.n)).length,units:UNITS.length};
+  return {streak:A.streakNow(),minutes,learning,mastered:c.mastered,intro,total,pct:Math.round(intro/total*100),unitsDone:UNITS.filter(u=>unitDone(u.n)).length,units:UNITS.length};
 }
 function fmtMin(m){if(m<60)return `${m} phút`;const h=Math.floor(m/60);return `${h} giờ${m%60?` ${m%60} phút`:''}`}
 function weakSentences(){

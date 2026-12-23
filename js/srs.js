@@ -89,7 +89,8 @@ function rate(h,rating){
   const before=card(h), wasNew=before.state==='new';
   const c=schedule(before,rating,t);
   S.review[h]=c; S.box[h]=boxFrom(c);
-  if(wasNew)today().n++;
+  const td=today(); if(wasNew)td.n++;
+  if(A.dayRec){const r=A.dayRec();r.nw=Math.max((+r.nw||0)+(wasNew?1:0),td.n);if(c.state==='mastered'&&before.state!=='mastered')r.ms=(+r.ms||0)+1}
   save();
   return c;
 }

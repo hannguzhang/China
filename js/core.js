@@ -29,7 +29,8 @@ const hasLevel=L=>ALL_UNITS.some(u=>u.L===L);
 const KEY='hanngu30-hsk-v2';
 /* level, unitBy: tùy chọn theo máy (như giọng đọc). Có sẵn giá trị mặc định để khi gộp đồng bộ, bản của máy này luôn thắng. */
 const S={xp:0,streak:0,last:'',box:{},unit:1,prev:false,rate:0.85,fmode:'hv',best:{},exams:[],speak:{},wrote:{},tab:'vocab',name:'',log:[],days:{},level:1,unitBy:{}};
-try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+let stored=null;                                      // chuỗi tiến độ tab này đọc / ghi lần cuối (mốc để biết tab nào đã đổi gì)
+try{stored=localStorage.getItem(KEY);Object.assign(S,JSON.parse(stored||'{}'))}catch(e){}
 const LEVEL=hasLevel(+S.level)?+S.level:1;
 const UNITS=ALL_UNITS.filter(u=>u.L===LEVEL);
 const ALLWORDS = UNITS.flatMap(u=>u.words);
@@ -47,7 +48,47 @@ const bn=n=>{const u=BYN.get(+n);return u?u.k:n};
 /* nhãn bài kèm cấp khi bài thuộc cấp khác cấp đang học (ví dụ thẻ ôn "Cả HSK 1 + 2") */
 const bTag=n=>{const u=BYN.get(+n);if(!u)return 'Bài '+n;return (u.L!==LEVEL?(LEVELS.find(x=>x.L===u.L)||{}).name+' · ':'')+'Bài '+u.k};
 if(!inLevel(S.unit))S.unit=inLevel((S.unitBy||{})[LEVEL])?+S.unitBy[LEVEL]:FIRST;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} if(W.onAppSave)W.onAppSave()}
+/* ---------- mở web ở nhiều tab ----------
+   Mỗi tab giữ một bản S trong bộ nhớ. Trước khi ghi, tab xem tab khác đã ghi gì chưa: có thì nhận vào rồi mới ghi, nên không tab nào đè mất tiến độ của tab kia.
+   So từng phần (S.review, S.days…) với bản lưu gần nhất mà tab này biết: chỉ một bên đổi thì lấy bên đó (kể cả khi bên đó xóa mục), cả hai cùng đổi thì gộp bằng mergeState (js/sync.js).
+   Cấp và bài đang mở là của riêng từng tab. Khôi phục từ file hoặc xóa tiến độ thì THAY cả bản (đổi mốc REPLACED): các tab khác tải lại, không gộp. */
+const REPLACED='hanngu30-thay-ban', OWN=['level','unit','unitBy','prev','tab'];
+const readKey=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+let epoch=readKey(REPLACED), frozen=false, changed=false;
+const isReplaced=()=>frozen||readKey(REPLACED)!==epoch;
+/* tab này sắp thay cả bản tiến độ rồi tải lại trang: từ đây không ghi S cũ nữa */
+function freeze(){frozen=true}
+function markReplaced(){frozen=true;try{localStorage.setItem(REPLACED,Date.now()+'-'+Math.random().toString(36).slice(2,8))}catch(e){}}
+/* nhận bản do tab khác ghi vào S; trả về true nếu có nhận */
+function takeStored(){
+  const raw=readKey(KEY); if(raw===null||raw===stored)return false;
+  let inc; try{inc=JSON.parse(raw)}catch(e){return false} if(!inc||typeof inc!=='object')return false;
+  const old={...S}; let base={}, both=null; try{base=JSON.parse(stored||'{}')}catch(e){}
+  const same=(x,y)=>JSON.stringify(x)===JSON.stringify(y), merge=W.App&&W.App.mergeState;
+  for(const k of new Set([...Object.keys(S),...Object.keys(inc)])){
+    if(OWN.includes(k)||same(inc[k],base[k]))continue;                    // của riêng tab, hoặc tab kia không đổi phần này
+    if(same(S[k],base[k])||!merge){if(k in inc)S[k]=inc[k];else delete S[k];continue}
+    both=both||merge(old,inc); if(both[k]!==undefined)S[k]=both[k];
+  }
+  stored=raw; changed=true;
+  return true;
+}
+function save(){
+  if(isReplaced()){if(!frozen){frozen=true;location.reload()}return}
+  takeStored();
+  try{const s=JSON.stringify(S);localStorage.setItem(KEY,s);stored=s}catch(e){}
+  if(W.onAppSave)W.onAppSave();
+}
+/* tab khác vừa ghi, hoặc quay lại tab này: cập nhật số liệu; quay lại trang chủ / Lịch sử / danh sách bài thì vẽ lại cho đúng.
+   Không ghi và không vẽ lại lúc hai cửa sổ cùng hiện, để hai tab không gọi qua gọi lại nhau. */
+function checkTabs(back){
+  if(frozen)return; if(isReplaced()){frozen=true;location.reload();return}
+  takeStored(); renderStats();
+  if(back&&changed){changed=false;const a=document.activeElement;if(['','#home','#lichsu','#bai'].includes(location.hash)&&!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))route()}
+}
+W.addEventListener('storage',e=>{if(e.key===KEY||e.key===REPLACED)checkTabs(false)});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkTabs(true)});
+W.addEventListener('pageshow',e=>{if(e.persisted)checkTabs(true)});
 /* đổi cấp: nhớ bài đang học của cấp cũ, mở bài đã nhớ của cấp mới, rồi tải lại trang (các mô-đun đọc dữ liệu cấp lúc tải) */
 function setLevel(L){
   L=+L; if(L===LEVEL||!hasLevel(L))return false;
@@ -66,16 +107,21 @@ const $$=(s,el=document)=>[...el.querySelectorAll(s)];
 const box=w=>{const c=S.review&&S.review[w.h];if(!c||c.state==='new')return 0;if(c.state==='learning')return 1;if(c.state==='mastered')return 5;return c.interval>=7?3:2};
 const unit=()=>uOf(clampU(S.unit));
 function dayStr(d){return d.toLocaleDateString('en-CA')}
-/* ---------- nhật ký học: theo ngày (XP, phút, từ mới) và từng hoạt động ---------- */
+/* chuỗi ngày đang còn: S.streak chỉ đổi khi có XP, nên nghỉ quá một ngày (chưa học hôm nay lẫn hôm qua) thì chuỗi đã đứt, hiện 0 */
+const streakNow=()=>{const y=new Date();y.setDate(y.getDate()-1);return (S.last||'')>=dayStr(y)?+S.streak||0:0};
+/* ---------- nhật ký học: theo ngày và từng hoạt động ----------
+   days[ngày] = {xp, min, nw: số từ mới học lần đầu trong ngày, ms: số từ lên mức nhớ dài hạn trong ngày}; nw và ms do srs.rate đếm, tính mọi cấp.
+   Dữ liệu trước 23/12/2026 có k0, k (số từ nhớ dài hạn của cấp đang mở, đầu và cuối ngày): vẫn giữ nhưng không dùng, vì đổi cấp là sai. */
 /* số từ "đã thuộc" dùng chung cho thanh trên cùng, trang chủ và Lịch sử: số từ nhớ dài hạn theo SRS (khoảng ôn ≥ 21 ngày) */
 const knownCount=()=>W.App&&W.App.srs?W.App.srs.counts().mastered:0;
 function dayRec(){
   const d=dayStr(new Date());
   if(!S.days||typeof S.days!=='object')S.days={};
-  if(!S.days[d]){const k=knownCount();S.days[d]={xp:0,min:0,k0:k,k};}
+  if(!S.days[d])S.days[d]={xp:0,min:0,nw:0,ms:0};
   return S.days[d];
 }
-function touchDay(){const r=dayRec();r.k=knownCount();return r}
+/* từ mới của một ngày; S.srsDay là bộ đếm giới hạn từ mới của hôm nay, dùng khi bản ghi ngày chưa có nw */
+const newWords=d=>Math.max(+((S.days||{})[d]||{}).nw||0,S.srsDay&&S.srsDay.d===d?+S.srsDay.n||0:0);
 function logAct(label,detail,xp){
   if(!Array.isArray(S.log))S.log=[];
   S.log.push({t:Date.now(),a:String(label).slice(0,80),d:detail?String(detail).slice(0,120):'',x:Math.round(xp||0)});
@@ -86,16 +132,16 @@ function addXP(n,label,detail){
   S.xp+=n;
   const today=dayStr(new Date()), y=new Date(); y.setDate(y.getDate()-1);
   if(S.last!==today){S.streak = S.last===dayStr(y) ? S.streak+1 : 1; S.last=today}
-  const r=touchDay(); r.xp+=n;
+  const r=dayRec(); r.xp+=n;
   if(label)logAct(label,detail,n);
   save(); renderStats(); toast(`+${n} XP`);
 }
 /* đếm phút học: mỗi phút trang đang mở và có thao tác trong 2 phút gần nhất thì cộng 1 phút */
 let lastInput=Date.now();
 ['pointerdown','keydown','touchstart','scroll'].forEach(ev=>W.addEventListener(ev,()=>{lastInput=Date.now()},{passive:true}));
-setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-lastInput<120000){const r=touchDay();W.App.addMin?W.App.addMin(r):r.min++;save()}},60000);
+setInterval(()=>{if(document.visibilityState==='visible'&&Date.now()-lastInput<120000){const r=dayRec();W.App.addMin?W.App.addMin(r):r.min++;save()}},60000);
 function renderStats(){
-  $('#sXp').textContent=S.xp; $('#sStreak').textContent=S.streak;
+  $('#sXp').textContent=S.xp; $('#sStreak').textContent=streakNow();
   $('#sKnown').textContent=knownCount();
   const kt=$('#sKnownTotal'); if(kt)kt.textContent='/ '+ALLWORDS.length;
 }
@@ -517,7 +563,7 @@ function helloBlock(){
   const h=new Date().getHours(), hi=h<11?'Chào buổi sáng':h<14?'Chào buổi trưa':h<18?'Chào buổi chiều':'Chào buổi tối';
   const r=(S.days||{})[dayStr(new Date())], y=new Date(); y.setDate(y.getDate()-1);
   let line;
-  if(r&&r.xp>0) line=`Hôm nay bạn đã học ${r.min||0} phút, được ${r.xp} XP${r.k-r.k0>0?` và thuộc thêm ${r.k-r.k0} từ`:''}.`;
+  if(r&&r.xp>0) line=`Hôm nay bạn đã học ${r.min||0} phút, được ${r.xp} XP${r.ms>0?` và thuộc thêm ${r.ms} từ`:''}.`;
   else if(S.streak>0&&S.last===dayStr(y)) line=`Học một chút hôm nay để giữ chuỗi ${S.streak} ngày nhé!`;
   else line='Hôm nay mình học gì nào?';
   const last=(S.log||[]).slice(-1)[0];
@@ -601,7 +647,7 @@ function pic(h,size=64){
   return `<span class="pic" style="--ps:${size}px" aria-hidden="true">${e.map(x=>`<img src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/${twCode(x)}.svg" alt="${x}" loading="lazy" draggable="false" onerror="this.replaceWith(document.createTextNode(this.alt))">`).join('')}</span>`;
 }
 
-W.App={bTag,LEVEL,LEVELS,ALL_UNITS,ALL_WORDS,KNOWN_WORDS,KNOWN_SENTS,uOf,inLevel,clampU,bn,FIRST,LASTN,setLevel,hasLevel,levelName,levelOnly:(name,ls)=>{if(ls)ONLY[name]=ls;else delete ONLY[name]},helloBlock,bindHello,curBlock,UNITS,EMOJI,pic,dayStr,knownCount,ago,logAct,KEY,route:()=>route(),ALLWORDS,ALLSENTS,S,save,$,$$,box,unit,addXP,renderStats,toast,rand,shuffle,sample,esc,toneOf,retone,baseSyl,pyHTML,pyPlain,pyKeys,
+W.App={bTag,LEVEL,LEVELS,ALL_UNITS,ALL_WORDS,KNOWN_WORDS,KNOWN_SENTS,uOf,inLevel,clampU,bn,FIRST,LASTN,setLevel,hasLevel,levelName,levelOnly:(name,ls)=>{if(ls)ONLY[name]=ls;else delete ONLY[name]},helloBlock,bindHello,curBlock,UNITS,EMOJI,pic,dayStr,knownCount,streakNow,dayRec,newWords,isReplaced,freeze,markReplaced,ago,logAct,KEY,route:()=>route(),ALLWORDS,ALLSENTS,S,save,$,$$,box,unit,addXP,renderStats,toast,rand,shuffle,sample,esc,toneOf,retone,baseSyl,pyHTML,pyPlain,pyKeys,
   unitWords,unitSents,distract,near,pyKey,sampleDistinct,mastery,ICON,speak,tts,voices:()=>({main:zhVoice,all:zhVoices.slice()}),TTS_CTX,audioSession,canAuto,voiceWarn,voicePicker,bindPicker,listen,stopListen,SR,scoreSpeech,bestMatch,markHTML,recogWarn,strip,
   cleanup,setKey:f=>keyHandler=f,addTimer:t=>timers.push(t),setRaf:r=>raf=r,onCleanup:f=>cleanups.push(f),
   main,setMain,showResult,runMC,menu,listenBtns,bindListen,unitSelect,register,start,mkSent};

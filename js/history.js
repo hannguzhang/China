@@ -11,7 +11,7 @@ A.register('lichsu',root=>{
 function weekStart(d){const x=new Date(d);const wd=(x.getDay()+6)%7;x.setDate(x.getDate()-wd);x.setHours(0,0,0,0);return x}
 function sumDays(from,to){
   let xp=0,min=0,words=0,days=0;
-  for(const [k,r] of Object.entries(S.days||{})){const d=new Date(k+'T00:00:00');if(d>=from&&d<=to){xp+=r.xp||0;min+=r.min||0;words+=Math.max(0,(r.k||0)-(r.k0||0));if((r.xp||0)>0||(r.min||0)>0)days++}}
+  for(const [k,r] of Object.entries(S.days||{})){const d=new Date(k+'T00:00:00');if(d>=from&&d<=to){xp+=r.xp||0;min+=r.min||0;words+=A.newWords(k);if((r.xp||0)>0||(r.min||0)>0)days++}}
   return {xp,min,words,days};
 }
 function level(r){const x=r?(r.xp||0):0;return x<=0?0:x<20?1:x<50?2:x<100?3:4}
@@ -50,14 +50,14 @@ function logList(){
 function histView(root,msg){
   const today=new Date(); today.setHours(0,0,0,0);
   const wk=sumDays(weekStart(today),new Date()), all=sumDays(new Date(0),new Date());
-  const tr=(S.days||{})[dayStr(new Date())]||{xp:0,min:0,k:0,k0:0};
+  const tr=(S.days||{})[dayStr(new Date())]||{xp:0,min:0};
   root.innerHTML=`<h2 class="sect">Lịch sử học${S.name?` của ${esc(S.name)}`:''}</h2>
   <p class="lead">Mọi hoạt động được lưu tự động trên trình duyệt này. Muốn chuyển sang máy khác hoặc giữ phòng khi mất dữ liệu, hãy tải file sao lưu ở cuối trang.</p>
   ${msg||''}
   <div class="kpis">
-    <div class="kpi"><small>Hôm nay</small><b>${tr.min||0}<em> phút</em></b><span>${tr.xp||0} XP · ${Math.max(0,(tr.k||0)-(tr.k0||0))} từ mới</span></div>
+    <div class="kpi"><small>Hôm nay</small><b>${tr.min||0}<em> phút</em></b><span>${tr.xp||0} XP · ${A.newWords(dayStr(new Date()))} từ mới</span></div>
     <div class="kpi"><small>Tuần này</small><b>${wk.min}<em> phút</em></b><span>${wk.xp} XP · ${wk.words} từ mới · ${wk.days}/7 ngày</span></div>
-    <div class="kpi"><small>Chuỗi ngày học</small><b>${S.streak}<em> ngày</em></b><span>Tổng ${all.days} ngày đã học</span></div>
+    <div class="kpi"><small>Chuỗi ngày học</small><b>${A.streakNow()}<em> ngày</em></b><span>Tổng ${all.days} ngày đã học</span></div>
     <div class="kpi"><small>Nhớ dài hạn</small><b>${knownCount()}<em> / ${ALLWORDS.length} từ</em></b><span>Tổng ${S.xp} XP · ${all.min} phút</span></div>
   </div>
   <div class="sec"><h3>Lịch học 20 tuần gần đây</h3>${heatmap()}</div>
@@ -77,7 +77,7 @@ function histView(root,msg){
   $('#wipe').onclick=()=>{
     $('#wipeconfirm').innerHTML=`<div class="note warn">Toàn bộ XP, từ đã thuộc và lịch sử trên máy này (và bản đồng bộ trên mạng nếu bạn đang đăng nhập) sẽ bị xóa và không lấy lại được (trừ khi bạn có file sao lưu). <div class="row l" style="margin-top:8px"><button class="btn bad" id="wipeyes">Xóa hết</button><button class="btn" id="wipeno">Giữ lại</button></div></div>`;
     $('#wipeno').onclick=()=>$('#wipeconfirm').innerHTML='';
-    $('#wipeyes').onclick=async()=>{try{if(A.syncWipe)await A.syncWipe()}catch(e){} try{localStorage.removeItem(KEY)}catch(e){} location.hash='home'; location.reload()};
+    $('#wipeyes').onclick=async()=>{A.freeze();try{if(A.syncWipe)await A.syncWipe()}catch(e){} try{localStorage.removeItem(KEY)}catch(e){} A.markReplaced(); location.hash='home'; location.reload()};
   };
 }
 
@@ -103,7 +103,7 @@ function restorePick(root,file){
       <div class="row l" style="margin-top:8px"><button class="btn primary" id="rsyes">Khôi phục</button><button class="btn" id="rsno">Hủy</button></div></div>`;
     $('#rsno').onclick=()=>{box.innerHTML='';$('#rs').value=''};
     $('#rsyes').onclick=()=>{
-      try{localStorage.setItem(KEY,JSON.stringify(st));sessionStorage.setItem('hn30-restored',st.name||'1')}
+      try{localStorage.setItem(KEY,JSON.stringify(st));sessionStorage.setItem('hn30-restored',st.name||'1');A.markReplaced()}
       catch(e){box.innerHTML='<div class="note warn">Trình duyệt chặn lưu dữ liệu (có thể đang ở tab ẩn danh), nên chưa khôi phục được.</div>';return}
       location.hash='lichsu'; location.reload();
     };
