@@ -66,12 +66,12 @@ function mergeState(L,R){
   o.schemaVersion=Math.max(+L.schemaVersion||1,+R.schemaVersion||1);
   if(L.srsDay||R.srsDay){const a=L.srsDay||{d:'',n:0},b=R.srsDay||{d:'',n:0};o.srsDay=a.d===b.d?{d:a.d,n:Math.max(a.n,b.n)}:(a.d>b.d?a:b)}
   if(L.sh||R.sh)o.sh={...(R.sh||{}),...(L.sh||{}),best:maxMap((L.sh||{}).best,(R.sh||{}).best)};
-  /* luyện HSK 2 và HSK 3 (js/luyen-hsk2.js; HSK 3 dùng khóa hk3, doc3, sd3): tùy chọn theo máy hiện tại; câu shadowing đã luyện và từ đánh dấu hợp lại;
+  /* luyện HSK 2, HSK 3, HSK 4 (js/luyen-hsk2.js; HSK 3 dùng khóa hk3, doc3, sd3, HSK 4 dùng hk4, doc4, sd4): tùy chọn theo máy hiện tại; câu shadowing đã luyện và từ đánh dấu hợp lại;
      lần học gần nhất lấy mốc mới hơn; bài đang học theo máy có lần học gần hơn của module đó */
   if(L.h2l||R.h2l){const a=L.h2l||{},b=R.h2l||{},ta=a.at||{},tb=b.at||{},sp={...(b.sp||{})},arr=x=>Array.isArray(x)?x:[];
     for(const [k,v] of Object.entries(a.sp||{})){const mine=arr(v);sp[k]=[...mine,...arr(sp[k]).filter(i=>!mine.includes(i))]}
     const h={...b,...a,at:maxMap(ta,tb),nw:{...(b.nw||{}),...(a.nw||{})},sp};
-    for(const k of ['hk','doc','sd','hk3','doc3','sd3'])if((+tb[k]||0)>(+ta[k]||0)&&b[k])h[k]=b[k];
+    for(const k of ['hk','doc','sd','hk3','doc3','sd3','hk4','doc4','sd4'])if((+tb[k]||0)>(+ta[k]||0)&&b[k])h[k]=b[k];
     o.h2l=h}
   /* Gõ từ theo nghĩa (js/gotu.js): chế độ theo máy hiện tại; mỗi từ giữ lần sai và lần đúng mới nhất của cả hai máy */
   if(L.gotu||R.gotu){const a=L.gotu||{},b=R.gotu||{},sai={},arr=x=>Array.isArray(x)?x:[0,0];

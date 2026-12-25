@@ -28,17 +28,22 @@ function vocabStat(n){
     /* thẻ thêm ở B3 (w.b3) không làm bài đã học hết từ cũ trở lại "đang học"; vẫn vào SRS như từ mới */
     done:!!l.vdone||ws.every(w=>R().status(w.h)!=='new'||w.b3),moi:ws.filter(w=>w.b3&&R().status(w.h)==='new').length};
 }
+/* cấp của các thẻ ôn lại: "HSK 1", "HSK 1, 3" (bài HSK 4 ôn thẻ của cả ba cấp trước) */
+const onLv=n=>'HSK '+[...new Set((A.uOf(n).on||[]).map(w=>w.L||1))].sort().join(', ');
+/* phần có trong bài: bài chưa có bài khóa, chưa có ngữ pháp thì không ghi các phần đó */
+const coKhoa=n=>!A.khoa||A.khoa.has(n), coNghe4=n=>coKhoa(n)||!!(window.NGHE4&&window.NGHE4[n]);
+const finalDesc=n=>['Từ vựng',(A.gram?A.gram.forUnit(n).length:0)||coKhoa(n)?'ngữ pháp':'','nghe',coKhoa(n)?'đọc':''].filter(Boolean).join(', ');
 /* các giai đoạn của một bài: st = none | doing | done; opt = tùy chọn */
 function stages(n){
   const v=vocabStat(n), g=A.gram?A.gram.forUnit(n).length:0, games=['match','speed','vc','mem','lorder','tone'].filter(k=>doneN(`${k}-${n}`)).length, lis=['lword','lsent','lfill','lcomp'].filter(k=>doneN(`${k}-${n}`)).length, spk=['word','sent','khoa'].filter(k=>doneN(`spk${k}-${n}`)).length, fb=(S.best||{})['final-'+n];
-  const out=[{k:'vocab',t:'Từ vựng',d:(v.seen?`Đã xem ${v.seen}/${v.total} từ · đã nhớ ${v.known} · cần ôn ${v.need}`:v.srs?`${v.srs}/${v.total} từ đã học (theo lịch ôn)`:`${v.total} từ`)+((A.uOf(n).on||[]).length?` · ôn lại ${A.uOf(n).on.length} từ HSK 1`:'')+(v.done&&v.moi?` · có ${v.moi} từ mới bổ sung`:''),st:v.done?'done':skipped(n,'vocab')?'skip':v.seen||v.srs?'doing':'none'}];
+  const out=[{k:'vocab',t:'Từ vựng',d:(v.seen?`Đã xem ${v.seen}/${v.total} từ · đã nhớ ${v.known} · cần ôn ${v.need}`:v.srs?`${v.srs}/${v.total} từ đã học (theo lịch ôn)`:`${v.total} từ`)+((A.uOf(n).on||[]).length?` · ôn lại ${A.uOf(n).on.length} từ ${onLv(n)}`:'')+(v.done&&v.moi?` · có ${v.moi} từ mới bổ sung`:''),st:v.done?'done':skipped(n,'vocab')?'skip':v.seen||v.srs?'doing':'none'}];
   /* bài chưa có bài khóa (bài HSK 2 đang biên soạn) thì không có bước Bài khóa, như bài không có ngữ pháp */
   if(!A.khoa||A.khoa.has(n))out.push({k:'khoa',t:'Bài khóa',d:`${A.khoa?A.khoa.kinds(n):`${window.KHOA[n].texts.length} bài khóa`}, ${A.khoa?A.khoa.nq(n):0} câu hỏi riêng`,st:doneN('khoa-'+n)?'done':skipped(n,'khoa')?'skip':get(n).ti||get(n).ks?'doing':'none'});
   if(g)out.push({k:'gram',t:'Ngữ pháp',d:`${Object.keys(get(n).gq||{}).length&&!doneN('gram-'+n)?`${Object.keys(get(n).gq).length}/`:''}${g} điểm`,st:doneN('gram-'+n)?'done':skipped(n,'gram')?'skip':get(n).gi||Object.keys(get(n).gq||{}).length?'doing':'none'});
   out.push({k:'game',t:'Trò chơi từ vựng',d:games?`Đã chơi ${games} trò`:'Chọn 2 trò bạn thích',st:games>=2?'done':games?'doing':'none',opt:true},
-    {k:'listen',t:'Luyện nghe',d:`${lis}/4 cấp`,st:lis===4?'done':lis?'doing':'none',opt:true},
-    {k:'speak',t:'Luyện nói',d:'Từ, câu, đoạn bài khóa',st:spk||A.uOf(n).sents.some(s=>(S.speak||{})[s.h]!=null)?'done':'none',opt:true},
-    {k:'final',t:'Kiểm tra cuối bài',d:fb!=null?`Tốt nhất ${fb}%`:'Từ vựng, ngữ pháp, nghe, đọc',st:doneN('final-'+n)?'done':'none',opt:true},
+    {k:'listen',t:'Luyện nghe',d:`${lis}/${coNghe4(n)?4:3} cấp`,st:lis>=(coNghe4(n)?4:3)?'done':lis?'doing':'none',opt:true},
+    {k:'speak',t:'Luyện nói',d:coKhoa(n)?'Từ, câu, đoạn bài khóa':'Từ, câu',st:spk||A.uOf(n).sents.some(s=>(S.speak||{})[s.h]!=null)?'done':'none',opt:true},
+    {k:'final',t:'Kiểm tra cuối bài',d:fb!=null?`Tốt nhất ${fb}%`:finalDesc(n),st:doneN('final-'+n)?'done':'none',opt:true},
     {k:'end',t:'Tổng kết bài',d:get(n).fin?'Đã xem tổng kết':'Sau khi xong phần bắt buộc',st:get(n).fin?'done':'none',last:true});
   /* chưa đến lượt: phần bắt buộc đứng trước chưa xong và cũng chưa bỏ qua (kể cả phần này đang học dở) */
   let ok=true; out.forEach(s=>{s.prog=s.st!=='none'; if(!ok&&(s.st==='none'||s.st==='doing'))s.st='lock'; if(!s.opt&&!s.last&&s.st!=='done'&&s.st!=='skip')ok=false});
@@ -117,5 +122,5 @@ A.register('bai',root=>{
   /* bấm một bài: vào học ngay ở chỗ đang dở; bài đã xong thì mở lộ trình của bài đó */
   $$('[data-u]',root).forEach(b=>b.onclick=()=>{const n=+b.dataset.u;S.unit=n;save();if(finished(n)){A.route()}else resume(n)});
 });
-A.lesson={shell,STX:ST,get,put,stages,required,finished,completed,started,nextStage,vocabStat,allowed,guard,aim,openStage,goStage,skipStages,confirmBox,resume,goto};
+A.lesson={shell,finalDesc,onLv,STX:ST,get,put,stages,required,finished,completed,started,nextStage,vocabStat,allowed,guard,aim,openStage,goStage,skipStages,confirmBox,resume,goto};
 })();

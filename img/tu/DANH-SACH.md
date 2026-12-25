@@ -2,7 +2,7 @@
 
 Nguồn: tác giả web tạo bằng AI (Google Gemini). Tên file: mã Unicode từng chữ.
 
-Đã có **29/1092** từ, còn thiếu **1063**. Đặt tên hình mới theo cột Số: `<số>_<pinyin>.png`. Số 1–540 là HSK 1 (bài 1–22), từ 541 là HSK 2 (bài 23–32), từ 645 là HSK 3 (bài 33–50).
+Đã có **29/2060** từ, còn thiếu **2031**. Đặt tên hình mới theo cột Số: `<số>_<pinyin>.png`. Số 1–540 là HSK 1 (bài 1–22), từ 541 là HSK 2 (bài 23–32), từ 645 là HSK 3 (bài 33–50), từ 1093 là HSK 4 (bài 51–90).
 
 | Số | Bài | Từ | Pinyin | Nghĩa | Hình |
 |---|---|---|---|---|---|
@@ -48,7 +48,7 @@ Nguồn: tác giả web tạo bằng AI (Google Gemini). Tên file: mã Unicode 
 | 040 | 2 | 十 | shí | mười |  |
 | 041 | 2 | 零 | líng | số không |  |
 | 042 | 2 | 百 | bǎi | trăm |  |
-| 043 | 2 | 两 | liǎng | hai (dùng trước lượng từ) |  |
+| 043 | 2 | 两 | liǎng | hai (dùng trước lượng từ); lạng (50 gam) |  |
 | 044 | 2 | 半 | bàn | một nửa, rưỡi |  |
 | 045 | 2 | 一半 | yí bàn | một nửa |  |
 | 046 | 2 | 几 | jǐ | mấy |  |
@@ -335,7 +335,7 @@ Nguồn: tác giả web tạo bằng AI (Google Gemini). Tên file: mã Unicode 
 | 327 | 12 | 坐下 | zuò xia | ngồi xuống |  |
 | 328 | 12 | 站 | zhàn | đứng; trạm |  |
 | 329 | 12 | 从 | cóng | từ |  |
-| 330 | 12 | 过 | guò | đã từng; đi qua |  |
+| 330 | 12 | 过 | guò | đi qua; guo (trợ từ): đã từng |  |
 | 331 | 12 | 跟 | gēn | với, cùng |  |
 | 332 | 13 | 车 | chē | xe |  |
 | 333 | 13 | 汽车 | qì chē | ô tô |  |
@@ -416,7 +416,7 @@ Nguồn: tác giả web tạo bằng AI (Google Gemini). Tên file: mã Unicode 
 | 408 | 16 | 工作 | gōng zuò | làm việc; công việc |  |
 | 409 | 16 | 开会 | kāi huì | họp |  |
 | 410 | 16 | 请假 | qǐng jià | xin nghỉ |  |
-| 411 | 16 | 干 | gàn | làm |  |
+| 411 | 16 | 干 | gàn | làm; gān: khô |  |
 | 412 | 16 | 干什么 | gàn shén me | làm gì |  |
 | 413 | 16 | 事 | shì | việc |  |
 | 414 | 16 | 打开 | dǎ kāi | mở ra |  |
@@ -427,10 +427,10 @@ Nguồn: tác giả web tạo bằng AI (Google Gemini). Tên file: mã Unicode 
 | 419 | 16 | 帮 | bāng | giúp |  |
 | 420 | 16 | 帮忙 | bāng máng | giúp đỡ |  |
 | 421 | 16 | 准备 | zhǔn bèi | chuẩn bị |  |
-| 422 | 16 | 等 | děng | đợi |  |
+| 422 | 16 | 等 | děng | đợi; vân vân |  |
 | 423 | 16 | 动 | dòng | động, cử động |  |
 | 424 | 16 | 动作 | dòng zuò | động tác |  |
-| 425 | 16 | 着 | zhe | đang (trợ từ tiếp diễn) |  |
+| 425 | 16 | 着 | zhe | đang (trợ từ tiếp diễn); zháo: cháy, bén; trúng, được (bổ ngữ) |  |
 | 426 | 17 | 看见 | kàn jiàn | nhìn thấy |  |
 | 427 | 17 | 看到 | kàn dào | thấy |  |
 | 428 | 17 | 看病 | kàn bìng | khám bệnh |  |
@@ -471,7 +471,7 @@ Nguồn: tác giả web tạo bằng AI (Google Gemini). Tên file: mã Unicode 
 | 463 | 18 | 错 | cuò | sai; lỗi (是我的错) |  |
 | 464 | 18 | 差 | chà | kém |  |
 | 465 | 18 | 行 | xíng | được, ổn |  |
-| 466 | 18 | 重 | zhòng | nặng |  |
+| 466 | 18 | 重 | zhòng | nặng; chóng: lại, lần nữa |  |
 | 467 | 18 | 比 | bǐ | so với |  |
 | 468 | 19 | 病 | bìng | bệnh |  |
 | 469 | 19 | 生病 | shēng bìng | bị ốm |  |
@@ -566,7 +566,7 @@ Nguồn: tác giả web tạo bằng AI (Google Gemini). Tên file: mã Unicode 
 | 558 | 24 | 自己 | zì jǐ | tự mình, bản thân |  |
 | 559 | 24 | 小时候 | xiǎo shí hou | hồi nhỏ |  |
 | 560 | 24 | 从小 | cóng xiǎo | từ nhỏ |  |
-| 561 | 24 | 啊 | a | (trợ từ cuối câu: nhé, nhỉ, à) |  |
+| 561 | 24 | 啊 | a | (trợ từ cuối câu: nhé, nhỉ, à); ā (thán từ): a, à, hả |  |
 | 562 | 25 | 颜色 | yán sè | màu sắc |  |
 | 563 | 25 | 白色 | bái sè | màu trắng |  |
 | 564 | 25 | 黑色 | hēi sè | màu đen |  |
@@ -848,7 +848,7 @@ Nguồn: tác giả web tạo bằng AI (Google Gemini). Tên file: mã Unicode 
 | 840 | 40 | 心里 | xīn lǐ | trong lòng |  |
 | 841 | 40 | 以后 | yǐ hòu | sau này; sau khi |  |
 | 842 | 40 | 羽毛球 | yǔ máo qiú | cầu lông |  |
-| 843 | 40 | 种 | zhǒng | loại, kiểu |  |
+| 843 | 40 | 种 | zhǒng | loại, kiểu; zhòng: trồng |  |
 | 844 | 40 | 注意 | zhù yì | chú ý |  |
 | 845 | 40 | 最近 | zuì jìn | gần đây |  |
 | 846 | 40 | 低 | dī | thấp |  |
@@ -923,7 +923,7 @@ Nguồn: tác giả web tạo bằng AI (Google Gemini). Tên file: mã Unicode 
 | 915 | 43 | 难听 | nán tīng | khó nghe |  |
 | 916 | 43 | 室 | shì | phòng (办公室, 教室) |  |
 | 917 | 43 | 同事 | tóng shì | đồng nghiệp |  |
-| 918 | 43 | 为 | wèi | vì, cho |  |
+| 918 | 43 | 为 | wèi | vì, cho; wéi: là, làm |  |
 | 919 | 43 | 休假 | xiū jià | nghỉ phép |  |
 | 920 | 43 | 邮箱 | yóu xiāng | hộp thư, hòm thư điện tử |  |
 | 921 | 43 | 愿意 | yuàn yì | muốn, bằng lòng |  |
@@ -1098,3 +1098,971 @@ Nguồn: tác giả web tạo bằng AI (Google Gemini). Tên file: mã Unicode 
 | 1090 | 50 | 毕业 | bì yè | tốt nghiệp |  |
 | 1091 | 50 | 联欢 | lián huān | liên hoan |  |
 | 1092 | 50 | 目标 | mù biāo | mục tiêu |  |
+| 1093 | 51 | 本科 | běn kē | đại học (bậc cử nhân) |  |
+| 1094 | 51 | 毕业生 | bì yè shēng | sinh viên tốt nghiệp |  |
+| 1095 | 51 | 研究生 | yán jiū shēng | học viên cao học |  |
+| 1096 | 51 | 硕士 | shuò shì | thạc sĩ |  |
+| 1097 | 51 | 博士 | bó shì | tiến sĩ |  |
+| 1098 | 51 | 教授 | jiào shòu | giáo sư |  |
+| 1099 | 51 | 教师 | jiào shī | giáo viên |  |
+| 1100 | 51 | 课程 | kè chéng | khóa học |  |
+| 1101 | 51 | 课堂 | kè táng | lớp học |  |
+| 1102 | 51 | 专业 | zhuān yè | chuyên ngành |  |
+| 1103 | 51 | 学费 | xué fèi | học phí |  |
+| 1104 | 51 | 奖学金 | jiǎng xué jīn | học bổng |  |
+| 1105 | 51 | 申请 | shēn qǐng | xin; đăng ký |  |
+| 1106 | 51 | 入学 | rù xué | nhập học |  |
+| 1107 | 51 | 操场 | cāo chǎng | sân trường |  |
+| 1108 | 51 | 食堂 | shí táng | nhà ăn |  |
+| 1109 | 51 | 师生 | shī shēng | thầy trò |  |
+| 1110 | 51 | 教学 | jiào xué | giảng dạy; việc dạy học |  |
+| 1111 | 51 | 教育 | jiào yù | giáo dục, dạy dỗ |  |
+| 1112 | 51 | 功课 | gōng kè | bài học/bài tập |  |
+| 1113 | 51 | 院长 | yuàn zhǎng | viện trưởng; trưởng khoa (của 学院) |  |
+| 1114 | 51 | 任何 | rèn hé | bất kỳ |  |
+| 1115 | 51 | 要是 | yào shi | nếu như |  |
+| 1116 | 51 | 成为 | chéng wéi | trở thành |  |
+| 1117 | 52 | 词语 | cí yǔ | từ ngữ |  |
+| 1118 | 52 | 语法 | yǔ fǎ | ngữ pháp |  |
+| 1119 | 52 | 口语 | kǒu yǔ | khẩu ngữ |  |
+| 1120 | 52 | 听力 | tīng lì | kỹ năng nghe; thính lực |  |
+| 1121 | 52 | 普通话 | pǔ tōng huà | tiếng phổ thông |  |
+| 1122 | 52 | 流利 | liú lì | trôi chảy |  |
+| 1123 | 52 | 翻译 | fān yì | dịch |  |
+| 1124 | 52 | 文字 | wén zì | chữ viết |  |
+| 1125 | 52 | 预习 | yù xí | xem trước bài |  |
+| 1126 | 52 | 自习 | zì xí | tự học |  |
+| 1127 | 52 | 自学 | zì xué | tự học |  |
+| 1128 | 52 | 答 | dá | trả lời |  |
+| 1129 | 52 | 答案 | dá àn | đáp án |  |
+| 1130 | 52 | 错误 | cuò wù | sai lầm |  |
+| 1131 | 52 | 正确 | zhèng què | đúng |  |
+| 1132 | 52 | 例如 | lì rú | ví dụ |  |
+| 1133 | 52 | 例子 | lì zi | ví dụ |  |
+| 1134 | 52 | 举例 | jǔ lì | lấy ví dụ |  |
+| 1135 | 52 | 基础 | jī chǔ | nền tảng |  |
+| 1136 | 52 | 提 | tí | xách; nhắc; nêu |  |
+| 1137 | 52 | 随着 | suí zhe | theo cùng |  |
+| 1138 | 52 | 方面 | fāng miàn | phương diện |  |
+| 1139 | 52 | 提出 | tí chū | đề xuất |  |
+| 1140 | 52 | 说法 | shuō fǎ | cách nói |  |
+| 1141 | 53 | 租 | zū | thuê |  |
+| 1142 | 53 | 房租 | fáng zū | tiền thuê nhà |  |
+| 1143 | 53 | 房东 | fáng dōng | chủ nhà |  |
+| 1144 | 53 | 出租 | chū zū | cho thuê |  |
+| 1145 | 53 | 客厅 | kè tīng | phòng khách |  |
+| 1146 | 53 | 厨房 | chú fáng | nhà bếp |  |
+| 1147 | 53 | 厕所 | cè suǒ | nhà vệ sinh |  |
+| 1148 | 53 | 窗 | chuāng | cửa sổ |  |
+| 1149 | 53 | 窗户 | chuāng hu | cửa sổ |  |
+| 1150 | 53 | 家具 | jiā jù | đồ nội thất |  |
+| 1151 | 53 | 镜子 | jìng zi | gương |  |
+| 1152 | 53 | 地址 | dì zhǐ | địa chỉ |  |
+| 1153 | 53 | 院子 | yuàn zi | sân, sân trong |  |
+| 1154 | 53 | 钥匙 | yào shi | chìa khóa |  |
+| 1155 | 53 | 周围 | zhōu wéi | xung quanh |  |
+| 1156 | 53 | 挂 | guà | treo; cúp máy |  |
+| 1157 | 53 | 不过 | bú guò | nhưng; tuy nhiên |  |
+| 1158 | 53 | 由于 | yóu yú | do; bởi vì |  |
+| 1159 | 53 | 并 | bìng | và, đồng thời; (không) hề |  |
+| 1160 | 53 | 条件 | tiáo jiàn | điều kiện |  |
+| 1161 | 53 | 暖和 | nuǎn huo | ấm áp |  |
+| 1162 | 53 | 郊区 | jiāo qū | ngoại ô |  |
+| 1163 | 53 | 市区 | shì qū | khu trung tâm |  |
+| 1164 | 53 | 对面 | duì miàn | đối diện |  |
+| 1165 | 54 | 毛巾 | máo jīn | khăn lông |  |
+| 1166 | 54 | 纸巾 | zhǐ jīn | khăn giấy |  |
+| 1167 | 54 | 塑料 | sù liào | nhựa |  |
+| 1168 | 54 | 袋子 | dài zi | túi |  |
+| 1169 | 54 | 盒子 | hé zi | cái hộp |  |
+| 1170 | 54 | 桶 | tǒng | thùng |  |
+| 1171 | 54 | 垃圾 | lā jī | rác |  |
+| 1172 | 54 | 扔 | rēng | ném |  |
+| 1173 | 54 | 擦 | cā | lau, chùi |  |
+| 1174 | 54 | 收拾 | shōu shi | dọn dẹp |  |
+| 1175 | 54 | 整理 | zhěng lǐ | sắp xếp |  |
+| 1176 | 54 | 破 | pò | rách; hỏng |  |
+| 1177 | 54 | 修 | xiū | sửa |  |
+| 1178 | 54 | 修理 | xiū lǐ | sửa chữa |  |
+| 1179 | 54 | 牙膏 | yá gāo | kem đánh răng |  |
+| 1180 | 54 | 袜子 | wà zi | tất |  |
+| 1181 | 54 | 刀 | dāo | dao |  |
+| 1182 | 54 | 抬 | tái | nâng; khiêng |  |
+| 1183 | 54 | 推 | tuī | đẩy |  |
+| 1184 | 54 | 弄 | nòng | làm, khiến (thành ra) |  |
+| 1185 | 54 | 乱 | luàn | lộn xộn |  |
+| 1186 | 54 | 底 | dǐ | đáy |  |
+| 1187 | 54 | 底下 | dǐ xia | bên dưới |  |
+| 1188 | 54 | 装 | zhuāng | đóng; lắp |  |
+| 1189 | 55 | 互联网 | hù lián wǎng | Internet |  |
+| 1190 | 55 | 网页 | wǎng yè | trang web |  |
+| 1191 | 55 | 网址 | wǎng zhǐ | địa chỉ web |  |
+| 1192 | 55 | 网购 | wǎng gòu | mua online |  |
+| 1193 | 55 | 扫码 | sǎo mǎ | quét mã |  |
+| 1194 | 55 | 密码 | mì mǎ | mật khẩu |  |
+| 1195 | 55 | 短信 | duǎn xìn | tin nhắn |  |
+| 1196 | 55 | 信号 | xìn hào | tín hiệu |  |
+| 1197 | 55 | 信息 | xìn xī | thông tin |  |
+| 1198 | 55 | 图片 | tú piàn | hình ảnh |  |
+| 1199 | 55 | 图 | tú | hình; vẽ |  |
+| 1200 | 55 | 转发 | zhuǎn fā | chia sẻ; chuyển tiếp |  |
+| 1201 | 55 | 发送 | fā sòng | gửi (tin) |  |
+| 1202 | 55 | 回复 | huí fù | trả lời, phản hồi |  |
+| 1203 | 55 | 线上 | xiàn shàng | trực tuyến |  |
+| 1204 | 55 | 线下 | xiàn xià | trực tiếp, ngoài đời (không qua mạng) |  |
+| 1205 | 55 | 现金 | xiàn jīn | tiền mặt |  |
+| 1206 | 55 | 支付 | zhī fù | thanh toán |  |
+| 1207 | 55 | 付 | fù | trả (tiền) |  |
+| 1208 | 55 | 不仅 | bù jǐn | không những |  |
+| 1209 | 55 | 不光 | bù guāng | không chỉ |  |
+| 1210 | 55 | 甚至 | shèn zhì | thậm chí |  |
+| 1211 | 55 | 于是 | yú shì | vì thế |  |
+| 1212 | 55 | 免费 | miǎn fèi | miễn phí |  |
+| 1213 | 56 | 快递 | kuài dì | chuyển phát nhanh |  |
+| 1214 | 56 | 寄 | jì | gửi |  |
+| 1215 | 56 | 取 | qǔ | lấy; rút (tiền) |  |
+| 1216 | 56 | 存 | cún | cất, lưu; gửi (tiền) |  |
+| 1217 | 56 | 回信 | huí xìn | hồi âm |  |
+| 1218 | 56 | 填写 | tián xiě | điền |  |
+| 1219 | 56 | 表格 | biǎo gé | bảng/biểu mẫu |  |
+| 1220 | 56 | 表 | biǎo | bảng; đồng hồ; bày tỏ |  |
+| 1221 | 56 | 证 | zhèng | giấy chứng |  |
+| 1222 | 56 | 证件 | zhèng jiàn | giấy tờ |  |
+| 1223 | 56 | 身份证 | shēn fèn zhèng | căn cước công dân, chứng minh thư |  |
+| 1224 | 56 | 打印 | dǎ yìn | in (tài liệu) |  |
+| 1225 | 56 | 打印机 | dǎ yìn jī | máy in |  |
+| 1226 | 56 | 复印 | fù yìn | photocopy |  |
+| 1227 | 56 | 文件 | wén jiàn | văn bản, tài liệu; tệp |  |
+| 1228 | 56 | 资料 | zī liào | tư liệu, tài liệu |  |
+| 1229 | 56 | 材料 | cái liào | tài liệu, giấy tờ; vật liệu |  |
+| 1230 | 56 | 订 | dìng | đặt (vé/phòng) |  |
+| 1231 | 56 | 货 | huò | hàng hóa |  |
+| 1232 | 56 | 上门 | shàng mén | đến tận nhà |  |
+| 1233 | 56 | 零钱 | líng qián | tiền lẻ |  |
+| 1234 | 56 | 收费 | shōu fèi | thu phí |  |
+| 1235 | 56 | 费 | fèi | phí; tốn |  |
+| 1236 | 56 | 费用 | fèi yong | chi phí |  |
+| 1237 | 57 | 感谢 | gǎn xiè | cảm ơn |  |
+| 1238 | 57 | 麻烦 | má fan | phiền phức |  |
+| 1239 | 57 | 打扰 | dǎ rǎo | làm phiền |  |
+| 1240 | 57 | 抱歉 | bào qiàn | xin lỗi (lịch sự) |  |
+| 1241 | 57 | 道歉 | dào qiàn | xin lỗi |  |
+| 1242 | 57 | 原谅 | yuán liàng | tha thứ |  |
+| 1243 | 57 | 误会 | wù huì | hiểu lầm |  |
+| 1244 | 57 | 礼貌 | lǐ mào | lịch sự |  |
+| 1245 | 57 | 友好 | yǒu hǎo | thân thiện |  |
+| 1246 | 57 | 答应 | dā ying | đồng ý, nhận lời |  |
+| 1247 | 57 | 拒绝 | jù jué | từ chối |  |
+| 1248 | 57 | 来得及 | lái de jí | kịp |  |
+| 1249 | 57 | 来不及 | lái bu jí | không kịp |  |
+| 1250 | 57 | 再说 | zài shuō | nói thêm; để sau |  |
+| 1251 | 57 | 既 | jì | vừa… vừa… |  |
+| 1252 | 57 | 陪 | péi | đi cùng, ở bên |  |
+| 1253 | 57 | 互相 | hù xiāng | lẫn nhau |  |
+| 1254 | 57 | 相互 | xiāng hù | lẫn nhau |  |
+| 1255 | 57 | 支持 | zhī chí | ủng hộ |  |
+| 1256 | 57 | 鼓励 | gǔ lì | khích lệ |  |
+| 1257 | 57 | 打招呼 | dǎ zhāo hu | chào hỏi |  |
+| 1258 | 57 | 对方 | duì fāng | đối phương |  |
+| 1259 | 57 | 师傅 | shī fu | thợ; sư phụ |  |
+| 1260 | 57 | 敲 | qiāo | gõ |  |
+| 1261 | 58 | 友谊 | yǒu yì | tình hữu nghị |  |
+| 1262 | 58 | 友情 | yǒu qíng | tình bạn |  |
+| 1263 | 58 | 感情 | gǎn qíng | tình cảm |  |
+| 1264 | 58 | 爱情 | ài qíng | tình yêu (nam nữ) |  |
+| 1265 | 58 | 约 | yuē | hẹn; khoảng chừng |  |
+| 1266 | 58 | 约会 | yuē huì | hẹn hò |  |
+| 1267 | 58 | 聚 | jù | tụ họp |  |
+| 1268 | 58 | 聚会 | jù huì | tụ họp |  |
+| 1269 | 58 | 聚餐 | jù cān | ăn uống chung |  |
+| 1270 | 58 | 邀请 | yāo qǐng | mời |  |
+| 1271 | 58 | 干杯 | gān bēi | cạn ly |  |
+| 1272 | 58 | 交流 | jiāo liú | trao đổi |  |
+| 1273 | 58 | 联系 | lián xì | liên hệ |  |
+| 1274 | 58 | 讨论 | tǎo lùn | thảo luận |  |
+| 1275 | 58 | 商量 | shāng liang | bàn bạc |  |
+| 1276 | 58 | 谈 | tán | nói; bàn |  |
+| 1277 | 58 | 笑话 | xiào hua | truyện cười |  |
+| 1278 | 58 | 幽默 | yōu mò | hài hước |  |
+| 1279 | 58 | 浪漫 | làng màn | lãng mạn |  |
+| 1280 | 58 | 俩 | liǎ | hai (người) |  |
+| 1281 | 58 | 祝 | zhù | chúc |  |
+| 1282 | 58 | 祝贺 | zhù hè | chúc mừng |  |
+| 1283 | 58 | 庆祝 | qìng zhù | chúc mừng; kỷ niệm |  |
+| 1284 | 58 | 红包 | hóng bāo | lì xì |  |
+| 1285 | 59 | 辣 | là | cay |  |
+| 1286 | 59 | 酸 | suān | chua |  |
+| 1287 | 59 | 咸 | xián | mặn |  |
+| 1288 | 59 | 苦 | kǔ | đắng; khổ |  |
+| 1289 | 59 | 香 | xiāng | thơm |  |
+| 1290 | 59 | 鲜 | xiān | tươi |  |
+| 1291 | 59 | 汤 | tāng | canh |  |
+| 1292 | 59 | 油 | yóu | dầu |  |
+| 1293 | 59 | 盐 | yán | muối |  |
+| 1294 | 59 | 味 | wèi | vị; mùi |  |
+| 1295 | 59 | 味道 | wèi dào | mùi vị |  |
+| 1296 | 59 | 西红柿 | xī hóng shì | cà chua |  |
+| 1297 | 59 | 葡萄 | pú tao | nho |  |
+| 1298 | 59 | 葡萄酒 | pú tao jiǔ | rượu vang |  |
+| 1299 | 59 | 白酒 | bái jiǔ | rượu trắng |  |
+| 1300 | 59 | 馒头 | mán tou | bánh bao hấp |  |
+| 1301 | 59 | 饼干 | bǐng gān | bánh quy |  |
+| 1302 | 59 | 巧克力 | qiǎo kè lì | sô-cô-la |  |
+| 1303 | 59 | 酸奶 | suān nǎi | sữa chua |  |
+| 1304 | 59 | 果汁 | guǒ zhī | nước ép |  |
+| 1305 | 59 | 汽水 | qì shuǐ | nước ngọt có ga |  |
+| 1306 | 59 | 至少 | zhì shǎo | ít nhất |  |
+| 1307 | 59 | 够 | gòu | đủ |  |
+| 1308 | 59 | 烤 | kǎo | nướng |  |
+| 1309 | 60 | 餐厅 | cān tīng | nhà hàng |  |
+| 1310 | 60 | 厨师 | chú shī | đầu bếp |  |
+| 1311 | 60 | 快餐 | kuài cān | đồ ăn nhanh |  |
+| 1312 | 60 | 早餐 | zǎo cān | bữa sáng |  |
+| 1313 | 60 | 午餐 | wǔ cān | bữa trưa |  |
+| 1314 | 60 | 晚餐 | wǎn cān | bữa tối |  |
+| 1315 | 60 | 中餐 | zhōng cān | món Trung |  |
+| 1316 | 60 | 小吃 | xiǎo chī | đồ ăn vặt |  |
+| 1317 | 60 | 零食 | líng shí | đồ ăn vặt |  |
+| 1318 | 60 | 美食 | měi shí | món ngon |  |
+| 1319 | 60 | 食品 | shí pǐn | thực phẩm |  |
+| 1320 | 60 | 食物 | shí wù | thức ăn, đồ ăn |  |
+| 1321 | 60 | 份 | fèn | phần, suất |  |
+| 1322 | 60 | 顿 | dùn | bữa (ăn), trận (mắng); dừng |  |
+| 1323 | 60 | 片 | piàn | miếng, lát; viên (thuốc) |  |
+| 1324 | 60 | 结账 | jié zhàng | thanh toán |  |
+| 1325 | 60 | 座位 | zuò wèi | chỗ ngồi |  |
+| 1326 | 60 | 座 | zuò | ngọn, tòa (lượng từ); chỗ ngồi |  |
+| 1327 | 60 | 顾客 | gù kè | khách hàng |  |
+| 1328 | 60 | 茶叶 | chá yè | lá trà |  |
+| 1329 | 60 | 月饼 | yuè bing | bánh trung thu |  |
+| 1330 | 60 | 随便 | suí biàn | tùy ý |  |
+| 1331 | 60 | 丰富 | fēng fù | phong phú |  |
+| 1332 | 60 | 等到 | děng dào | đợi đến khi |  |
+| 1333 | 61 | 大夫 | dài fu | bác sĩ |  |
+| 1334 | 61 | 护士 | hù shi | y tá |  |
+| 1335 | 61 | 打针 | dǎ zhēn | tiêm |  |
+| 1336 | 61 | 咳 | ké | ho (khẩu ngữ) |  |
+| 1337 | 61 | 咳嗽 | ké sou | ho |  |
+| 1338 | 61 | 痛 | tòng | đau |  |
+| 1339 | 61 | 头痛 | tóu tòng | đau đầu |  |
+| 1340 | 61 | 体温 | tǐ wēn | nhiệt độ cơ thể |  |
+| 1341 | 61 | 体重 | tǐ zhòng | cân nặng |  |
+| 1342 | 61 | 体检 | tǐ jiǎn | khám sức khỏe |  |
+| 1343 | 61 | 肚子 | dù zi | bụng |  |
+| 1344 | 61 | 胳膊 | gē bo | cánh tay |  |
+| 1345 | 61 | 鼻子 | bí zi | mũi |  |
+| 1346 | 61 | 皮肤 | pí fū | da (da dẻ) |  |
+| 1347 | 61 | 血 | xiě | máu |  |
+| 1348 | 61 | 汗 | hàn | mồ hôi |  |
+| 1349 | 61 | 严重 | yán zhòng | nghiêm trọng |  |
+| 1350 | 61 | 厉害 | lì hai | ghê; giỏi |  |
+| 1351 | 61 | 难受 | nán shòu | khó chịu |  |
+| 1352 | 61 | 偶尔 | ǒu ěr | thỉnh thoảng |  |
+| 1353 | 61 | 及时 | jí shí | kịp thời |  |
+| 1354 | 61 | 受伤 | shòu shāng | bị thương |  |
+| 1355 | 61 | 烟 | yān | thuốc lá; khói |  |
+| 1356 | 61 | 吸 | xī | hút |  |
+| 1357 | 62 | 好处 | hǎo chù | lợi ích |  |
+| 1358 | 62 | 坏处 | huài chù | tác hại |  |
+| 1359 | 62 | 醒 | xǐng | tỉnh dậy |  |
+| 1360 | 62 | 躺 | tǎng | nằm |  |
+| 1361 | 62 | 困 | kùn | buồn ngủ; kẹt |  |
+| 1362 | 62 | 养成 | yǎng chéng | hình thành (thói quen) |  |
+| 1363 | 62 | 禁止 | jìn zhǐ | cấm |  |
+| 1364 | 62 | 减轻 | jiǎn qīng | giảm bớt, làm nhẹ đi |  |
+| 1365 | 62 | 减少 | jiǎn shǎo | giảm bớt (số lượng) |  |
+| 1366 | 62 | 减 | jiǎn | giảm |  |
+| 1367 | 62 | 按时 | àn shí | đúng giờ, đúng hạn |  |
+| 1368 | 62 | 准时 | zhǔn shí | đúng giờ (không muộn) |  |
+| 1369 | 62 | 提醒 | tí xǐng | nhắc nhở |  |
+| 1370 | 62 | 生命 | shēng mìng | sinh mệnh |  |
+| 1371 | 62 | 死 | sǐ | chết |  |
+| 1372 | 62 | 远离 | yuǎn lí | tránh xa |  |
+| 1373 | 62 | 受不了 | shòu bu liǎo | không chịu nổi |  |
+| 1374 | 62 | 身 | shēn | thân, mình; bộ (quần áo) |  |
+| 1375 | 62 | 全身 | quán shēn | toàn thân |  |
+| 1376 | 62 | 力气 | lì qi | sức lực |  |
+| 1377 | 62 | 懒 | lǎn | lười |  |
+| 1378 | 62 | 夜 | yè | đêm |  |
+| 1379 | 62 | 夜晚 | yè wǎn | ban đêm |  |
+| 1380 | 62 | 早晨 | zǎo chen | buổi sáng sớm |  |
+| 1381 | 62 | 晚安 | wǎn ān | chúc ngủ ngon |  |
+| 1382 | 63 | 办公 | bàn gōng | làm việc văn phòng |  |
+| 1383 | 63 | 办理 | bàn lǐ | làm thủ tục, xử lý |  |
+| 1384 | 63 | 办事 | bàn shì | làm việc, xử lý việc |  |
+| 1385 | 63 | 单位 | dān wèi | đơn vị; cơ quan |  |
+| 1386 | 63 | 部门 | bù mén | bộ phận/phòng ban |  |
+| 1387 | 63 | 工资 | gōng zī | lương |  |
+| 1388 | 63 | 收入 | shōu rù | thu nhập |  |
+| 1389 | 63 | 奖金 | jiǎng jīn | tiền thưởng |  |
+| 1390 | 63 | 加班 | jiā bān | tăng ca |  |
+| 1391 | 63 | 出差 | chū chāi | đi công tác |  |
+| 1392 | 63 | 任务 | rèn wu | nhiệm vụ |  |
+| 1393 | 63 | 负责 | fù zé | chịu trách nhiệm |  |
+| 1394 | 63 | 负责人 | fù zé rén | người phụ trách |  |
+| 1395 | 63 | 工厂 | gōng chǎng | nhà máy |  |
+| 1396 | 63 | 厂 | chǎng | nhà máy, xưởng |  |
+| 1397 | 63 | 职业 | zhí yè | nghề nghiệp |  |
+| 1398 | 63 | 律师 | lǜ shī | luật sư |  |
+| 1399 | 63 | 警察 | jǐng chá | cảnh sát |  |
+| 1400 | 63 | 导游 | dǎo yóu | hướng dẫn viên |  |
+| 1401 | 63 | 售票员 | shòu piào yuán | nhân viên bán vé |  |
+| 1402 | 63 | 干活儿 | gàn huór | làm việc (tay chân) |  |
+| 1403 | 63 | 打工 | dǎ gōng | làm thuê |  |
+| 1404 | 63 | 既然 | jì rán | đã vậy thì |  |
+| 1405 | 63 | 使 | shǐ | khiến |  |
+| 1406 | 63 | 安排 | ān pái | sắp xếp (công việc, lịch) |  |
+| 1407 | 64 | 能力 | néng lì | năng lực |  |
+| 1408 | 64 | 经验 | jīng yàn | kinh nghiệm |  |
+| 1409 | 64 | 经历 | jīng lì | trải nghiệm |  |
+| 1410 | 64 | 积累 | jī lěi | tích lũy |  |
+| 1411 | 64 | 技术 | jì shù | kỹ thuật |  |
+| 1412 | 64 | 管理 | guǎn lǐ | quản lý |  |
+| 1413 | 64 | 效果 | xiào guǒ | hiệu quả |  |
+| 1414 | 64 | 作用 | zuò yòng | tác dụng |  |
+| 1415 | 64 | 起到 | qǐ dào | phát huy (tác dụng) |  |
+| 1416 | 64 | 压力 | yā lì | áp lực |  |
+| 1417 | 64 | 责任 | zé rèn | trách nhiệm |  |
+| 1418 | 64 | 总结 | zǒng jié | tổng kết |  |
+| 1419 | 64 | 成功 | chéng gōng | thành công |  |
+| 1420 | 64 | 失败 | shī bài | thất bại |  |
+| 1421 | 64 | 竞争 | jìng zhēng | cạnh tranh |  |
+| 1422 | 64 | 优秀 | yōu xiù | xuất sắc |  |
+| 1423 | 64 | 取得 | qǔ dé | đạt được (thành tích) |  |
+| 1424 | 64 | 达到 | dá dào | đạt tới |  |
+| 1425 | 64 | 获得 | huò dé | đạt được, nhận được |  |
+| 1426 | 64 | 获取 | huò qǔ | lấy/thu thập |  |
+| 1427 | 64 | 严格 | yán gé | nghiêm khắc |  |
+| 1428 | 64 | 批评 | pī píng | phê bình |  |
+| 1429 | 64 | 表扬 | biǎo yáng | khen ngợi |  |
+| 1430 | 64 | 错过 | cuò guò | bỏ lỡ |  |
+| 1431 | 65 | 放松 | fàng sōng | thư giãn |  |
+| 1432 | 65 | 轻松 | qīng sōng | thoải mái |  |
+| 1433 | 65 | 散步 | sàn bù | đi dạo |  |
+| 1434 | 65 | 逛 | guàng | đi dạo/mua sắm |  |
+| 1435 | 65 | 游玩 | yóu wán | đi chơi |  |
+| 1436 | 65 | 度假 | dù jià | đi nghỉ |  |
+| 1437 | 65 | 假日 | jià rì | ngày nghỉ |  |
+| 1438 | 65 | 节假日 | jié jià rì | ngày lễ |  |
+| 1439 | 65 | 寒假 | hán jià | nghỉ đông |  |
+| 1440 | 65 | 暑假 | shǔ jià | nghỉ hè |  |
+| 1441 | 65 | 钢琴 | gāng qín | đàn piano |  |
+| 1442 | 65 | 琴 | qín | đàn (nhạc cụ) |  |
+| 1443 | 65 | 弹 | tán | chơi (đàn); bật, bắn |  |
+| 1444 | 65 | 京剧 | jīng jù | Kinh kịch |  |
+| 1445 | 65 | 话剧 | huà jù | kịch nói |  |
+| 1446 | 65 | 剧院 | jù yuàn | nhà hát |  |
+| 1447 | 65 | 演 | yǎn | diễn |  |
+| 1448 | 65 | 演出 | yǎn chū | biểu diễn |  |
+| 1449 | 65 | 演员 | yǎn yuán | diễn viên |  |
+| 1450 | 65 | 演唱 | yǎn chàng | biểu diễn hát |  |
+| 1451 | 65 | 歌手 | gē shǒu | ca sĩ |  |
+| 1452 | 65 | 歌声 | gē shēng | tiếng hát |  |
+| 1453 | 65 | 不管 | bù guǎn | bất kể |  |
+| 1454 | 65 | 否则 | fǒu zé | nếu không thì |  |
+| 1455 | 65 | 相比 | xiāng bǐ | so với |  |
+| 1456 | 66 | 烦 | fán | phiền; bực |  |
+| 1457 | 66 | 烦恼 | fán nǎo | phiền muộn, lo phiền |  |
+| 1458 | 66 | 无聊 | wú liáo | chán |  |
+| 1459 | 66 | 伤心 | shāng xīn | buồn, đau lòng |  |
+| 1460 | 66 | 愉快 | yú kuài | vui vẻ |  |
+| 1461 | 66 | 兴奋 | xīng fèn | phấn khích |  |
+| 1462 | 66 | 激动 | jī dòng | xúc động |  |
+| 1463 | 66 | 感动 | gǎn dòng | cảm động |  |
+| 1464 | 66 | 感人 | gǎn rén | cảm động lòng người |  |
+| 1465 | 66 | 难忘 | nán wàng | khó quên |  |
+| 1466 | 66 | 失望 | shī wàng | thất vọng |  |
+| 1467 | 66 | 后悔 | hòu huǐ | hối hận |  |
+| 1468 | 66 | 害羞 | hài xiū | ngại ngùng |  |
+| 1469 | 66 | 讨厌 | tǎo yàn | ghét |  |
+| 1470 | 66 | 心情 | xīn qíng | tâm trạng |  |
+| 1471 | 66 | 内心 | nèi xīn | nội tâm |  |
+| 1472 | 66 | 吃惊 | chī jīng | ngạc nhiên |  |
+| 1473 | 66 | 得意 | dé yì | đắc ý |  |
+| 1474 | 66 | 冷静 | lěng jìng | bình tĩnh |  |
+| 1475 | 66 | 怀疑 | huái yí | nghi ngờ |  |
+| 1476 | 66 | 不满 | bù mǎn | không hài lòng |  |
+| 1477 | 66 | 好笑 | hǎo xiào | buồn cười |  |
+| 1478 | 66 | 羡慕 | xiàn mù | ngưỡng mộ |  |
+| 1479 | 66 | 骄傲 | jiāo ào | kiêu ngạo; tự hào |  |
+| 1480 | 66 | 脾气 | pí qi | tính khí |  |
+| 1481 | 67 | 性格 | xìng gé | tính cách |  |
+| 1482 | 67 | 样子 | yàng zi | dáng vẻ |  |
+| 1483 | 67 | 帅 | shuài | đẹp trai |  |
+| 1484 | 67 | 美 | měi | đẹp |  |
+| 1485 | 67 | 美丽 | měi lì | xinh đẹp |  |
+| 1486 | 67 | 活泼 | huó pō | hoạt bát |  |
+| 1487 | 67 | 诚实 | chéng shí | thành thật |  |
+| 1488 | 67 | 细心 | xì xīn | cẩn thận, tỉ mỉ |  |
+| 1489 | 67 | 粗心 | cū xīn | cẩu thả |  |
+| 1490 | 67 | 耐心 | nài xīn | kiên nhẫn |  |
+| 1491 | 67 | 自信 | zì xìn | tự tin |  |
+| 1492 | 67 | 笨 | bèn | ngốc, vụng |  |
+| 1493 | 67 | 勇敢 | yǒng gǎn | can đảm |  |
+| 1494 | 67 | 小伙子 | xiǎo huǒ zi | chàng trai |  |
+| 1495 | 67 | 姑娘 | gū niang | cô gái |  |
+| 1496 | 67 | 男士 | nán shì | quý ông |  |
+| 1497 | 67 | 男性 | nán xìng | nam giới |  |
+| 1498 | 67 | 女性 | nǚ xìng | phụ nữ |  |
+| 1499 | 67 | 性别 | xìng bié | giới tính |  |
+| 1500 | 67 | 印象 | yìn xiàng | ấn tượng |  |
+| 1501 | 67 | 此 | cǐ | này, đây |  |
+| 1502 | 67 | 从来 | cóng lái | xưa nay |  |
+| 1503 | 67 | 尽管 | jǐn guǎn | mặc dù |  |
+| 1504 | 67 | 此次 | cǐ cì | lần này |  |
+| 1505 | 67 | 从此 | cóng cǐ | từ đó |  |
+| 1506 | 68 | 戴 | dài | đeo (kính/mũ) |  |
+| 1507 | 68 | 脱 | tuō | cởi; thoát |  |
+| 1508 | 68 | 毛衣 | máo yī | áo len |  |
+| 1509 | 68 | 外套 | wài tào | áo khoác |  |
+| 1510 | 68 | 皮鞋 | pí xié | giày da |  |
+| 1511 | 68 | 帽子 | mào zi | mũ |  |
+| 1512 | 68 | 眼镜 | yǎn jìng | kính mắt |  |
+| 1513 | 68 | 背 | bēi | đeo, vác (trên lưng) |  |
+| 1514 | 68 | 背包 | bēi bāo | ba lô |  |
+| 1515 | 68 | 少年 | shào nián | thiếu niên |  |
+| 1516 | 68 | 青年 | qīng nián | thanh niên |  |
+| 1517 | 68 | 中年 | zhōng nián | trung niên |  |
+| 1518 | 68 | 老年 | lǎo nián | tuổi già |  |
+| 1519 | 68 | 儿童 | ér tóng | trẻ em |  |
+| 1520 | 68 | 厚 | hòu | dày |  |
+| 1521 | 68 | 细 | xì | mảnh; nhỏ |  |
+| 1522 | 68 | 粗 | cū | thô, to |  |
+| 1523 | 68 | 抱 | bào | bế, ôm |  |
+| 1524 | 68 | 喊 | hǎn | hét/gọi to |  |
+| 1525 | 68 | 点头 | diǎn tóu | gật đầu |  |
+| 1526 | 68 | 抬头 | tái tóu | ngẩng đầu |  |
+| 1527 | 68 | 大大 | dà dà | rất, nhiều |  |
+| 1528 | 68 | 年龄 | nián líng | tuổi |  |
+| 1529 | 68 | 心 | xīn | tim; lòng |  |
+| 1530 | 69 | 气候 | qì hòu | khí hậu |  |
+| 1531 | 69 | 气温 | qì wēn | nhiệt độ (không khí) |  |
+| 1532 | 69 | 温度 | wēn dù | nhiệt độ (nói chung) |  |
+| 1533 | 69 | 高温 | gāo wēn | nhiệt độ cao |  |
+| 1534 | 69 | 低温 | dī wēn | nhiệt độ thấp |  |
+| 1535 | 69 | 降温 | jiàng wēn | giảm nhiệt |  |
+| 1536 | 69 | 零下 | líng xià | dưới 0 độ |  |
+| 1537 | 69 | 摄氏度 | shè shì dù | độ C |  |
+| 1538 | 69 | 寒冷 | hán lěng | lạnh giá |  |
+| 1539 | 69 | 凉 | liáng | mát; lạnh |  |
+| 1540 | 69 | 阳光 | yáng guāng | ánh nắng |  |
+| 1541 | 69 | 云 | yún | mây |  |
+| 1542 | 69 | 空气 | kōng qì | không khí |  |
+| 1543 | 69 | 吹 | chuī | thổi |  |
+| 1544 | 69 | 南部 | nán bù | miền Nam, phần phía nam |  |
+| 1545 | 69 | 北部 | běi bù | miền Bắc |  |
+| 1546 | 69 | 东部 | dōng bù | miền Đông |  |
+| 1547 | 69 | 西部 | xī bù | miền Tây |  |
+| 1548 | 69 | 而 | ér | mà, còn |  |
+| 1549 | 69 | 再次 | zài cì | lần nữa |  |
+| 1550 | 69 | 深 | shēn | sâu |  |
+| 1551 | 69 | 星星 | xīng xing | ngôi sao |  |
+| 1552 | 69 | 下降 | xià jiàng | giảm xuống |  |
+| 1553 | 69 | 降 | jiàng | hạ xuống |  |
+| 1554 | 69 | 平常 | píng cháng | bình thường |  |
+| 1555 | 70 | 大自然 | dà zì rán | thiên nhiên |  |
+| 1556 | 70 | 自然 | zì rán | tự nhiên |  |
+| 1557 | 70 | 森林 | sēn lín | rừng |  |
+| 1558 | 70 | 树林 | shù lín | rừng cây |  |
+| 1559 | 70 | 植物 | zhí wù | thực vật |  |
+| 1560 | 70 | 海洋 | hǎi yáng | đại dương |  |
+| 1561 | 70 | 江 | jiāng | sông lớn |  |
+| 1562 | 70 | 桥 | qiáo | cầu |  |
+| 1563 | 70 | 地球 | dì qiú | Trái Đất |  |
+| 1564 | 70 | 亚洲 | Yà zhōu | châu Á |  |
+| 1565 | 70 | 全球 | quán qiú | toàn cầu |  |
+| 1566 | 70 | 风景 | fēng jǐng | phong cảnh |  |
+| 1567 | 70 | 景色 | jǐng sè | phong cảnh, cảnh sắc |  |
+| 1568 | 70 | 美景 | měi jǐng | cảnh đẹp |  |
+| 1569 | 70 | 景区 | jǐng qū | khu thắng cảnh |  |
+| 1570 | 70 | 鲜花 | xiān huā | hoa tươi |  |
+| 1571 | 70 | 老虎 | lǎo hǔ | con hổ |  |
+| 1572 | 70 | 熊 | xióng | gấu |  |
+| 1573 | 70 | 棵 | kē | cây (lượng từ) |  |
+| 1574 | 70 | 土 | tǔ | đất; quê |  |
+| 1575 | 70 | 保护 | bǎo hù | bảo vệ |  |
+| 1576 | 70 | 污染 | wū rǎn | ô nhiễm |  |
+| 1577 | 70 | 环保 | huán bǎo | bảo vệ môi trường |  |
+| 1578 | 70 | 火 | huǒ | lửa; nóng |  |
+| 1579 | 70 | 着火 | zháo huǒ | bốc cháy |  |
+| 1580 | 71 | 即使 | jí shǐ | cho dù |  |
+| 1581 | 71 | 就是 | jiù shì | chính là; cho dù |  |
+| 1582 | 71 | 考生 | kǎo shēng | thí sinh |  |
+| 1583 | 71 | 报考 | bào kǎo | đăng ký dự thi |  |
+| 1584 | 71 | 高考 | gāo kǎo | kỳ thi đại học (Trung Quốc) |  |
+| 1585 | 71 | 笔试 | bǐ shì | thi viết |  |
+| 1586 | 71 | 试题 | shì tí | đề thi |  |
+| 1587 | 71 | 作文 | zuò wén | bài văn |  |
+| 1588 | 71 | 分数 | fēn shù | điểm số |  |
+| 1589 | 71 | 期 | qī | kỳ, số (tạp chí), đợt |  |
+| 1590 | 71 | 期中 | qī zhōng | giữa kỳ |  |
+| 1591 | 71 | 期末 | qī mò | cuối kỳ |  |
+| 1592 | 71 | 合格 | hé gé | đạt chuẩn, đạt yêu cầu |  |
+| 1593 | 71 | 点名 | diǎn míng | điểm danh |  |
+| 1594 | 71 | 阅读 | yuè dú | đọc |  |
+| 1595 | 71 | 熟 | shú | chín; quen |  |
+| 1596 | 71 | 熟悉 | shú xī | quen thuộc |  |
+| 1597 | 71 | 重点 | zhòng diǎn | trọng điểm |  |
+| 1598 | 71 | 重视 | zhòng shì | coi trọng |  |
+| 1599 | 71 | 末 | mò | cuối (kỳ, tháng) |  |
+| 1600 | 71 | 小组 | xiǎo zǔ | nhóm |  |
+| 1601 | 71 | 组 | zǔ | nhóm |  |
+| 1602 | 71 | 年底 | nián dǐ | cuối năm |  |
+| 1603 | 71 | 报名 | bào míng | đăng ký |  |
+| 1604 | 71 | 仔细 | zǐ xì | cẩn thận, kỹ càng |  |
+| 1605 | 72 | 想法 | xiǎng fǎ | ý nghĩ |  |
+| 1606 | 72 | 看法 | kàn fǎ | quan điểm |  |
+| 1607 | 72 | 意见 | yì jiàn | ý kiến |  |
+| 1608 | 72 | 建议 | jiàn yì | đề nghị |  |
+| 1609 | 72 | 考虑 | kǎo lǜ | cân nhắc |  |
+| 1610 | 72 | 估计 | gū jì | ước chừng |  |
+| 1611 | 72 | 判断 | pàn duàn | phán đoán |  |
+| 1612 | 72 | 猜 | cāi | đoán |  |
+| 1613 | 72 | 理解 | lǐ jiě | hiểu |  |
+| 1614 | 72 | 解释 | jiě shì | giải thích |  |
+| 1615 | 72 | 说明 | shuō míng | giải thích, nói rõ |  |
+| 1616 | 72 | 证明 | zhèng míng | chứng minh |  |
+| 1617 | 72 | 研究 | yán jiū | nghiên cứu |  |
+| 1618 | 72 | 肯定 | kěn dìng | chắc chắn |  |
+| 1619 | 72 | 原因 | yuán yīn | nguyên nhân |  |
+| 1620 | 72 | 结果 | jié guǒ | kết quả |  |
+| 1621 | 72 | 过程 | guò chéng | quá trình |  |
+| 1622 | 72 | 目的 | mù dì | mục đích |  |
+| 1623 | 72 | 关键 | guān jiàn | then chốt |  |
+| 1624 | 72 | 因此 | yīn cǐ | vì vậy |  |
+| 1625 | 72 | 反对 | fǎn duì | phản đối |  |
+| 1626 | 72 | 相反 | xiāng fǎn | ngược lại |  |
+| 1627 | 72 | 区别 | qū bié | khác biệt |  |
+| 1628 | 72 | 相同 | xiāng tóng | giống nhau |  |
+| 1629 | 72 | 同样 | tóng yàng | giống nhau; cũng, như vậy |  |
+| 1630 | 73 | 家庭 | jiā tíng | gia đình |  |
+| 1631 | 73 | 父母 | fù mǔ | bố mẹ |  |
+| 1632 | 73 | 父亲 | fù qīn | bố |  |
+| 1633 | 73 | 母亲 | mǔ qīn | mẹ |  |
+| 1634 | 73 | 父子 | fù zǐ | cha và con trai |  |
+| 1635 | 73 | 父女 | fù nǚ | cha và con gái |  |
+| 1636 | 73 | 母子 | mǔ zǐ | mẹ và con trai |  |
+| 1637 | 73 | 母女 | mǔ nǚ | mẹ và con gái |  |
+| 1638 | 73 | 孙子 | sūn zi | cháu trai |  |
+| 1639 | 73 | 孙女 | sūn nǚ | cháu gái |  |
+| 1640 | 73 | 兄弟 | xiōng dì | anh em |  |
+| 1641 | 73 | 亲戚 | qīn qi | họ hàng |  |
+| 1642 | 73 | 家长 | jiā zhǎng | phụ huynh |  |
+| 1643 | 73 | 家乡 | jiā xiāng | quê hương |  |
+| 1644 | 73 | 老家 | lǎo jiā | quê nhà |  |
+| 1645 | 73 | 农村 | nóng cūn | nông thôn |  |
+| 1646 | 73 | 村 | cūn | làng |  |
+| 1647 | 73 | 童年 | tóng nián | tuổi thơ |  |
+| 1648 | 73 | 人生 | rén shēng | cuộc đời |  |
+| 1649 | 73 | 一生 | yì shēng | cả đời |  |
+| 1650 | 73 | 幸福 | xìng fú | hạnh phúc |  |
+| 1651 | 73 | 无论 | wú lùn | bất luận |  |
+| 1652 | 73 | 不论 | bú lùn | bất luận |  |
+| 1653 | 73 | 日子 | rì zi | ngày tháng; cuộc sống |  |
+| 1654 | 74 | 爱心 | ài xīn | lòng nhân ái |  |
+| 1655 | 74 | 尊重 | zūn zhòng | tôn trọng |  |
+| 1656 | 74 | 接受 | jiē shòu | tiếp nhận |  |
+| 1657 | 74 | 允许 | yǔn xǔ | cho phép |  |
+| 1658 | 74 | 管 | guǎn | quản; ống |  |
+| 1659 | 74 | 理想 | lǐ xiǎng | lý tưởng |  |
+| 1660 | 74 | 梦 | mèng | giấc mơ |  |
+| 1661 | 74 | 梦想 | mèng xiǎng | ước mơ |  |
+| 1662 | 74 | 做梦 | zuò mèng | mơ |  |
+| 1663 | 74 | 将来 | jiāng lái | tương lai |  |
+| 1664 | 74 | 今后 | jīn hòu | từ nay về sau |  |
+| 1665 | 74 | 永远 | yǒng yuǎn | mãi mãi |  |
+| 1666 | 74 | 一切 | yí qiè | mọi thứ |  |
+| 1667 | 74 | 信心 | xìn xīn | niềm tin |  |
+| 1668 | 74 | 不得不 | bù dé bù | đành phải |  |
+| 1669 | 74 | 不断 | bú duàn | không ngừng |  |
+| 1670 | 74 | 改 | gǎi | sửa, thay đổi |  |
+| 1671 | 74 | 改变 | gǎi biàn | thay đổi |  |
+| 1672 | 74 | 情况 | qíng kuàng | tình hình |  |
+| 1673 | 74 | 适应 | shì yìng | thích nghi |  |
+| 1674 | 74 | 美好 | měi hǎo | tươi đẹp |  |
+| 1675 | 74 | 暂时 | zàn shí | tạm thời |  |
+| 1676 | 74 | 放弃 | fàng qì | từ bỏ |  |
+| 1677 | 74 | 失去 | shī qù | mất đi |  |
+| 1678 | 74 | 无 | wú | không có (văn viết) |  |
+| 1679 | 75 | 活动 | huó dòng | hoạt động |  |
+| 1680 | 75 | 举办 | jǔ bàn | tổ chức (sự kiện) |  |
+| 1681 | 75 | 举行 | jǔ xíng | tổ chức, diễn ra |  |
+| 1682 | 75 | 参观 | cān guān | tham quan |  |
+| 1683 | 75 | 热闹 | rè nao | nhộn nhịp |  |
+| 1684 | 75 | 会员 | huì yuán | hội viên |  |
+| 1685 | 75 | 加入 | jiā rù | tham gia |  |
+| 1686 | 75 | 参赛 | cān sài | tham gia thi |  |
+| 1687 | 75 | 大赛 | dà sài | cuộc thi lớn |  |
+| 1688 | 75 | 奖 | jiǎng | giải thưởng; thưởng |  |
+| 1689 | 75 | 获奖 | huò jiǎng | đoạt giải |  |
+| 1690 | 75 | 观众 | guān zhòng | khán giả |  |
+| 1691 | 75 | 观看 | guān kàn | xem |  |
+| 1692 | 75 | 精彩 | jīng cǎi | đặc sắc |  |
+| 1693 | 75 | 大约 | dà yuē | khoảng |  |
+| 1694 | 75 | 左右 | zuǒ yòu | khoảng; trái phải |  |
+| 1695 | 75 | 作为 | zuò wéi | với tư cách; làm |  |
+| 1696 | 75 | 日记 | rì jì | nhật ký |  |
+| 1697 | 75 | 月份 | yuè fèn | tháng |  |
+| 1698 | 75 | 当时 | dāng shí | lúc đó |  |
+| 1699 | 75 | 前后 | qián hòu | trước sau |  |
+| 1700 | 75 | 之前 | zhī qián | trước đó |  |
+| 1701 | 75 | 之后 | zhī hòu | sau đó |  |
+| 1702 | 75 | 当 | dāng | làm; khi |  |
+| 1703 | 76 | 目前 | mù qián | hiện tại |  |
+| 1704 | 76 | 同时 | tóng shí | đồng thời |  |
+| 1705 | 76 | 从中 | cóng zhōng | từ trong đó |  |
+| 1706 | 76 | 之间 | zhī jiān | giữa |  |
+| 1707 | 76 | 之中 | zhī zhōng | trong đó, trong số |  |
+| 1708 | 76 | 其中 | qí zhōng | trong đó |  |
+| 1709 | 76 | 已 | yǐ | đã |  |
+| 1710 | 76 | 将 | jiāng | sẽ; đem |  |
+| 1711 | 76 | 将要 | jiāng yào | sắp, chuẩn bị |  |
+| 1712 | 76 | 最终 | zuì zhōng | cuối cùng |  |
+| 1713 | 76 | 到来 | dào lái | đến (thời điểm) |  |
+| 1714 | 76 | 仍 | réng | vẫn |  |
+| 1715 | 76 | 仍然 | réng rán | vẫn còn |  |
+| 1716 | 76 | 首先 | shǒu xiān | trước tiên |  |
+| 1717 | 76 | 其次 | qí cì | thứ hai; kế đến |  |
+| 1718 | 76 | 接着 | jiē zhe | tiếp theo |  |
+| 1719 | 76 | 原来 | yuán lái | hóa ra; ban đầu |  |
+| 1720 | 76 | 本来 | běn lái | vốn dĩ |  |
+| 1721 | 76 | 往往 | wǎng wǎng | thường thường |  |
+| 1722 | 76 | 老是 | lǎo shì | luôn luôn (tiêu cực) |  |
+| 1723 | 76 | 回忆 | huí yì | hồi tưởng |  |
+| 1724 | 76 | 秒 | miǎo | giây |  |
+| 1725 | 76 | 超过 | chāo guò | vượt quá |  |
+| 1726 | 76 | 以内 | yǐ nèi | trong phạm vi |  |
+| 1727 | 76 | 时间表 | shí jiān biǎo | lịch trình |  |
+| 1728 | 77 | 价格 | jià gé | giá cả |  |
+| 1729 | 77 | 价钱 | jià qián | giá tiền |  |
+| 1730 | 77 | 购物 | gòu wù | mua sắm |  |
+| 1731 | 77 | 购买 | gòu mǎi | mua |  |
+| 1732 | 77 | 打折 | dǎ zhé | giảm giá, chiết khấu |  |
+| 1733 | 77 | 降价 | jiàng jià | giảm giá, hạ giá bán |  |
+| 1734 | 77 | 低价 | dī jià | giá thấp |  |
+| 1735 | 77 | 高价 | gāo jià | giá cao |  |
+| 1736 | 77 | 商品 | shāng pǐn | hàng hóa |  |
+| 1737 | 77 | 市场 | shì chǎng | thị trường |  |
+| 1738 | 77 | 质量 | zhì liàng | chất lượng |  |
+| 1739 | 77 | 牌 | pái | biển, bảng; nhãn hiệu |  |
+| 1740 | 77 | 牌子 | pái zi | thương hiệu; tấm biển |  |
+| 1741 | 77 | 节约 | jié yuē | tiết kiệm |  |
+| 1742 | 77 | 浪费 | làng fèi | lãng phí |  |
+| 1743 | 77 | 赚 | zhuàn | kiếm (tiền) |  |
+| 1744 | 77 | 究竟 | jiū jìng | rốt cuộc |  |
+| 1745 | 77 | 加上 | jiā shàng | cộng thêm |  |
+| 1746 | 77 | 对于 | duì yú | đối với |  |
+| 1747 | 77 | 适合 | shì hé | phù hợp, hợp với |  |
+| 1748 | 77 | 流行 | liú xíng | thịnh hành |  |
+| 1749 | 77 | 零花钱 | líng huā qián | tiền tiêu vặt |  |
+| 1750 | 77 | 说明书 | shuō míng shū | sách hướng dẫn |  |
+| 1751 | 77 | 普通 | pǔ tōng | bình thường |  |
+| 1752 | 77 | 值得 | zhí dé | đáng |  |
+| 1753 | 77 | 值 | zhí | đáng; giá trị |  |
+| 1754 | 78 | 数 | shù | số, con số |  |
+| 1755 | 78 | 数字 | shù zì | con số |  |
+| 1756 | 78 | 数量 | shù liàng | số lượng |  |
+| 1757 | 78 | 倍 | bèi | lần (gấp … lần) |  |
+| 1758 | 78 | 克 | kè | gam |  |
+| 1759 | 78 | 千克 | qiān kè | kilôgam |  |
+| 1760 | 78 | 公里 | gōng lǐ | km |  |
+| 1761 | 78 | 多数 | duō shù | đa số |  |
+| 1762 | 78 | 少数 | shǎo shù | thiểu số |  |
+| 1763 | 78 | 大量 | dà liàng | số lượng lớn |  |
+| 1764 | 78 | 少量 | shǎo liàng | ít |  |
+| 1765 | 78 | 许多 | xǔ duō | nhiều |  |
+| 1766 | 78 | 全部 | quán bù | toàn bộ |  |
+| 1767 | 78 | 全都 | quán dōu | tất cả đều |  |
+| 1768 | 78 | 所有 | suǒ yǒu | tất cả |  |
+| 1769 | 78 | 整 | zhěng | nguyên; toàn |  |
+| 1770 | 78 | 整个 | zhěng gè | toàn bộ, cả |  |
+| 1771 | 78 | 部分 | bù fen | một phần |  |
+| 1772 | 78 | 仅 | jǐn | chỉ |  |
+| 1773 | 78 | 仅仅 | jǐn jǐn | chỉ, vẻn vẹn |  |
+| 1774 | 78 | 人数 | rén shù | số người |  |
+| 1775 | 78 | 算 | suàn | tính; coi là |  |
+| 1776 | 78 | 共 | gòng | tổng cộng; cùng |  |
+| 1777 | 78 | 低于 | dī yú | thấp hơn |  |
+| 1778 | 78 | 高于 | gāo yú | cao hơn |  |
+| 1779 | 79 | 应聘 | yìng pìn | ứng tuyển |  |
+| 1780 | 79 | 招聘 | zhāo pìn | tuyển dụng |  |
+| 1781 | 79 | 面试 | miàn shì | phỏng vấn |  |
+| 1782 | 79 | 优点 | yōu diǎn | điểm mạnh |  |
+| 1783 | 79 | 缺点 | quē diǎn | nhược điểm |  |
+| 1784 | 79 | 正式 | zhèng shì | chính thức |  |
+| 1785 | 79 | 准确 | zhǔn què | chính xác |  |
+| 1786 | 79 | 与 | yǔ | và; với |  |
+| 1787 | 79 | 由 | yóu | do; bởi |  |
+| 1788 | 79 | 不如 | bù rú | không bằng; chi bằng |  |
+| 1789 | 79 | 专门 | zhuān mén | chuyên |  |
+| 1790 | 79 | 符合 | fú hé | phù hợp, đúng với (yêu cầu) |  |
+| 1791 | 79 | 提供 | tí gōng | cung cấp |  |
+| 1792 | 79 | 能够 | néng gòu | có thể |  |
+| 1793 | 79 | 能否 | néng fǒu | có thể hay không |  |
+| 1794 | 79 | 是否 | shì fǒu | có hay không |  |
+| 1795 | 79 | 态度 | tài dù | thái độ |  |
+| 1796 | 79 | 积极 | jī jí | tích cực |  |
+| 1797 | 79 | 人员 | rén yuán | nhân sự |  |
+| 1798 | 79 | 表示 | biǎo shì | biểu thị, bày tỏ |  |
+| 1799 | 79 | 表现 | biǎo xiàn | thể hiện |  |
+| 1800 | 79 | 特点 | tè diǎn | đặc điểm |  |
+| 1801 | 79 | 通知 | tōng zhī | thông báo |  |
+| 1802 | 79 | 通过 | tōng guò | thông qua |  |
+| 1803 | 79 | 各位 | gè wèi | quý vị |  |
+| 1804 | 80 | 经济 | jīng jì | kinh tế |  |
+| 1805 | 80 | 生意 | shēng yi | việc làm ăn, buôn bán |  |
+| 1806 | 80 | 增加 | zēng jiā | tăng lên |  |
+| 1807 | 80 | 增长 | zēng zhǎng | tăng trưởng |  |
+| 1808 | 80 | 降低 | jiàng dī | giảm, hạ |  |
+| 1809 | 80 | 加快 | jiā kuài | tăng nhanh |  |
+| 1810 | 80 | 加强 | jiā qiáng | tăng cường |  |
+| 1811 | 80 | 推出 | tuī chū | đưa ra |  |
+| 1812 | 80 | 推迟 | tuī chí | hoãn |  |
+| 1813 | 80 | 取消 | qǔ xiāo | hủy bỏ |  |
+| 1814 | 80 | 提前 | tí qián | sớm, trước thời hạn |  |
+| 1815 | 80 | 进行 | jìn xíng | tiến hành |  |
+| 1816 | 80 | 计划 | jì huà | kế hoạch |  |
+| 1817 | 80 | 使用 | shǐ yòng | sử dụng |  |
+| 1818 | 80 | 用于 | yòng yú | dùng cho |  |
+| 1819 | 80 | 用来 | yòng lái | dùng để |  |
+| 1820 | 80 | 方式 | fāng shì | phương thức |  |
+| 1821 | 80 | 基本 | jī běn | cơ bản |  |
+| 1822 | 80 | 基本上 | jī běn shàng | về cơ bản |  |
+| 1823 | 80 | 实际 | shí jì | thực tế |  |
+| 1824 | 80 | 实际上 | shí jì shàng | thực ra |  |
+| 1825 | 80 | 完全 | wán quán | hoàn toàn |  |
+| 1826 | 80 | 规定 | guī dìng | quy định |  |
+| 1827 | 80 | 标准 | biāo zhǔn | tiêu chuẩn |  |
+| 1828 | 81 | 航班 | háng bān | chuyến bay |  |
+| 1829 | 81 | 登机 | dēng jī | lên máy bay |  |
+| 1830 | 81 | 降落 | jiàng luò | hạ cánh |  |
+| 1831 | 81 | 转机 | zhuǎn jī | chuyển máy bay, quá cảnh; bước ngoặt |  |
+| 1832 | 81 | 安检 | ān jiǎn | kiểm tra an ninh |  |
+| 1833 | 81 | 签证 | qiān zhèng | visa |  |
+| 1834 | 81 | 国籍 | guó jí | quốc tịch |  |
+| 1835 | 81 | 使馆 | shǐ guǎn | đại sứ quán |  |
+| 1836 | 81 | 旅客 | lǚ kè | hành khách, lữ khách |  |
+| 1837 | 81 | 旅行 | lǚ xíng | du lịch, đi xa |  |
+| 1838 | 81 | 旅馆 | lǚ guǎn | khách sạn, nhà trọ |  |
+| 1839 | 81 | 入住 | rù zhù | nhận phòng |  |
+| 1840 | 81 | 目的地 | mù dì dì | điểm đến |  |
+| 1841 | 81 | 出行 | chū xíng | đi lại, xuất hành |  |
+| 1842 | 81 | 外出 | wài chū | ra ngoài, đi vắng |  |
+| 1843 | 81 | 并且 | bìng qiě | hơn nữa, và còn |  |
+| 1844 | 81 | 却 | què | nhưng lại |  |
+| 1845 | 81 | 首都 | shǒu dū | thủ đô |  |
+| 1846 | 81 | 城 | chéng | thành phố, nội thành |  |
+| 1847 | 81 | 大厅 | dà tīng | đại sảnh |  |
+| 1848 | 81 | 入口 | rù kǒu | lối vào |  |
+| 1849 | 81 | 出口 | chū kǒu | cửa ra; xuất khẩu |  |
+| 1850 | 81 | 顺利 | shùn lì | thuận lợi |  |
+| 1851 | 81 | 国际 | guó jì | quốc tế |  |
+| 1852 | 82 | 堵车 | dǔ chē | kẹt xe |  |
+| 1853 | 82 | 停 | tíng | dừng, ngừng; đỗ (xe) |  |
+| 1854 | 82 | 停车 | tíng chē | đỗ xe, dừng xe |  |
+| 1855 | 82 | 停车场 | tíng chē chǎng | bãi đỗ xe |  |
+| 1856 | 82 | 车位 | chē wèi | chỗ đậu xe |  |
+| 1857 | 82 | 车速 | chē sù | tốc độ xe |  |
+| 1858 | 82 | 加油站 | jiā yóu zhàn | trạm xăng |  |
+| 1859 | 82 | 加油 | jiā yóu | cố lên; đổ xăng |  |
+| 1860 | 82 | 公路 | gōng lù | đường quốc lộ, đường bộ |  |
+| 1861 | 82 | 高速 | gāo sù | tốc độ cao; cao tốc |  |
+| 1862 | 82 | 道路 | dào lù | đường xá |  |
+| 1863 | 82 | 街道 | jiē dào | đường phố, phố xá |  |
+| 1864 | 82 | 十字路口 | shí zì lù kǒu | ngã tư |  |
+| 1865 | 82 | 大巴 | dà bā | xe buýt lớn |  |
+| 1866 | 82 | 动车 | dòng chē | tàu động lực (tàu nhanh) |  |
+| 1867 | 82 | 电动车 | diàn dòng chē | xe điện |  |
+| 1868 | 82 | 乘 | chéng | đi (xe, tàu, máy bay); nhân (phép tính) |  |
+| 1869 | 82 | 乘坐 | chéng zuò | đi bằng (xe) |  |
+| 1870 | 82 | 乘客 | chéng kè | hành khách (đi xe, tàu) |  |
+| 1871 | 82 | 换乘 | huàn chéng | chuyển tuyến |  |
+| 1872 | 82 | 路过 | lù guò | đi ngang |  |
+| 1873 | 82 | 交警 | jiāo jǐng | cảnh sát giao thông |  |
+| 1874 | 82 | 赶 | gǎn | đi gấp; đuổi |  |
+| 1875 | 82 | 赶上 | gǎn shàng | kịp; đuổi kịp |  |
+| 1876 | 82 | 交通 | jiāo tōng | giao thông |  |
+| 1877 | 83 | 健身 | jiàn shēn | tập thể dục |  |
+| 1878 | 83 | 健身房 | jiàn shēn fáng | phòng gym |  |
+| 1879 | 83 | 乒乓球 | pīng pāng qiú | bóng bàn |  |
+| 1880 | 83 | 排球 | pái qiú | bóng chuyền |  |
+| 1881 | 83 | 球队 | qiú duì | đội bóng |  |
+| 1882 | 83 | 队 | duì | đội; hàng |  |
+| 1883 | 83 | 队员 | duì yuán | thành viên đội |  |
+| 1884 | 83 | 队长 | duì zhǎng | đội trưởng |  |
+| 1885 | 83 | 教练 | jiào liàn | huấn luyện viên |  |
+| 1886 | 83 | 球迷 | qiú mí | fan bóng |  |
+| 1887 | 83 | 赢 | yíng | thắng |  |
+| 1888 | 83 | 赢得 | yíng dé | giành được |  |
+| 1889 | 83 | 输 | shū | thua |  |
+| 1890 | 83 | 打败 | dǎ bài | đánh bại |  |
+| 1891 | 83 | 场 | chǎng | trận/buổi |  |
+| 1892 | 83 | 步 | bù | bước |  |
+| 1893 | 83 | 举 | jǔ | giơ; nêu |  |
+| 1894 | 83 | 连 | lián | liền; kể cả |  |
+| 1895 | 83 | 掉 | diào | rơi; mất |  |
+| 1896 | 83 | 拉 | lā | kéo |  |
+| 1897 | 83 | 强 | qiáng | mạnh |  |
+| 1898 | 83 | 差点儿 | chà diǎnr | suýt nữa |  |
+| 1899 | 83 | 速度 | sù dù | tốc độ |  |
+| 1900 | 83 | 快速 | kuài sù | nhanh chóng |  |
+| 1901 | 84 | 功夫 | gōng fu | võ thuật, công phu; thời gian, công sức |  |
+| 1902 | 84 | 倒 | dào | rót, đổ; ngược lại |  |
+| 1903 | 84 | 留 | liú | ở lại; giữ |  |
+| 1904 | 84 | 留下 | liú xià | để lại |  |
+| 1905 | 84 | 流 | liú | chảy |  |
+| 1906 | 84 | 转 | zhuǎn | rẽ, quay; chuyển |  |
+| 1907 | 84 | 压 | yā | đè; ép |  |
+| 1908 | 84 | 闻 | wén | ngửi; nghe |  |
+| 1909 | 84 | 响 | xiǎng | vang; kêu |  |
+| 1910 | 84 | 指 | zhǐ | chỉ; trỏ |  |
+| 1911 | 84 | 指出 | zhǐ chū | chỉ ra |  |
+| 1912 | 84 | 排 | pái | xếp; hàng, dãy |  |
+| 1913 | 84 | 排队 | pái duì | xếp hàng |  |
+| 1914 | 84 | 空 | kōng | kōng: trống, rỗng; kòng: bỏ trống, lúc rảnh |  |
+| 1915 | 84 | 满 | mǎn | đầy; kín |  |
+| 1916 | 84 | 剩 | shèng | còn lại |  |
+| 1917 | 84 | 缺 | quē | thiếu; khuyết |  |
+| 1918 | 84 | 缺少 | quē shǎo | thiếu, thiếu hụt |  |
+| 1919 | 84 | 轻 | qīng | nhẹ |  |
+| 1920 | 84 | 亮 | liàng | sáng |  |
+| 1921 | 84 | 巧 | qiǎo | khéo; đúng lúc |  |
+| 1922 | 84 | 活 | huó | sống; linh hoạt |  |
+| 1923 | 84 | 生 | shēng | sinh, đẻ; mọc; sống, chưa chín |  |
+| 1924 | 84 | 趟 | tàng | chuyến |  |
+| 1925 | 85 | 科技 | kē jì | khoa học kỹ thuật |  |
+| 1926 | 85 | 科学 | kē xué | khoa học |  |
+| 1927 | 85 | 到底 | dào dǐ | rốt cuộc; đến cùng |  |
+| 1928 | 85 | 然而 | rán ér | tuy nhiên |  |
+| 1929 | 85 | 产生 | chǎn shēng | phát sinh, tạo ra |  |
+| 1930 | 85 | 出现 | chū xiàn | xuất hiện |  |
+| 1931 | 85 | 引起 | yǐn qǐ | gây ra |  |
+| 1932 | 85 | 发出 | fā chū | phát ra |  |
+| 1933 | 85 | 进入 | jìn rù | đi vào; bước vào |  |
+| 1934 | 85 | 吸引 | xī yǐn | thu hút |  |
+| 1935 | 85 | 眼前 | yǎn qián | trước mắt |  |
+| 1936 | 85 | 前方 | qián fāng | phía trước (văn viết) |  |
+| 1937 | 85 | 社会 | shè huì | xã hội |  |
+| 1938 | 85 | 民族 | mín zú | dân tộc |  |
+| 1939 | 85 | 艺术 | yì shù | nghệ thuật |  |
+| 1940 | 85 | 复杂 | fù zá | phức tạp |  |
+| 1941 | 85 | 详细 | xiáng xì | chi tiết |  |
+| 1942 | 85 | 有效 | yǒu xiào | hiệu quả, có hiệu lực |  |
+| 1943 | 85 | 台 | tái | chiếc (máy móc), lượng từ; sân khấu |  |
+| 1944 | 85 | 世纪 | shì jì | thế kỷ |  |
+| 1945 | 85 | 面对 | miàn duì | đối mặt |  |
+| 1946 | 85 | 分为 | fēn wéi | chia thành |  |
+| 1947 | 85 | 提到 | tí dào | nhắc đến, đề cập |  |
+| 1948 | 85 | 便于 | biàn yú | tiện cho… |  |
+| 1949 | 85 | 不便 | bú biàn | bất tiện |  |
+| 1950 | 86 | 法 | fǎ | pháp luật; cách |  |
+| 1951 | 86 | 法律 | fǎ lǜ | pháp luật |  |
+| 1952 | 86 | 危险 | wēi xiǎn | nguy hiểm |  |
+| 1953 | 86 | 卫生 | wèi shēng | vệ sinh |  |
+| 1954 | 86 | 公共 | gōng gòng | công cộng |  |
+| 1955 | 86 | 调查 | diào chá | điều tra |  |
+| 1956 | 86 | 困难 | kùn nan | khó khăn |  |
+| 1957 | 86 | 查看 | chá kàn | xem/kiểm tra |  |
+| 1958 | 86 | 查找 | chá zhǎo | tìm kiếm |  |
+| 1959 | 86 | 确实 | què shí | quả thật |  |
+| 1960 | 86 | 实在 | shí zài | thật sự, quả thực |  |
+| 1961 | 86 | 正常 | zhèng cháng | bình thường (không có gì lạ) |  |
+| 1962 | 86 | 正好 | zhèng hǎo | vừa đúng |  |
+| 1963 | 86 | 收听 | shōu tīng | nghe (đài) |  |
+| 1964 | 86 | 广播 | guǎng bō | phát thanh; phát |  |
+| 1965 | 86 | 播放 | bō fàng | phát (nhạc/video) |  |
+| 1966 | 86 | 听众 | tīng zhòng | thính giả, người nghe |  |
+| 1967 | 86 | 直接 | zhí jiē | trực tiếp |  |
+| 1968 | 86 | 好好 | hǎo hǎo | đàng hoàng; tốt |  |
+| 1969 | 86 | 不够 | bú gòu | không đủ |  |
+| 1970 | 86 | 只好 | zhǐ hǎo | đành phải, chỉ còn cách |  |
+| 1971 | 87 | 棒 | bàng | giỏi; cây gậy |  |
+| 1972 | 87 | 保证 | bǎo zhèng | bảo đảm, cam kết |  |
+| 1973 | 87 | 著名 | zhù míng | nổi tiếng, trứ danh |  |
+| 1974 | 87 | 准 | zhǔn | chính xác; được |  |
+| 1975 | 87 | 敢 | gǎn | dám |  |
+| 1976 | 87 | 感 | gǎn | cảm giác… (hậu tố) |  |
+| 1977 | 87 | 感受 | gǎn shòu | cảm nhận |  |
+| 1978 | 87 | 感觉 | gǎn jué | cảm thấy; cảm giác |  |
+| 1979 | 87 | 辛苦 | xīn kǔ | vất vả |  |
+| 1980 | 87 | 有趣 | yǒu qù | thú vị |  |
+| 1981 | 87 | 有着 | yǒu zhe | có; mang |  |
+| 1982 | 87 | 共同 | gòng tóng | chung, cùng |  |
+| 1983 | 87 | 尤其 | yóu qí | đặc biệt, nhất là |  |
+| 1984 | 87 | 更加 | gèng jiā | hơn nữa |  |
+| 1985 | 87 | 十分 | shí fēn | rất, vô cùng |  |
+| 1986 | 87 | 多么 | duō me | biết bao |  |
+| 1987 | 87 | 稍 | shāo | hơi (văn viết) |  |
+| 1988 | 87 | 稍微 | shāo wēi | hơi, một chút |  |
+| 1989 | 87 | 少见 | shǎo jiàn | hiếm thấy |  |
+| 1990 | 87 | 各 | gè | mỗi, các |  |
+| 1991 | 87 | 各个 | gè gè | từng cái |  |
+| 1992 | 87 | 各地 | gè dì | khắp nơi, các nơi |  |
+| 1993 | 87 | 各种 | gè zhǒng | các loại |  |
+| 1994 | 88 | 按 | àn | ấn; theo |  |
+| 1995 | 88 | 按照 | àn zhào | theo, căn cứ theo |  |
+| 1996 | 88 | 此外 | cǐ wài | ngoài ra, hơn nữa |  |
+| 1997 | 88 | 另 | lìng | khác |  |
+| 1998 | 88 | 另外 | lìng wài | ngoài ra; khác |  |
+| 1999 | 88 | 也许 | yě xǔ | có lẽ |  |
+| 2000 | 88 | 恐怕 | kǒng pà | e rằng |  |
+| 2001 | 88 | 千万 | qiān wàn | nhất định, tuyệt đối (thường dùng với 别/不要) |  |
+| 2002 | 88 | 可惜 | kě xī | đáng tiếc |  |
+| 2003 | 88 | 自 | zì | từ; tự |  |
+| 2004 | 88 | 之 | zhī | của (văn viết) |  |
+| 2005 | 88 | 者 | zhě | người (làm việc gì), kẻ |  |
+| 2006 | 88 | 性 | xìng | tính… (hậu tố) |  |
+| 2007 | 88 | 内 | nèi | trong, bên trong |  |
+| 2008 | 88 | 内容 | nèi róng | nội dung |  |
+| 2009 | 88 | 列 | liè | liệt kê; xếp; hàng |  |
+| 2010 | 88 | 项 | xiàng | mục, khoản (lượng từ) |  |
+| 2011 | 88 | 多样 | duō yàng | đa dạng |  |
+| 2012 | 88 | 现有 | xiàn yǒu | hiện có |  |
+| 2013 | 88 | 入 | rù | vào (văn viết) |  |
+| 2014 | 88 | 嗯 | ǹg | ừ, ừm |  |
+| 2015 | 89 | 作者 | zuò zhě | tác giả |  |
+| 2016 | 89 | 作家 | zuò jiā | nhà văn |  |
+| 2017 | 89 | 作品 | zuò pǐn | tác phẩm |  |
+| 2018 | 89 | 小说 | xiǎo shuō | tiểu thuyết |  |
+| 2019 | 89 | 文章 | wén zhāng | bài viết |  |
+| 2020 | 89 | 读者 | dú zhě | độc giả |  |
+| 2021 | 89 | 篇 | piān | bài (văn), thiên |  |
+| 2022 | 89 | 首 | shǒu | bài (lượng từ cho bài hát, bài thơ) |  |
+| 2023 | 89 | 杂志 | zá zhì | tạp chí |  |
+| 2024 | 89 | 记者 | jì zhě | phóng viên |  |
+| 2025 | 89 | 消息 | xiāo xi | tin tức, tin nhắn |  |
+| 2026 | 89 | 广告 | guǎng gào | quảng cáo |  |
+| 2027 | 89 | 电视剧 | diàn shì jù | phim truyền hình |  |
+| 2028 | 89 | 幅 | fú | bức (tranh) |  |
+| 2029 | 89 | 道 | dào | đường; món (ăn), câu (hỏi), lượng từ |  |
+| 2030 | 89 | 部 | bù | bộ, phần; bộ (phim), chiếc (máy, xe) |  |
+| 2031 | 89 | 拍 | pāi | chụp; vỗ |  |
+| 2032 | 89 | 待 | dāi | ở lại |  |
+| 2033 | 89 | 定 | dìng | định, quyết định |  |
+| 2034 | 89 | 光 | guāng | ánh sáng; chỉ; hết sạch |  |
+| 2035 | 89 | 忽然 | hū rán | bỗng nhiên, đột nhiên |  |
+| 2036 | 89 | 竟然 | jìng rán | không ngờ |  |
+| 2037 | 89 | 难道 | nán dào | chẳng lẽ |  |
+| 2038 | 90 | 迟 | chí | muộn |  |
+| 2039 | 90 | 日常 | rì cháng | hằng ngày |  |
+| 2040 | 90 | 理发 | lǐ fà | cắt tóc |  |
+| 2041 | 90 | 气 | qì | khí; giận |  |
+| 2042 | 90 | 交 | jiāo | giao; nộp; kết |  |
+| 2043 | 90 | 假 | jiǎ | giả |  |
+| 2044 | 90 | 叫作 | jiào zuò | gọi là |  |
+| 2045 | 90 | 距离 | jù lí | khoảng cách |  |
+| 2046 | 90 | 落 | luò | rơi; hạ |  |
+| 2047 | 90 | 普遍 | pǔ biàn | phổ biến |  |
+| 2048 | 90 | 通 | tōng | thông; qua |  |
+| 2049 | 90 | 无法 | wú fǎ | không thể |  |
+| 2050 | 90 | 暂停 | zàn tíng | tạm dừng |  |
+| 2051 | 90 | 停止 | tíng zhǐ | ngừng, dừng lại |  |
+| 2052 | 90 | 顺便 | shùn biàn | tiện thể |  |
+| 2053 | 90 | 顺序 | shùn xù | thứ tự |  |
+| 2054 | 90 | 赶紧 | gǎn jǐn | mau lên, nhanh lên |  |
+| 2055 | 90 | 赶快 | gǎn kuài | nhanh lên, mau chóng |  |
+| 2056 | 90 | 重新 | chóng xīn | lại (từ đầu) |  |
+| 2057 | 90 | 故意 | gù yì | cố tình |  |
+| 2058 | 90 | 省 | shěng | tỉnh |  |
+| 2059 | 90 | 区 | qū | khu vực |  |
+| 2060 | 90 | 量 | liáng | đo |  |

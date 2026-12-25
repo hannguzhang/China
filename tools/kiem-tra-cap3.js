@@ -17,7 +17,8 @@ window.kiemTraCap3=async()=>{
   ok('UNITS chỉ có bài HSK 3',A.UNITS.every(u=>u.L===3)&&A.UNITS.length===u3.length);
   ok('ALLWORDS chỉ có từ HSK 3',A.ALLWORDS.every(w=>w.L===3));
   ok('KNOWN_WORDS có cả từ HSK 1, 2 (tra nghĩa khi chạm)',[1,2,3].every(L=>A.KNOWN_WORDS.some(w=>(w.L||1)===L)));
-  ok('nút chọn cấp có 3 nút',document.querySelectorAll('#lvsw [data-lv]').length===3);
+  const NL=[1,2,3,4].filter(l=>A.hasLevel(l)).length; /* từ 24/12/2026 có thêm HSK 4 */
+  ok('nút chọn cấp đủ '+NL+' nút',document.querySelectorAll('#lvsw [data-lv]').length===NL);
   ok('nút HSK 3 đang bật',!!document.querySelector('#lvsw [data-lv="3"].on'));
   ok('phiên bản chương trình HSK 3',A.CURRICULUM.CURRENT==='GF0025-2021-L3'&&/HSK 3/.test(A.CURRICULUM.version.name),A.CURRICULUM.CURRENT);
   ok('số từ thi HSK 3 = 500',A.soTuThi===500,A.soTuThi);
@@ -55,7 +56,7 @@ window.kiemTraCap3=async()=>{
   ok('trang chủ không còn mô tả nội dung HSK 1 cho Shadowing, Hội thoại, Đọc hiểu',!/10 hội thoại theo tình huống|Đoạn văn ngắn chỉ dùng từ cấp 1/.test(home));
   /* Học tự do, tab flashcard: nút ôn mọi cấp */
   const oldTab=S.tab; S.tab='flash'; history.replaceState(null,'','#hoc');A.route();await new Promise(z=>setTimeout(z,80));
-  ok('flashcard có nút "Cả HSK 1–3"',/Cả HSK 1–3/.test(document.querySelector('#root').innerText));
+  ok('flashcard có nút "Cả HSK 1–'+NL+'"',document.querySelector('#root').innerText.includes('Cả HSK 1–'+NL));
   S.tab=oldTab;
   /* học theo bài: mở bài HSK 3 đầu tiên */
   const oldU=S.unit; S.unit=u3[0].n; history.replaceState(null,'','#bai');A.route();await new Promise(z=>setTimeout(z,80));

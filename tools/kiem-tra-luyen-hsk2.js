@@ -1,12 +1,12 @@
-/* Kiểm tra giao diện 3 module luyện HSK 2 hoặc HSK 3 (theo cấp đang học) trong trình duyệt (chỉ chạy trên bản thử 127.0.0.1, KHÔNG chạy trên web thật:
+/* Kiểm tra giao diện 3 module luyện HSK 2, HSK 3 hoặc HSK 4 (theo cấp đang học) trong trình duyệt (chỉ chạy trên bản thử 127.0.0.1, KHÔNG chạy trên web thật:
    công cụ làm bài thật nên ghi điểm vào tiến độ).
-   Cách chạy: mở web ở HSK 2 hoặc HSK 3, mở Console, dán:
+   Cách chạy: mở web ở HSK 2, HSK 3 hoặc HSK 4, mở Console, dán:
      await (await fetch('tools/kiem-tra-luyen-hsk2.js')).text().then(eval)
    Đi qua mọi bài hội thoại (xem bài, làm hết bài luyện, mở đóng vai), mọi bài đọc (bật dịch, trả lời hết), mọi bài shadowing;
    ở mỗi màn đo tràn ngang và ghi lỗi JavaScript. Kết quả trả về là danh sách màn có vấn đề. */
 (async()=>{
-  const A=window.App; if(!A||![2,3].includes(A.LEVEL))return 'Hãy chuyển sang HSK 2 hoặc HSK 3 trước.';
-  const M=A.LEVEL===3?A.luyen3:A.luyen2;
+  const A=window.App; if(!A||![2,3,4].includes(A.LEVEL))return "Hãy chuyển sang HSK 2, HSK 3 hoặc HSK 4 trước.";
+  const M=A['luyen'+A.LEVEL];
   const sl=ms=>new Promise(r=>setTimeout(r,ms)), errs=[], onErr=e=>errs.push(String(e.message||e.reason||e));
   window.addEventListener('error',onErr); window.addEventListener('unhandledrejection',onErr);
   const ov=()=>document.documentElement.scrollWidth-document.documentElement.clientWidth, res=[];

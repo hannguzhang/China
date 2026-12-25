@@ -6,7 +6,7 @@ Chạy: python3 tools/kiem-tra-ghi-am.py          kiểm tra, thoát mã 1 nếu
 Kiểm tra: file tồn tại, đúng định dạng, không rỗng, giải mã được, thời lượng, âm lượng, vỡ tiếng, sát mép (có thể bị cắt), nền ồn, file thừa, tên ứng đúng từ.
 KHÔNG kết luận thanh điệu đúng hay sai: các cờ chỉ để chọn từ cần người nghe. Kết quả nghe ghi ở audio/tu/duyet.json ({"từ": "dat" hoặc "sai"}).
 """
-import csv, json, math, re, sys, pathlib
+import csv, json, math, multiprocessing, re, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import importlib; T = importlib.import_module('them-ghi-am')
 R = pathlib.Path(__file__).resolve().parent.parent; A = R / 'audio/tu'; GHI = '--ghi' in sys.argv
@@ -18,6 +18,9 @@ if (R / 'js/data-hsk2.js').exists():
 # thẻ HSK 3 (js/data-hsk3.js, bài 33–50) đứng sau thẻ HSK 2
 if (R / 'js/data-hsk3.js').exists():
     W += [(u, *[c.strip() for c in l.split('|')[:3]]) for u, (w, _) in enumerate(re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`(.*?)`(?:,"[^"]*")?\]', (R / 'js/data-hsk3.js').read_text(encoding='utf8'), re.S), 33) for l in w.strip().splitlines()]
+# thẻ HSK 4 (js/data-hsk4.js, bài 51–90) đứng sau thẻ HSK 3
+if (R / 'js/data-hsk4.js').exists():
+    W += [(u, *[c.strip() for c in l.split('|')[:3]]) for u, (w, _) in enumerate(re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`(.*?)`(?:,"[^"]*")?\]', (R / 'js/data-hsk4.js').read_text(encoding='utf8'), re.S), 51) for l in w.strip().splitlines()]
 load = lambda f: json.load(open(f, encoding='utf8')) if f.exists() else {}
 SRC, DUYET, CO = load(A / 'nguon.json'), load(A / 'duyet.json'), load(A / 'co.json')
 TONE = {c: (b, i + 1) for b, s in {'a': 'āáǎà', 'e': 'ēéěè', 'i': 'īíǐì', 'o': 'ōóǒò', 'u': 'ūúǔù', 'v': 'ǖǘǚǜ'}.items() for i, c in enumerate(s)}
@@ -41,13 +44,17 @@ def measure(f):
     if 20 * math.log10(max(noise, 1e-6) / pk) > -32: warn.append('nền ồn')
     return (d, v, warn), bad
 
+# đo trước mọi file cùng lúc cho nhanh (kết quả như đo lần lượt)
+_do = [files[n] for n in sorted(files)]
+DO = dict(zip(_do, multiprocessing.get_context('fork').Pool(6).map(measure, _do, 8)))
+
 for u, h, p, vi in W:
     syl = p.split(); cand = [T.code(h) + e for e in ('.mp3', '.m4a') if T.code(h) + e in files]
     if len(cand) > 1: err.append(h + ': có hai file')
     r = dict(bai=u, tu=h, pinyin=p, nghia=vi, file='', trang_thai='TTS', nguoi_doc='giọng máy của thiết bị', giay_phep='', nguon='', dai='', am_luong='', ghi_chu='', duyet='', muc='')
     if cand:
         f = files[cand[0]]; used.add(cand[0]); kinds[h] = f.suffix[1:]; s = SRC.get(h, {'nguoi_doc': 'Yue Tan', 'giay_phep': 'CC BY-SA 3.0 US', 'nguon': f'https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-{h}.mp3'})
-        m, bad = measure(f); r.update(file='audio/tu/' + cand[0], trang_thai='Human (cả từ)', nguoi_doc=s['nguoi_doc'], giay_phep=s['giay_phep'], nguon=s['nguon'])
+        m, bad = DO[f]; r.update(file='audio/tu/' + cand[0], trang_thai='Human (cả từ)', nguoi_doc=s['nguoi_doc'], giay_phep=s['giay_phep'], nguon=s['nguon'])
         if bad: r['trang_thai'] = 'Invalid'; err.append(f'{h}: ' + ', '.join(bad)); r['ghi_chu'] = ', '.join(bad)
         else: r.update(dai=f'{m[0]:.2f}', am_luong=f'{m[1]:.1f}')
         why = (m[2] if m else []) + ([CO[h]] if h in CO else [])

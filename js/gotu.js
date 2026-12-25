@@ -8,7 +8,7 @@
 const A=window.App, {S,save,$,$$,esc,pyHTML,pyKeys,baseSyl,toneOf,shuffle,ICON}=A;
 const speak=h=>A.speak(h);   /* gọi qua A.speak để công cụ kiểm tra theo dõi được */
 const TITLE='Gõ từ theo nghĩa';
-const MARK=/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/;
+const MARK=/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜńňǹ]/;
 const HAN=/^[\u4e00-\u9fff]+$/;
 
 function st(){

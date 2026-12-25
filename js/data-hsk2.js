@@ -40,7 +40,7 @@ window.HSK2_RAW = [
 自己|zì jǐ|tự mình, bản thân|代
 小时候|xiǎo shí hou|hồi nhỏ|名
 从小|cóng xiǎo|từ nhỏ|副
-啊|a|(trợ từ cuối câu: nhé, nhỉ, à)|助
+啊|a|(trợ từ cuối câu: nhé, nhỉ, à); ā (thán từ): a, à, hả|助
 `,`
 您 贵 姓？|nín guì xìng?|Ông/bà họ gì ạ?
 你 姓 什么？|nǐ xìng shénme?|Bạn họ gì?

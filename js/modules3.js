@@ -148,7 +148,7 @@ let QAP=null;
 function qaPool(){
   if(QAP)return QAP;
   if(A.LEVEL===2&&A.hsk2Pools){const P=A.hsk2Pools();if(P.QA.length>=4)return QAP={QA:P.QA,clash:P.clash,src:'kho hỏi – đáp của đề HSK 2'}}
-  if(A.LEVEL===3&&A.hsk3Pools){const R=A.hsk3Pools().R1.map(x=>({q:x.q,a:x.a,g:GRP3[x.kind]||x.kind,fam:FAM3[x.kind]||x.kind,m:x.q.m+' → '+x.a.m}));
+  if(A.LEVEL>=3&&A.hsk3Pools){/* HSK 4 chưa có kho riêng, dùng kho HSK 3 */const R=A.hsk3Pools().R1.map(x=>({q:x.q,a:x.a,g:GRP3[x.kind]||x.kind,fam:FAM3[x.kind]||x.kind,m:x.q.m+' → '+x.a.m}));
     if(R.length>=4)return QAP={QA:R,clash:(x,y)=>x.g===y.g||x.a.h===y.a.h||x.q.h===y.q.h,src:'kho hỏi – đáp của đề HSK 3'}}
   return QAP={QA:A.hskPools.QA,clash:A.hskPools.clash,src:'toàn bộ cấp 1'};
 }

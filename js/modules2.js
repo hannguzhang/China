@@ -10,6 +10,7 @@ function examHome(root){
   /* ở HSK 2 trang này do js/exam-hsk2.js vẽ (bước 6 HSK 2); HSK 1 giữ nguyên như dưới */
   if(A.LEVEL===2&&A.examHome2)return A.examHome2(root);
   if(A.LEVEL===3&&A.examHome3)return A.examHome3(root);
+  if(A.LEVEL===4&&A.examHome4)return A.examHome4(root);
   A.cleanup();
   const hist=(S.exams||[]).filter(h=>!h.lv||h.lv===1).slice(-8).reverse();
   root.innerHTML=`<h2 class="sect">Kiểm tra tổng hợp cấp 1</h2>
@@ -524,7 +525,7 @@ A.register('nguphap',root=>{gramView(root,S.gTab||'g')});
 function gramView(root,tab){
   A.cleanup(); S.gTab=tab; save();
   root.innerHTML=`<h2 class="sect">Lượng từ & ngữ pháp</h2>
-  <p class="lead">${A.LEVEL===3?'Các điểm ngữ pháp HSK 3 theo giáo trình 新HSK教程3 (tài liệu Hương Phạm) và phần ngữ pháp của đề cương thi HSK 2025, kèm phần ôn lại các thẻ HSK 1–2 có liên quan và những lượng từ hay gặp':A.LEVEL===2?'Các điểm ngữ pháp HSK 2 theo phần ngữ pháp của đề cương thi HSK 2025, kèm phần ôn lại các thẻ HSK 1 có liên quan và những lượng từ hay gặp':'Các điểm ngữ pháp cấp 1 (GF0025-2021), vài thẻ bổ sung và những lượng từ hay gặp'}. Giải thích do web biên soạn, chưa có giáo viên bản ngữ duyệt. Mỗi phần đều có bài tập ngắn.</p>
+  <p class="lead">${A.LEVEL===4?'Các điểm ngữ pháp HSK 4 theo tài liệu của cô Trần Mỹ Hạnh (meidaychinese.com) và giáo trình 新HSK教程4 (tài liệu Hương Phạm), kèm những lượng từ hay gặp':A.LEVEL===3?'Các điểm ngữ pháp HSK 3 theo giáo trình 新HSK教程3 (tài liệu Hương Phạm) và phần ngữ pháp của đề cương thi HSK 2025, kèm phần ôn lại các thẻ HSK 1–2 có liên quan và những lượng từ hay gặp':A.LEVEL===2?'Các điểm ngữ pháp HSK 2 theo phần ngữ pháp của đề cương thi HSK 2025, kèm phần ôn lại các thẻ HSK 1 có liên quan và những lượng từ hay gặp':'Các điểm ngữ pháp cấp 1 (GF0025-2021), vài thẻ bổ sung và những lượng từ hay gặp'}. Giải thích do web biên soạn, chưa có giáo viên bản ngữ duyệt. Mỗi phần đều có bài tập ngắn.</p>
   <nav class="tabs" id="gtabs">${[['g','Ngữ pháp'],['m','Lượng từ'],['q','Bài tập']].map(([k,l])=>`<button class="tab ${k===tab?'on':''}" data-t="${k}">${l}</button>`).join('')}</nav><div id="gmain"></div>`;
   $('#gtabs').onclick=e=>{const b=e.target.closest('.tab');if(b)gramView(root,b.dataset.t)};
   const M=$('#gmain'); A.setMain(M);
@@ -533,7 +534,7 @@ function gramView(root,tab){
     const gu=gramView.u||0, gl=A.gram.list.filter(x=>!gu||x.unit===gu), gus=[...new Set(A.gram.list.map(x=>x.unit))].sort((a,b)=>a-b);
     M.innerHTML=`<div class="ctrl kctrl"><label>Học ở <select id="gfu"><option value="0">Tất cả (${A.gram.list.length} thẻ)</option>${gus.map(n=>`<option value="${n}" ${n===gu?'selected':''}>Bài ${A.bn(n)} (${A.gram.forUnit(n).length} thẻ)</option>`).join('')}</select></label></div>
       <div class="gpoints">${gl.map(x=>A.gram.card(x,{num:A.LEVEL>=2?A.gram.list.indexOf(x)+1:x.i+1,unitLink:true})).join('')}</div>
-      ${!gu&&A.gram.review&&A.gram.review.length?`<h3 class="sect" style="margin-top:22px">Ôn lại từ ${A.LEVEL===3?'HSK 1–2':'HSK 1'} (${A.gram.review.length} thẻ)</h3><p class="meta">Các thẻ này đã học ở ${A.LEVEL===3?'HSK 1 hoặc HSK 2':'HSK 1'}. Đề cương thi xếp toàn bộ hoặc một phần của chúng vào HSK ${A.LEVEL}, nên cần nắm chắc khi học HSK ${A.LEVEL}.</p>
+      ${!gu&&A.gram.review&&A.gram.review.length?`<h3 class="sect" style="margin-top:22px">Ôn lại từ ${A.LEVEL>=3?'HSK 1–'+(A.LEVEL-1):'HSK 1'} (${A.gram.review.length} thẻ)</h3><p class="meta">Các thẻ này đã học ở ${A.LEVEL===3?'HSK 1 hoặc HSK 2':A.LEVEL>3?'các cấp trước':'HSK 1'}. Đề cương thi xếp toàn bộ hoặc một phần của chúng vào HSK ${A.LEVEL}, nên cần nắm chắc khi học HSK ${A.LEVEL}.</p>
       <div class="gpoints">${A.gram.review.map(x=>A.gram.card(x,{from1:true})).join('')}</div>`:''}`;
     $('#gfu').onchange=e=>{gramView.u=+e.target.value;gramView(root,'g')};
   } else if(tab==='m'){
@@ -543,7 +544,7 @@ function gramView(root,tab){
     <div class="gp" style="margin-top:14px"><p><b>Công thức:</b> Số từ + Lượng từ + Danh từ, ví dụ <span class="hz">三本书</span> (ba quyển sách). Với số 2 dùng <span class="hz">两</span>: <span class="hz">两个人</span>, không nói 二个人. Lượng từ được chọn theo loại danh từ (cột “Dùng cho”), nên hãy học lượng từ kèm danh từ. Từ có gạch chấm không phải thẻ học. Với <span class="hz">这 / 那 / 哪</span> cũng cần lượng từ: <span class="hz">这个</span>, <span class="hz">那本书</span>.</p></div>`;
   } else {
     A.menu(M,[
-      {k:'gq',hz:'语法',name:'Bài tập ngữ pháp',d:`Chọn từ đúng điền vào chỗ trống, 12 câu từ các điểm ngữ pháp ${A.LEVEL===2?'HSK 2':'cấp 1'}.`,run:gQuiz},
+      {k:'gq',hz:'语法',name:'Bài tập ngữ pháp',d:`Chọn từ đúng điền vào chỗ trống, 12 câu từ các điểm ngữ pháp ${A.LEVEL>=2?'HSK '+A.LEVEL:'cấp 1'}.`,run:gQuiz},
       {k:'mq',hz:'量词',name:'Chọn lượng từ',d:'Điền lượng từ phù hợp cho cụm danh từ, 10 câu.',run:mQuiz},
       {k:'oq',hz:'造句',name:'Sắp xếp câu',d:'Xếp các từ thành câu đúng trật tự, nhìn nghĩa tiếng Việt.',run:oQuiz}
     ]);

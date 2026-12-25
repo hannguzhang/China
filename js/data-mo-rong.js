@@ -36,6 +36,23 @@ window.EXT_WORDS = `
 一下|yí xià|một chút, thử|lượng từ|np
 更|gèng|càng, còn … hơn|phó từ|np
 又|yòu|lại (việc đã lặp lại)|phó từ|np
+盒|hé|hộp (lượng từ, mượn từ 盒子)|lượng từ|np
+袋|dài|túi, bao (lượng từ, mượn từ 袋子)|lượng từ|np
+玩|wán|chơi (cách viết khác của 玩儿)|động từ|mo
+李|Lǐ|Lý (họ)|tên riêng|bo
+林|Lín|Lâm (họ)|tên riêng|bo
+现|xiàn|hiện, hiện nay (văn viết)|phó từ|mo
+优先|yōu xiān|ưu tiên|động từ|mo
+简历|jiǎn lì|lý lịch, CV|danh từ|mo
+越南语|Yuè nán yǔ|tiếng Việt|danh từ|mo
+至|zhì|đến (văn viết)|động từ|mo
+根本|gēn běn|hoàn toàn, căn bản|phó từ|mo
+捡|jiǎn|nhặt|động từ|mo
+顺手|shùn shǒu|tiện tay|phó từ|mo
+废纸|fèi zhǐ|giấy vụn|danh từ|mo
+抽|chōu|hút (thuốc); rút|động từ|mo
+戒|jiè|cai, bỏ (thuốc, rượu)|động từ|mo
+觉|jiào|giấc ngủ (trong 睡觉, 睡不着觉)|danh từ|mo
 `;
 /* Ghi chú ngắn cho các thẻ học mà người mới hay nhầm (hiện ở mục "Ghi nhớ") */
 window.WORD_NOTES = `

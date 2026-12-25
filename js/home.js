@@ -43,20 +43,22 @@ register('home',root=>{
   const fmt=m=>m<60?`${m} phút`:`${Math.floor(m/60)} giờ${m%60?` ${m%60}p`:''}`;
   const tip=TIPS[Math.floor(Date.now()/864e5)%TIPS.length];
   const ns=D&&D.nextStep?D.nextStep():null;
-  /* ---- bố cục theo bản demo editorial: mở đầu · 4 ô số liệu · 3 cấp HSK · bài học + hôm nay học gì · lối tắt ---- */
+  /* ---- bố cục theo bản demo editorial: mở đầu · 4 ô số liệu · các cấp HSK · bài học + hôm nay học gì · lối tắt ---- */
   const L=A.lesson, cur=A.clampU(S.unit), ix=Math.max(0,UNITS.findIndex(u=>u.n===cur)), from=Math.max(0,Math.min(ix,UNITS.length-4));
   const recent=UNITS.slice(from,from+4);
   const uStat=n=>{if(!L)return ['pending','Chưa học'];if(L.completed(n))return ['','Hoàn thành'];if(L.finished(n))return ['','Đã qua'];if(L.started(n))return ['now','Đang học'];return ['pending','Chưa học']};
   const uSub=u=>{if(!L)return `${u.words.length} từ`;const rq=L.required(u.n),d=rq.filter(s=>s.st==='done'||s.st==='skip').length;return `${u.words.length} từ · ${d}/${rq.length} phần`};
-  const LVD={1:['Nền tảng','Sơ cấp','Làm quen chữ Hán, pinyin và những mẫu câu đầu tiên.'],2:['Mở rộng','Sơ cấp','Mở rộng vốn từ và diễn đạt các tình huống quen thuộc.'],3:['Phát triển','Trung cấp đầu','Đọc hiểu dài hơn, giao tiếp và dùng ngữ pháp linh hoạt.']};
+  const LVD={1:['Nền tảng','Sơ cấp','Làm quen chữ Hán, pinyin và những mẫu câu đầu tiên.'],2:['Mở rộng','Sơ cấp','Mở rộng vốn từ và diễn đạt các tình huống quen thuộc.'],3:['Phát triển','Trung cấp đầu','Đọc hiểu dài hơn, giao tiếp và dùng ngữ pháp linh hoạt.'],4:['Vững vàng','Trung cấp','Nói rõ ý kiến, dùng câu ghép và hiểu bài dài về đời sống, công việc.']};
   const lvs=(A.LEVELS||[]).filter(x=>A.hasLevel&&A.hasLevel(x.L));
   const lvCard=x=>{const us=A.ALL_UNITS.filter(u=>u.L===x.L), nw=us.reduce((a,u)=>a+u.words.length,0), on=x.L===A.LEVEL, d=LVD[x.L]||['','',''];
     return `<button type="button" class="hlv${on?' on':''}" data-lvc="${x.L}"${on?' aria-current="true"':''}><span class="hlv-top"><span class="hlv-tag">${on?'Đang học':d[0]}</span><span class="hlv-num">0${x.L}</span></span>
       <b class="hlv-t">${esc(x.name)} · ${d[1]}</b><span class="hlv-d">${d[2]}</span>
       ${on&&o?`<span class="hlv-pr"><span>Bài hoàn thành</span><strong>${o.unitsDone}/${o.units}</strong></span><span class="hlv-bar"><i style="width:${o.units?Math.round(o.unitsDone*100/o.units):0}%"></i></span>`:''}
       <span class="hlv-ft"><span>${us.length} bài học · ${nw} thẻ từ</span><strong>${on?'Tiếp tục':'Chuyển sang'} →</strong></span></button>`};
-  const QL=[['bai','词汇','Học từ vựng','Theo bài, từng bước'],['hoc:khoa','课文','Bài khóa',`${khoa} bài khóa`],['nguphap','语法','Ngữ pháp',`${gram} thẻ ngữ pháp`],['quiz','练习','Luyện tập','Quiz, trò chơi, kiểm tra'],
+  const QL=[['bai','词汇','Học từ vựng','Theo bài, từng bước'],['hoc:khoa','课文','Bài khóa',khoa?`${khoa} bài khóa`:'Đang biên soạn'],['nguphap','语法','Ngữ pháp',gram?`${gram} thẻ ngữ pháp`:'Đang biên soạn'],['quiz','练习','Luyện tập','Quiz, trò chơi, kiểm tra'],
     ['shadow','听力','Luyện nghe','Nghe và nói đuổi theo'],['noi','口语','Luyện nói','Ghi âm, so giọng mẫu'],['dochieu','阅读','Đọc hiểu','Đoạn văn theo cấp'],['chinhta','听写','Chép chính tả','Nghe rồi viết lại']];
+  /* HSK 4 chưa có bài đọc hiểu riêng: lối tắt đó dẫn tới bài tập tổng hợp (180 câu, có phần đọc hiểu) */
+  if(A.LEVEL===4&&(window.BAITAP4||[]).length&&!(window.READINGS4||[]).length)QL.splice(QL.findIndex(x=>x[0]==='dochieu'),1,['baitap','习题','Bài tập tổng hợp','180 câu có giải thích']);
   root.innerHTML=`<div class="hed-home">
    ${S.name?'':`<div class="hnamebar">${A.helloBlock?A.helloBlock():''}</div>`}
    <section class="hhero hed">
@@ -64,10 +66,10 @@ register('home',root=>{
         <p class="hhi">Chào ${S.name?esc(S.name):'bạn'}!${S.name?' <button class="linkbtn" id="rename" type="button">Đổi tên</button>':''}</p>
         <p class="eyebrow hed-eb"><span class="hz">学习</span> · Hán Ngữ 3.0 · ${esc(A.thiName||'HSK 1')}</p>
         <h1 class="hh1">Học tiếng Trung,<br><em>từng bước vững vàng.</em></h1>
-        <p class="hslogan">Từ vựng, ngữ pháp, bài khóa, nghe, đọc và nói theo lộ trình HSK 1–3, học đều mỗi ngày một chút.</p>
+        <p class="hslogan">Từ vựng, ngữ pháp, bài khóa, nghe, đọc và nói theo lộ trình HSK 1–${lvs.length||1}, học đều mỗi ngày một chút.</p>
         <div class="hacts"><button class="hcta" id="hgo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Bắt đầu học ngay</span>${ico('arrow')}</button><a class="btn h2nd" href="#bai">Xem bài học</a></div>
       </div>
-      <div class="hed-art" aria-hidden="true"><span class="hed-stamp hz">汉语 · 学习</span><div class="hed-cap"><span class="hed-zi hz">你好<br>世界</span><p>Một hành trình · Ba cấp độ</p></div></div>
+      <div class="hed-art" aria-hidden="true"><span class="hed-stamp hz">汉语 · 学习</span><div class="hed-cap"><span class="hed-zi hz">你好<br>世界</span><p>Một hành trình · ${['','Một','Hai','Ba','Bốn'][lvs.length]||lvs.length} cấp độ</p></div></div>
    </section>
    ${o?`<section class="hkpis" aria-label="Tiến độ học tập">
      <div class="hst1"><span class="hst-l">Ngày học liên tiếp</span><span class="hst-v">${o.streak} <small>ngày</small></span><span class="hst-n">${S.xp||0} XP tích lũy</span></div>
@@ -76,7 +78,7 @@ register('home',root=>{
      <div class="hst1"><span class="hst-l">Tổng thời gian</span><span class="hst-v">${fmt(o.minutes)}</span><span class="hst-n"><a href="#lichsu">Xem chi tiết →</a></span></div>
    </section>`:''}
    ${lvs.length?`<section class="hsecx" aria-labelledby="hlvh"><div class="hsh"><div><p class="eyebrow">Lộ trình của bạn</p><h2 id="hlvh">Chọn cấp độ học</h2></div><a href="#bai">Xem tất cả bài học →</a></div>
-     <div class="hlvs">${lvs.map(lvCard).join('')}</div></section>`:''}
+     <div class="hlvs" data-n="${lvs.length}">${lvs.map(lvCard).join('')}</div></section>`:''}
    <section class="hgrid">
      <div class="hpanel" aria-labelledby="hlsh"><div class="hsh"><div><p class="eyebrow">Học tiếp</p><h2 id="hlsh">Bài học của bạn</h2></div><a href="#bai">Tất cả →</a></div>
        <div class="hlessons">${recent.map(u=>{const [c,t]=uStat(u.n);return `<button type="button" class="hles${u.n===cur?' on':''}" data-hu="${u.n}"><span class="hles-no">${String(u.k).padStart(2,'0')}</span><span class="hles-tx"><b><span class="hz">${u.hz}</span> · ${esc(u.t)}</b><small>${uSub(u)}</small></span><span class="hles-st ${c}">${t}</span></button>`}).join('')}</div>

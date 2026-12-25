@@ -43,7 +43,7 @@
 2,十,shí,mười,audio/tu/5341.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-十.mp3,0.48,-16.7,,chưa nghe,3
 2,零,líng,số không,audio/tu/96f6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-零.mp3,0.57,-15.1,,chưa nghe,3
 2,百,bǎi,trăm,audio/tu/767e.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-百.mp3,0.52,-16.9,,chưa nghe,3
-2,两,liǎng,hai (dùng trước lượng từ),audio/tu/4e24.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-两.mp3,0.60,-13.7,,chưa nghe,3
+2,两,liǎng,hai (dùng trước lượng từ); lạng (50 gam),audio/tu/4e24.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-两.mp3,0.60,-13.7,,chưa nghe,3
 2,半,bàn,"một nửa, rưỡi",audio/tu/534a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-半.mp3,0.41,-13.2,,chưa nghe,3
 2,一半,yí bàn,một nửa,audio/tu/4e00-534a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-一半.mp3,0.67,-15.1,biến điệu 不 / 一,chưa nghe,2
 2,几,jǐ,mấy,audio/tu/51e0.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-几.mp3,0.63,-13.9,,chưa nghe,3
@@ -351,7 +351,7 @@
 12,坐下,zuò xia,ngồi xuống,,TTS,giọng máy của thiết bị,,,,,,,
 12,站,zhàn,đứng; trạm,audio/tu/7ad9.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-站.mp3,0.42,-14.5,,chưa nghe,3
 12,从,cóng,từ,audio/tu/4ece.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-从.mp3,0.86,-14.7,,chưa nghe,3
-12,过,guò,đã từng; đi qua,audio/tu/8fc7.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-过.mp3,0.37,-15.0,,chưa nghe,3
+12,过,guò,đi qua; guo (trợ từ): đã từng,audio/tu/8fc7.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-过.mp3,0.37,-15.0,,chưa nghe,3
 12,跟,gēn,"với, cùng",audio/tu/8ddf.m4a,Human (cả từ),Wei Gao,CC BY 2.0 FR,http://web.archive.org/web/2021id_/http://packs.shtooka.net/cmn-balm-hsk1/flac/cmn-3d057fa1.flac,0.38,-14.6,"file mới, người đọc khác",chưa nghe,1
 13,车,chē,xe,audio/tu/8f66.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-车.mp3,0.50,-16.7,,chưa nghe,3
 13,汽车,qì chē,ô tô,audio/tu/6c7d-8f66.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-汽车.mp3,0.82,-15.6,,chưa nghe,3
@@ -437,7 +437,7 @@
 16,工作,gōng zuò,làm việc; công việc,audio/tu/5de5-4f5c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-工作.mp3,0.66,-14.4,,chưa nghe,3
 16,开会,kāi huì,họp,audio/tu/5f00-4f1a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-开会.mp3,0.81,-14.5,,chưa nghe,3
 16,请假,qǐng jià,xin nghỉ,audio/tu/8bf7-5047.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-请假.mp3,0.73,-18.2,,chưa nghe,3
-16,干,gàn,làm,audio/tu/5e72.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-干.mp3,0.34,-15.0,,chưa nghe,3
+16,干,gàn,làm; gān: khô,audio/tu/5e72.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-干.mp3,0.34,-15.0,,chưa nghe,3
 16,干什么,gàn shén me,làm gì,,TTS,giọng máy của thiết bị,,,,,,,
 16,事,shì,việc,audio/tu/4e8b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-事.mp3,0.39,-15.1,,chưa nghe,3
 16,打开,dǎ kāi,mở ra,,TTS,giọng máy của thiết bị,,,,,,,
@@ -448,10 +448,10 @@
 16,帮,bāng,giúp,audio/tu/5e2e.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-帮.mp3,0.38,-14.3,,chưa nghe,3
 16,帮忙,bāng máng,giúp đỡ,audio/tu/5e2e-5fd9.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-帮忙.mp3,0.71,-15.9,,chưa nghe,3
 16,准备,zhǔn bèi,chuẩn bị,audio/tu/51c6-5907.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-准备.mp3,0.70,-15.4,,chưa nghe,3
-16,等,děng,đợi,audio/tu/7b49.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-等.mp3,0.49,-16.6,,chưa nghe,3
+16,等,děng,đợi; vân vân,audio/tu/7b49.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-等.mp3,0.49,-16.6,,chưa nghe,3
 16,动,dòng,"động, cử động",audio/tu/52a8.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-动.mp3,0.39,-13.8,,chưa nghe,3
 16,动作,dòng zuò,động tác,audio/tu/52a8-4f5c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-动作.mp3,0.75,-14.0,,chưa nghe,3
-16,着,zhe,đang (trợ từ tiếp diễn),audio/tu/7740.m4a,Human (cả từ),Wei Gao,CC BY 2.0 FR,http://web.archive.org/web/2021id_/http://packs.shtooka.net/cmn-balm-hsk1/flac/cmn-22ddc428.flac,0.19,-14.6,"file mới, người đọc khác; có thanh nhẹ",chưa nghe,1
+16,着,zhe,"đang (trợ từ tiếp diễn); zháo: cháy, bén; trúng, được (bổ ngữ)",audio/tu/7740.m4a,Human (cả từ),Wei Gao,CC BY 2.0 FR,http://web.archive.org/web/2021id_/http://packs.shtooka.net/cmn-balm-hsk1/flac/cmn-22ddc428.flac,0.19,-14.6,"file mới, người đọc khác; có thanh nhẹ",chưa nghe,1
 17,看见,kàn jiàn,nhìn thấy,audio/tu/770b-89c1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-看见.mp3,0.68,-15.1,,chưa nghe,3
 17,看到,kàn dào,thấy,,TTS,giọng máy của thiết bị,,,,,,,
 17,看病,kàn bìng,khám bệnh,audio/tu/770b-75c5.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-看病.mp3,0.71,-15.3,,chưa nghe,3
@@ -492,7 +492,7 @@
 18,错,cuò,sai; lỗi (是我的错),audio/tu/9519.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-错.mp3,0.44,-13.6,,chưa nghe,3
 18,差,chà,kém,audio/tu/5dee.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-差.mp3,0.45,-15.3,,chưa nghe,3
 18,行,xíng,"được, ổn",audio/tu/884c.m4a,Human (cả từ),Wei Gao,CC BY 2.0 FR,http://web.archive.org/web/2021id_/http://packs.shtooka.net/cmn-balm-hsk1/flac/cmn-1d48c3f8.flac,0.62,-14.6,"file mới, người đọc khác",chưa nghe,1
-18,重,zhòng,nặng,audio/tu/91cd.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-重.mp3,0.43,-15.9,,chưa nghe,3
+18,重,zhòng,"nặng; chóng: lại, lần nữa",audio/tu/91cd.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-重.mp3,0.43,-15.9,,chưa nghe,3
 18,比,bǐ,so với,audio/tu/6bd4.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-比.mp3,0.70,-14.7,,chưa nghe,3
 18,漂亮,piào liang,đẹp,audio/tu/6f02-4eae.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-漂亮.mp3,0.63,-14.8,có thanh nhẹ,chưa nghe,2
 18,怎么样,zěn me yàng,thế nào,audio/tu/600e-4e48-6837.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-怎么样.mp3,0.77,-16.2,có thanh nhẹ,chưa nghe,2
@@ -559,7 +559,7 @@
 24,自己,zì jǐ,"tự mình, bản thân",audio/tu/81ea-5df1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-自己.mp3,0.77,-14.9,,chưa nghe,3
 24,小时候,xiǎo shí hou,hồi nhỏ,,TTS,giọng máy của thiết bị,,,,,,,
 24,从小,cóng xiǎo,từ nhỏ,audio/tu/4ece-5c0f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-从小.mp3,0.95,-15.0,,chưa nghe,3
-24,啊,a,"(trợ từ cuối câu: nhé, nhỉ, à)",,TTS,giọng máy của thiết bị,,,,,,,
+24,啊,a,"(trợ từ cuối câu: nhé, nhỉ, à); ā (thán từ): a, à, hả",,TTS,giọng máy của thiết bị,,,,,,,
 25,颜色,yán sè,màu sắc,audio/tu/989c-8272.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-颜色.mp3,0.61,-15.5,,chưa nghe,3
 25,白色,bái sè,màu trắng,,TTS,giọng máy của thiết bị,,,,,,,
 25,黑色,hēi sè,màu đen,,TTS,giọng máy của thiết bị,,,,,,,
@@ -841,7 +841,7 @@
 40,心里,xīn lǐ,trong lòng,audio/tu/5fc3-91cc.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-心里.mp3,0.63,-14.5,,chưa nghe,3
 40,以后,yǐ hòu,sau này; sau khi,audio/tu/4ee5-540e.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-以后.mp3,0.60,-15.3,,chưa nghe,3
 40,羽毛球,yǔ máo qiú,cầu lông,audio/tu/7fbd-6bdb-7403.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-羽毛球.mp3,1.19,-14.4,,chưa nghe,3
-40,种,zhǒng,"loại, kiểu",audio/pinyin/zhong3.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.68,-17.0,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+40,种,zhǒng,"loại, kiểu; zhòng: trồng",audio/pinyin/zhong3.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.68,-17.0,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
 40,注意,zhù yì,chú ý,audio/tu/6ce8-610f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-注意.mp3,0.63,-14.8,,chưa nghe,3
 40,最近,zuì jìn,gần đây,audio/tu/6700-8fd1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-最近.mp3,0.81,-14.7,,chưa nghe,3
 40,低,dī,thấp,audio/tu/4f4e.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-低.mp3,0.37,-13.3,,chưa nghe,3
@@ -916,7 +916,7 @@
 43,难听,nán tīng,khó nghe,,TTS,giọng máy của thiết bị,,,,,,,
 43,室,shì,"phòng (办公室, 教室)",audio/tu/5ba4.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-室.mp3,0.42,-16.5,,chưa nghe,3
 43,同事,tóng shì,đồng nghiệp,audio/tu/540c-4e8b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-同事.mp3,0.74,-15.2,,chưa nghe,3
-43,为,wèi,"vì, cho",audio/pinyin/wei4.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.33,-11.4,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+43,为,wèi,"vì, cho; wéi: là, làm",audio/pinyin/wei4.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.33,-11.4,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
 43,休假,xiū jià,nghỉ phép,,TTS,giọng máy của thiết bị,,,,,,,
 43,邮箱,yóu xiāng,"hộp thư, hòm thư điện tử",,TTS,giọng máy của thiết bị,,,,,,,
 43,愿意,yuàn yì,"muốn, bằng lòng",audio/tu/613f-610f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-愿意.mp3,0.64,-13.9,,chưa nghe,3
@@ -1091,3 +1091,971 @@
 50,毕业,bì yè,tốt nghiệp,audio/tu/6bd5-4e1a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-毕业.mp3,0.61,-15.0,,chưa nghe,3
 50,联欢,lián huān,liên hoan,audio/tu/8054-6b22.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-联欢.mp3,0.79,-14.1,,chưa nghe,3
 50,目标,mù biāo,mục tiêu,audio/tu/76ee-6807.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-目标.mp3,0.70,-14.9,,chưa nghe,3
+51,本科,běn kē,đại học (bậc cử nhân),,TTS,giọng máy của thiết bị,,,,,,,
+51,毕业生,bì yè shēng,sinh viên tốt nghiệp,,TTS,giọng máy của thiết bị,,,,,,,
+51,研究生,yán jiū shēng,học viên cao học,audio/tu/7814-7a76-751f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-研究生.mp3,0.96,-15.1,,chưa nghe,3
+51,硕士,shuò shì,thạc sĩ,audio/tu/7855-58eb.m4a,Human (cả từ),CanonNi,CC0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-CanonNi-%E7%A1%95%E5%A3%AB.wav,0.48,-15.6,"file mới, người đọc khác",chưa nghe,1
+51,博士,bó shì,tiến sĩ,audio/tu/535a-58eb.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-博士.mp3,0.70,-14.8,,chưa nghe,3
+51,教授,jiào shòu,giáo sư,audio/tu/6559-6388.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-教授.mp3,0.81,-13.6,,chưa nghe,3
+51,教师,jiào shī,giáo viên,audio/tu/6559-5e08.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-教师.mp3,0.83,-15.5,,chưa nghe,3
+51,课程,kè chéng,khóa học,audio/tu/8bfe-7a0b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-课程.mp3,0.90,-15.1,,chưa nghe,3
+51,课堂,kè táng,lớp học,audio/tu/8bfe-5802.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-课堂.mp3,0.87,-14.7,,chưa nghe,3
+51,专业,zhuān yè,chuyên ngành,audio/tu/4e13-4e1a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-专业.mp3,0.76,-15.6,,chưa nghe,3
+51,学费,xué fèi,học phí,audio/tu/5b66-8d39.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-学费.mp3,0.77,-15.7,,chưa nghe,3
+51,奖学金,jiǎng xué jīn,học bổng,audio/tu/5956-5b66-91d1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-奖学金.mp3,1.12,-14.8,,chưa nghe,3
+51,申请,shēn qǐng,xin; đăng ký,audio/tu/7533-8bf7.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-申请.mp3,0.82,-16.1,,chưa nghe,3
+51,入学,rù xué,nhập học,audio/tu/5165-5b66.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-入学.mp3,0.82,-14.5,,chưa nghe,3
+51,操场,cāo chǎng,sân trường,audio/tu/64cd-573a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-操场.mp3,0.95,-15.9,,chưa nghe,3
+51,食堂,shí táng,nhà ăn,audio/tu/98df-5802.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-食堂.mp3,0.81,-15.5,,chưa nghe,3
+51,师生,shī shēng,thầy trò,,TTS,giọng máy của thiết bị,,,,,,,
+51,教学,jiào xué,giảng dạy; việc dạy học,audio/tu/6559-5b66.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-教学.mp3,0.91,-15.5,,chưa nghe,3
+51,教育,jiào yù,"giáo dục, dạy dỗ",audio/tu/6559-80b2.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-教育.mp3,0.67,-15.9,,chưa nghe,3
+51,功课,gōng kè,bài học/bài tập,audio/tu/529f-8bfe.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-功课.mp3,0.70,-14.0,,chưa nghe,3
+51,院长,yuàn zhǎng,viện trưởng; trưởng khoa (của 学院),audio/tu/9662-957f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-院长.mp3,0.86,-15.3,,chưa nghe,3
+51,任何,rèn hé,bất kỳ,audio/tu/4efb-4f55.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-任何.mp3,0.85,-15.0,,chưa nghe,3
+51,要是,yào shi,nếu như,audio/tu/8981-662f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-要是.mp3,0.59,-15.0,có thanh nhẹ,chưa nghe,2
+51,成为,chéng wéi,trở thành,audio/tu/6210-4e3a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-成为.mp3,0.76,-17.3,,chưa nghe,3
+52,词语,cí yǔ,từ ngữ,audio/tu/8bcd-8bed.m4a,Human (cả từ),CanonNi,CC0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-CanonNi-%E8%AF%8D%E8%AF%AD.wav,0.58,-15.1,"file mới, người đọc khác",chưa nghe,1
+52,语法,yǔ fǎ,ngữ pháp,audio/tu/8bed-6cd5.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-语法.mp3,0.73,-14.9,hai thanh 3 liền nhau,chưa nghe,2
+52,口语,kǒu yǔ,khẩu ngữ,audio/tu/53e3-8bed.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-口语.mp3,0.79,-14.7,hai thanh 3 liền nhau,chưa nghe,2
+52,听力,tīng lì,kỹ năng nghe; thính lực,audio/tu/542c-529b.m4a,Human (cả từ),Luilui6666,CC BY-SA 4.0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-Luilui6666-%E5%90%AC%E5%8A%9B.wav,0.65,-14.9,"file mới, người đọc khác",chưa nghe,1
+52,普通话,pǔ tōng huà,tiếng phổ thông,audio/tu/666e-901a-8bdd.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-普通话.mp3,1.09,-14.6,,chưa nghe,3
+52,流利,liú lì,trôi chảy,audio/tu/6d41-5229.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-流利.mp3,0.76,-14.9,,chưa nghe,3
+52,翻译,fān yì,dịch,audio/tu/7ffb-8bd1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-翻译.mp3,0.61,-15.0,,chưa nghe,3
+52,文字,wén zì,chữ viết,audio/tu/6587-5b57.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-文字.mp3,0.77,-14.9,,chưa nghe,3
+52,预习,yù xí,xem trước bài,audio/tu/9884-4e60.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-预习.mp3,0.76,-15.6,,chưa nghe,3
+52,自习,zì xí,tự học,,TTS,giọng máy của thiết bị,,,,,,,
+52,自学,zì xué,tự học,audio/tu/81ea-5b66.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-自学.mp3,0.85,-15.0,,chưa nghe,3
+52,答,dá,trả lời,audio/pinyin/da2.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.34,-13.5,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+52,答案,dá àn,đáp án,audio/tu/7b54-6848.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-答案.mp3,0.68,-15.0,,chưa nghe,3
+52,错误,cuò wù,sai lầm,audio/tu/9519-8bef.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-错误.mp3,0.80,-14.7,,chưa nghe,3
+52,正确,zhèng què,đúng,audio/tu/6b63-786e.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-正确.mp3,0.69,-15.4,,chưa nghe,3
+52,例如,lì rú,ví dụ,audio/tu/4f8b-5982.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-例如.mp3,0.79,-15.6,,chưa nghe,3
+52,例子,lì zi,ví dụ,audio/tu/4f8b-5b50.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-例子.mp3,0.62,-13.9,có thanh nhẹ,chưa nghe,2
+52,举例,jǔ lì,lấy ví dụ,,TTS,giọng máy của thiết bị,,,,,,,
+52,基础,jī chǔ,nền tảng,audio/tu/57fa-7840.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-基础.mp3,0.80,-14.6,,chưa nghe,3
+52,提,tí,xách; nhắc; nêu,audio/pinyin/ti2.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.50,-11.1,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+52,随着,suí zhe,theo cùng,audio/tu/968f-7740.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-随着.mp3,0.64,-14.5,có thanh nhẹ,chưa nghe,2
+52,方面,fāng miàn,phương diện,audio/tu/65b9-9762.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-方面.mp3,0.69,-14.4,,chưa nghe,3
+52,提出,tí chū,đề xuất,,TTS,giọng máy của thiết bị,,,,,,,
+52,说法,shuō fǎ,cách nói,audio/tu/8bf4-6cd5.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-说法.mp3,0.56,-13.6,"nguồn ghi fa (thanh nhẹ), web ghi fǎ",chưa nghe,1
+53,租,zū,thuê,audio/tu/79df.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-租.mp3,0.39,-12.5,,chưa nghe,3
+53,房租,fáng zū,tiền thuê nhà,audio/tu/623f-79df.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-房租.mp3,0.79,-14.0,,chưa nghe,3
+53,房东,fáng dōng,chủ nhà,audio/tu/623f-4e1c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-房东.mp3,0.81,-13.9,,chưa nghe,3
+53,出租,chū zū,cho thuê,audio/tu/51fa-79df.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-出租.mp3,0.74,-15.1,,chưa nghe,3
+53,客厅,kè tīng,phòng khách,audio/tu/5ba2-5385.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-客厅.mp3,0.77,-14.8,,chưa nghe,3
+53,厨房,chú fáng,nhà bếp,audio/tu/53a8-623f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-厨房.mp3,0.86,-16.7,,chưa nghe,3
+53,厕所,cè suǒ,nhà vệ sinh,audio/tu/5395-6240.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-厕所.mp3,0.94,-15.5,,chưa nghe,3
+53,窗,chuāng,cửa sổ,audio/tu/7a97.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-窗.mp3,0.47,-15.3,,chưa nghe,3
+53,窗户,chuāng hu,cửa sổ,audio/tu/7a97-6237.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-窗户.mp3,0.63,-15.2,có thanh nhẹ,chưa nghe,2
+53,家具,jiā jù,đồ nội thất,audio/tu/5bb6-5177.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-家具.mp3,0.78,-13.7,"nguồn ghi ju (thanh nhẹ), web ghi jù",chưa nghe,1
+53,镜子,jìng zi,gương,audio/tu/955c-5b50.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-镜子.mp3,0.64,-14.1,có thanh nhẹ,chưa nghe,2
+53,地址,dì zhǐ,địa chỉ,audio/tu/5730-5740.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-地址.mp3,0.86,-14.2,,chưa nghe,3
+53,院子,yuàn zi,"sân, sân trong",audio/tu/9662-5b50.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-院子.mp3,0.51,-13.5,có thanh nhẹ,chưa nghe,2
+53,钥匙,yào shi,chìa khóa,audio/tu/94a5-5319.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-钥匙.mp3,0.52,-15.1,có thanh nhẹ,chưa nghe,2
+53,周围,zhōu wéi,xung quanh,audio/tu/5468-56f4.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-周围.mp3,0.76,-14.7,,chưa nghe,3
+53,挂,guà,treo; cúp máy,audio/tu/6302.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-挂.mp3,0.29,-14.5,,chưa nghe,3
+53,不过,bú guò,nhưng; tuy nhiên,audio/tu/4e0d-8fc7.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-不过.mp3,0.55,-13.7,biến điệu 不 / 一,chưa nghe,2
+53,由于,yóu yú,do; bởi vì,audio/tu/7531-4e8e.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-由于.mp3,0.78,-14.4,,chưa nghe,3
+53,并,bìng,"và, đồng thời; (không) hề",audio/tu/5e76.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-并.mp3,0.44,-14.2,,chưa nghe,3
+53,条件,tiáo jiàn,điều kiện,audio/tu/6761-4ef6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-条件.mp3,0.74,-15.2,,chưa nghe,3
+53,暖和,nuǎn huo,ấm áp,audio/tu/6696-548c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-暖和.mp3,0.61,-14.6,có thanh nhẹ,chưa nghe,2
+53,郊区,jiāo qū,ngoại ô,audio/tu/90ca-533a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-郊区.mp3,0.79,-14.7,,chưa nghe,3
+53,市区,shì qū,khu trung tâm,,TTS,giọng máy của thiết bị,,,,,,,
+53,对面,duì miàn,đối diện,audio/tu/5bf9-9762.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-对面.mp3,0.67,-14.7,,chưa nghe,3
+54,毛巾,máo jīn,khăn lông,audio/tu/6bdb-5dfe.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-毛巾.mp3,0.90,-14.8,,chưa nghe,3
+54,纸巾,zhǐ jīn,khăn giấy,,TTS,giọng máy của thiết bị,,,,,,,
+54,塑料,sù liào,nhựa,audio/tu/5851-6599.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-塑料.mp3,0.78,-15.4,,chưa nghe,3
+54,袋子,dài zi,túi,,TTS,giọng máy của thiết bị,,,,,,,
+54,盒子,hé zi,cái hộp,audio/tu/76d2-5b50.m4a,Human (cả từ),CanonNi,CC0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-CanonNi-%E7%9B%92%E5%AD%90.wav,0.63,-16.1,"file mới, người đọc khác; có thanh nhẹ",chưa nghe,1
+54,桶,tǒng,thùng,audio/tu/6876.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-桶.mp3,0.69,-14.7,,chưa nghe,3
+54,垃圾,lā jī,rác,audio/tu/5783-573e.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-垃圾.mp3,0.66,-14.3,,chưa nghe,3
+54,扔,rēng,ném,audio/tu/6254.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-扔.mp3,0.43,-15.1,,chưa nghe,3
+54,擦,cā,"lau, chùi",audio/tu/64e6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-擦.mp3,0.52,-14.5,,chưa nghe,3
+54,收拾,shōu shi,dọn dẹp,audio/tu/6536-62fe.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-收拾.mp3,0.69,-15.1,có thanh nhẹ,chưa nghe,2
+54,整理,zhěng lǐ,sắp xếp,audio/tu/6574-7406.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-整理.mp3,0.83,-14.8,hai thanh 3 liền nhau,chưa nghe,2
+54,破,pò,rách; hỏng,audio/tu/7834.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-破.mp3,0.38,-14.1,,chưa nghe,3
+54,修,xiū,sửa,audio/tu/4fee.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-修.mp3,0.50,-14.9,,chưa nghe,3
+54,修理,xiū lǐ,sửa chữa,audio/tu/4fee-7406.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-修理.mp3,0.91,-14.9,,chưa nghe,3
+54,牙膏,yá gāo,kem đánh răng,audio/tu/7259-818f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-牙膏.mp3,0.74,-14.8,,chưa nghe,3
+54,袜子,wà zi,tất,audio/tu/889c-5b50.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-袜子.mp3,0.56,-13.8,có thanh nhẹ,chưa nghe,2
+54,刀,dāo,dao,audio/tu/5200.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-刀.mp3,0.36,-14.4,,chưa nghe,3
+54,抬,tái,nâng; khiêng,audio/tu/62ac.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-抬.mp3,0.52,-15.7,,chưa nghe,3
+54,推,tuī,đẩy,audio/tu/63a8.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-推.mp3,0.48,-14.0,,chưa nghe,3
+54,弄,nòng,"làm, khiến (thành ra)",audio/pinyin/nong4.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.26,-10.8,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+54,乱,luàn,lộn xộn,audio/tu/4e71.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-乱.mp3,0.43,-13.8,,chưa nghe,3
+54,底,dǐ,đáy,audio/tu/5e95.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-底.mp3,0.55,-14.4,,chưa nghe,3
+54,底下,dǐ xia,bên dưới,,TTS,giọng máy của thiết bị,,,,,,,
+54,装,zhuāng,đóng; lắp,audio/tu/88c5.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-装.mp3,0.40,-16.0,,chưa nghe,3
+55,互联网,hù lián wǎng,Internet,audio/tu/4e92-8054-7f51.m4a,Human (cả từ),CanonNi,CC0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-CanonNi-%E4%BA%92%E8%81%94%E7%BD%91.wav,0.65,-17.3,"file mới, người đọc khác",chưa nghe,1
+55,网页,wǎng yè,trang web,,TTS,giọng máy của thiết bị,,,,,,,
+55,网址,wǎng zhǐ,địa chỉ web,,TTS,giọng máy của thiết bị,,,,,,,
+55,网购,wǎng gòu,mua online,,TTS,giọng máy của thiết bị,,,,,,,
+55,扫码,sǎo mǎ,quét mã,,TTS,giọng máy của thiết bị,,,,,,,
+55,密码,mì mǎ,mật khẩu,audio/tu/5bc6-7801.m4a,Human (cả từ),CanonNi,CC0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-CanonNi-%E5%AF%86%E7%A0%81.wav,0.65,-14.9,"file mới, người đọc khác",chưa nghe,1
+55,短信,duǎn xìn,tin nhắn,audio/tu/77ed-4fe1.m4a,Human (cả từ),CanonNi,CC0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-CanonNi-%E7%9F%AD%E4%BF%A1.wav,0.55,-15.0,"file mới, người đọc khác",chưa nghe,1
+55,信号,xìn hào,tín hiệu,audio/tu/4fe1-53f7.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-信号.mp3,0.77,-13.8,,chưa nghe,3
+55,信息,xìn xī,thông tin,audio/tu/4fe1-606f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-信息.mp3,0.74,-15.2,,chưa nghe,3
+55,图片,tú piàn,hình ảnh,audio/tu/56fe-7247.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-图片.mp3,0.81,-14.7,,chưa nghe,3
+55,图,tú,hình; vẽ,audio/tu/56fe.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-图.mp3,0.49,-13.8,,chưa nghe,3
+55,转发,zhuǎn fā,chia sẻ; chuyển tiếp,,TTS,giọng máy của thiết bị,,,,,,,
+55,发送,fā sòng,gửi (tin),,TTS,giọng máy của thiết bị,,,,,,,
+55,回复,huí fù,"trả lời, phản hồi",,TTS,giọng máy của thiết bị,,,,,,,
+55,线上,xiàn shàng,trực tuyến,,TTS,giọng máy của thiết bị,,,,,,,
+55,线下,xiàn xià,"trực tiếp, ngoài đời (không qua mạng)",,TTS,giọng máy của thiết bị,,,,,,,
+55,现金,xiàn jīn,tiền mặt,audio/tu/73b0-91d1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-现金.mp3,0.90,-14.6,,chưa nghe,3
+55,支付,zhī fù,thanh toán,audio/tu/652f-4ed8.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-支付.mp3,0.64,-14.7,,chưa nghe,3
+55,付,fù,trả (tiền),audio/tu/4ed8.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-付.mp3,0.47,-13.5,,chưa nghe,3
+55,不仅,bù jǐn,không những,audio/tu/4e0d-4ec5.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-不仅.mp3,0.70,-14.5,biến điệu 不 / 一,chưa nghe,2
+55,不光,bù guāng,không chỉ,,TTS,giọng máy của thiết bị,,,,,,,
+55,甚至,shèn zhì,thậm chí,audio/tu/751a-81f3.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-甚至.mp3,0.75,-15.4,,chưa nghe,3
+55,于是,yú shì,vì thế,audio/tu/4e8e-662f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-于是.mp3,0.70,-16.3,,chưa nghe,3
+55,免费,miǎn fèi,miễn phí,audio/tu/514d-8d39.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-免费.mp3,0.83,-14.7,,chưa nghe,3
+56,快递,kuài dì,chuyển phát nhanh,,TTS,giọng máy của thiết bị,,,,,,,
+56,寄,jì,gửi,audio/tu/5bc4.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-寄.mp3,0.35,-14.1,,chưa nghe,3
+56,取,qǔ,lấy; rút (tiền),audio/tu/53d6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-取.mp3,0.76,-15.5,,chưa nghe,3
+56,存,cún,"cất, lưu; gửi (tiền)",audio/tu/5b58.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-存.mp3,0.59,-14.9,,chưa nghe,3
+56,回信,huí xìn,hồi âm,audio/tu/56de-4fe1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-回信.mp3,0.76,-14.6,,chưa nghe,3
+56,填写,tián xiě,điền,audio/tu/586b-5199.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-填写.mp3,0.71,-16.7,,chưa nghe,3
+56,表格,biǎo gé,bảng/biểu mẫu,audio/tu/8868-683c.m4a,Human (cả từ),CanonNi,CC0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-CanonNi-%E8%A1%A8%E6%A0%BC.wav,0.55,-14.9,"file mới, người đọc khác",chưa nghe,1
+56,表,biǎo,bảng; đồng hồ; bày tỏ,audio/tu/8868.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-表.mp3,0.59,-15.8,,chưa nghe,3
+56,证,zhèng,giấy chứng,audio/tu/8bc1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-证.mp3,0.38,-15.9,,chưa nghe,3
+56,证件,zhèng jiàn,giấy tờ,audio/tu/8bc1-4ef6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-证件.mp3,0.74,-14.8,,chưa nghe,3
+56,身份证,shēn fèn zhèng,"căn cước công dân, chứng minh thư",,TTS,giọng máy của thiết bị,,,,,,,
+56,打印,dǎ yìn,in (tài liệu),audio/tu/6253-5370.m4a,Human (cả từ),CanonNi,CC0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-CanonNi-%E6%89%93%E5%8D%B0.wav,0.44,-17.8,"file mới, người đọc khác",chưa nghe,1
+56,打印机,dǎ yìn jī,máy in,,TTS,giọng máy của thiết bị,,,,,,,
+56,复印,fù yìn,photocopy,audio/tu/590d-5370.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-复印.mp3,0.84,-14.8,,chưa nghe,3
+56,文件,wén jiàn,"văn bản, tài liệu; tệp",audio/tu/6587-4ef6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-文件.mp3,0.71,-14.9,,chưa nghe,3
+56,资料,zī liào,"tư liệu, tài liệu",audio/tu/8d44-6599.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-资料.mp3,0.80,-15.4,,chưa nghe,3
+56,材料,cái liào,"tài liệu, giấy tờ; vật liệu",audio/tu/6750-6599.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-材料.mp3,0.66,-14.1,,chưa nghe,3
+56,订,dìng,đặt (vé/phòng),audio/tu/8ba2.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-订.mp3,0.48,-13.3,,chưa nghe,3
+56,货,huò,hàng hóa,audio/tu/8d27.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-货.mp3,0.50,-12.2,,chưa nghe,3
+56,上门,shàng mén,đến tận nhà,,TTS,giọng máy của thiết bị,,,,,,,
+56,零钱,líng qián,tiền lẻ,audio/tu/96f6-94b1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-零钱.mp3,0.95,-15.6,,chưa nghe,3
+56,收费,shōu fèi,thu phí,,TTS,giọng máy của thiết bị,,,,,,,
+56,费,fèi,phí; tốn,audio/tu/8d39.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-费.mp3,0.53,-14.2,,chưa nghe,3
+56,费用,fèi yong,chi phí,audio/tu/8d39-7528.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-费用.mp3,0.79,-14.3,"nguồn ghi yòng, web ghi thanh nhẹ; có thanh nhẹ",chưa nghe,1
+57,感谢,gǎn xiè,cảm ơn,audio/tu/611f-8c22.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-感谢.mp3,0.67,-18.0,,chưa nghe,3
+57,麻烦,má fan,phiền phức,audio/tu/9ebb-70e6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-麻烦.mp3,0.61,-13.9,có thanh nhẹ,chưa nghe,2
+57,打扰,dǎ rǎo,làm phiền,audio/tu/6253-6270.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-打扰.mp3,0.71,-15.3,hai thanh 3 liền nhau,chưa nghe,2
+57,抱歉,bào qiàn,xin lỗi (lịch sự),audio/tu/62b1-6b49.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-抱歉.mp3,0.75,-13.7,,chưa nghe,3
+57,道歉,dào qiàn,xin lỗi,audio/tu/9053-6b49.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-道歉.mp3,0.75,-15.3,,chưa nghe,3
+57,原谅,yuán liàng,tha thứ,audio/tu/539f-8c05.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-原谅.mp3,0.62,-15.8,,chưa nghe,3
+57,误会,wù huì,hiểu lầm,audio/tu/8bef-4f1a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-误会.mp3,0.66,-15.4,,chưa nghe,3
+57,礼貌,lǐ mào,lịch sự,audio/tu/793c-8c8c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-礼貌.mp3,0.80,-14.9,,chưa nghe,3
+57,友好,yǒu hǎo,thân thiện,audio/tu/53cb-597d.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-友好.mp3,0.71,-13.1,hai thanh 3 liền nhau,chưa nghe,2
+57,答应,dā ying,"đồng ý, nhận lời",audio/tu/7b54-5e94.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-答应.mp3,0.59,-14.4,có thanh nhẹ,chưa nghe,2
+57,拒绝,jù jué,từ chối,audio/tu/62d2-7edd.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-拒绝.mp3,0.88,-15.0,,chưa nghe,3
+57,来得及,lái de jí,kịp,audio/tu/6765-5f97-53ca.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-来得及.mp3,0.80,-14.6,có thanh nhẹ,chưa nghe,2
+57,来不及,lái bu jí,không kịp,audio/tu/6765-4e0d-53ca.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-来不及.mp3,1.07,-14.9,biến điệu 不 / 一; có thanh nhẹ,chưa nghe,2
+57,再说,zài shuō,nói thêm; để sau,audio/tu/518d-8bf4.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-再说.mp3,0.80,-15.3,,chưa nghe,3
+57,既,jì,vừa… vừa…,audio/tu/65e2.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-既.mp3,0.43,-14.5,,chưa nghe,3
+57,陪,péi,"đi cùng, ở bên",audio/tu/966a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-陪.mp3,0.52,-15.1,,chưa nghe,3
+57,互相,hù xiāng,lẫn nhau,audio/tu/4e92-76f8.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-互相.mp3,0.77,-14.7,,chưa nghe,3
+57,相互,xiāng hù,lẫn nhau,audio/tu/76f8-4e92.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-相互.mp3,0.78,-15.2,,chưa nghe,3
+57,支持,zhī chí,ủng hộ,audio/tu/652f-6301.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-支持.mp3,0.86,-15.5,,chưa nghe,3
+57,鼓励,gǔ lì,khích lệ,audio/tu/9f13-52b1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-鼓励.mp3,0.64,-15.7,,chưa nghe,3
+57,打招呼,dǎ zhāo hu,chào hỏi,audio/tu/6253-62db-547c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-打招呼.mp3,0.90,-14.0,có thanh nhẹ,chưa nghe,2
+57,对方,duì fāng,đối phương,audio/tu/5bf9-65b9.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-对方.mp3,0.77,-14.4,,chưa nghe,3
+57,师傅,shī fu,thợ; sư phụ,audio/tu/5e08-5085.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-师傅.mp3,0.60,-14.8,có thanh nhẹ,chưa nghe,2
+57,敲,qiāo,gõ,audio/tu/6572.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-敲.mp3,0.48,-14.8,,chưa nghe,3
+58,友谊,yǒu yì,tình hữu nghị,audio/tu/53cb-8c0a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-友谊.mp3,0.67,-14.9,,chưa nghe,3
+58,友情,yǒu qíng,tình bạn,audio/tu/53cb-60c5.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-友情.mp3,0.90,-14.9,,chưa nghe,3
+58,感情,gǎn qíng,tình cảm,audio/tu/611f-60c5.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-感情.mp3,0.86,-16.1,,chưa nghe,3
+58,爱情,ài qíng,tình yêu (nam nữ),audio/tu/7231-60c5.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-爱情.mp3,0.78,-20.5,,chưa nghe,3
+58,约,yuē,hẹn; khoảng chừng,audio/pinyin/yue1.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.23,-11.0,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+58,约会,yuē huì,hẹn hò,audio/tu/7ea6-4f1a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-约会.mp3,0.65,-14.2,,chưa nghe,3
+58,聚,jù,tụ họp,audio/tu/805a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-聚.mp3,0.42,-14.5,,chưa nghe,3
+58,聚会,jù huì,tụ họp,audio/tu/805a-4f1a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-聚会.mp3,0.75,-13.5,,chưa nghe,3
+58,聚餐,jù cān,ăn uống chung,,TTS,giọng máy của thiết bị,,,,,,,
+58,邀请,yāo qǐng,mời,audio/tu/9080-8bf7.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-邀请.mp3,0.84,-13.9,,chưa nghe,3
+58,干杯,gān bēi,cạn ly,audio/tu/5e72-676f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-干杯.mp3,0.71,-15.3,,chưa nghe,3
+58,交流,jiāo liú,trao đổi,audio/tu/4ea4-6d41.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-交流.mp3,0.84,-15.7,,chưa nghe,3
+58,联系,lián xì,liên hệ,audio/tu/8054-7cfb.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-联系.mp3,0.61,-14.9,,chưa nghe,3
+58,讨论,tǎo lùn,thảo luận,audio/tu/8ba8-8bba.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-讨论.mp3,0.67,-15.4,,chưa nghe,3
+58,商量,shāng liang,bàn bạc,audio/tu/5546-91cf.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-商量.mp3,0.65,-14.3,có thanh nhẹ,chưa nghe,2
+58,谈,tán,nói; bàn,audio/tu/8c08.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-谈.mp3,0.53,-14.8,,chưa nghe,3
+58,笑话,xiào hua,truyện cười,audio/tu/7b11-8bdd.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-笑话.mp3,0.65,-14.1,có thanh nhẹ,chưa nghe,2
+58,幽默,yōu mò,hài hước,audio/tu/5e7d-9ed8.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-幽默.mp3,0.67,-15.5,,chưa nghe,3
+58,浪漫,làng màn,lãng mạn,audio/tu/6d6a-6f2b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-浪漫.mp3,0.81,-14.6,,chưa nghe,3
+58,俩,liǎ,hai (người),audio/pinyin/lia3.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.80,-15.2,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+58,祝,zhù,chúc,audio/tu/795d.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-祝.mp3,0.35,-13.9,,chưa nghe,3
+58,祝贺,zhù hè,chúc mừng,audio/tu/795d-8d3a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-祝贺.mp3,0.81,-15.2,,chưa nghe,3
+58,庆祝,qìng zhù,chúc mừng; kỷ niệm,audio/tu/5e86-795d.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-庆祝.mp3,0.83,-15.6,,chưa nghe,3
+58,红包,hóng bāo,lì xì,,TTS,giọng máy của thiết bị,,,,,,,
+59,辣,là,cay,audio/tu/8fa3.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-辣.mp3,0.34,-14.7,,chưa nghe,3
+59,酸,suān,chua,audio/tu/9178.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-酸.mp3,0.61,-13.3,,chưa nghe,3
+59,咸,xián,mặn,audio/tu/54b8.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-咸.mp3,0.59,-14.6,,chưa nghe,3
+59,苦,kǔ,đắng; khổ,audio/tu/82e6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-苦.mp3,0.60,-14.9,,chưa nghe,3
+59,香,xiāng,thơm,audio/tu/9999.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-香.mp3,0.45,-13.6,,chưa nghe,3
+59,鲜,xiān,tươi,audio/tu/9c9c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-鲜.mp3,0.48,-14.6,,chưa nghe,3
+59,汤,tāng,canh,audio/tu/6c64.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-汤.mp3,0.50,-14.2,,chưa nghe,3
+59,油,yóu,dầu,audio/tu/6cb9.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-油.mp3,0.53,-14.7,,chưa nghe,3
+59,盐,yán,muối,audio/tu/76d0.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-盐.mp3,0.53,-15.4,,chưa nghe,3
+59,味,wèi,vị; mùi,audio/tu/5473.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-味.mp3,0.35,-13.9,,chưa nghe,3
+59,味道,wèi dào,mùi vị,audio/tu/5473-9053.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-味道.mp3,0.55,-14.2,"nguồn ghi dao (thanh nhẹ), web ghi dào",chưa nghe,1
+59,西红柿,xī hóng shì,cà chua,audio/tu/897f-7ea2-67ff.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-西红柿.mp3,1.04,-15.4,,chưa nghe,3
+59,葡萄,pú tao,nho,audio/tu/8461-8404.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-葡萄.mp3,0.60,-15.5,có thanh nhẹ,chưa nghe,2
+59,葡萄酒,pú tao jiǔ,rượu vang,,TTS,giọng máy của thiết bị,,,,,,,
+59,白酒,bái jiǔ,rượu trắng,audio/tu/767d-9152.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-白酒.mp3,0.83,-16.5,,chưa nghe,3
+59,馒头,mán tou,bánh bao hấp,audio/tu/9992-5934.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-馒头.mp3,0.61,-15.5,có thanh nhẹ,chưa nghe,2
+59,饼干,bǐng gān,bánh quy,audio/tu/997c-5e72.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-饼干.mp3,0.70,-15.2,,chưa nghe,3
+59,巧克力,qiǎo kè lì,sô-cô-la,audio/tu/5de7-514b-529b.m4a,Human (cả từ),CanonNi,CC0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-CanonNi-%E5%B7%A7%E5%85%8B%E5%8A%9B.wav,0.56,-15.2,"file mới, người đọc khác",chưa nghe,1
+59,酸奶,suān nǎi,sữa chua,,TTS,giọng máy của thiết bị,,,,,,,
+59,果汁,guǒ zhī,nước ép,audio/tu/679c-6c41.m4a,Human (cả từ),CanonNi,CC0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-CanonNi-%E6%9E%9C%E6%B1%81.wav,0.63,-14.9,"file mới, người đọc khác",chưa nghe,1
+59,汽水,qì shuǐ,nước ngọt có ga,audio/tu/6c7d-6c34.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-汽水.mp3,0.92,-17.1,,chưa nghe,3
+59,至少,zhì shǎo,ít nhất,audio/tu/81f3-5c11.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-至少.mp3,0.87,-17.3,,chưa nghe,3
+59,够,gòu,đủ,audio/tu/591f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-够.mp3,0.32,-14.4,,chưa nghe,3
+59,烤,kǎo,nướng,audio/tu/70e4.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-烤.mp3,0.59,-15.4,,chưa nghe,3
+60,餐厅,cān tīng,nhà hàng,audio/tu/9910-5385.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-餐厅.mp3,0.77,-15.1,,chưa nghe,3
+60,厨师,chú shī,đầu bếp,audio/tu/53a8-5e08.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-厨师.mp3,0.75,-15.7,,chưa nghe,3
+60,快餐,kuài cān,đồ ăn nhanh,audio/tu/5feb-9910.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-快餐.mp3,0.78,-14.6,,chưa nghe,3
+60,早餐,zǎo cān,bữa sáng,audio/tu/65e9-9910.m4a,Human (cả từ),Luilui6666,CC BY-SA 4.0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-Luilui6666-%E6%97%A9%E9%A4%90.wav,0.67,-14.8,"file mới, người đọc khác",chưa nghe,1
+60,午餐,wǔ cān,bữa trưa,audio/tu/5348-9910.m4a,Human (cả từ),Luilui6666,CC BY-SA 4.0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-Luilui6666-%E5%8D%88%E9%A4%90.wav,0.66,-14.8,"file mới, người đọc khác",chưa nghe,1
+60,晚餐,wǎn cān,bữa tối,audio/tu/665a-9910.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-晚餐.mp3,0.85,-15.0,,chưa nghe,3
+60,中餐,zhōng cān,món Trung,audio/tu/4e2d-9910.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-中餐.mp3,0.83,-15.3,,chưa nghe,3
+60,小吃,xiǎo chī,đồ ăn vặt,audio/tu/5c0f-5403.m4a,Human (cả từ),CanonNi,CC0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-CanonNi-%E5%B0%8F%E5%90%83.wav,0.67,-16.0,"file mới, người đọc khác",chưa nghe,1
+60,零食,líng shí,đồ ăn vặt,,TTS,giọng máy của thiết bị,,,,,,,
+60,美食,měi shí,món ngon,,TTS,giọng máy của thiết bị,,,,,,,
+60,食品,shí pǐn,thực phẩm,audio/tu/98df-54c1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-食品.mp3,0.93,-18.2,,chưa nghe,3
+60,食物,shí wù,"thức ăn, đồ ăn",audio/tu/98df-7269.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-食物.mp3,0.80,-17.5,,chưa nghe,3
+60,份,fèn,"phần, suất",audio/tu/4efd.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-份.mp3,0.50,-13.9,,chưa nghe,3
+60,顿,dùn,"bữa (ăn), trận (mắng); dừng",audio/tu/987f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-顿.mp3,0.36,-13.8,,chưa nghe,3
+60,片,piàn,"miếng, lát; viên (thuốc)",audio/pinyin/pian4.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.40,-12.8,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+60,结账,jié zhàng,thanh toán,,TTS,giọng máy của thiết bị,,,,,,,
+60,座位,zuò wèi,chỗ ngồi,audio/tu/5ea7-4f4d.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-座位.mp3,0.79,-14.4,,chưa nghe,3
+60,座,zuò,"ngọn, tòa (lượng từ); chỗ ngồi",audio/tu/5ea7.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-座.mp3,0.39,-14.4,,chưa nghe,3
+60,顾客,gù kè,khách hàng,audio/tu/987e-5ba2.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-顾客.mp3,0.63,-14.2,,chưa nghe,3
+60,茶叶,chá yè,lá trà,audio/tu/8336-53f6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-茶叶.mp3,0.73,-16.4,,chưa nghe,3
+60,月饼,yuè bing,bánh trung thu,,TTS,giọng máy của thiết bị,,,,,,,
+60,随便,suí biàn,tùy ý,audio/tu/968f-4fbf.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-随便.mp3,0.85,-14.4,,chưa nghe,3
+60,丰富,fēng fù,phong phú,audio/tu/4e30-5bcc.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-丰富.mp3,0.75,-14.0,,chưa nghe,3
+60,等到,děng dào,đợi đến khi,audio/tu/7b49-5230.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-等到.mp3,0.63,-14.5,,chưa nghe,3
+61,大夫,dài fu,bác sĩ,audio/tu/5927-592b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-大夫.mp3,0.58,-13.4,có thanh nhẹ,chưa nghe,2
+61,护士,hù shi,y tá,audio/tu/62a4-58eb.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-护士.mp3,0.61,-15.2,có thanh nhẹ,chưa nghe,2
+61,打针,dǎ zhēn,tiêm,audio/tu/6253-9488.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-打针.mp3,0.66,-17.6,,chưa nghe,3
+61,咳,ké,ho (khẩu ngữ),audio/pinyin/ke2.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.34,-12.8,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+61,咳嗽,ké sou,ho,audio/tu/54b3-55fd.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-咳嗽.mp3,0.48,-15.9,có thanh nhẹ,chưa nghe,2
+61,痛,tòng,đau,audio/tu/75db.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-痛.mp3,0.50,-13.6,,chưa nghe,3
+61,头痛,tóu tòng,đau đầu,,TTS,giọng máy của thiết bị,,,,,,,
+61,体温,tǐ wēn,nhiệt độ cơ thể,audio/tu/4f53-6e29.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-体温.mp3,0.73,-15.1,,chưa nghe,3
+61,体重,tǐ zhòng,cân nặng,audio/tu/4f53-91cd.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-体重.mp3,0.87,-16.6,,chưa nghe,3
+61,体检,tǐ jiǎn,khám sức khỏe,,TTS,giọng máy của thiết bị,,,,,,,
+61,肚子,dù zi,bụng,audio/tu/809a-5b50.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-肚子.mp3,0.59,-14.4,có thanh nhẹ,chưa nghe,2
+61,胳膊,gē bo,cánh tay,audio/tu/80f3-818a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-胳膊.mp3,0.53,-14.9,có thanh nhẹ,chưa nghe,2
+61,鼻子,bí zi,mũi,audio/tu/9f3b-5b50.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-鼻子.mp3,0.54,-14.0,có thanh nhẹ,chưa nghe,2
+61,皮肤,pí fū,da (da dẻ),audio/tu/76ae-80a4.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-皮肤.mp3,0.80,-14.8,,chưa nghe,3
+61,血,xiě,máu,audio/pinyin/xie3.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.72,-14.1,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+61,汗,hàn,mồ hôi,audio/tu/6c57.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-汗.mp3,0.50,-13.5,,chưa nghe,3
+61,严重,yán zhòng,nghiêm trọng,audio/tu/4e25-91cd.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-严重.mp3,0.70,-14.3,,chưa nghe,3
+61,厉害,lì hai,ghê; giỏi,audio/tu/5389-5bb3.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-厉害.mp3,0.56,-13.4,có thanh nhẹ,chưa nghe,2
+61,难受,nán shòu,khó chịu,audio/tu/96be-53d7.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-难受.mp3,0.82,-14.3,,chưa nghe,3
+61,偶尔,ǒu ěr,thỉnh thoảng,audio/tu/5076-5c14.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-偶尔.mp3,0.76,-16.4,hai thanh 3 liền nhau,chưa nghe,2
+61,及时,jí shí,kịp thời,audio/tu/53ca-65f6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-及时.mp3,0.87,-16.9,,chưa nghe,3
+61,受伤,shòu shāng,bị thương,audio/tu/53d7-4f24.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-受伤.mp3,0.76,-14.7,,chưa nghe,3
+61,烟,yān,thuốc lá; khói,audio/tu/70df.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-烟.mp3,0.36,-14.5,,chưa nghe,3
+61,吸,xī,hút,audio/tu/5438.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-吸.mp3,0.53,-15.3,,chưa nghe,3
+62,好处,hǎo chù,lợi ích,audio/tu/597d-5904.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-好处.mp3,0.68,-15.4,"nguồn ghi chu (thanh nhẹ), web ghi chù",chưa nghe,1
+62,坏处,huài chù,tác hại,audio/tu/574f-5904.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-坏处.mp3,0.64,-14.0,"nguồn ghi chu (thanh nhẹ), web ghi chù",chưa nghe,1
+62,醒,xǐng,tỉnh dậy,audio/tu/9192.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-醒.mp3,0.74,-15.3,,chưa nghe,3
+62,躺,tǎng,nằm,audio/tu/8eba.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-躺.mp3,0.58,-15.8,,chưa nghe,3
+62,困,kùn,buồn ngủ; kẹt,audio/tu/56f0.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-困.mp3,0.53,-13.0,,chưa nghe,3
+62,养成,yǎng chéng,hình thành (thói quen),audio/tu/517b-6210.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-养成.mp3,0.79,-16.8,,chưa nghe,3
+62,禁止,jìn zhǐ,cấm,audio/tu/7981-6b62.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-禁止.mp3,0.90,-14.3,,chưa nghe,3
+62,减轻,jiǎn qīng,"giảm bớt, làm nhẹ đi",audio/tu/51cf-8f7b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-减轻.mp3,0.89,-14.9,,chưa nghe,3
+62,减少,jiǎn shǎo,giảm bớt (số lượng),audio/tu/51cf-5c11.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-减少.mp3,0.93,-16.0,hai thanh 3 liền nhau,chưa nghe,2
+62,减,jiǎn,giảm,audio/tu/51cf.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-减.mp3,0.73,-14.9,,chưa nghe,3
+62,按时,àn shí,"đúng giờ, đúng hạn",audio/tu/6309-65f6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-按时.mp3,0.72,-19.0,,chưa nghe,3
+62,准时,zhǔn shí,đúng giờ (không muộn),audio/tu/51c6-65f6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-准时.mp3,0.85,-15.6,,chưa nghe,3
+62,提醒,tí xǐng,nhắc nhở,audio/tu/63d0-9192.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-提醒.mp3,0.79,-15.2,,chưa nghe,3
+62,生命,shēng mìng,sinh mệnh,audio/tu/751f-547d.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-生命.mp3,0.75,-15.6,,chưa nghe,3
+62,死,sǐ,chết,audio/tu/6b7b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-死.mp3,0.62,-16.0,,chưa nghe,3
+62,远离,yuǎn lí,tránh xa,,TTS,giọng máy của thiết bị,,,,,,,
+62,受不了,shòu bu liǎo,không chịu nổi,audio/tu/53d7-4e0d-4e86.m4a,Human (cả từ),CanonNi,CC0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-CanonNi-%E5%8F%97%E4%B8%8D%E4%BA%86.wav,0.79,-15.1,"file mới, người đọc khác; biến điệu 不 / 一; có thanh nhẹ",chưa nghe,1
+62,身,shēn,"thân, mình; bộ (quần áo)",audio/tu/8eab.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-身.mp3,0.50,-15.1,,chưa nghe,3
+62,全身,quán shēn,toàn thân,,TTS,giọng máy của thiết bị,,,,,,,
+62,力气,lì qi,sức lực,audio/tu/529b-6c14.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-力气.mp3,0.66,-14.2,có thanh nhẹ,chưa nghe,2
+62,懒,lǎn,lười,audio/tu/61d2.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-懒.mp3,0.60,-14.8,,chưa nghe,3
+62,夜,yè,đêm,audio/tu/591c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-夜.mp3,0.33,-15.7,,chưa nghe,3
+62,夜晚,yè wǎn,ban đêm,audio/tu/591c-665a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-夜晚.mp3,0.75,-14.5,,chưa nghe,3
+62,早晨,zǎo chen,buổi sáng sớm,audio/tu/65e9-6668.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-早晨.mp3,0.85,-17.5,có thanh nhẹ,chưa nghe,2
+62,晚安,wǎn ān,chúc ngủ ngon,,TTS,giọng máy của thiết bị,,,,,,,
+63,办公,bàn gōng,làm việc văn phòng,audio/tu/529e-516c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-办公.mp3,0.67,-14.6,,chưa nghe,3
+63,办理,bàn lǐ,"làm thủ tục, xử lý",audio/tu/529e-7406.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-办理.mp3,0.82,-15.0,,chưa nghe,3
+63,办事,bàn shì,"làm việc, xử lý việc",audio/tu/529e-4e8b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-办事.mp3,0.67,-15.3,,chưa nghe,3
+63,单位,dān wèi,đơn vị; cơ quan,audio/tu/5355-4f4d.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-单位.mp3,0.70,-14.1,,chưa nghe,3
+63,部门,bù mén,bộ phận/phòng ban,audio/tu/90e8-95e8.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-部门.mp3,0.71,-15.3,,chưa nghe,3
+63,工资,gōng zī,lương,audio/tu/5de5-8d44.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-工资.mp3,0.65,-14.9,,chưa nghe,3
+63,收入,shōu rù,thu nhập,audio/tu/6536-5165.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-收入.mp3,0.74,-15.0,,chưa nghe,3
+63,奖金,jiǎng jīn,tiền thưởng,audio/tu/5956-91d1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-奖金.mp3,0.88,-14.4,,chưa nghe,3
+63,加班,jiā bān,tăng ca,audio/tu/52a0-73ed.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-加班.mp3,0.65,-14.3,,chưa nghe,3
+63,出差,chū chāi,đi công tác,audio/tu/51fa-5dee.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-出差.mp3,0.71,-17.0,,chưa nghe,3
+63,任务,rèn wu,nhiệm vụ,audio/tu/4efb-52a1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-任务.mp3,0.65,-15.6,có thanh nhẹ,chưa nghe,2
+63,负责,fù zé,chịu trách nhiệm,audio/tu/8d1f-8d23.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-负责.mp3,0.86,-15.1,,chưa nghe,3
+63,负责人,fù zé rén,người phụ trách,,TTS,giọng máy của thiết bị,,,,,,,
+63,工厂,gōng chǎng,nhà máy,audio/tu/5de5-5382.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-工厂.mp3,0.80,-16.9,,chưa nghe,3
+63,厂,chǎng,"nhà máy, xưởng",audio/pinyin/chang3.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.68,-15.9,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+63,职业,zhí yè,nghề nghiệp,audio/tu/804c-4e1a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-职业.mp3,0.75,-17.0,,chưa nghe,3
+63,律师,lǜ shī,luật sư,audio/tu/5f8b-5e08.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-律师.mp3,0.70,-15.0,,chưa nghe,3
+63,警察,jǐng chá,cảnh sát,audio/tu/8b66-5bdf.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-警察.mp3,0.90,-17.6,,chưa nghe,3
+63,导游,dǎo yóu,hướng dẫn viên,audio/tu/5bfc-6e38.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-导游.mp3,0.70,-14.6,,chưa nghe,3
+63,售票员,shòu piào yuán,nhân viên bán vé,,TTS,giọng máy của thiết bị,,,,,,,
+63,干活儿,gàn huór,làm việc (tay chân),audio/tu/5e72-6d3b-513f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-干活儿.mp3,0.73,-16.0,âm cuốn lưỡi,chưa nghe,2
+63,打工,dǎ gōng,làm thuê,audio/tu/6253-5de5.m4a,Human (cả từ),CanonNi,CC0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-CanonNi-%E6%89%93%E5%B7%A5.wav,0.48,-15.0,"file mới, người đọc khác",chưa nghe,1
+63,既然,jì rán,đã vậy thì,audio/tu/65e2-7136.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-既然.mp3,0.91,-15.0,,chưa nghe,3
+63,使,shǐ,khiến,audio/tu/4f7f.m4a,Human (cả từ),CanonNi,CC0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-CanonNi-%E4%BD%BF.wav,0.71,-15.4,"file mới, người đọc khác",chưa nghe,1
+63,安排,ān pái,"sắp xếp (công việc, lịch)",audio/tu/5b89-6392.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-安排.mp3,0.75,-15.8,,chưa nghe,3
+64,能力,néng lì,năng lực,audio/tu/80fd-529b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-能力.mp3,0.74,-14.7,,chưa nghe,3
+64,经验,jīng yàn,kinh nghiệm,audio/tu/7ecf-9a8c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-经验.mp3,0.71,-14.5,,chưa nghe,3
+64,经历,jīng lì,trải nghiệm,audio/tu/7ecf-5386.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-经历.mp3,0.91,-15.0,,chưa nghe,3
+64,积累,jī lěi,tích lũy,audio/tu/79ef-7d2f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-积累.mp3,0.88,-15.7,,chưa nghe,3
+64,技术,jì shù,kỹ thuật,audio/tu/6280-672f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-技术.mp3,0.63,-14.8,,chưa nghe,3
+64,管理,guǎn lǐ,quản lý,audio/tu/7ba1-7406.m4a,Human (cả từ),CanonNi,CC0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-CanonNi-%E7%AE%A1%E7%90%86.wav,0.41,-16.8,"file mới, người đọc khác; hai thanh 3 liền nhau",chưa nghe,1
+64,效果,xiào guǒ,hiệu quả,audio/tu/6548-679c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-效果.mp3,1.03,-14.1,,chưa nghe,3
+64,作用,zuò yòng,tác dụng,audio/tu/4f5c-7528.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-作用.mp3,0.78,-14.6,,chưa nghe,3
+64,起到,qǐ dào,phát huy (tác dụng),,TTS,giọng máy của thiết bị,,,,,,,
+64,压力,yā lì,áp lực,audio/tu/538b-529b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-压力.mp3,0.63,-15.4,,chưa nghe,3
+64,责任,zé rèn,trách nhiệm,audio/tu/8d23-4efb.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-责任.mp3,0.82,-15.4,,chưa nghe,3
+64,总结,zǒng jié,tổng kết,audio/tu/603b-7ed3.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-总结.mp3,0.98,-17.1,,chưa nghe,3
+64,成功,chéng gōng,thành công,audio/tu/6210-529f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-成功.mp3,0.71,-14.7,,chưa nghe,3
+64,失败,shī bài,thất bại,audio/tu/5931-8d25.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-失败.mp3,0.81,-15.9,,chưa nghe,3
+64,竞争,jìng zhēng,cạnh tranh,audio/tu/7ade-4e89.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-竞争.mp3,0.81,-15.5,,chưa nghe,3
+64,优秀,yōu xiù,xuất sắc,audio/tu/4f18-79c0.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-优秀.mp3,0.75,-14.6,,chưa nghe,3
+64,取得,qǔ dé,đạt được (thành tích),audio/tu/53d6-5f97.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-取得.mp3,0.81,-14.3,,chưa nghe,3
+64,达到,dá dào,đạt tới,audio/tu/8fbe-5230.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-达到.mp3,0.70,-13.6,,chưa nghe,3
+64,获得,huò dé,"đạt được, nhận được",audio/tu/83b7-5f97.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-获得.mp3,0.77,-14.8,,chưa nghe,3
+64,获取,huò qǔ,lấy/thu thập,audio/tu/83b7-53d6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-获取.mp3,0.74,-14.7,,chưa nghe,3
+64,严格,yán gé,nghiêm khắc,audio/tu/4e25-683c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-严格.mp3,0.74,-15.1,,chưa nghe,3
+64,批评,pī píng,phê bình,audio/tu/6279-8bc4.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-批评.mp3,0.81,-14.6,,chưa nghe,3
+64,表扬,biǎo yáng,khen ngợi,audio/tu/8868-626c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-表扬.mp3,0.82,-15.0,,chưa nghe,3
+64,错过,cuò guò,bỏ lỡ,,TTS,giọng máy của thiết bị,,,,,,,
+65,放松,fàng sōng,thư giãn,audio/tu/653e-677e.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-放松.mp3,0.75,-14.9,,chưa nghe,3
+65,轻松,qīng sōng,thoải mái,audio/tu/8f7b-677e.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-轻松.mp3,0.78,-14.9,,chưa nghe,3
+65,散步,sàn bù,đi dạo,audio/tu/6563-6b65.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-散步.mp3,0.73,-15.7,,chưa nghe,3
+65,逛,guàng,đi dạo/mua sắm,audio/tu/901b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-逛.mp3,0.43,-14.6,,chưa nghe,3
+65,游玩,yóu wán,đi chơi,,TTS,giọng máy của thiết bị,,,,,,,
+65,度假,dù jià,đi nghỉ,,TTS,giọng máy của thiết bị,,,,,,,
+65,假日,jià rì,ngày nghỉ,,TTS,giọng máy của thiết bị,,,,,,,
+65,节假日,jié jià rì,ngày lễ,,TTS,giọng máy của thiết bị,,,,,,,
+65,寒假,hán jià,nghỉ đông,audio/tu/5bd2-5047.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-寒假.mp3,0.74,-14.5,,chưa nghe,3
+65,暑假,shǔ jià,nghỉ hè,audio/tu/6691-5047.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-暑假.mp3,0.79,-16.8,,chưa nghe,3
+65,钢琴,gāng qín,đàn piano,audio/tu/94a2-7434.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-钢琴.mp3,0.80,-16.8,,chưa nghe,3
+65,琴,qín,đàn (nhạc cụ),audio/tu/7434.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-琴.mp3,0.54,-14.2,,chưa nghe,3
+65,弹,tán,"chơi (đàn); bật, bắn",audio/pinyin/tan2.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.46,-9.7,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+65,京剧,jīng jù,Kinh kịch,audio/tu/4eac-5267.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-京剧.mp3,0.81,-14.7,,chưa nghe,3
+65,话剧,huà jù,kịch nói,audio/tu/8bdd-5267.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-话剧.mp3,0.75,-14.7,,chưa nghe,3
+65,剧院,jù yuàn,nhà hát,audio/tu/5267-9662.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-剧院.mp3,0.68,-15.1,,chưa nghe,3
+65,演,yǎn,diễn,audio/tu/6f14.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-演.mp3,0.62,-14.9,,chưa nghe,3
+65,演出,yǎn chū,biểu diễn,audio/tu/6f14-51fa.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-演出.mp3,0.66,-15.7,,chưa nghe,3
+65,演员,yǎn yuán,diễn viên,audio/tu/6f14-5458.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-演员.mp3,0.79,-15.9,,chưa nghe,3
+65,演唱,yǎn chàng,biểu diễn hát,audio/tu/6f14-5531.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-演唱.mp3,0.79,-15.9,,chưa nghe,3
+65,歌手,gē shǒu,ca sĩ,audio/tu/6b4c-624b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-歌手.mp3,0.71,-14.2,,chưa nghe,3
+65,歌声,gē shēng,tiếng hát,,TTS,giọng máy của thiết bị,,,,,,,
+65,不管,bù guǎn,bất kể,audio/tu/4e0d-7ba1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-不管.mp3,0.69,-14.4,biến điệu 不 / 一,chưa nghe,2
+65,否则,fǒu zé,nếu không thì,audio/tu/5426-5219.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-否则.mp3,0.91,-15.1,,chưa nghe,3
+65,相比,xiāng bǐ,so với,audio/tu/76f8-6bd4.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-相比.mp3,0.81,-14.6,,chưa nghe,3
+66,烦,fán,phiền; bực,audio/tu/70e6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-烦.mp3,0.42,-14.9,,chưa nghe,3
+66,烦恼,fán nǎo,"phiền muộn, lo phiền",audio/tu/70e6-607c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-烦恼.mp3,0.87,-16.0,,chưa nghe,3
+66,无聊,wú liáo,chán,audio/tu/65e0-804a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-无聊.mp3,0.74,-14.8,,chưa nghe,3
+66,伤心,shāng xīn,"buồn, đau lòng",audio/tu/4f24-5fc3.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-伤心.mp3,0.86,-15.0,,chưa nghe,3
+66,愉快,yú kuài,vui vẻ,audio/tu/6109-5feb.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-愉快.mp3,0.63,-13.5,,chưa nghe,3
+66,兴奋,xīng fèn,phấn khích,audio/tu/5174-594b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-兴奋.mp3,0.77,-14.9,,chưa nghe,3
+66,激动,jī dòng,xúc động,audio/tu/6fc0-52a8.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-激动.mp3,0.73,-14.2,,chưa nghe,3
+66,感动,gǎn dòng,cảm động,audio/tu/611f-52a8.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-感动.mp3,0.77,-16.3,,chưa nghe,3
+66,感人,gǎn rén,cảm động lòng người,,TTS,giọng máy của thiết bị,,,,,,,
+66,难忘,nán wàng,khó quên,,TTS,giọng máy của thiết bị,,,,,,,
+66,失望,shī wàng,thất vọng,audio/tu/5931-671b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-失望.mp3,0.84,-14.9,,chưa nghe,3
+66,后悔,hòu huǐ,hối hận,audio/tu/540e-6094.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-后悔.mp3,0.85,-14.3,,chưa nghe,3
+66,害羞,hài xiū,ngại ngùng,audio/tu/5bb3-7f9e.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-害羞.mp3,0.69,-15.0,,chưa nghe,3
+66,讨厌,tǎo yàn,ghét,audio/tu/8ba8-538c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-讨厌.mp3,0.79,-15.0,,chưa nghe,3
+66,心情,xīn qíng,tâm trạng,audio/tu/5fc3-60c5.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-心情.mp3,1.02,-14.6,,chưa nghe,3
+66,内心,nèi xīn,nội tâm,audio/tu/5185-5fc3.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-内心.mp3,0.82,-14.9,,chưa nghe,3
+66,吃惊,chī jīng,ngạc nhiên,audio/tu/5403-60ca.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-吃惊.mp3,0.75,-16.7,,chưa nghe,3
+66,得意,dé yì,đắc ý,audio/tu/5f97-610f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-得意.mp3,0.65,-15.3,,chưa nghe,3
+66,冷静,lěng jìng,bình tĩnh,audio/tu/51b7-9759.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-冷静.mp3,0.79,-14.7,,chưa nghe,3
+66,怀疑,huái yí,nghi ngờ,audio/tu/6000-7591.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-怀疑.mp3,0.83,-15.2,,chưa nghe,3
+66,不满,bù mǎn,không hài lòng,audio/tu/4e0d-6ee1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-不满.mp3,0.75,-15.3,biến điệu 不 / 一,chưa nghe,2
+66,好笑,hǎo xiào,buồn cười,,TTS,giọng máy của thiết bị,,,,,,,
+66,羡慕,xiàn mù,ngưỡng mộ,audio/tu/7fa1-6155.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-羡慕.mp3,0.73,-15.2,,chưa nghe,3
+66,骄傲,jiāo ào,kiêu ngạo; tự hào,audio/tu/9a84-50b2.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-骄傲.mp3,0.77,-14.4,,chưa nghe,3
+66,脾气,pí qi,tính khí,audio/tu/813e-6c14.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-脾气.mp3,0.62,-15.1,có thanh nhẹ,chưa nghe,2
+67,性格,xìng gé,tính cách,audio/tu/6027-683c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-性格.mp3,0.94,-15.4,,chưa nghe,3
+67,样子,yàng zi,dáng vẻ,audio/tu/6837-5b50.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-样子.mp3,0.62,-15.5,có thanh nhẹ,chưa nghe,2
+67,帅,shuài,đẹp trai,audio/tu/5e05.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-帅.mp3,0.52,-14.5,,chưa nghe,3
+67,美,měi,đẹp,audio/tu/7f8e.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-美.mp3,0.64,-15.6,,chưa nghe,3
+67,美丽,měi lì,xinh đẹp,audio/tu/7f8e-4e3d.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-美丽.mp3,0.86,-15.7,,chưa nghe,3
+67,活泼,huó pō,hoạt bát,audio/tu/6d3b-6cfc.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-活泼.mp3,0.59,-13.2,"nguồn ghi po (thanh nhẹ), web ghi pō",chưa nghe,1
+67,诚实,chéng shí,thành thật,audio/tu/8bda-5b9e.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-诚实.mp3,0.79,-14.5,,chưa nghe,3
+67,细心,xì xīn,"cẩn thận, tỉ mỉ",audio/tu/7ec6-5fc3.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-细心.mp3,0.87,-14.7,,chưa nghe,3
+67,粗心,cū xīn,cẩu thả,audio/tu/7c97-5fc3.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-粗心.mp3,0.79,-15.6,,chưa nghe,3
+67,耐心,nài xīn,kiên nhẫn,audio/tu/8010-5fc3.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-耐心.mp3,0.73,-15.7,,chưa nghe,3
+67,自信,zì xìn,tự tin,audio/tu/81ea-4fe1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-自信.mp3,0.80,-15.2,,chưa nghe,3
+67,笨,bèn,"ngốc, vụng",audio/tu/7b28.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-笨.mp3,0.22,-14.5,,chưa nghe,3
+67,勇敢,yǒng gǎn,can đảm,audio/tu/52c7-6562.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-勇敢.mp3,0.89,-14.4,hai thanh 3 liền nhau,chưa nghe,2
+67,小伙子,xiǎo huǒ zi,chàng trai,audio/tu/5c0f-4f19-5b50.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-小伙子.mp3,0.87,-14.6,hai thanh 3 liền nhau; có thanh nhẹ,chưa nghe,2
+67,姑娘,gū niang,cô gái,audio/tu/59d1-5a18.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-姑娘.mp3,0.48,-15.2,có thanh nhẹ,chưa nghe,2
+67,男士,nán shì,quý ông,,TTS,giọng máy của thiết bị,,,,,,,
+67,男性,nán xìng,nam giới,audio/tu/7537-6027.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-男性.mp3,0.82,-14.6,,chưa nghe,3
+67,女性,nǚ xìng,phụ nữ,audio/tu/5973-6027.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-女性.mp3,0.81,-15.3,,chưa nghe,3
+67,性别,xìng bié,giới tính,audio/tu/6027-522b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-性别.mp3,0.83,-14.2,,chưa nghe,3
+67,印象,yìn xiàng,ấn tượng,audio/tu/5370-8c61.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-印象.mp3,0.70,-15.2,,chưa nghe,3
+67,此,cǐ,"này, đây",audio/tu/6b64.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-此.mp3,0.77,-15.4,,chưa nghe,3
+67,从来,cóng lái,xưa nay,audio/tu/4ece-6765.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-从来.mp3,0.82,-15.4,,chưa nghe,3
+67,尽管,jǐn guǎn,mặc dù,audio/tu/5c3d-7ba1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-尽管.mp3,0.83,-15.3,hai thanh 3 liền nhau,chưa nghe,2
+67,此次,cǐ cì,lần này,,TTS,giọng máy của thiết bị,,,,,,,
+67,从此,cóng cǐ,từ đó,audio/tu/4ece-6b64.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-从此.mp3,0.99,-14.4,,chưa nghe,3
+68,戴,dài,đeo (kính/mũ),audio/tu/6234.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-戴.mp3,0.34,-14.5,,chưa nghe,3
+68,脱,tuō,cởi; thoát,audio/tu/8131.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-脱.mp3,0.46,-14.1,,chưa nghe,3
+68,毛衣,máo yī,áo len,,TTS,giọng máy của thiết bị,,,,,,,
+68,外套,wài tào,áo khoác,audio/tu/5916-5957.m4a,Human (cả từ),Luilui6666,CC BY-SA 4.0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-Luilui6666-%E5%A4%96%E5%A5%97.wav,0.60,-15.2,"file mới, người đọc khác",chưa nghe,1
+68,皮鞋,pí xié,giày da,audio/tu/76ae-978b.m4a,Human (cả từ),CanonNi,CC0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-CanonNi-%E7%9A%AE%E9%9E%8B.wav,0.59,-16.5,"file mới, người đọc khác",chưa nghe,1
+68,帽子,mào zi,mũ,audio/tu/5e3d-5b50.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-帽子.mp3,0.63,-13.5,có thanh nhẹ,chưa nghe,2
+68,眼镜,yǎn jìng,kính mắt,audio/tu/773c-955c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-眼镜.mp3,0.77,-15.0,,chưa nghe,3
+68,背,bēi,"đeo, vác (trên lưng)",audio/pinyin/bei1.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.34,-11.6,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+68,背包,bēi bāo,ba lô,,TTS,giọng máy của thiết bị,,,,,,,
+68,少年,shào nián,thiếu niên,audio/tu/5c11-5e74.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-少年.mp3,0.86,-18.4,,chưa nghe,3
+68,青年,qīng nián,thanh niên,audio/tu/9752-5e74.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-青年.mp3,0.87,-15.8,,chưa nghe,3
+68,中年,zhōng nián,trung niên,audio/tu/4e2d-5e74.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-中年.mp3,0.85,-15.5,,chưa nghe,3
+68,老年,lǎo nián,tuổi già,audio/tu/8001-5e74.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-老年.mp3,0.77,-14.8,,chưa nghe,3
+68,儿童,ér tóng,trẻ em,audio/tu/513f-7ae5.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-儿童.mp3,0.80,-15.1,,chưa nghe,3
+68,厚,hòu,dày,audio/tu/539a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-厚.mp3,0.38,-14.4,,chưa nghe,3
+68,细,xì,mảnh; nhỏ,audio/tu/7ec6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-细.mp3,0.46,-14.8,,chưa nghe,3
+68,粗,cū,"thô, to",audio/tu/7c97.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-粗.mp3,0.48,-14.6,,chưa nghe,3
+68,抱,bào,"bế, ôm",audio/tu/62b1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-抱.mp3,0.38,-14.4,,chưa nghe,3
+68,喊,hǎn,hét/gọi to,audio/tu/558a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-喊.mp3,0.64,-15.5,,chưa nghe,3
+68,点头,diǎn tóu,gật đầu,,TTS,giọng máy của thiết bị,,,,,,,
+68,抬头,tái tóu,ngẩng đầu,,TTS,giọng máy của thiết bị,,,,,,,
+68,大大,dà dà,"rất, nhiều",audio/tu/5927-5927.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-大大.mp3,0.66,-14.0,,chưa nghe,3
+68,年龄,nián líng,tuổi,audio/tu/5e74-9f84.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-年龄.mp3,0.82,-15.2,,chưa nghe,3
+68,心,xīn,tim; lòng,audio/tu/5fc3.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-心.mp3,0.47,-15.7,,chưa nghe,3
+69,气候,qì hòu,khí hậu,audio/tu/6c14-5019.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-气候.mp3,0.79,-15.2,,chưa nghe,3
+69,气温,qì wēn,nhiệt độ (không khí),audio/tu/6c14-6e29.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-气温.mp3,0.81,-15.3,,chưa nghe,3
+69,温度,wēn dù,nhiệt độ (nói chung),audio/tu/6e29-5ea6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-温度.mp3,0.72,-14.9,,chưa nghe,3
+69,高温,gāo wēn,nhiệt độ cao,audio/tu/9ad8-6e29.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-高温.mp3,0.66,-14.9,,chưa nghe,3
+69,低温,dī wēn,nhiệt độ thấp,audio/tu/4f4e-6e29.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-低温.mp3,0.66,-15.5,,chưa nghe,3
+69,降温,jiàng wēn,giảm nhiệt,,TTS,giọng máy của thiết bị,,,,,,,
+69,零下,líng xià,dưới 0 độ,,TTS,giọng máy của thiết bị,,,,,,,
+69,摄氏度,shè shì dù,độ C,audio/tu/6444-6c0f-5ea6.m4a,Human (cả từ),CanonNi,CC0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-CanonNi-%E6%91%84%E6%B0%8F%E5%BA%A6.wav,0.70,-15.4,"file mới, người đọc khác",chưa nghe,1
+69,寒冷,hán lěng,lạnh giá,audio/tu/5bd2-51b7.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-寒冷.mp3,0.76,-15.4,,chưa nghe,3
+69,凉,liáng,mát; lạnh,audio/pinyin/liang2.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.51,-11.5,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+69,阳光,yáng guāng,ánh nắng,audio/tu/9633-5149.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-阳光.mp3,0.77,-14.6,,chưa nghe,3
+69,云,yún,mây,audio/tu/4e91.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-云.mp3,0.47,-12.2,,chưa nghe,3
+69,空气,kōng qì,không khí,audio/tu/7a7a-6c14.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-空气.mp3,0.70,-14.3,,chưa nghe,3
+69,吹,chuī,thổi,audio/tu/5439.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-吹.mp3,0.48,-17.4,,chưa nghe,3
+69,南部,nán bù,"miền Nam, phần phía nam",audio/tu/5357-90e8.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-南部.mp3,0.71,-15.1,,chưa nghe,3
+69,北部,běi bù,miền Bắc,audio/tu/5317-90e8.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-北部.mp3,0.69,-14.9,,chưa nghe,3
+69,东部,dōng bù,miền Đông,audio/tu/4e1c-90e8.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-东部.mp3,0.76,-14.0,,chưa nghe,3
+69,西部,xī bù,miền Tây,audio/tu/897f-90e8.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-西部.mp3,0.81,-13.2,,chưa nghe,3
+69,而,ér,"mà, còn",audio/tu/800c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-而.mp3,0.39,-14.7,,chưa nghe,3
+69,再次,zài cì,lần nữa,,TTS,giọng máy của thiết bị,,,,,,,
+69,深,shēn,sâu,audio/tu/6df1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-深.mp3,0.48,-15.6,,chưa nghe,3
+69,星星,xīng xing,ngôi sao,audio/tu/661f-661f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-星星.mp3,0.70,-15.3,có thanh nhẹ,chưa nghe,2
+69,下降,xià jiàng,giảm xuống,audio/tu/4e0b-964d.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-下降.mp3,0.91,-14.8,,chưa nghe,3
+69,降,jiàng,hạ xuống,audio/pinyin/jiang4.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.25,-11.7,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+69,平常,píng cháng,bình thường,audio/tu/5e73-5e38.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-平常.mp3,0.92,-15.3,,chưa nghe,3
+70,大自然,dà zì rán,thiên nhiên,audio/tu/5927-81ea-7136.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-大自然.mp3,1.06,-16.0,,chưa nghe,3
+70,自然,zì rán,tự nhiên,audio/tu/81ea-7136.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-自然.mp3,0.88,-14.5,,chưa nghe,3
+70,森林,sēn lín,rừng,audio/tu/68ee-6797.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-森林.mp3,0.86,-14.8,,chưa nghe,3
+70,树林,shù lín,rừng cây,audio/tu/6811-6797.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-树林.mp3,0.87,-18.1,,chưa nghe,3
+70,植物,zhí wù,thực vật,audio/tu/690d-7269.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-植物.mp3,0.76,-15.3,,chưa nghe,3
+70,海洋,hǎi yáng,đại dương,audio/tu/6d77-6d0b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-海洋.mp3,0.84,-16.5,,chưa nghe,3
+70,江,jiāng,sông lớn,audio/tu/6c5f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-江.mp3,0.44,-14.3,,chưa nghe,3
+70,桥,qiáo,cầu,audio/tu/6865.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-桥.mp3,0.58,-15.3,,chưa nghe,3
+70,地球,dì qiú,Trái Đất,audio/tu/5730-7403.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-地球.mp3,0.85,-14.6,,chưa nghe,3
+70,亚洲,Yà zhōu,châu Á,audio/tu/4e9a-6d32.m4a,Human (cả từ),CanonNi,CC0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-CanonNi-%E4%BA%9A%E6%B4%B2.wav,0.61,-17.9,"file mới, người đọc khác",chưa nghe,1
+70,全球,quán qiú,toàn cầu,,TTS,giọng máy của thiết bị,,,,,,,
+70,风景,fēng jǐng,phong cảnh,audio/tu/98ce-666f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-风景.mp3,0.85,-15.7,,chưa nghe,3
+70,景色,jǐng sè,"phong cảnh, cảnh sắc",audio/tu/666f-8272.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-景色.mp3,0.86,-15.5,,chưa nghe,3
+70,美景,měi jǐng,cảnh đẹp,,TTS,giọng máy của thiết bị,,,,,,,
+70,景区,jǐng qū,khu thắng cảnh,,TTS,giọng máy của thiết bị,,,,,,,
+70,鲜花,xiān huā,hoa tươi,audio/tu/9c9c-82b1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-鲜花.mp3,0.78,-15.1,,chưa nghe,3
+70,老虎,lǎo hǔ,con hổ,audio/tu/8001-864e.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-老虎.mp3,0.80,-13.5,hai thanh 3 liền nhau,chưa nghe,2
+70,熊,xióng,gấu,audio/tu/718a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-熊.mp3,0.60,-14.5,,chưa nghe,3
+70,棵,kē,cây (lượng từ),audio/tu/68f5.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-棵.mp3,0.49,-14.6,,chưa nghe,3
+70,土,tǔ,đất; quê,audio/tu/571f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-土.mp3,0.64,-14.7,,chưa nghe,3
+70,保护,bǎo hù,bảo vệ,audio/tu/4fdd-62a4.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-保护.mp3,0.70,-15.1,,chưa nghe,3
+70,污染,wū rǎn,ô nhiễm,audio/tu/6c61-67d3.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-污染.mp3,0.75,-14.3,,chưa nghe,3
+70,环保,huán bǎo,bảo vệ môi trường,,TTS,giọng máy của thiết bị,,,,,,,
+70,火,huǒ,lửa; nóng,audio/tu/706b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-火.mp3,0.60,-14.1,,chưa nghe,3
+70,着火,zháo huǒ,bốc cháy,audio/tu/7740-706b.m4a,Human (cả từ),CanonNi,CC0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-CanonNi-%E7%9D%80%E7%81%AB.wav,0.47,-14.9,"file mới, người đọc khác",chưa nghe,1
+71,即使,jí shǐ,cho dù,audio/tu/5373-4f7f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-即使.mp3,0.77,-16.4,,chưa nghe,3
+71,就是,jiù shì,chính là; cho dù,audio/tu/5c31-662f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-就是.mp3,0.69,-15.7,,chưa nghe,3
+71,考生,kǎo shēng,thí sinh,,TTS,giọng máy của thiết bị,,,,,,,
+71,报考,bào kǎo,đăng ký dự thi,audio/tu/62a5-8003.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-报考.mp3,0.87,-13.7,,chưa nghe,3
+71,高考,gāo kǎo,kỳ thi đại học (Trung Quốc),audio/tu/9ad8-8003.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-高考.mp3,0.87,-14.5,,chưa nghe,3
+71,笔试,bǐ shì,thi viết,audio/tu/7b14-8bd5.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-笔试.mp3,0.68,-18.2,,chưa nghe,3
+71,试题,shì tí,đề thi,,TTS,giọng máy của thiết bị,,,,,,,
+71,作文,zuò wén,bài văn,audio/tu/4f5c-6587.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-作文.mp3,0.95,-14.8,,chưa nghe,3
+71,分数,fēn shù,điểm số,audio/tu/5206-6570.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-分数.mp3,0.69,-15.9,,chưa nghe,3
+71,期,qī,"kỳ, số (tạp chí), đợt",audio/tu/671f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-期.mp3,0.47,-15.3,,chưa nghe,3
+71,期中,qī zhōng,giữa kỳ,,TTS,giọng máy của thiết bị,,,,,,,
+71,期末,qī mò,cuối kỳ,,TTS,giọng máy của thiết bị,,,,,,,
+71,合格,hé gé,"đạt chuẩn, đạt yêu cầu",audio/tu/5408-683c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-合格.mp3,0.81,-14.5,,chưa nghe,3
+71,点名,diǎn míng,điểm danh,audio/tu/70b9-540d.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-点名.mp3,0.77,-14.7,,chưa nghe,3
+71,阅读,yuè dú,đọc,audio/tu/9605-8bfb.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-阅读.mp3,0.78,-15.5,,chưa nghe,3
+71,熟,shú,chín; quen,audio/pinyin/shu2.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.49,-12.8,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+71,熟悉,shú xī,quen thuộc,audio/tu/719f-6089.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-熟悉.mp3,0.71,-16.0,,chưa nghe,3
+71,重点,zhòng diǎn,trọng điểm,audio/tu/91cd-70b9.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-重点.mp3,0.84,-14.9,,chưa nghe,3
+71,重视,zhòng shì,coi trọng,audio/tu/91cd-89c6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-重视.mp3,0.72,-14.8,,chưa nghe,3
+71,末,mò,"cuối (kỳ, tháng)",audio/tu/672b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-末.mp3,0.38,-14.2,,chưa nghe,3
+71,小组,xiǎo zǔ,nhóm,audio/tu/5c0f-7ec4.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-小组.mp3,0.88,-14.5,hai thanh 3 liền nhau,chưa nghe,2
+71,组,zǔ,nhóm,audio/tu/7ec4.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-组.mp3,0.63,-13.7,,chưa nghe,3
+71,年底,nián dǐ,cuối năm,,TTS,giọng máy của thiết bị,,,,,,,
+71,报名,bào míng,đăng ký,audio/tu/62a5-540d.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-报名.mp3,0.74,-13.6,,chưa nghe,3
+71,仔细,zǐ xì,"cẩn thận, kỹ càng",audio/tu/4ed4-7ec6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-仔细.mp3,0.71,-16.7,,chưa nghe,3
+72,想法,xiǎng fǎ,ý nghĩ,audio/tu/60f3-6cd5.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-想法.mp3,0.94,-15.3,hai thanh 3 liền nhau,chưa nghe,2
+72,看法,kàn fǎ,quan điểm,audio/tu/770b-6cd5.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-看法.mp3,0.84,-14.6,,chưa nghe,3
+72,意见,yì jiàn,ý kiến,audio/tu/610f-89c1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-意见.mp3,0.69,-14.3,,chưa nghe,3
+72,建议,jiàn yì,đề nghị,audio/tu/5efa-8bae.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-建议.mp3,0.79,-14.3,,chưa nghe,3
+72,考虑,kǎo lǜ,cân nhắc,audio/tu/8003-8651.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-考虑.mp3,0.82,-15.5,,chưa nghe,3
+72,估计,gū jì,ước chừng,audio/tu/4f30-8ba1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-估计.mp3,0.63,-13.2,,chưa nghe,3
+72,判断,pàn duàn,phán đoán,audio/tu/5224-65ad.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-判断.mp3,0.86,-14.2,,chưa nghe,3
+72,猜,cāi,đoán,audio/tu/731c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-猜.mp3,0.50,-14.8,,chưa nghe,3
+72,理解,lǐ jiě,hiểu,audio/tu/7406-89e3.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-理解.mp3,0.90,-15.5,hai thanh 3 liền nhau,chưa nghe,2
+72,解释,jiě shì,giải thích,audio/tu/89e3-91ca.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-解释.mp3,0.80,-16.4,,chưa nghe,3
+72,说明,shuō míng,"giải thích, nói rõ",audio/tu/8bf4-660e.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-说明.mp3,0.82,-15.6,,chưa nghe,3
+72,证明,zhèng míng,chứng minh,audio/tu/8bc1-660e.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-证明.mp3,0.81,-16.3,,chưa nghe,3
+72,研究,yán jiū,nghiên cứu,audio/tu/7814-7a76.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-研究.mp3,0.70,-14.7,,chưa nghe,3
+72,肯定,kěn dìng,chắc chắn,audio/tu/80af-5b9a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-肯定.mp3,0.80,-15.1,,chưa nghe,3
+72,原因,yuán yīn,nguyên nhân,audio/tu/539f-56e0.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-原因.mp3,0.79,-15.8,,chưa nghe,3
+72,结果,jié guǒ,kết quả,audio/tu/7ed3-679c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-结果.mp3,0.83,-15.0,,chưa nghe,3
+72,过程,guò chéng,quá trình,audio/tu/8fc7-7a0b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-过程.mp3,0.78,-15.4,,chưa nghe,3
+72,目的,mù dì,mục đích,audio/tu/76ee-7684.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-目的.mp3,0.50,-13.9,"nguồn ghi di (thanh nhẹ), web ghi dì",chưa nghe,1
+72,关键,guān jiàn,then chốt,audio/tu/5173-952e.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-关键.mp3,0.76,-15.4,,chưa nghe,3
+72,因此,yīn cǐ,vì vậy,audio/tu/56e0-6b64.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-因此.mp3,0.74,-14.0,,chưa nghe,3
+72,反对,fǎn duì,phản đối,audio/tu/53cd-5bf9.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-反对.mp3,0.73,-15.2,,chưa nghe,3
+72,相反,xiāng fǎn,ngược lại,audio/tu/76f8-53cd.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-相反.mp3,0.91,-14.9,,chưa nghe,3
+72,区别,qū bié,khác biệt,audio/tu/533a-522b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-区别.mp3,0.85,-15.4,,chưa nghe,3
+72,相同,xiāng tóng,giống nhau,audio/tu/76f8-540c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-相同.mp3,0.90,-15.1,,chưa nghe,3
+72,同样,tóng yàng,"giống nhau; cũng, như vậy",audio/tu/540c-6837.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-同样.mp3,0.75,-14.4,,chưa nghe,3
+73,家庭,jiā tíng,gia đình,audio/tu/5bb6-5ead.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-家庭.mp3,0.84,-15.3,,chưa nghe,3
+73,父母,fù mǔ,bố mẹ,,TTS,giọng máy của thiết bị,,,,,,,
+73,父亲,fù qīn,bố,audio/tu/7236-4eb2.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-父亲.mp3,0.88,-13.7,,chưa nghe,3
+73,母亲,mǔ qīn,mẹ,audio/tu/6bcd-4eb2.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-母亲.mp3,0.74,-14.5,,chưa nghe,3
+73,父子,fù zǐ,cha và con trai,,TTS,giọng máy của thiết bị,,,,,,,
+73,父女,fù nǚ,cha và con gái,,TTS,giọng máy của thiết bị,,,,,,,
+73,母子,mǔ zǐ,mẹ và con trai,,TTS,giọng máy của thiết bị,,,,,,,
+73,母女,mǔ nǚ,mẹ và con gái,,TTS,giọng máy của thiết bị,,,,,,,
+73,孙子,sūn zi,cháu trai,audio/tu/5b59-5b50.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-孙子.mp3,0.60,-15.4,có thanh nhẹ,chưa nghe,2
+73,孙女,sūn nǚ,cháu gái,audio/tu/5b59-5973.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-孙女.mp3,0.60,-14.9,,chưa nghe,3
+73,兄弟,xiōng dì,anh em,audio/tu/5144-5f1f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-兄弟.mp3,0.92,-14.9,"nguồn ghi di (thanh nhẹ), web ghi dì",chưa nghe,1
+73,亲戚,qīn qi,họ hàng,audio/tu/4eb2-621a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-亲戚.mp3,0.72,-14.6,có thanh nhẹ,chưa nghe,2
+73,家长,jiā zhǎng,phụ huynh,audio/tu/5bb6-957f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-家长.mp3,0.68,-16.2,,chưa nghe,3
+73,家乡,jiā xiāng,quê hương,audio/tu/5bb6-4e61.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-家乡.mp3,0.85,-14.5,,chưa nghe,3
+73,老家,lǎo jiā,quê nhà,audio/tu/8001-5bb6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-老家.mp3,0.88,-14.4,,chưa nghe,3
+73,农村,nóng cūn,nông thôn,audio/tu/519c-6751.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-农村.mp3,0.82,-13.3,,chưa nghe,3
+73,村,cūn,làng,audio/pinyin/cun1.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.37,-9.0,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+73,童年,tóng nián,tuổi thơ,audio/tu/7ae5-5e74.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-童年.mp3,0.96,-13.9,,chưa nghe,3
+73,人生,rén shēng,cuộc đời,audio/tu/4eba-751f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-人生.mp3,0.75,-16.6,,chưa nghe,3
+73,一生,yì shēng,cả đời,audio/tu/4e00-751f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-一生.mp3,0.61,-16.0,biến điệu 不 / 一,chưa nghe,2
+73,幸福,xìng fú,hạnh phúc,audio/tu/5e78-798f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-幸福.mp3,0.84,-14.1,,chưa nghe,3
+73,无论,wú lùn,bất luận,audio/tu/65e0-8bba.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-无论.mp3,0.73,-15.3,,chưa nghe,3
+73,不论,bú lùn,bất luận,audio/tu/4e0d-8bba.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-不论.mp3,0.63,-15.4,biến điệu 不 / 一,chưa nghe,2
+73,日子,rì zi,ngày tháng; cuộc sống,audio/tu/65e5-5b50.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-日子.mp3,0.63,-14.5,có thanh nhẹ,chưa nghe,2
+74,爱心,ài xīn,lòng nhân ái,,TTS,giọng máy của thiết bị,,,,,,,
+74,尊重,zūn zhòng,tôn trọng,audio/tu/5c0a-91cd.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-尊重.mp3,0.71,-13.8,,chưa nghe,3
+74,接受,jiē shòu,tiếp nhận,audio/tu/63a5-53d7.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-接受.mp3,0.82,-15.1,,chưa nghe,3
+74,允许,yǔn xǔ,cho phép,audio/tu/5141-8bb8.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-允许.mp3,0.82,-15.0,hai thanh 3 liền nhau,chưa nghe,2
+74,管,guǎn,quản; ống,audio/tu/7ba1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-管.mp3,0.60,-14.9,,chưa nghe,3
+74,理想,lǐ xiǎng,lý tưởng,audio/tu/7406-60f3.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-理想.mp3,0.74,-15.9,hai thanh 3 liền nhau,chưa nghe,2
+74,梦,mèng,giấc mơ,audio/tu/68a6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-梦.mp3,0.39,-15.2,,chưa nghe,3
+74,梦想,mèng xiǎng,ước mơ,audio/tu/68a6-60f3.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-梦想.mp3,0.95,-14.5,,chưa nghe,3
+74,做梦,zuò mèng,mơ,audio/tu/505a-68a6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-做梦.mp3,0.84,-14.7,,chưa nghe,3
+74,将来,jiāng lái,tương lai,audio/tu/5c06-6765.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-将来.mp3,0.80,-14.5,,chưa nghe,3
+74,今后,jīn hòu,từ nay về sau,audio/tu/4eca-540e.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-今后.mp3,0.84,-14.8,,chưa nghe,3
+74,永远,yǒng yuǎn,mãi mãi,audio/tu/6c38-8fdc.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-永远.mp3,0.63,-13.9,hai thanh 3 liền nhau,chưa nghe,2
+74,一切,yí qiè,mọi thứ,audio/tu/4e00-5207.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-一切.mp3,0.73,-14.3,biến điệu 不 / 一,chưa nghe,2
+74,信心,xìn xīn,niềm tin,audio/tu/4fe1-5fc3.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-信心.mp3,1.02,-13.5,,chưa nghe,3
+74,不得不,bù dé bù,đành phải,audio/tu/4e0d-5f97-4e0d.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-不得不.mp3,0.83,-13.6,biến điệu 不 / 一,chưa nghe,2
+74,不断,bú duàn,không ngừng,audio/tu/4e0d-65ad.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-不断.mp3,0.62,-13.9,biến điệu 不 / 一,chưa nghe,2
+74,改,gǎi,"sửa, thay đổi",audio/tu/6539.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-改.mp3,0.47,-18.3,,chưa nghe,3
+74,改变,gǎi biàn,thay đổi,audio/tu/6539-53d8.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-改变.mp3,0.67,-17.2,,chưa nghe,3
+74,情况,qíng kuàng,tình hình,audio/tu/60c5-51b5.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-情况.mp3,0.80,-14.4,,chưa nghe,3
+74,适应,shì yìng,thích nghi,audio/tu/9002-5e94.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-适应.mp3,0.78,-15.3,,chưa nghe,3
+74,美好,měi hǎo,tươi đẹp,audio/tu/7f8e-597d.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-美好.mp3,0.83,-15.4,hai thanh 3 liền nhau,chưa nghe,2
+74,暂时,zàn shí,tạm thời,audio/tu/6682-65f6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-暂时.mp3,0.90,-15.9,,chưa nghe,3
+74,放弃,fàng qì,từ bỏ,audio/tu/653e-5f03.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-放弃.mp3,0.78,-14.9,,chưa nghe,3
+74,失去,shī qù,mất đi,audio/tu/5931-53bb.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-失去.mp3,0.91,-16.2,,chưa nghe,3
+74,无,wú,không có (văn viết),audio/tu/65e0.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-无.mp3,0.57,-14.9,,chưa nghe,3
+75,活动,huó dòng,hoạt động,audio/tu/6d3b-52a8.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-活动.mp3,0.71,-13.1,,chưa nghe,3
+75,举办,jǔ bàn,tổ chức (sự kiện),audio/tu/4e3e-529e.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-举办.mp3,0.81,-15.0,,chưa nghe,3
+75,举行,jǔ xíng,"tổ chức, diễn ra",audio/tu/4e3e-884c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-举行.mp3,1.00,-15.1,,chưa nghe,3
+75,参观,cān guān,tham quan,audio/tu/53c2-89c2.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-参观.mp3,0.81,-15.0,,chưa nghe,3
+75,热闹,rè nao,nhộn nhịp,audio/tu/70ed-95f9.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-热闹.mp3,0.61,-14.4,có thanh nhẹ,chưa nghe,2
+75,会员,huì yuán,hội viên,audio/tu/4f1a-5458.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-会员.mp3,0.80,-14.8,,chưa nghe,3
+75,加入,jiā rù,tham gia,audio/tu/52a0-5165.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-加入.mp3,0.75,-15.8,,chưa nghe,3
+75,参赛,cān sài,tham gia thi,,TTS,giọng máy của thiết bị,,,,,,,
+75,大赛,dà sài,cuộc thi lớn,,TTS,giọng máy của thiết bị,,,,,,,
+75,奖,jiǎng,giải thưởng; thưởng,audio/tu/5956.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-奖.mp3,0.67,-15.0,,chưa nghe,3
+75,获奖,huò jiǎng,đoạt giải,,TTS,giọng máy của thiết bị,,,,,,,
+75,观众,guān zhòng,khán giả,audio/tu/89c2-4f17.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-观众.mp3,0.75,-14.2,,chưa nghe,3
+75,观看,guān kàn,xem,audio/tu/89c2-770b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-观看.mp3,0.70,-14.5,,chưa nghe,3
+75,精彩,jīng cǎi,đặc sắc,audio/tu/7cbe-5f69.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-精彩.mp3,0.89,-14.7,,chưa nghe,3
+75,大约,dà yuē,khoảng,audio/tu/5927-7ea6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-大约.mp3,0.61,-15.3,,chưa nghe,3
+75,左右,zuǒ yòu,khoảng; trái phải,audio/tu/5de6-53f3.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-左右.mp3,0.70,-15.0,,chưa nghe,3
+75,作为,zuò wéi,với tư cách; làm,audio/tu/4f5c-4e3a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-作为.mp3,0.88,-15.0,,chưa nghe,3
+75,日记,rì jì,nhật ký,audio/tu/65e5-8bb0.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-日记.mp3,0.71,-14.7,,chưa nghe,3
+75,月份,yuè fèn,tháng,audio/tu/6708-4efd.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-月份.mp3,0.66,-14.3,,chưa nghe,3
+75,当时,dāng shí,lúc đó,audio/tu/5f53-65f6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-当时.mp3,0.75,-15.4,,chưa nghe,3
+75,前后,qián hòu,trước sau,audio/tu/524d-540e.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-前后.mp3,0.90,-14.2,,chưa nghe,3
+75,之前,zhī qián,trước đó,audio/tu/4e4b-524d.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-之前.mp3,0.93,-14.6,,chưa nghe,3
+75,之后,zhī hòu,sau đó,audio/tu/4e4b-540e.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-之后.mp3,0.78,-14.8,,chưa nghe,3
+75,当,dāng,làm; khi,audio/pinyin/dang1.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.40,-12.8,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+76,目前,mù qián,hiện tại,audio/tu/76ee-524d.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-目前.mp3,0.82,-14.9,,chưa nghe,3
+76,同时,tóng shí,đồng thời,audio/tu/540c-65f6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-同时.mp3,0.80,-15.9,,chưa nghe,3
+76,从中,cóng zhōng,từ trong đó,audio/tu/4ece-4e2d.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-从中.mp3,0.95,-15.2,,chưa nghe,3
+76,之间,zhī jiān,giữa,,TTS,giọng máy của thiết bị,,,,,,,
+76,之中,zhī zhōng,"trong đó, trong số",audio/tu/4e4b-4e2d.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-之中.mp3,0.75,-16.1,,chưa nghe,3
+76,其中,qí zhōng,trong đó,audio/tu/5176-4e2d.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-其中.mp3,0.73,-14.5,,chưa nghe,3
+76,已,yǐ,đã,audio/tu/5df2.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-已.mp3,0.64,-14.5,,chưa nghe,3
+76,将,jiāng,sẽ; đem,audio/pinyin/jiang1.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.47,-12.3,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+76,将要,jiāng yào,"sắp, chuẩn bị",audio/tu/5c06-8981.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-将要.mp3,0.71,-15.3,,chưa nghe,3
+76,最终,zuì zhōng,cuối cùng,,TTS,giọng máy của thiết bị,,,,,,,
+76,到来,dào lái,đến (thời điểm),audio/tu/5230-6765.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-到来.mp3,0.68,-15.3,,chưa nghe,3
+76,仍,réng,vẫn,audio/tu/4ecd.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-仍.mp3,0.46,-15.6,,chưa nghe,3
+76,仍然,réng rán,vẫn còn,audio/tu/4ecd-7136.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-仍然.mp3,0.80,-15.4,,chưa nghe,3
+76,首先,shǒu xiān,trước tiên,audio/tu/9996-5148.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-首先.mp3,0.85,-16.2,,chưa nghe,3
+76,其次,qí cì,thứ hai; kế đến,audio/tu/5176-6b21.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-其次.mp3,0.76,-14.2,,chưa nghe,3
+76,接着,jiē zhe,tiếp theo,audio/tu/63a5-7740.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-接着.mp3,0.57,-13.2,có thanh nhẹ,chưa nghe,2
+76,原来,yuán lái,hóa ra; ban đầu,audio/tu/539f-6765.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-原来.mp3,0.70,-14.6,,chưa nghe,3
+76,本来,běn lái,vốn dĩ,audio/tu/672c-6765.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-本来.mp3,0.82,-17.2,,chưa nghe,3
+76,往往,wǎng wǎng,thường thường,audio/tu/5f80-5f80.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-往往.mp3,0.73,-15.7,hai thanh 3 liền nhau,chưa nghe,2
+76,老是,lǎo shì,luôn luôn (tiêu cực),,TTS,giọng máy của thiết bị,,,,,,,
+76,回忆,huí yì,hồi tưởng,audio/tu/56de-5fc6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-回忆.mp3,0.72,-13.9,,chưa nghe,3
+76,秒,miǎo,giây,audio/tu/79d2.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-秒.mp3,0.66,-15.1,,chưa nghe,3
+76,超过,chāo guò,vượt quá,audio/tu/8d85-8fc7.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-超过.mp3,0.69,-14.0,,chưa nghe,3
+76,以内,yǐ nèi,trong phạm vi,audio/tu/4ee5-5185.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-以内.mp3,0.75,-15.6,,chưa nghe,3
+76,时间表,shí jiān biǎo,lịch trình,,TTS,giọng máy của thiết bị,,,,,,,
+77,价格,jià gé,giá cả,audio/tu/4ef7-683c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-价格.mp3,0.93,-15.2,,chưa nghe,3
+77,价钱,jià qián,giá tiền,audio/tu/4ef7-94b1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-价钱.mp3,0.60,-15.5,"nguồn ghi qian (thanh nhẹ), web ghi qián",chưa nghe,1
+77,购物,gòu wù,mua sắm,audio/tu/8d2d-7269.m4a,Human (cả từ),CanonNi,CC0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-CanonNi-%E8%B4%AD%E7%89%A9.wav,0.44,-14.9,"file mới, người đọc khác",chưa nghe,1
+77,购买,gòu mǎi,mua,audio/tu/8d2d-4e70.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-购买.mp3,0.75,-15.7,,chưa nghe,3
+77,打折,dǎ zhé,"giảm giá, chiết khấu",audio/tu/6253-6298.m4a,Human (cả từ),CanonNi,CC0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-CanonNi-%E6%89%93%E6%8A%98.wav,0.59,-16.4,"file mới, người đọc khác",chưa nghe,1
+77,降价,jiàng jià,"giảm giá, hạ giá bán",audio/tu/964d-4ef7.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-降价.mp3,0.79,-13.8,,chưa nghe,3
+77,低价,dī jià,giá thấp,,TTS,giọng máy của thiết bị,,,,,,,
+77,高价,gāo jià,giá cao,,TTS,giọng máy của thiết bị,,,,,,,
+77,商品,shāng pǐn,hàng hóa,audio/tu/5546-54c1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-商品.mp3,0.76,-15.9,,chưa nghe,3
+77,市场,shì chǎng,thị trường,audio/tu/5e02-573a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-市场.mp3,0.87,-17.7,,chưa nghe,3
+77,质量,zhì liàng,chất lượng,audio/tu/8d28-91cf.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-质量.mp3,0.75,-15.2,,chưa nghe,3
+77,牌,pái,"biển, bảng; nhãn hiệu",audio/tu/724c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-牌.mp3,0.50,-15.8,,chưa nghe,3
+77,牌子,pái zi,thương hiệu; tấm biển,audio/tu/724c-5b50.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-牌子.mp3,0.66,-14.8,có thanh nhẹ,chưa nghe,2
+77,节约,jié yuē,tiết kiệm,audio/tu/8282-7ea6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-节约.mp3,0.76,-15.7,,chưa nghe,3
+77,浪费,làng fèi,lãng phí,audio/tu/6d6a-8d39.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-浪费.mp3,0.77,-14.0,,chưa nghe,3
+77,赚,zhuàn,kiếm (tiền),audio/tu/8d5a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-赚.mp3,0.47,-14.8,,chưa nghe,3
+77,究竟,jiū jìng,rốt cuộc,audio/tu/7a76-7adf.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-究竟.mp3,0.81,-14.7,,chưa nghe,3
+77,加上,jiā shàng,cộng thêm,,TTS,giọng máy của thiết bị,,,,,,,
+77,对于,duì yú,đối với,audio/tu/5bf9-4e8e.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-对于.mp3,0.76,-14.6,,chưa nghe,3
+77,适合,shì hé,"phù hợp, hợp với",audio/tu/9002-5408.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-适合.mp3,0.87,-17.2,,chưa nghe,3
+77,流行,liú xíng,thịnh hành,audio/tu/6d41-884c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-流行.mp3,0.85,-15.0,,chưa nghe,3
+77,零花钱,líng huā qián,tiền tiêu vặt,,TTS,giọng máy của thiết bị,,,,,,,
+77,说明书,shuō míng shū,sách hướng dẫn,,TTS,giọng máy của thiết bị,,,,,,,
+77,普通,pǔ tōng,bình thường,audio/tu/666e-901a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-普通.mp3,0.86,-14.8,,chưa nghe,3
+77,值得,zhí dé,đáng,audio/tu/503c-5f97.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-值得.mp3,0.54,-15.0,"nguồn ghi de (thanh nhẹ), web ghi dé",chưa nghe,1
+77,值,zhí,đáng; giá trị,audio/tu/503c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-值.mp3,0.45,-14.9,,chưa nghe,3
+78,数,shù,"số, con số",audio/pinyin/shu4.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.36,-14.0,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+78,数字,shù zì,con số,audio/tu/6570-5b57.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-数字.mp3,0.78,-16.2,,chưa nghe,3
+78,数量,shù liàng,số lượng,audio/tu/6570-91cf.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-数量.mp3,0.78,-16.4,,chưa nghe,3
+78,倍,bèi,lần (gấp … lần),audio/tu/500d.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-倍.mp3,0.38,-15.4,,chưa nghe,3
+78,克,kè,gam,audio/tu/514b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-克.mp3,0.40,-13.5,,chưa nghe,3
+78,千克,qiān kè,kilôgam,audio/tu/5343-514b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-千克.mp3,0.83,-14.5,,chưa nghe,3
+78,公里,gōng lǐ,km,audio/tu/516c-91cc.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-公里.mp3,0.75,-15.1,,chưa nghe,3
+78,多数,duō shù,đa số,audio/tu/591a-6570.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-多数.mp3,0.67,-15.1,,chưa nghe,3
+78,少数,shǎo shù,thiểu số,audio/tu/5c11-6570.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-少数.mp3,0.81,-16.4,,chưa nghe,3
+78,大量,dà liàng,số lượng lớn,audio/tu/5927-91cf.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-大量.mp3,0.69,-15.4,,chưa nghe,3
+78,少量,shǎo liàng,ít,audio/tu/5c11-91cf.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-少量.mp3,0.84,-16.6,,chưa nghe,3
+78,许多,xǔ duō,nhiều,audio/tu/8bb8-591a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-许多.mp3,0.78,-14.2,,chưa nghe,3
+78,全部,quán bù,toàn bộ,audio/tu/5168-90e8.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-全部.mp3,0.69,-15.2,,chưa nghe,3
+78,全都,quán dōu,tất cả đều,audio/tu/5168-90fd.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-全都.mp3,0.75,-15.7,,chưa nghe,3
+78,所有,suǒ yǒu,tất cả,audio/tu/6240-6709.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-所有.mp3,0.89,-15.1,hai thanh 3 liền nhau,chưa nghe,2
+78,整,zhěng,nguyên; toàn,audio/tu/6574.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-整.mp3,0.54,-15.6,,chưa nghe,3
+78,整个,zhěng gè,"toàn bộ, cả",audio/tu/6574-4e2a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-整个.mp3,0.73,-15.2,,chưa nghe,3
+78,部分,bù fen,một phần,audio/tu/90e8-5206.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-部分.mp3,0.54,-12.9,có thanh nhẹ,chưa nghe,2
+78,仅,jǐn,chỉ,audio/pinyin/jin3.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.59,-16.4,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+78,仅仅,jǐn jǐn,"chỉ, vẻn vẹn",audio/tu/4ec5-4ec5.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-仅仅.mp3,0.98,-14.4,hai thanh 3 liền nhau,chưa nghe,2
+78,人数,rén shù,số người,,TTS,giọng máy của thiết bị,,,,,,,
+78,算,suàn,tính; coi là,audio/tu/7b97.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-算.mp3,0.52,-14.2,,chưa nghe,3
+78,共,gòng,tổng cộng; cùng,audio/tu/5171.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-共.mp3,0.40,-15.0,,chưa nghe,3
+78,低于,dī yú,thấp hơn,,TTS,giọng máy của thiết bị,,,,,,,
+78,高于,gāo yú,cao hơn,,TTS,giọng máy của thiết bị,,,,,,,
+79,应聘,yìng pìn,ứng tuyển,audio/tu/5e94-8058.m4a,Human (cả từ),CanonNi,CC0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-CanonNi-%E5%BA%94%E8%81%98.wav,0.57,-15.6,"file mới, người đọc khác",chưa nghe,1
+79,招聘,zhāo pìn,tuyển dụng,audio/tu/62db-8058.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-招聘.mp3,0.73,-15.7,,chưa nghe,3
+79,面试,miàn shì,phỏng vấn,,TTS,giọng máy của thiết bị,,,,,,,
+79,优点,yōu diǎn,điểm mạnh,audio/tu/4f18-70b9.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-优点.mp3,0.82,-15.5,,chưa nghe,3
+79,缺点,quē diǎn,nhược điểm,audio/tu/7f3a-70b9.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-缺点.mp3,0.84,-13.9,,chưa nghe,3
+79,正式,zhèng shì,chính thức,audio/tu/6b63-5f0f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-正式.mp3,0.84,-16.4,,chưa nghe,3
+79,准确,zhǔn què,chính xác,audio/tu/51c6-786e.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-准确.mp3,0.85,-17.1,,chưa nghe,3
+79,与,yǔ,và; với,audio/pinyin/yu3.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.52,-14.7,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+79,由,yóu,do; bởi,audio/tu/7531.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-由.mp3,0.47,-15.7,,chưa nghe,3
+79,不如,bù rú,không bằng; chi bằng,audio/tu/4e0d-5982.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-不如.mp3,0.70,-14.6,biến điệu 不 / 一,chưa nghe,2
+79,专门,zhuān mén,chuyên,audio/tu/4e13-95e8.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-专门.mp3,0.74,-13.7,,chưa nghe,3
+79,符合,fú hé,"phù hợp, đúng với (yêu cầu)",audio/tu/7b26-5408.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-符合.mp3,0.86,-14.5,,chưa nghe,3
+79,提供,tí gōng,cung cấp,audio/tu/63d0-4f9b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-提供.mp3,0.83,-14.7,,chưa nghe,3
+79,能够,néng gòu,có thể,audio/tu/80fd-591f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-能够.mp3,0.67,-14.7,,chưa nghe,3
+79,能否,néng fǒu,có thể hay không,,TTS,giọng máy của thiết bị,,,,,,,
+79,是否,shì fǒu,có hay không,audio/tu/662f-5426.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-是否.mp3,0.87,-16.8,,chưa nghe,3
+79,态度,tài dù,thái độ,audio/tu/6001-5ea6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-态度.mp3,0.60,-14.8,"nguồn ghi du (thanh nhẹ), web ghi dù",chưa nghe,1
+79,积极,jī jí,tích cực,audio/tu/79ef-6781.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-积极.mp3,0.81,-14.7,,chưa nghe,3
+79,人员,rén yuán,nhân sự,audio/tu/4eba-5458.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-人员.mp3,0.81,-14.3,,chưa nghe,3
+79,表示,biǎo shì,"biểu thị, bày tỏ",audio/tu/8868-793a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-表示.mp3,0.75,-14.8,,chưa nghe,3
+79,表现,biǎo xiàn,thể hiện,audio/tu/8868-73b0.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-表现.mp3,0.76,-14.1,,chưa nghe,3
+79,特点,tè diǎn,đặc điểm,audio/tu/7279-70b9.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-特点.mp3,0.86,-14.7,,chưa nghe,3
+79,通知,tōng zhī,thông báo,audio/tu/901a-77e5.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-通知.mp3,0.76,-14.4,,chưa nghe,3
+79,通过,tōng guò,thông qua,audio/tu/901a-8fc7.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-通过.mp3,0.69,-14.9,,chưa nghe,3
+79,各位,gè wèi,quý vị,,TTS,giọng máy của thiết bị,,,,,,,
+80,经济,jīng jì,kinh tế,audio/tu/7ecf-6d4e.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-经济.mp3,0.71,-14.9,,chưa nghe,3
+80,生意,shēng yi,"việc làm ăn, buôn bán",audio/tu/751f-610f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-生意.mp3,0.75,-14.0,"nguồn ghi yì, web ghi thanh nhẹ; có thanh nhẹ",chưa nghe,1
+80,增加,zēng jiā,tăng lên,audio/tu/589e-52a0.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-增加.mp3,0.72,-14.1,,chưa nghe,3
+80,增长,zēng zhǎng,tăng trưởng,audio/tu/589e-957f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-增长.mp3,0.96,-14.9,,chưa nghe,3
+80,降低,jiàng dī,"giảm, hạ",audio/tu/964d-4f4e.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-降低.mp3,0.76,-15.2,,chưa nghe,3
+80,加快,jiā kuài,tăng nhanh,,TTS,giọng máy của thiết bị,,,,,,,
+80,加强,jiā qiáng,tăng cường,audio/tu/52a0-5f3a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-加强.mp3,0.95,-14.5,,chưa nghe,3
+80,推出,tuī chū,đưa ra,,TTS,giọng máy của thiết bị,,,,,,,
+80,推迟,tuī chí,hoãn,audio/tu/63a8-8fdf.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-推迟.mp3,0.84,-15.3,,chưa nghe,3
+80,取消,qǔ xiāo,hủy bỏ,audio/tu/53d6-6d88.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-取消.mp3,0.83,-14.7,,chưa nghe,3
+80,提前,tí qián,"sớm, trước thời hạn",audio/tu/63d0-524d.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-提前.mp3,0.94,-16.3,,chưa nghe,3
+80,进行,jìn xíng,tiến hành,audio/tu/8fdb-884c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-进行.mp3,0.88,-15.8,,chưa nghe,3
+80,计划,jì huà,kế hoạch,audio/tu/8ba1-5212.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-计划.mp3,0.63,-14.8,,chưa nghe,3
+80,使用,shǐ yòng,sử dụng,audio/tu/4f7f-7528.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-使用.mp3,0.75,-17.6,,chưa nghe,3
+80,用于,yòng yú,dùng cho,,TTS,giọng máy của thiết bị,,,,,,,
+80,用来,yòng lái,dùng để,,TTS,giọng máy của thiết bị,,,,,,,
+80,方式,fāng shì,phương thức,audio/tu/65b9-5f0f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-方式.mp3,0.82,-15.8,,chưa nghe,3
+80,基本,jī běn,cơ bản,audio/tu/57fa-672c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-基本.mp3,0.75,-15.0,,chưa nghe,3
+80,基本上,jī běn shàng,về cơ bản,,TTS,giọng máy của thiết bị,,,,,,,
+80,实际,shí jì,thực tế,audio/tu/5b9e-9645.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-实际.mp3,0.83,-19.0,,chưa nghe,3
+80,实际上,shí jì shàng,thực ra,,TTS,giọng máy của thiết bị,,,,,,,
+80,完全,wán quán,hoàn toàn,audio/tu/5b8c-5168.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-完全.mp3,0.79,-16.1,,chưa nghe,3
+80,规定,guī dìng,quy định,audio/tu/89c4-5b9a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-规定.mp3,0.65,-14.0,,chưa nghe,3
+80,标准,biāo zhǔn,tiêu chuẩn,audio/tu/6807-51c6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-标准.mp3,0.86,-14.0,,chưa nghe,3
+81,航班,háng bān,chuyến bay,audio/tu/822a-73ed.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-航班.mp3,0.69,-13.7,,chưa nghe,3
+81,登机,dēng jī,lên máy bay,,TTS,giọng máy của thiết bị,,,,,,,
+81,降落,jiàng luò,hạ cánh,audio/tu/964d-843d.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-降落.mp3,0.80,-15.0,,chưa nghe,3
+81,转机,zhuǎn jī,"chuyển máy bay, quá cảnh; bước ngoặt",,TTS,giọng máy của thiết bị,,,,,,,
+81,安检,ān jiǎn,kiểm tra an ninh,,TTS,giọng máy của thiết bị,,,,,,,
+81,签证,qiān zhèng,visa,audio/tu/7b7e-8bc1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-签证.mp3,0.80,-14.2,,chưa nghe,3
+81,国籍,guó jí,quốc tịch,audio/tu/56fd-7c4d.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-国籍.mp3,0.74,-15.2,,chưa nghe,3
+81,使馆,shǐ guǎn,đại sứ quán,,TTS,giọng máy của thiết bị,,,,,,,
+81,旅客,lǚ kè,"hành khách, lữ khách",audio/tu/65c5-5ba2.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-旅客.mp3,0.77,-14.9,,chưa nghe,3
+81,旅行,lǚ xíng,"du lịch, đi xa",audio/tu/65c5-884c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-旅行.mp3,0.84,-14.6,,chưa nghe,3
+81,旅馆,lǚ guǎn,"khách sạn, nhà trọ",audio/tu/65c5-9986.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-旅馆.mp3,0.85,-15.7,hai thanh 3 liền nhau,chưa nghe,2
+81,入住,rù zhù,nhận phòng,,TTS,giọng máy của thiết bị,,,,,,,
+81,目的地,mù dì dì,điểm đến,,TTS,giọng máy của thiết bị,,,,,,,
+81,出行,chū xíng,"đi lại, xuất hành",,TTS,giọng máy của thiết bị,,,,,,,
+81,外出,wài chū,"ra ngoài, đi vắng",audio/tu/5916-51fa.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-外出.mp3,0.74,-14.7,,chưa nghe,3
+81,并且,bìng qiě,"hơn nữa, và còn",audio/tu/5e76-4e14.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-并且.mp3,0.82,-14.1,,chưa nghe,3
+81,却,què,nhưng lại,audio/tu/5374.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-却.mp3,0.52,-14.0,,chưa nghe,3
+81,首都,shǒu dū,thủ đô,audio/tu/9996-90fd.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-首都.mp3,0.79,-15.4,,chưa nghe,3
+81,城,chéng,"thành phố, nội thành",audio/tu/57ce.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-城.mp3,0.52,-14.8,,chưa nghe,3
+81,大厅,dà tīng,đại sảnh,,TTS,giọng máy của thiết bị,,,,,,,
+81,入口,rù kǒu,lối vào,audio/tu/5165-53e3.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-入口.mp3,0.73,-14.6,,chưa nghe,3
+81,出口,chū kǒu,cửa ra; xuất khẩu,audio/tu/51fa-53e3.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-出口.mp3,0.88,-17.4,,chưa nghe,3
+81,顺利,shùn lì,thuận lợi,audio/tu/987a-5229.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-顺利.mp3,0.76,-17.8,,chưa nghe,3
+81,国际,guó jì,quốc tế,audio/tu/56fd-9645.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-国际.mp3,0.72,-14.8,,chưa nghe,3
+82,堵车,dǔ chē,kẹt xe,audio/tu/5835-8f66.m4a,Human (cả từ),CanonNi,CC0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-CanonNi-%E5%A0%B5%E8%BD%A6.wav,0.52,-14.9,"file mới, người đọc khác",chưa nghe,1
+82,停,tíng,"dừng, ngừng; đỗ (xe)",audio/tu/505c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-停.mp3,0.55,-13.6,,chưa nghe,3
+82,停车,tíng chē,"đỗ xe, dừng xe",,TTS,giọng máy của thiết bị,,,,,,,
+82,停车场,tíng chē chǎng,bãi đỗ xe,,TTS,giọng máy của thiết bị,,,,,,,
+82,车位,chē wèi,chỗ đậu xe,,TTS,giọng máy của thiết bị,,,,,,,
+82,车速,chē sù,tốc độ xe,,TTS,giọng máy của thiết bị,,,,,,,
+82,加油站,jiā yóu zhàn,trạm xăng,audio/tu/52a0-6cb9-7ad9.m4a,Human (cả từ),CanonNi,CC0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-CanonNi-%E5%8A%A0%E6%B2%B9%E7%AB%99.wav,0.58,-15.3,"file mới, người đọc khác",chưa nghe,1
+82,加油,jiā yóu,cố lên; đổ xăng,audio/tu/52a0-6cb9.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-加油.mp3,0.82,-15.3,,chưa nghe,3
+82,公路,gōng lù,"đường quốc lộ, đường bộ",audio/tu/516c-8def.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-公路.mp3,0.68,-15.4,,chưa nghe,3
+82,高速,gāo sù,tốc độ cao; cao tốc,audio/tu/9ad8-901f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-高速.mp3,0.62,-15.0,,chưa nghe,3
+82,道路,dào lù,đường xá,audio/tu/9053-8def.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-道路.mp3,0.71,-14.2,,chưa nghe,3
+82,街道,jiē dào,"đường phố, phố xá",audio/tu/8857-9053.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-街道.mp3,0.69,-14.7,,chưa nghe,3
+82,十字路口,shí zì lù kǒu,ngã tư,,TTS,giọng máy của thiết bị,,,,,,,
+82,大巴,dà bā,xe buýt lớn,,TTS,giọng máy của thiết bị,,,,,,,
+82,动车,dòng chē,tàu động lực (tàu nhanh),,TTS,giọng máy của thiết bị,,,,,,,
+82,电动车,diàn dòng chē,xe điện,,TTS,giọng máy của thiết bị,,,,,,,
+82,乘,chéng,"đi (xe, tàu, máy bay); nhân (phép tính)",audio/pinyin/cheng2.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.46,-11.7,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+82,乘坐,chéng zuò,đi bằng (xe),audio/tu/4e58-5750.m4a,Human (cả từ),CanonNi,CC0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-CanonNi-%E4%B9%98%E5%9D%90.wav,0.54,-14.9,"file mới, người đọc khác",chưa nghe,1
+82,乘客,chéng kè,"hành khách (đi xe, tàu)",audio/tu/4e58-5ba2.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-乘客.mp3,0.84,-16.1,,chưa nghe,3
+82,换乘,huàn chéng,chuyển tuyến,,TTS,giọng máy của thiết bị,,,,,,,
+82,路过,lù guò,đi ngang,audio/tu/8def-8fc7.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-路过.mp3,0.61,-14.7,,chưa nghe,3
+82,交警,jiāo jǐng,cảnh sát giao thông,,TTS,giọng máy của thiết bị,,,,,,,
+82,赶,gǎn,đi gấp; đuổi,audio/tu/8d76.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-赶.mp3,0.57,-18.4,,chưa nghe,3
+82,赶上,gǎn shàng,kịp; đuổi kịp,audio/tu/8d76-4e0a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-赶上.mp3,0.68,-15.0,,chưa nghe,3
+82,交通,jiāo tōng,giao thông,audio/tu/4ea4-901a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-交通.mp3,0.87,-14.9,,chưa nghe,3
+83,健身,jiàn shēn,tập thể dục,audio/tu/5065-8eab.m4a,Human (cả từ),CanonNi,CC0,https://commons.wikimedia.org/wiki/File%3ALL-Q9192_%28cmn%29-CanonNi-%E5%81%A5%E8%BA%AB.wav,0.58,-16.4,"file mới, người đọc khác",chưa nghe,1
+83,健身房,jiàn shēn fáng,phòng gym,,TTS,giọng máy của thiết bị,,,,,,,
+83,乒乓球,pīng pāng qiú,bóng bàn,audio/tu/4e52-4e53-7403.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-乒乓球.mp3,1.11,-15.4,,chưa nghe,3
+83,排球,pái qiú,bóng chuyền,audio/tu/6392-7403.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-排球.mp3,0.87,-16.4,,chưa nghe,3
+83,球队,qiú duì,đội bóng,audio/tu/7403-961f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-球队.mp3,0.76,-15.8,,chưa nghe,3
+83,队,duì,đội; hàng,audio/tu/961f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-队.mp3,0.39,-14.5,,chưa nghe,3
+83,队员,duì yuán,thành viên đội,audio/tu/961f-5458.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-队员.mp3,0.81,-15.8,,chưa nghe,3
+83,队长,duì zhǎng,đội trưởng,audio/tu/961f-957f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-队长.mp3,0.78,-14.9,,chưa nghe,3
+83,教练,jiào liàn,huấn luyện viên,audio/tu/6559-7ec3.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-教练.mp3,0.81,-15.3,,chưa nghe,3
+83,球迷,qiú mí,fan bóng,audio/tu/7403-8ff7.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-球迷.mp3,0.85,-14.8,,chưa nghe,3
+83,赢,yíng,thắng,audio/tu/8d62.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-赢.mp3,0.55,-14.7,,chưa nghe,3
+83,赢得,yíng dé,giành được,audio/tu/8d62-5f97.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-赢得.mp3,0.78,-15.6,,chưa nghe,3
+83,输,shū,thua,audio/tu/8f93.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-输.mp3,0.62,-16.3,,chưa nghe,3
+83,打败,dǎ bài,đánh bại,audio/tu/6253-8d25.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-打败.mp3,0.65,-16.7,,chưa nghe,3
+83,场,chǎng,trận/buổi,audio/pinyin/chang3.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.68,-15.9,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+83,步,bù,bước,audio/tu/6b65.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-步.mp3,0.32,-14.8,,chưa nghe,3
+83,举,jǔ,giơ; nêu,audio/tu/4e3e.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-举.mp3,0.67,-14.4,,chưa nghe,3
+83,连,lián,liền; kể cả,audio/tu/8fde.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-连.mp3,0.51,-15.5,,chưa nghe,3
+83,掉,diào,rơi; mất,audio/tu/6389.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-掉.mp3,0.35,-14.5,,chưa nghe,3
+83,拉,lā,kéo,audio/tu/62c9.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-拉.mp3,0.38,-15.4,,chưa nghe,3
+83,强,qiáng,mạnh,audio/pinyin/qiang2.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.50,-13.8,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+83,差点儿,chà diǎnr,suýt nữa,audio/tu/5dee-70b9-513f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-差点儿.mp3,0.84,-14.7,âm cuốn lưỡi,chưa nghe,2
+83,速度,sù dù,tốc độ,audio/tu/901f-5ea6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-速度.mp3,0.78,-13.5,,chưa nghe,3
+83,快速,kuài sù,nhanh chóng,audio/tu/5feb-901f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-快速.mp3,0.87,-16.4,,chưa nghe,3
+84,功夫,gōng fu,"võ thuật, công phu; thời gian, công sức",audio/tu/529f-592b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-功夫.mp3,0.58,-15.2,có thanh nhẹ,chưa nghe,2
+84,倒,dào,"rót, đổ; ngược lại",audio/pinyin/dao4.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.26,-11.9,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+84,留,liú,ở lại; giữ,audio/tu/7559.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-留.mp3,0.58,-14.4,,chưa nghe,3
+84,留下,liú xià,để lại,,TTS,giọng máy của thiết bị,,,,,,,
+84,流,liú,chảy,audio/tu/6d41.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-流.mp3,0.50,-15.5,,chưa nghe,3
+84,转,zhuǎn,"rẽ, quay; chuyển",audio/pinyin/zhuan3.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.88,-15.6,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+84,压,yā,đè; ép,audio/tu/538b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-压.mp3,0.38,-14.2,,chưa nghe,3
+84,闻,wén,ngửi; nghe,audio/tu/95fb.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-闻.mp3,0.49,-15.2,,chưa nghe,3
+84,响,xiǎng,vang; kêu,audio/tu/54cd.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-响.mp3,0.75,-14.9,,chưa nghe,3
+84,指,zhǐ,chỉ; trỏ,audio/tu/6307.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-指.mp3,0.59,-17.3,,chưa nghe,3
+84,指出,zhǐ chū,chỉ ra,audio/tu/6307-51fa.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-指出.mp3,0.70,-16.1,,chưa nghe,3
+84,排,pái,"xếp; hàng, dãy",audio/tu/6392.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-排.mp3,0.50,-15.4,,chưa nghe,3
+84,排队,pái duì,xếp hàng,audio/tu/6392-961f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-排队.mp3,0.74,-15.5,,chưa nghe,3
+84,空,kōng,"kōng: trống, rỗng; kòng: bỏ trống, lúc rảnh",audio/pinyin/kong1.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.35,-9.7,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+84,满,mǎn,đầy; kín,audio/tu/6ee1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-满.mp3,0.55,-14.9,,chưa nghe,3
+84,剩,shèng,còn lại,audio/tu/5269.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-剩.mp3,0.49,-14.7,,chưa nghe,3
+84,缺,quē,thiếu; khuyết,audio/tu/7f3a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-缺.mp3,0.50,-15.5,,chưa nghe,3
+84,缺少,quē shǎo,"thiếu, thiếu hụt",audio/tu/7f3a-5c11.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-缺少.mp3,0.86,-18.3,,chưa nghe,3
+84,轻,qīng,nhẹ,audio/tu/8f7b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-轻.mp3,0.46,-15.9,,chưa nghe,3
+84,亮,liàng,sáng,audio/tu/4eae.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-亮.mp3,0.44,-14.9,,chưa nghe,3
+84,巧,qiǎo,khéo; đúng lúc,audio/tu/5de7.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-巧.mp3,0.64,-14.7,,chưa nghe,3
+84,活,huó,sống; linh hoạt,audio/tu/6d3b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-活.mp3,0.51,-13.7,,chưa nghe,3
+84,生,shēng,"sinh, đẻ; mọc; sống, chưa chín",audio/tu/751f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-生.mp3,0.52,-15.1,,chưa nghe,3
+84,趟,tàng,chuyến,audio/tu/8d9f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-趟.mp3,0.44,-13.8,,chưa nghe,3
+85,科技,kē jì,khoa học kỹ thuật,audio/tu/79d1-6280.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-科技.mp3,0.68,-15.0,,chưa nghe,3
+85,科学,kē xué,khoa học,audio/tu/79d1-5b66.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-科学.mp3,0.78,-14.9,,chưa nghe,3
+85,到底,dào dǐ,rốt cuộc; đến cùng,audio/tu/5230-5e95.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-到底.mp3,0.83,-13.2,,chưa nghe,3
+85,然而,rán ér,tuy nhiên,audio/tu/7136-800c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-然而.mp3,0.75,-15.2,,chưa nghe,3
+85,产生,chǎn shēng,"phát sinh, tạo ra",audio/tu/4ea7-751f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-产生.mp3,0.71,-14.7,,chưa nghe,3
+85,出现,chū xiàn,xuất hiện,audio/tu/51fa-73b0.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-出现.mp3,0.68,-16.2,,chưa nghe,3
+85,引起,yǐn qǐ,gây ra,audio/tu/5f15-8d77.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-引起.mp3,0.78,-15.4,hai thanh 3 liền nhau,chưa nghe,2
+85,发出,fā chū,phát ra,audio/tu/53d1-51fa.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-发出.mp3,0.72,-13.4,,chưa nghe,3
+85,进入,jìn rù,đi vào; bước vào,audio/tu/8fdb-5165.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-进入.mp3,0.80,-14.2,,chưa nghe,3
+85,吸引,xī yǐn,thu hút,audio/tu/5438-5f15.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-吸引.mp3,0.87,-14.8,,chưa nghe,3
+85,眼前,yǎn qián,trước mắt,audio/tu/773c-524d.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-眼前.mp3,0.92,-16.1,,chưa nghe,3
+85,前方,qián fāng,phía trước (văn viết),audio/tu/524d-65b9.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-前方.mp3,0.84,-14.4,,chưa nghe,3
+85,社会,shè huì,xã hội,audio/tu/793e-4f1a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-社会.mp3,0.80,-17.0,,chưa nghe,3
+85,民族,mín zú,dân tộc,audio/tu/6c11-65cf.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-民族.mp3,0.73,-15.4,,chưa nghe,3
+85,艺术,yì shù,nghệ thuật,audio/tu/827a-672f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-艺术.mp3,0.61,-14.9,,chưa nghe,3
+85,复杂,fù zá,phức tạp,audio/tu/590d-6742.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-复杂.mp3,0.75,-14.8,,chưa nghe,3
+85,详细,xiáng xì,chi tiết,audio/tu/8be6-7ec6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-详细.mp3,0.82,-15.8,,chưa nghe,3
+85,有效,yǒu xiào,"hiệu quả, có hiệu lực",audio/tu/6709-6548.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-有效.mp3,0.76,-15.6,,chưa nghe,3
+85,台,tái,"chiếc (máy móc), lượng từ; sân khấu",audio/tu/53f0.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-台.mp3,0.46,-14.7,,chưa nghe,3
+85,世纪,shì jì,thế kỷ,audio/tu/4e16-7eaa.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-世纪.mp3,0.75,-16.4,,chưa nghe,3
+85,面对,miàn duì,đối mặt,audio/tu/9762-5bf9.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-面对.mp3,0.72,-14.7,,chưa nghe,3
+85,分为,fēn wéi,chia thành,,TTS,giọng máy của thiết bị,,,,,,,
+85,提到,tí dào,"nhắc đến, đề cập",,TTS,giọng máy của thiết bị,,,,,,,
+85,便于,biàn yú,tiện cho…,audio/tu/4fbf-4e8e.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-便于.mp3,0.76,-14.7,,chưa nghe,3
+85,不便,bú biàn,bất tiện,,TTS,giọng máy của thiết bị,,,,,,,
+86,法,fǎ,pháp luật; cách,audio/tu/6cd5.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-法.mp3,0.67,-16.1,,chưa nghe,3
+86,法律,fǎ lǜ,pháp luật,audio/tu/6cd5-5f8b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-法律.mp3,0.73,-15.4,,chưa nghe,3
+86,危险,wēi xiǎn,nguy hiểm,audio/tu/5371-9669.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-危险.mp3,0.67,-14.9,,chưa nghe,3
+86,卫生,wèi shēng,vệ sinh,audio/tu/536b-751f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-卫生.mp3,0.69,-15.9,,chưa nghe,3
+86,公共,gōng gòng,công cộng,audio/tu/516c-5171.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-公共.mp3,0.70,-13.8,,chưa nghe,3
+86,调查,diào chá,điều tra,audio/tu/8c03-67e5.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-调查.mp3,0.83,-15.1,,chưa nghe,3
+86,困难,kùn nan,khó khăn,audio/tu/56f0-96be.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-困难.mp3,0.60,-15.0,có thanh nhẹ,chưa nghe,2
+86,查看,chá kàn,xem/kiểm tra,,TTS,giọng máy của thiết bị,,,,,,,
+86,查找,chá zhǎo,tìm kiếm,,TTS,giọng máy của thiết bị,,,,,,,
+86,确实,què shí,quả thật,audio/tu/786e-5b9e.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-确实.mp3,0.89,-15.5,,chưa nghe,3
+86,实在,shí zài,"thật sự, quả thực",audio/tu/5b9e-5728.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-实在.mp3,0.79,-14.9,,chưa nghe,3
+86,正常,zhèng cháng,bình thường (không có gì lạ),audio/tu/6b63-5e38.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-正常.mp3,0.93,-14.5,,chưa nghe,3
+86,正好,zhèng hǎo,vừa đúng,audio/tu/6b63-597d.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-正好.mp3,0.86,-16.5,,chưa nghe,3
+86,收听,shōu tīng,nghe (đài),,TTS,giọng máy của thiết bị,,,,,,,
+86,广播,guǎng bō,phát thanh; phát,audio/tu/5e7f-64ad.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-广播.mp3,0.74,-16.8,,chưa nghe,3
+86,播放,bō fàng,phát (nhạc/video),audio/tu/64ad-653e.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-播放.mp3,0.75,-14.0,,chưa nghe,3
+86,听众,tīng zhòng,"thính giả, người nghe",audio/tu/542c-4f17.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-听众.mp3,0.84,-13.9,,chưa nghe,3
+86,直接,zhí jiē,trực tiếp,audio/tu/76f4-63a5.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-直接.mp3,0.73,-15.2,,chưa nghe,3
+86,好好,hǎo hǎo,đàng hoàng; tốt,,TTS,giọng máy của thiết bị,,,,,,,
+86,不够,bú gòu,không đủ,audio/tu/4e0d-591f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-不够.mp3,0.70,-14.5,biến điệu 不 / 一,chưa nghe,2
+86,只好,zhǐ hǎo,"đành phải, chỉ còn cách",audio/tu/53ea-597d.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-只好.mp3,0.78,-15.9,hai thanh 3 liền nhau,chưa nghe,2
+87,棒,bàng,giỏi; cây gậy,audio/tu/68d2.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-棒.mp3,0.34,-15.0,,chưa nghe,3
+87,保证,bǎo zhèng,"bảo đảm, cam kết",audio/tu/4fdd-8bc1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-保证.mp3,0.69,-14.5,,chưa nghe,3
+87,著名,zhù míng,"nổi tiếng, trứ danh",audio/tu/8457-540d.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-著名.mp3,0.82,-18.0,,chưa nghe,3
+87,准,zhǔn,chính xác; được,audio/tu/51c6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-准.mp3,0.63,-15.4,,chưa nghe,3
+87,敢,gǎn,dám,audio/tu/6562.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-敢.mp3,0.52,-17.8,,chưa nghe,3
+87,感,gǎn,cảm giác… (hậu tố),audio/tu/611f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-感.mp3,0.59,-17.3,,chưa nghe,3
+87,感受,gǎn shòu,cảm nhận,audio/tu/611f-53d7.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-感受.mp3,0.77,-15.6,,chưa nghe,3
+87,感觉,gǎn jué,cảm thấy; cảm giác,audio/tu/611f-89c9.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-感觉.mp3,0.79,-17.1,,chưa nghe,3
+87,辛苦,xīn kǔ,vất vả,audio/tu/8f9b-82e6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-辛苦.mp3,0.76,-14.3,,chưa nghe,3
+87,有趣,yǒu qù,thú vị,audio/tu/6709-8da3.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-有趣.mp3,0.79,-16.2,,chưa nghe,3
+87,有着,yǒu zhe,có; mang,,TTS,giọng máy của thiết bị,,,,,,,
+87,共同,gòng tóng,"chung, cùng",audio/tu/5171-540c.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-共同.mp3,0.79,-14.9,,chưa nghe,3
+87,尤其,yóu qí,"đặc biệt, nhất là",audio/tu/5c24-5176.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-尤其.mp3,0.82,-15.1,,chưa nghe,3
+87,更加,gèng jiā,hơn nữa,audio/tu/66f4-52a0.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-更加.mp3,0.69,-15.6,,chưa nghe,3
+87,十分,shí fēn,"rất, vô cùng",audio/tu/5341-5206.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-十分.mp3,0.74,-15.3,,chưa nghe,3
+87,多么,duō me,biết bao,audio/tu/591a-4e48.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-多么.mp3,0.51,-15.5,có thanh nhẹ,chưa nghe,2
+87,稍,shāo,hơi (văn viết),audio/pinyin/shao1.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.39,-11.6,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+87,稍微,shāo wēi,"hơi, một chút",audio/tu/7a0d-5fae.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-稍微.mp3,0.68,-17.5,,chưa nghe,3
+87,少见,shǎo jiàn,hiếm thấy,,TTS,giọng máy của thiết bị,,,,,,,
+87,各,gè,"mỗi, các",audio/pinyin/ge4.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.29,-11.5,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+87,各个,gè gè,từng cái,,TTS,giọng máy của thiết bị,,,,,,,
+87,各地,gè dì,"khắp nơi, các nơi",,TTS,giọng máy của thiết bị,,,,,,,
+87,各种,gè zhǒng,các loại,audio/tu/5404-79cd.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-各种.mp3,0.77,-15.5,,chưa nghe,3
+88,按,àn,ấn; theo,audio/tu/6309.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-按.mp3,0.36,-14.3,,chưa nghe,3
+88,按照,àn zhào,"theo, căn cứ theo",audio/tu/6309-7167.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-按照.mp3,0.71,-16.8,,chưa nghe,3
+88,此外,cǐ wài,"ngoài ra, hơn nữa",audio/tu/6b64-5916.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-此外.mp3,0.82,-15.2,,chưa nghe,3
+88,另,lìng,khác,audio/tu/53e6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-另.mp3,0.44,-15.6,,chưa nghe,3
+88,另外,lìng wài,ngoài ra; khác,audio/tu/53e6-5916.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-另外.mp3,0.78,-15.8,,chưa nghe,3
+88,也许,yě xǔ,có lẽ,audio/tu/4e5f-8bb8.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-也许.mp3,0.71,-14.9,hai thanh 3 liền nhau,chưa nghe,2
+88,恐怕,kǒng pà,e rằng,audio/tu/6050-6015.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-恐怕.mp3,0.85,-15.9,,chưa nghe,3
+88,千万,qiān wàn,"nhất định, tuyệt đối (thường dùng với 别/不要)",audio/tu/5343-4e07.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-千万.mp3,0.75,-16.3,,chưa nghe,3
+88,可惜,kě xī,đáng tiếc,audio/tu/53ef-60dc.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-可惜.mp3,0.73,-15.9,,chưa nghe,3
+88,自,zì,từ; tự,audio/tu/81ea.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-自.mp3,0.50,-15.6,,chưa nghe,3
+88,之,zhī,của (văn viết),audio/tu/4e4b.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-之.mp3,0.41,-15.6,,chưa nghe,3
+88,者,zhě,"người (làm việc gì), kẻ",audio/tu/8005.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-者.mp3,0.53,-15.8,,chưa nghe,3
+88,性,xìng,tính… (hậu tố),audio/tu/6027.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-性.mp3,0.51,-15.4,,chưa nghe,3
+88,内,nèi,"trong, bên trong",audio/tu/5185.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-内.mp3,0.41,-14.5,,chưa nghe,3
+88,内容,nèi róng,nội dung,audio/tu/5185-5bb9.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-内容.mp3,0.73,-15.7,,chưa nghe,3
+88,列,liè,liệt kê; xếp; hàng,audio/tu/5217.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-列.mp3,0.50,-14.1,,chưa nghe,3
+88,项,xiàng,"mục, khoản (lượng từ)",audio/tu/9879.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-项.mp3,0.55,-15.1,,chưa nghe,3
+88,多样,duō yàng,đa dạng,,TTS,giọng máy của thiết bị,,,,,,,
+88,现有,xiàn yǒu,hiện có,,TTS,giọng máy của thiết bị,,,,,,,
+88,入,rù,vào (văn viết),audio/tu/5165.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-入.mp3,0.48,-15.3,,chưa nghe,3
+88,嗯,ǹg,"ừ, ừm",,TTS,giọng máy của thiết bị,,,,,,,
+89,作者,zuò zhě,tác giả,audio/tu/4f5c-8005.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-作者.mp3,0.97,-14.1,,chưa nghe,3
+89,作家,zuò jiā,nhà văn,audio/tu/4f5c-5bb6.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-作家.mp3,0.83,-15.4,,chưa nghe,3
+89,作品,zuò pǐn,tác phẩm,audio/tu/4f5c-54c1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-作品.mp3,0.93,-14.1,,chưa nghe,3
+89,小说,xiǎo shuō,tiểu thuyết,audio/tu/5c0f-8bf4.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-小说.mp3,0.74,-15.6,,chưa nghe,3
+89,文章,wén zhāng,bài viết,audio/tu/6587-7ae0.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-文章.mp3,0.71,-14.5,,chưa nghe,3
+89,读者,dú zhě,độc giả,audio/tu/8bfb-8005.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-读者.mp3,0.81,-14.6,,chưa nghe,3
+89,篇,piān,"bài (văn), thiên",audio/tu/7bc7.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-篇.mp3,0.50,-13.8,,chưa nghe,3
+89,首,shǒu,"bài (lượng từ cho bài hát, bài thơ)",audio/tu/9996.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-首.mp3,0.60,-17.2,,chưa nghe,3
+89,杂志,zá zhì,tạp chí,audio/tu/6742-5fd7.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-杂志.mp3,0.71,-15.4,,chưa nghe,3
+89,记者,jì zhě,phóng viên,audio/tu/8bb0-8005.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-记者.mp3,0.88,-16.6,,chưa nghe,3
+89,消息,xiāo xi,"tin tức, tin nhắn",audio/tu/6d88-606f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-消息.mp3,0.68,-14.9,có thanh nhẹ,chưa nghe,2
+89,广告,guǎng gào,quảng cáo,audio/tu/5e7f-544a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-广告.mp3,0.74,-13.3,,chưa nghe,3
+89,电视剧,diàn shì jù,phim truyền hình,,TTS,giọng máy của thiết bị,,,,,,,
+89,幅,fú,bức (tranh),audio/tu/5e45.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-幅.mp3,0.54,-14.1,,chưa nghe,3
+89,道,dào,"đường; món (ăn), câu (hỏi), lượng từ",audio/tu/9053.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-道.mp3,0.38,-14.1,,chưa nghe,3
+89,部,bù,"bộ, phần; bộ (phim), chiếc (máy, xe)",audio/tu/90e8.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-部.mp3,0.30,-14.0,,chưa nghe,3
+89,拍,pāi,chụp; vỗ,audio/tu/62cd.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-拍.mp3,0.41,-13.0,,chưa nghe,3
+89,待,dāi,ở lại,audio/pinyin/dai1.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.36,-12.2,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+89,定,dìng,"định, quyết định",audio/tu/5b9a.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-定.mp3,0.51,-14.3,,chưa nghe,3
+89,光,guāng,ánh sáng; chỉ; hết sạch,audio/tu/5149.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-光.mp3,0.40,-15.0,,chưa nghe,3
+89,忽然,hū rán,"bỗng nhiên, đột nhiên",audio/tu/5ffd-7136.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-忽然.mp3,0.76,-14.9,,chưa nghe,3
+89,竟然,jìng rán,không ngờ,audio/tu/7adf-7136.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-竟然.mp3,0.82,-14.7,,chưa nghe,3
+89,难道,nán dào,chẳng lẽ,audio/tu/96be-9053.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-难道.mp3,0.72,-14.1,,chưa nghe,3
+90,迟,chí,muộn,audio/tu/8fdf.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-迟.mp3,0.47,-15.6,,chưa nghe,3
+90,日常,rì cháng,hằng ngày,audio/tu/65e5-5e38.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-日常.mp3,0.85,-16.1,,chưa nghe,3
+90,理发,lǐ fà,cắt tóc,audio/tu/7406-53d1.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-理发.mp3,0.76,-14.7,,chưa nghe,3
+90,气,qì,khí; giận,audio/tu/6c14.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-气.mp3,0.53,-14.3,,chưa nghe,3
+90,交,jiāo,giao; nộp; kết,audio/tu/4ea4.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-交.mp3,0.45,-13.6,,chưa nghe,3
+90,假,jiǎ,giả,audio/pinyin/jia3.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.85,-15.5,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+90,叫作,jiào zuò,gọi là,,TTS,giọng máy của thiết bị,,,,,,,
+90,距离,jù lí,khoảng cách,audio/tu/8ddd-79bb.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-距离.mp3,0.91,-14.9,,chưa nghe,3
+90,落,luò,rơi; hạ,audio/pinyin/luo4.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.29,-13.0,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+90,普遍,pǔ biàn,phổ biến,audio/tu/666e-904d.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-普遍.mp3,0.76,-14.2,,chưa nghe,3
+90,通,tōng,thông; qua,audio/pinyin/tong1.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.48,-9.1,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+90,无法,wú fǎ,không thể,audio/tu/65e0-6cd5.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-无法.mp3,0.63,-14.7,,chưa nghe,3
+90,暂停,zàn tíng,tạm dừng,,TTS,giọng máy của thiết bị,,,,,,,
+90,停止,tíng zhǐ,"ngừng, dừng lại",audio/tu/505c-6b62.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-停止.mp3,0.84,-14.6,,chưa nghe,3
+90,顺便,shùn biàn,tiện thể,audio/tu/987a-4fbf.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-顺便.mp3,0.78,-16.5,,chưa nghe,3
+90,顺序,shùn xù,thứ tự,audio/tu/987a-5e8f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-顺序.mp3,0.75,-15.9,,chưa nghe,3
+90,赶紧,gǎn jǐn,"mau lên, nhanh lên",audio/tu/8d76-7d27.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-赶紧.mp3,0.86,-15.8,hai thanh 3 liền nhau,chưa nghe,2
+90,赶快,gǎn kuài,"nhanh lên, mau chóng",audio/tu/8d76-5feb.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-赶快.mp3,0.71,-14.3,,chưa nghe,3
+90,重新,chóng xīn,lại (từ đầu),audio/tu/91cd-65b0.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-重新.mp3,0.84,-15.7,,chưa nghe,3
+90,故意,gù yì,cố tình,audio/tu/6545-610f.mp3,Human (cả từ),Yue Tan,CC BY-SA 3.0 US,https://github.com/hugolpz/audio-cmn/blob/master/64k/hsk/cmn-故意.mp3,0.67,-13.8,,chưa nghe,3
+90,省,shěng,tỉnh,audio/pinyin/sheng3.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.61,-15.8,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+90,区,qū,khu vực,audio/pinyin/qu1.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.47,-10.7,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2
+90,量,liáng,đo,audio/pinyin/liang2.mp3,Human (âm tiết),Chen Wang,CC BY-SA,https://github.com/hugolpz/audio-cmn (64k/syllabs),0.51,-11.5,"từ một âm tiết, dùng ghi âm âm tiết",chưa nghe,2

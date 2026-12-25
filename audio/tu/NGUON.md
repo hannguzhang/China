@@ -38,3 +38,16 @@ Bảng đầy đủ từng từ: `KIEM-KE.csv`. File `.m4a` là nguồn bổ sun
 - **43 từ dùng giọng máy**, vì không có ở audio-cmn và Lingua Libre (hoặc chưa tải được): 身高 服务台 方便面 外卖 小区 搬家 银行卡 除了 晚点 相机 收到 邮件 高铁 耳机 红绿灯 检票 路边 充电宝 北京南站 短裤 开机 得分 奥运会 刘长春 难听 休假 邮箱 老张 工作日 关注 开花 的话 姐妹 聊天儿 班级 电子书 怎么办 景点 大熊猫 国宝 关机 过节 矿泉水.
   - Lingua Libre có 矿泉水 (CanonNi), nhưng Commons chặn tải vì gửi quá nhiều yêu cầu (lỗi 429), nên tạm dùng giọng máy.
 - Ngày tải: 11/12/2026. Chưa có người nghe lại; danh sách cần nghe ở `CAN-NGHE.md`.
+
+## HSK 4 (bước 5, 24/12/2026)
+
+- **768 file `.mp3` của Yue Tan**, cùng nguồn audio-cmn `64k/hsk/`, cùng giấy phép và cách xử lý (`tools/chuan-hoa-ghi-am.py --theo-hien-co`, không ghi đè file cũ).
+- audio-cmn có 804/968 từ HSK 4. Không dùng 36 từ:
+  - 33 chữ có nhiều cách đọc và 稍, theo quy tắc ở trên. Dùng ghi âm âm tiết của Chen Wang theo pinyin trên thẻ, riêng 嗯 dùng giọng máy.
+  - 背包 (bảng pinyin của gói gốc ghi bèibāo, thẻ là bēi bāo) và 老是 (gói gốc ghi lǎoshi, thẻ là lǎo shì): dùng giọng máy.
+- Đã đối chiếu pinyin trên thẻ với bảng `index.tags.txt` của gói gốc Shtooka cmn-caen-tan (bản lưu web.archive.org). 13 từ khác ở thanh nhẹ được ghi chú trong `co.json`.
+- **30 file Lingua Libre** (Wikimedia Commons), xử lý bằng `tools/them-ghi-am.py`. Chi tiết từng file trong `nguon.json`.
+  - **CanonNi** (CC0): 硕士 词语 盒子 互联网 密码 短信 表格 打印 巧克力 果汁 小吃 受不了 打工 使 管理 皮鞋 摄氏度 亚洲 着火 购物 打折 应聘 堵车 加油站 乘坐 健身.
+  - **Luilui6666** (CC-BY-SA 4.0): 听力 早餐 午餐 外套.
+- **135 từ dùng giọng máy**: 本科 毕业生 师生 自习 举例 提出 市区 纸巾 袋子 底下 网页 网址 网购 扫码 转发 发送 回复 线上 线下 不光 快递 身份证 打印机 上门 收费 聚餐 红包 葡萄酒 酸奶 零食 美食 结账 月饼 头痛 体检 远离 全身 晚安 负责人 售票员 起到 错过 游玩 度假 假日 节假日 歌声 感人 难忘 好笑 男士 此次 毛衣 背包 点头 抬头 降温 零下 再次 全球 美景 景区 环保 考生 试题 期中 期末 年底 父母 父子 父女 母子 母女 爱心 参赛 大赛 获奖 之间 最终 老是 时间表 低价 高价 加上 零花钱 说明书 人数 低于 高于 面试 能否 各位 加快 推出 用于 用来 基本上 实际上 登机 转机 安检 使馆 入住 目的地 出行 大厅 停车 停车场 车位 车速 十字路口 大巴 动车 电动车 换乘 交警 健身房 留下 分为 提到 不便 查看 查找 收听 好好 有着 少见 各个 各地 多样 现有 嗯 电视剧 叫作 暂停.
+- Ngày tải: 24/12/2026. Chưa có người nghe lại; danh sách cần nghe ở `CAN-NGHE.md`.

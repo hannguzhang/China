@@ -14254,5 +14254,5915 @@ window.KHOA = {
     ]
    }
   ]
+ },
+ "51": {
+  "texts": [
+   {
+    "id": "b51-k1",
+    "t": "Học tiếp hay đi làm",
+    "hz": "毕业以后",
+    "lines": [
+     "A|王 教授， 您 好！ 我 是 今年 的 毕业生， 想 问 您 一 个 问题。|Wáng jiàoshòu, nín hǎo! wǒ shì jīnnián de bìyèshēng, xiǎng wèn nín yí ge wèntí.|Em chào giáo sư Vương ạ! Em là sinh viên tốt nghiệp năm nay, muốn hỏi thầy một câu.",
+     "B|请坐。 任何 问题 都 可以 问 我。|qǐngzuò. rènhé wèntí dōu kěyǐ wèn wǒ.|Mời em ngồi. Câu hỏi nào em cũng có thể hỏi thầy.",
+     "A|我 快 读 完 本科 了， 还 想 继续 学习。 读 硕士 难 吗？|wǒ kuài dú wán běnkē le, hái xiǎng jìxù xuéxí. dú shuòshì nán ma?|Em sắp học xong đại học rồi, vẫn muốn học tiếp. Học thạc sĩ có khó không ạ?",
+     "B|研究生 的 课程 不 多， 但是 要求 很 高。 你 想 学 什么 专业？|yánjiūshēng de kèchéng bù duō, dànshì yāoqiú hěn gāo. nǐ xiǎng xué shénme zhuānyè?|Chương trình cao học không nhiều môn nhưng yêu cầu rất cao. Em muốn học chuyên ngành gì?",
+     "A|教育。 我 想 成为 一 名 教师。 但是 学费 有点儿 贵。|jiàoyù. wǒ xiǎng chéngwéi yì míng jiàoshī. dànshì xuéfèi yǒudiǎnr guì.|Giáo dục ạ. Em muốn trở thành giáo viên. Nhưng học phí hơi đắt.",
+     "B|要是 你 的 成绩 好， 就 可以 申请 奖学金。|yàoshi nǐ de chéngjì hǎo, jiù kěyǐ shēnqǐng jiǎngxuéjīn.|Nếu thành tích của em tốt thì có thể xin học bổng.",
+     "A|太 好 了！ 入学 要 考试 吗？|tài hǎo le! rùxué yào kǎoshì ma?|Tốt quá! Nhập học có phải thi không ạ?",
+     "B|当然 要 考。 你 先 准备 好， 下 星期 我 带 你 去 见 院长。|dāngrán yào kǎo. nǐ xiān zhǔnbèi hǎo, xià xīngqī wǒ dài nǐ qù jiàn yuànzhǎng.|Tất nhiên là phải thi. Em cứ chuẩn bị cho tốt, tuần sau thầy dẫn em đi gặp trưởng khoa."
+    ],
+    "qs": [
+     {
+      "id": "b51-k1-c1",
+      "q": "这个 学生 想 学 什么 专业？|zhège xuésheng xiǎng xué shénme zhuānyè?|Sinh viên này muốn học chuyên ngành gì?",
+      "o": [
+       "教育|jiàoyù",
+       "汉语|Hànyǔ",
+       "历史|lìshǐ"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 教育。我想成为一名教师: ngành giáo dục, muốn thành giáo viên.",
+       "n": [
+        "Bài không nói đến chuyên ngành tiếng Hán.",
+        "Bài không nhắc đến lịch sử."
+       ],
+       "g": "专业 = chuyên ngành. 成为 + danh từ = trở thành."
+      }
+     },
+     {
+      "id": "b51-k1-c2",
+      "q": "怎样 才 能 申请 奖学金？|zěnyàng cái néng shēnqǐng jiǎngxuéjīn?|Làm thế nào mới xin được học bổng?",
+      "o": [
+       "成绩 要 好|chéngjì yào hǎo",
+       "要 认识 院长|yào rènshi yuànzhǎng",
+       "要 先 工作|yào xiān gōngzuò"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 要是你的成绩好，就可以申请奖学金.",
+       "n": [
+        "Gặp trưởng khoa là việc của tuần sau, không phải điều kiện xin học bổng.",
+        "Bài không nói phải đi làm trước."
+       ],
+       "g": "要是…，就… = nếu… thì…. 奖学金 = học bổng."
+      }
+     },
+     {
+      "id": "b51-k1-c3",
+      "q": "王 教授 下 星期 要 做 什么？|Wáng jiàoshòu xià xīngqī yào zuò shénme?|Tuần sau giáo sư Vương sẽ làm gì?",
+      "o": [
+       "带 学生 去 见 院长|dài xuésheng qù jiàn yuànzhǎng",
+       "给 学生 考试|gěi xuésheng kǎoshì",
+       "帮 学生 准备|bāng xuésheng zhǔnbèi"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8: 下星期我带你去见院长.",
+       "n": [
+        "Dòng 8 có nói phải thi, nhưng không nói thầy cho thi vào tuần sau.",
+        "Thầy bảo sinh viên tự chuẩn bị trước."
+       ],
+       "g": "带 + người + 去 + động từ = dẫn ai đi làm gì. 院长 = trưởng khoa."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b51-k2",
+    "t": "Ngôi trường của tôi",
+    "hz": "我的学院",
+    "lines": [
+     "|我们 学院 不大， 但是 很 有名。|wǒmen xuéyuàn búdà, dànshì hěn yǒumíng.|Trường tôi không lớn nhưng rất nổi tiếng.",
+     "|这里 的 师生 关系 很 好， 下课 以后， 老师 常常 和 学生 一起 在 操场 上 打球。|zhèlǐ de shīshēng guānxì hěn hǎo, xiàkè yǐhòu, lǎoshī chángcháng hé xuésheng yìqǐ zài cāochǎng shang dǎqiú.|Quan hệ thầy trò ở đây rất tốt, sau giờ học thầy cô thường chơi bóng cùng sinh viên ngoài sân trường.",
+     "|中午 大家 都 去 食堂 吃饭， 那里 的 菜 又 便宜 又 好吃。|zhōngwǔ dàjiā dōu qù shítáng chīfàn, nàlǐ de cài yòu piányi yòu hǎochī.|Buổi trưa mọi người đều đến nhà ăn, món ở đó vừa rẻ vừa ngon.",
+     "|教 我们 语言 课 的 老师 是 一 位 年轻 的 博士。|jiāo wǒmen yǔyán kè de lǎoshī shì yí wèi niánqīng de bóshì.|Người dạy chúng tôi môn ngôn ngữ là một tiến sĩ trẻ.",
+     "|他 的 教学 方法 跟 别人 不 一样： 课堂 上， 他 说 得 少， 学生 说 得 多。|tā de jiàoxué fāngfǎ gēn biéren bù yíyàng: kètáng shang, tā shuō de shǎo, xuésheng shuō de duō.|Cách dạy của thầy khác người khác: trên lớp thầy nói ít, sinh viên nói nhiều.",
+     "|他 要求 很 高， 每天 都 有 不 少 功课。|tā yāoqiú hěn gāo, měitiān dōu yǒu bù shǎo gōngkè.|Thầy yêu cầu cao, ngày nào cũng có khá nhiều bài tập.",
+     "|开始 的 时候 我 觉得 很 累， 现在 任何 人 问 我， 我 都 会 说： 他 的 课 最 有意思。|kāishǐ de shíhou wǒ juéde hěn lèi, xiànzài rènhé rén wèn wǒ, wǒ dōu huì shuō: tā de kè zuì yǒuyìsi.|Lúc đầu tôi thấy rất mệt, còn bây giờ ai hỏi tôi cũng sẽ nói: giờ của thầy thú vị nhất."
+    ],
+    "qs": [
+     {
+      "id": "b51-k2-c1",
+      "q": "下课 以后， 师生 常常 一起 做 什么？|xiàkè yǐhòu, shīshēng chángcháng yìqǐ zuò shénme?|Sau giờ học, thầy trò thường làm gì cùng nhau?",
+      "o": [
+       "打球|dǎqiú",
+       "做 功课|zuò gōngkè",
+       "做饭|zuòfàn"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 老师常常和学生一起在操场上打球.",
+       "n": [
+        "功课 được nhắc ở dòng 6, là bài thầy giao, không phải việc làm cùng nhau.",
+        "Mọi người ăn ở nhà ăn (dòng 3), không nấu cơm."
+       ],
+       "g": "师生 = thầy và trò. 操场 = sân trường."
+      }
+     },
+     {
+      "id": "b51-k2-c2",
+      "q": "这 位 老师 的 课堂 怎么样？|zhè wèi lǎoshī de kètáng zěnmeyàng?|Lớp học của thầy này thế nào?",
+      "o": [
+       "学生 说 得 多|xuésheng shuō de duō",
+       "老师 说 得 多|lǎoshī shuō de duō",
+       "没有 功课|méiyǒu gōngkè"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 他说得少，学生说得多.",
+       "n": [
+        "Dòng 5 nói ngược lại: 他说得少.",
+        "Dòng 6: 每天都有不少功课."
+       ],
+       "g": "Động từ + 得 + tính từ: 说得多 = nói nhiều. 课堂 = lớp học."
+      }
+     },
+     {
+      "id": "b51-k2-c3",
+      "q": "现在 他 觉得 他 的 课 怎么样？|xiànzài tā juéde tā de kè zěnmeyàng?|Bây giờ \"tôi\" thấy giờ của thầy thế nào?",
+      "o": [
+       "最 有意思|zuì yǒuyìsi",
+       "太 累 了|tài lèi le",
+       "太 简单 了|tài jiǎndān le"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7: 任何人问我，我都会说：他的课最有意思.",
+       "n": [
+        "Đó là cảm giác lúc đầu (开始的时候).",
+        "Bài nói yêu cầu cao, không nói đơn giản."
+       ],
+       "g": "任何人…都… = bất kỳ ai cũng…. 开始的时候 … 现在 …: so sánh trước và nay."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "52": {
+  "texts": [
+   {
+    "id": "b52-k1",
+    "t": "Nói thế nào cho trôi chảy",
+    "hz": "怎么提高口语",
+    "lines": [
+     "A|你 的 普通话 说 得 真 流利！ 学 了 几 年 了？|nǐ de pǔtōnghuà shuō de zhēn liúlì! xuéle jǐ nián le?|Bạn nói tiếng phổ thông trôi chảy thật! Học mấy năm rồi?",
+     "B|三 年 多 了。 但是 语法 方面 我 还有 很 多 错误。|sān nián duō le. dànshì yǔfǎ fāngmiàn wǒ háiyǒu hěn duō cuòwù.|Hơn ba năm rồi. Nhưng về mặt ngữ pháp mình vẫn còn nhiều lỗi.",
+     "A|你 是 怎么 提高 口语 的？|nǐ shì zěnme tígāo kǒuyǔ de?|Bạn nâng cao khẩu ngữ bằng cách nào?",
+     "B|我 每天 跟 中国 朋友 聊天儿， 听力 和 口语 都 能 练习 到。|wǒ měitiān gēn Zhōngguó péngyou liáotiānr, tīnglì hé kǒuyǔ dōu néng liànxí dào.|Ngày nào mình cũng trò chuyện với bạn Trung Quốc, luyện được cả nghe lẫn nói.",
+     "A|我 想 自学 汉语， 可以 吗？|wǒ xiǎng zìxué Hànyǔ, kěyǐ ma?|Mình muốn tự học tiếng Hán, được không?",
+     "B|没有 基础 的话， 自学 比较 难。 你 最好 先 跟 老师 学。|méiyǒu jīchǔ dehuà, zìxué bǐjiào nán. nǐ zuìhǎo xiān gēn lǎoshī xué.|Nếu chưa có nền tảng thì tự học khá khó. Tốt nhất bạn nên học với thầy cô trước.",
+     "A|老师 常 让 我们 先 预习， 我 总是 忘。|lǎoshī cháng ràng wǒmen xiān yùxí, wǒ zǒngshì wàng.|Thầy cô hay bảo chúng mình xem bài trước, mình toàn quên.",
+     "B|预习 很 重要。 例如， 先 看 一 遍 课文， 写 下 不 懂 的 词语， 上课 时 再 提 问题。|yùxí hěn zhòngyào. lìrú, xiān kàn yí biàn kèwén, xiě xià bù dǒng de cíyǔ, shàngkè shí zài tí wèntí.|Xem bài trước rất quan trọng. Ví dụ, đọc trước bài khóa một lượt, ghi lại từ ngữ không hiểu, đến giờ học thì nêu câu hỏi.",
+     "A|明白 了！ 那 晚上 我们 一起 去 教室 自习 吧。|míngbai le! nà wǎnshang wǒmen yìqǐ qù jiàoshì zìxí ba.|Mình hiểu rồi! Vậy tối nay chúng mình cùng lên lớp tự học nhé."
+    ],
+    "qs": [
+     {
+      "id": "b52-k1-c1",
+      "q": "哪个 方面 他 还有 很 多 错误？|nǎge fāngmiàn tā háiyǒu hěn duō cuòwù?|Người này còn nhiều lỗi ở mặt nào?",
+      "o": [
+       "语法|yǔfǎ",
+       "口语|kǒuyǔ",
+       "听力|tīnglì"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 语法方面我还有很多错误.",
+       "n": [
+        "Người kia khen nói rất trôi chảy (dòng 1).",
+        "Dòng 4 nói đã luyện được kỹ năng nghe."
+       ],
+       "g": "…方面 = về mặt…. 错误 = lỗi sai."
+      }
+     },
+     {
+      "id": "b52-k1-c2",
+      "q": "没有 基础 的 人 最好 怎么 学？|méiyǒu jīchǔ de rén zuìhǎo zěnme xué?|Người chưa có nền tảng tốt nhất nên học thế nào?",
+      "o": [
+       "先 跟 老师 学|xiān gēn lǎoshī xué",
+       "先 自学|xiān zìxué",
+       "先 学 翻译|xiān xué fānyì"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 没有基础的话，自学比较难。你最好先跟老师学.",
+       "n": [
+        "Dòng 6 nói tự học khá khó khi chưa có nền tảng.",
+        "Bài không khuyên học dịch."
+       ],
+       "g": "…的话 = nếu…. 最好 + động từ = tốt nhất nên…."
+      }
+     },
+     {
+      "id": "b52-k1-c3",
+      "q": "晚上 他们 要 做 什么？|wǎnshang tāmen yào zuò shénme?|Buổi tối họ sẽ làm gì?",
+      "o": [
+       "去 教室 自习|qù jiàoshì zìxí",
+       "跟 中国 朋友 聊天儿|gēn Zhōngguó péngyou liáotiānr",
+       "见 老师|jiàn lǎoshī"
+      ],
+      "e": 8,
+      "x": {
+       "y": "Dòng 9: 晚上我们一起去教室自习吧.",
+       "n": [
+        "Đó là việc một người làm hằng ngày để luyện nói (dòng 4).",
+        "Bài không nói buổi tối gặp thầy cô."
+       ],
+       "g": "自习 = tự học (ôn bài), 自学 = tự học không có thầy."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b52-k2",
+    "t": "Một giờ tiếng Hán",
+    "hz": "一节汉语课",
+    "lines": [
+     "|今天 的 汉语 课 很 有意思。|jīntiān de Hànyǔ kè hěn yǒuyìsi.|Giờ tiếng Hán hôm nay rất thú vị.",
+     "|老师 问 一 个 词语 的 意思， 大家 的 答案 都 不 一样。|lǎoshī wèn yí ge cíyǔ de yìsi, dàjiā de dá'àn dōu bù yíyàng.|Thầy hỏi nghĩa của một từ, câu trả lời của mọi người đều khác nhau.",
+     "|有 个 同学 答 得 不 正确， 但是 老师 没有 生气。|yǒu ge tóngxué dá de bú zhèngquè, dànshì lǎoshī méiyǒu shēngqì.|Có một bạn trả lời không đúng nhưng thầy không giận.",
+     "|他 说， 学习 语言 不 怕 错， 每 一 个 错误 都 是 一 次 学习 的 机会。|tā shuō, xuéxí yǔyán bú pà cuò, měi yí ge cuòwù dōu shì yí cì xuéxí de jīhuì.|Thầy nói học ngôn ngữ không sợ sai, mỗi lỗi sai đều là một cơ hội học.",
+     "|然后 他 给 我们 举例， 用 三 个 例子 讲 清楚 了 那个 词。|ránhòu tā gěi wǒmen jǔlì, yòng sān ge lìzi jiǎng qīngchule nàge cí.|Sau đó thầy lấy ví dụ cho chúng tôi, dùng ba ví dụ giảng rõ từ đó.",
+     "|我 提出 一 个 问题： 为什么 有些 中文 句子 很 难 翻译？|wǒ tíchū yí ge wèntí: wèishénme yǒuxiē Zhōngwén jùzi hěn nán fānyì?|Tôi nêu một câu hỏi: vì sao có những câu tiếng Trung rất khó dịch?",
+     "|老师 说， 每 种 语言 的 说法 不同， 不 能 一 个 字 一 个 字 地 翻译。|lǎoshī shuō, měi zhǒng yǔyán de shuōfǎ bùtóng, bù néng yí ge zì yí ge zì de fānyì.|Thầy nói mỗi ngôn ngữ có cách nói khác nhau, không thể dịch từng chữ một.",
+     "|汉字 是 很 老 的 文字， 随着 时间 的 变化， 有些 字 的 意思 也 变 了。|hànzì shì hěn lǎo de wénzì, suízhe shíjiān de biànhuà, yǒuxiē zì de yìsi yě biàn le.|Chữ Hán là loại chữ viết rất lâu đời, theo thời gian, nghĩa của một số chữ cũng đã thay đổi.",
+     "|随着 水平 的 提高， 我 越 来 越 喜欢 汉语 了。|suízhe shuǐpíng de tígāo, wǒ yuè lái yuè xǐhuan Hànyǔ le.|Trình độ càng nâng lên, tôi càng thích tiếng Hán hơn."
+    ],
+    "qs": [
+     {
+      "id": "b52-k2-c1",
+      "q": "有 个 同学 答 错 了， 老师 怎么样？|yǒu ge tóngxué dá cuò le, lǎoshī zěnmeyàng?|Có bạn trả lời sai, thầy thế nào?",
+      "o": [
+       "没有 生气|méiyǒu shēngqì",
+       "很 生气|hěn shēngqì",
+       "不 让 他 说话|bú ràng tā shuōhuà"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3: 答得不正确，但是老师没有生气.",
+       "n": [
+        "Dòng 3 nói thầy không giận.",
+        "Bài không có chi tiết này."
+       ],
+       "g": "答 = trả lời. 正确 = đúng, trái nghĩa với 错误."
+      }
+     },
+     {
+      "id": "b52-k2-c2",
+      "q": "老师 用 什么 方法 讲 那个 词？|lǎoshī yòng shénme fāngfǎ jiǎng nàge cí?|Thầy dùng cách nào để giảng từ đó?",
+      "o": [
+       "举例 子|jǔlì zi",
+       "翻译 句子|fānyì jùzi",
+       "写 汉字|xiě hànzì"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 他给我们举例，用三个例子讲清楚了那个词.",
+       "n": [
+        "Câu hỏi về dịch là do người kể nêu ra (dòng 6).",
+        "Bài không nói thầy viết chữ."
+       ],
+       "g": "举例 = lấy ví dụ (举例 không mang tân ngữ), 举例子 cùng nghĩa."
+      }
+     },
+     {
+      "id": "b52-k2-c3",
+      "q": "为什么 不 能 一 个 字 一 个 字 地 翻译？|wèishénme bù néng yí ge zì yí ge zì de fānyì?|Vì sao không thể dịch từng chữ một?",
+      "o": [
+       "每 种 语言 的 说法 不同|měi zhǒng yǔyán de shuōfǎ bùtóng",
+       "汉字 太 多 了|hànzì tài duō le",
+       "学生 的 水平 太 低|xuésheng de shuǐpíng tài dī"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7: 每种语言的说法不同.",
+       "n": [
+        "Bài không nói về số lượng chữ Hán.",
+        "Bài nói trình độ đang nâng lên, và đây không phải lý do thầy nêu."
+       ],
+       "g": "说法 = cách nói. 随着…的 + danh từ/động từ, … = cùng với…."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "53": {
+  "texts": [
+   {
+    "id": "b53-k1",
+    "t": "Xem nhà",
+    "hz": "看房子",
+    "lines": [
+     "A|您 好， 我 在 网上 看到 您 的 房子 要 出租， 现在 还 能 看 吗？|nín hǎo, wǒ zài wǎngshang kàndào nín de fángzi yào chūzū, xiànzài hái néng kàn ma?|Chào chú, cháu thấy trên mạng nhà chú cho thuê, bây giờ còn xem được không ạ?",
+     "B|可以， 我 就 是 房东。 这 是 客厅， 对面 是 厨房 和 厕所。|kěyǐ, wǒ jiù shì fángdōng. zhè shì kètīng, duìmiàn shì chúfáng hé cèsuǒ.|Được, tôi là chủ nhà đây. Đây là phòng khách, đối diện là bếp và nhà vệ sinh.",
+     "A|客厅 很 大， 家具 也 很 新。|kètīng hěn dà, jiājù yě hěn xīn.|Phòng khách rộng, đồ đạc cũng mới.",
+     "B|是 啊， 桌子、 椅子、 床 等 家具 都 有， 门 后 还 挂 着 一 面 镜子。|shì a, zhuōzi, yǐzi, chuáng děng jiājù dōu yǒu, mén hòu hái guàzhe yí miàn jìngzi.|Ừ, bàn, ghế, giường và các đồ khác đều có, sau cửa còn treo một tấm gương.",
+     "A|冬天 暖和 吗？|dōngtiān nuǎnhuo ma?|Mùa đông có ấm không ạ?",
+     "B|很 暖和。 窗户 向 南， 中午 能 见 到 太阳。|hěn nuǎnhuo. chuānghu xiàng nán, zhōngwǔ néng jiàn dào tàiyáng.|Rất ấm. Cửa sổ hướng nam, buổi trưa có nắng.",
+     "A|一 个 月 房租 多少 钱？|yí ge yuè fángzū duōshao qián?|Tiền nhà một tháng bao nhiêu ạ?",
+     "B|三 千 五。 这里 是 市区， 去 哪儿 都 方便。|sān qiān wǔ. zhèlǐ shì shìqū, qù nǎr dōu fāngbiàn.|Ba nghìn rưỡi. Đây là khu trung tâm, đi đâu cũng tiện.",
+     "A|有点儿 贵， 不过 我 很 喜欢 这里。 三 千 三， 行 吗？|yǒudiǎnr guì, búguò wǒ hěn xǐhuan zhèlǐ. sān qiān sān, xíng ma?|Hơi đắt, nhưng cháu rất thích chỗ này. Ba nghìn ba được không ạ?",
+     "B|行。 你 明天 来 拿 钥匙 就 是 了。|xíng. nǐ míngtiān lái ná yàoshi jiù shì le.|Được. Mai cháu cứ đến lấy chìa khóa là được."
+    ],
+    "qs": [
+     {
+      "id": "b53-k1-c1",
+      "q": "厨房 在 哪儿？|chúfáng zài nǎr?|Nhà bếp ở đâu?",
+      "o": [
+       "客厅 对面|kètīng duìmiàn",
+       "客厅 旁边|kètīng pángbiān",
+       "院子 里|yuànzi li"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 这是客厅，对面是厨房和厕所.",
+       "n": [
+        "Dòng 2 nói 对面 (đối diện), không phải bên cạnh.",
+        "Hội thoại không nhắc tới sân."
+       ],
+       "g": "对面 = đối diện. 客厅 = phòng khách, 厨房 = nhà bếp, 厕所 = nhà vệ sinh."
+      }
+     },
+     {
+      "id": "b53-k1-c2",
+      "q": "为什么 冬天 房子 里 很 暖和？|wèishénme dōngtiān fángzi li hěn nuǎnhuo?|Vì sao mùa đông trong nhà ấm?",
+      "o": [
+       "窗户 向 南|chuānghu xiàng nán",
+       "有 空调|yǒu kōngtiáo",
+       "房子 很 小|fángzi hěn xiǎo"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 窗户向南，中午能见到太阳.",
+       "n": [
+        "Bài không nhắc đến điều hòa.",
+        "Dòng 3 nói phòng khách rộng."
+       ],
+       "g": "向 + phương hướng = hướng về…. 暖和 = ấm áp."
+      }
+     },
+     {
+      "id": "b53-k1-c3",
+      "q": "他们 最后 决定 一 个 月 房租 多少 钱？|tāmen zuìhòu juédìng yí ge yuè fángzū duōshao qián?|Cuối cùng họ chốt tiền nhà một tháng bao nhiêu?",
+      "o": [
+       "三 千 三|sān qiān sān",
+       "三 千 五|sān qiān wǔ",
+       "三 千|sān qiān"
+      ],
+      "e": 8,
+      "x": {
+       "y": "Dòng 9 hỏi 三千三，行吗？, dòng 10 chủ nhà đáp 行.",
+       "n": [
+        "Đó là giá ban đầu của chủ nhà (dòng 8).",
+        "Không ai nói mức giá này."
+       ],
+       "g": "…，不过… = …, có điều…. …就是了 = cứ… là được."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b53-k2",
+    "t": "Nhà mới của tôi",
+    "hz": "我的新家",
+    "lines": [
+     "|由于 学校 附近 的 房租 很 高， 以前 我 住 在 郊区。|yóuyú xuéxiào fùjìn de fángzū hěn gāo, yǐqián wǒ zhù zài jiāoqū.|Vì tiền nhà gần trường rất cao nên trước đây tôi ở ngoại ô.",
+     "|郊区 的 房子 条件 不错， 也 很 便宜， 不过 每天 坐 地铁 要 一 个 半 小时。|jiāoqū de fángzi tiáojiàn búcuò, yě hěn piányi, búguò měitiān zuò dìtiě yào yí ge bàn xiǎoshí.|Nhà ở ngoại ô điều kiện khá tốt, lại rẻ, có điều mỗi ngày đi tàu điện ngầm mất một tiếng rưỡi.",
+     "|上 个 月， 我 在 市区 租 到 了 一 间 房子， 并 马上 搬 了 家。|shàng ge yuè, wǒ zài shìqū zū dàole yì jiān fángzi, bìng mǎshàng bānle jiā.|Tháng trước tôi thuê được một phòng ở trung tâm và chuyển nhà ngay.",
+     "|新 家 的 周围 有 超市、 银行 和 公园。|xīn jiā de zhōuwéi yǒu chāoshì, yínháng hé gōngyuán.|Xung quanh nhà mới có siêu thị, ngân hàng và công viên.",
+     "|我 最 喜欢 的 地方 是 我 的 房间： 打开 窗， 就 能 看见 院子 里 的 花 和 树。|wǒ zuì xǐhuan de dìfang shì wǒ de fángjiān: dǎkāi chuāng, jiù néng kànjiàn yuànzi li de huā hé shù.|Chỗ tôi thích nhất là phòng mình: mở cửa sổ ra là thấy hoa và cây trong sân.",
+     "|我 自己 画 了 一 张 画， 挂 在 床 边。|wǒ zìjǐ huàle yì zhāng huà, guà zài chuáng biān.|Tôi tự vẽ một bức tranh, treo cạnh giường.",
+     "|我 把 新 家 的 地址 发 给 大明， 请 他 周末 来 做客。|wǒ bǎ xīn jiā de dìzhǐ fā gěi Dàmíng, qǐng tā zhōumò lái zuòkè.|Tôi gửi địa chỉ nhà mới cho Đại Minh, mời cậu ấy cuối tuần đến chơi.",
+     "|大明 说： 房子 不大， 不过 很 暖和， 像 真的 家 一样。|Dàmíng shuō: fángzi búdà, búguò hěn nuǎnhuo, xiàng zhēnde jiā yíyàng.|Đại Minh nói: nhà không to, nhưng rất ấm, giống như nhà thật vậy."
+    ],
+    "qs": [
+     {
+      "id": "b53-k2-c1",
+      "q": "以前 他 为什么 住 在 郊区？|yǐqián tā wèishénme zhù zài jiāoqū?|Trước đây vì sao người này ở ngoại ô?",
+      "o": [
+       "学校 附近 的 房租 很 高|xuéxiào fùjìn de fángzū hěn gāo",
+       "他 喜欢 安静|tā xǐhuan ānjìng",
+       "学校 在 郊区|xuéxiào zài jiāoqū"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Dòng 1: 由于学校附近的房租很高，以前我住在郊区.",
+       "n": [
+        "Bài không nói lý do này.",
+        "Từ ngoại ô đến trường mất một tiếng rưỡi (dòng 2)."
+       ],
+       "g": "由于 + nguyên nhân, đứng ở đầu vế trước. 郊区 = ngoại ô, 市区 = khu trung tâm."
+      }
+     },
+     {
+      "id": "b53-k2-c2",
+      "q": "从 他 的 房间 能 看见 什么？|cóng tā de fángjiān néng kànjiàn shénme?|Từ phòng của người này nhìn thấy gì?",
+      "o": [
+       "花 和 树|huā hé shù",
+       "超市 和 银行|chāoshì hé yínháng",
+       "地铁 站|dìtiě zhàn"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 打开窗，就能看见院子里的花和树.",
+       "n": [
+        "Đó là những nơi ở xung quanh nhà (dòng 4), không phải thứ nhìn thấy từ cửa sổ.",
+        "Tàu điện ngầm chỉ được nhắc khi kể về chỗ ở cũ."
+       ],
+       "g": "窗 = 窗户 = cửa sổ. 院子 = sân."
+      }
+     },
+     {
+      "id": "b53-k2-c3",
+      "q": "大明 觉得 新 家 怎么样？|Dàmíng juéde xīn jiā zěnmeyàng?|Đại Minh thấy nhà mới thế nào?",
+      "o": [
+       "不大， 不过 很 暖和|búdà, búguò hěn nuǎnhuo",
+       "很 大， 不过 很 冷|hěn dà, búguò hěn lěng",
+       "很 旧|hěn jiù"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8: 房子不大，不过很暖和.",
+       "n": [
+        "Dòng 8 nói ngược lại.",
+        "Bài không nói nhà cũ."
+       ],
+       "g": "像…一样 = giống như…. 挂 = treo."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "54": {
+  "texts": [
+   {
+    "id": "b54-k1",
+    "t": "Phòng bừa quá",
+    "hz": "房间太乱了",
+    "lines": [
+     "A|你 的 房间 怎么 这么 乱？ 我 来 帮 你 收拾 吧。|nǐ de fángjiān zěnme zhème luàn? wǒ lái bāng nǐ shōushi ba.|Phòng cậu sao bừa thế này? Để mình giúp cậu dọn.",
+     "B|太 好 了！ 由于 最近 太 忙， 我 一直 没 时间 整理。|tài hǎo le! yóuyú zuìjìn tài máng, wǒ yìzhí méi shíjiān zhěnglǐ.|Tốt quá! Vì dạo này bận quá, mình mãi không có thời gian sắp xếp.",
+     "A|这 双 袜子 破 了， 还 要 吗？|zhè shuāng wàzi pò le, hái yào ma?|Đôi tất này rách rồi, còn dùng không?",
+     "B|不要 了， 扔 到 垃圾 桶 里 吧。|búyào le, rēng dào lājī tǒng li ba.|Không dùng nữa, vứt vào thùng rác đi.",
+     "A|床 底下 有 毛巾、 牙膏， 还有 一 个 旧 盒子。|chuáng dǐxia yǒu máojīn, yágāo, háiyǒu yí ge jiù hézi.|Dưới gầm giường có khăn mặt, kem đánh răng, còn có một cái hộp cũ.",
+     "B|盒子 里 装 的 是 照片， 别 扔！|hézi li zhuāng de shì zhàopiàn, bié rēng!|Trong hộp đựng ảnh đấy, đừng vứt!",
+     "A|桌子 也 该 擦 了。 有 纸巾 吗？|zhuōzi yě gāi cā le. yǒu zhǐjīn ma?|Bàn cũng phải lau rồi. Có khăn giấy không?",
+     "B|有， 在 那个 塑料 袋子 里。|yǒu, zài nàge sùliào dàizi li.|Có, ở trong cái túi ni lông kia.",
+     "A|我们 把 床 抬 起来， 扫 扫 下面 吧。|wǒmen bǎ chuáng tái qǐlai, sǎo sǎo xiàmiàn ba.|Chúng mình nhấc giường lên, quét bên dưới đi.",
+     "B|床 太 重 了， 抬 不 动， 推 一下儿 吧。|chuáng tài zhòng le, tái bu dòng, tuī yíxiàr ba.|Giường nặng quá, nhấc không nổi, đẩy một chút thôi."
+    ],
+    "qs": [
+     {
+      "id": "b54-k1-c1",
+      "q": "为什么 房间 这么 乱？|wèishénme fángjiān zhème luàn?|Vì sao phòng bừa như vậy?",
+      "o": [
+       "他 最近 太 忙 了|tā zuìjìn tài máng le",
+       "他 刚 搬家|tā gāng bānjiā",
+       "他 的 朋友 来 过|tā de péngyou láiguo"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 由于最近太忙，我一直没时间整理.",
+       "n": [
+        "Bài không nói vừa chuyển nhà.",
+        "Người bạn đến để giúp dọn, không phải làm bừa."
+       ],
+       "g": "收拾, 整理 = dọn dẹp, sắp xếp. 乱 = lộn xộn."
+      }
+     },
+     {
+      "id": "b54-k1-c2",
+      "q": "旧 盒子 里 有 什么？|jiù hézi li yǒu shénme?|Trong cái hộp cũ có gì?",
+      "o": [
+       "照片|zhàopiàn",
+       "袜子|wàzi",
+       "纸巾|zhǐjīn"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 盒子里装的是照片.",
+       "n": [
+        "Đôi tất rách bị vứt vào thùng rác (dòng 4).",
+        "Khăn giấy ở trong túi ni lông (dòng 8)."
+       ],
+       "g": "装 = đựng. 底下 = bên dưới: 床底下."
+      }
+     },
+     {
+      "id": "b54-k1-c3",
+      "q": "他们 最后 怎么 做？|tāmen zuìhòu zěnme zuò?|Cuối cùng họ làm thế nào với cái giường?",
+      "o": [
+       "推 床|tuī chuáng",
+       "抬 床|tái chuáng",
+       "换 一 张 床|huàn yì zhāng chuáng"
+      ],
+      "e": 9,
+      "x": {
+       "y": "Dòng 10: 抬不动，推一下儿吧.",
+       "n": [
+        "Dòng 10 nói nhấc không nổi (抬不动).",
+        "Bài không nói đổi giường."
+       ],
+       "g": "Động từ + 不动 = không… nổi. 抬 = nhấc, khiêng; 推 = đẩy."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b54-k2",
+    "t": "Máy giặt hỏng",
+    "hz": "洗衣机坏了",
+    "lines": [
+     "|昨天 洗衣机 突然 坏 了， 厨房 的 地上 都 是 水。|zuótiān xǐyījī tūrán huài le, chúfáng de dìshang dōu shì shuǐ.|Hôm qua máy giặt đột nhiên hỏng, sàn bếp toàn là nước.",
+     "|我 想 自己 修， 就 拿 来 一 把 小 刀， 打开 了 洗衣机。|wǒ xiǎng zìjǐ xiū, jiù ná lái yì bǎ xiǎo dāo, dǎkāile xǐyījī.|Tôi muốn tự sửa, bèn lấy một con dao nhỏ mở máy giặt ra.",
+     "|弄 了 一 个 小时， 不但 没 修 好， 还 把 手 弄 破 了。|nòngle yí ge xiǎoshí, búdàn méi xiū hǎo, hái bǎ shǒu nòng pò le.|Loay hoay một tiếng, không những không sửa được mà còn làm xước cả tay.",
+     "|我 只能 给 房东 打电话。|wǒ zhǐnéng gěi fángdōng dǎdiànhuà.|Tôi đành phải gọi cho chủ nhà.",
+     "|下午 来 了 一 个 工人， 十 分钟 就 修理 好 了。|xiàwǔ láile yí ge gōngrén, shí fēnzhōng jiù xiūlǐ hǎo le.|Buổi chiều một người thợ đến, mười phút là sửa xong.",
+     "|他 说， 洗衣机 的 底 有 一 只 小 袜子， 拿 出来 就 没事儿 了。|tā shuō, xǐyījī de dǐ yǒu yì zhī xiǎo wàzi, ná chūlai jiù méishìr le.|Anh ấy nói dưới đáy máy giặt có một chiếc tất nhỏ, lấy ra là không sao nữa.",
+     "|他 并 没有 要 很 多 钱， 还 告诉 我 平时 要 注意 什么。|tā bìng méiyǒu yào hěn duō qián, hái gàosu wǒ píngshí yào zhùyì shénme.|Anh ấy không hề lấy nhiều tiền, còn dặn tôi ngày thường cần chú ý gì.",
+     "|工人 走 后， 我 把 地 擦 干净， 把 垃圾 装 进 袋子， 扔 到 楼下。|gōngrén zǒu hòu, wǒ bǎ dì cā gānjìng, bǎ lājī zhuāng jìn dàizi, rēng dào lóuxià.|Người thợ đi rồi, tôi lau sạch sàn, cho rác vào túi rồi vứt xuống dưới nhà.",
+     "|东西 坏 了， 还是 找 人 修 吧， 别 自己 乱 弄。|dōngxi huài le, háishi zhǎo rén xiū ba, bié zìjǐ luàn nòng.|Đồ hỏng thì vẫn nên tìm người sửa, đừng tự mày mò lung tung."
+    ],
+    "qs": [
+     {
+      "id": "b54-k2-c1",
+      "q": "他 自己 修 洗衣机， 后来 怎么样 了？|tā zìjǐ xiū xǐyījī, hòulái zěnmeyàng le?|Người này tự sửa máy giặt, sau đó thế nào?",
+      "o": [
+       "没 修 好， 手 也 破 了|méi xiū hǎo, shǒu yě pò le",
+       "很 快 就 修 好 了|hěn kuài jiù xiū hǎo le",
+       "洗衣机 更 干净 了|xǐyījī gèng gānjìng le"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3: 不但没修好，还把手弄破了.",
+       "n": [
+        "Người sửa xong nhanh là người thợ (dòng 5).",
+        "Bài không nói vậy."
+       ],
+       "g": "弄破 = làm rách, làm xước. 不但没…，还… = không những không… mà còn…."
+      }
+     },
+     {
+      "id": "b54-k2-c2",
+      "q": "洗衣机 为什么 坏 了？|xǐyījī wèishénme huài le?|Vì sao máy giặt hỏng?",
+      "o": [
+       "里面 有 一 只 小 袜子|lǐmiàn yǒu yì zhī xiǎo wàzi",
+       "用 得 太 久 了|yòng de tài jiǔ le",
+       "房东 弄 坏 了|fángdōng nòng huài le"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 洗衣机的底有一只小袜子，拿出来就没事儿了.",
+       "n": [
+        "Bài không nói máy cũ.",
+        "Chủ nhà chỉ được gọi điện nhờ giúp (dòng 4)."
+       ],
+       "g": "底 = đáy. 只 (zhī) là lượng từ cho một chiếc trong đôi."
+      }
+     },
+     {
+      "id": "b54-k2-c3",
+      "q": "工人 怎么样？|gōngrén zěnmeyàng?|Người thợ thế nào?",
+      "o": [
+       "没有 要 很 多 钱|méiyǒu yào hěn duō qián",
+       "来 得 太 晚 了|lái de tài wǎn le",
+       "没 修 好|méi xiū hǎo"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7: 他并没有要很多钱.",
+       "n": [
+        "Bài chỉ nói thợ đến buổi chiều, không chê muộn.",
+        "Dòng 5: 十分钟就修理好了."
+       ],
+       "g": "并 + 没(有)/不 nhấn mạnh phủ định: không hề…."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "55": {
+  "texts": [
+   {
+    "id": "b55-k1",
+    "t": "Bà học mua hàng online",
+    "hz": "奶奶学网购",
+    "lines": [
+     "A|奶奶， 您 在 看 什么？|nǎinai, nín zài kàn shénme?|Bà ơi, bà đang xem gì đấy ạ?",
+     "B|我 在 学 网购。 这个 网页 上 的 衣服 好看 是 好看， 就 是 太 贵 了。|wǒ zài xué wǎnggòu. zhège wǎngyè shang de yīfu hǎokàn shì hǎokàn, jiù shì tài guì le.|Bà đang học mua hàng online. Quần áo trên trang này đẹp thì đẹp, chỉ là đắt quá.",
+     "A|您 看 下面 的 图片， 这 几 件 比较 便宜。|nín kàn xiàmiàn de túpiàn, zhè jǐ jiàn bǐjiào piányi.|Bà xem mấy hình bên dưới, mấy cái này rẻ hơn.",
+     "B|那 怎么 付 钱 呢？ 我 只 会 用 现金。|nà zěnme fù qián ne? wǒ zhǐ huì yòng xiànjīn.|Thế trả tiền thế nào? Bà chỉ biết dùng tiền mặt.",
+     "A|网上 不 能 用 现金， 要 用 手机 支付。 请 您 写 一下儿 密码。|wǎngshang bù néng yòng xiànjīn, yào yòng shǒujī zhīfù. qǐng nín xiě yíxiàr mìmǎ.|Trên mạng không dùng tiền mặt được, phải thanh toán bằng điện thoại. Bà nhập mật khẩu đi ạ.",
+     "B|密码？ 我 忘 了。|mìmǎ? wǒ wàng le.|Mật khẩu à? Bà quên rồi.",
+     "A|没关系， 点 这里， 他们 会 给 您 发 一 条 短信， 里面 有 新 密码。|méiguānxi, diǎn zhèlǐ, tāmen huì gěi nín fā yì tiáo duǎnxìn, lǐmiàn yǒu xīn mìmǎ.|Không sao, bà bấm vào đây, họ sẽ gửi cho bà một tin nhắn, trong đó có mật khẩu mới.",
+     "B|收到 了， 真 快！|shōudào le, zhēn kuài!|Nhận được rồi, nhanh thật!",
+     "A|线下 买 东西 也 可以 扫码， 不光 超市， 甚至 卖 花 的 人 也 能 扫。|xiànxià mǎi dōngxi yě kěyǐ sǎomǎ, bùguāng chāoshì, shènzhì mài huā de rén yě néng sǎo.|Mua hàng ngoài cửa hàng cũng quét mã được, không chỉ siêu thị, thậm chí người bán hoa cũng nhận quét mã.",
+     "B|现在 的 生活 真 方便！|xiànzài de shēnghuó zhēn fāngbiàn!|Cuộc sống bây giờ tiện thật!"
+    ],
+    "qs": [
+     {
+      "id": "b55-k1-c1",
+      "q": "奶奶 觉得 那些 衣服 怎么样？|nǎinai juéde nàxiē yīfu zěnmeyàng?|Bà thấy những bộ quần áo đó thế nào?",
+      "o": [
+       "好看， 不过 贵|hǎokàn, búguò guì",
+       "便宜， 不过 难看|piányi, búguò nánkàn",
+       "又 好看 又 便宜|yòu hǎokàn yòu piányi"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 好看是好看，就是太贵了.",
+       "n": [
+        "Dòng 2 nói đẹp và đắt.",
+        "Bà chê đắt quá: 就是太贵了."
+       ],
+       "g": "X 是 X，就是… = X thì X, chỉ là…."
+      }
+     },
+     {
+      "id": "b55-k1-c2",
+      "q": "奶奶 忘 了 什么？|nǎinai wàngle shénme?|Bà quên gì?",
+      "o": [
+       "密码|mìmǎ",
+       "网址|wǎngzhǐ",
+       "手机|shǒujī"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 密码？我忘了.",
+       "n": [
+        "Bà đang mở trang web rồi.",
+        "Bà dùng điện thoại để nhận tin nhắn."
+       ],
+       "g": "密码 = mật khẩu. 短信 = tin nhắn; lượng từ là 条."
+      }
+     },
+     {
+      "id": "b55-k1-c3",
+      "q": "哪 种 说法 是 对 的？|nǎ zhǒng shuōfǎ shì duì de?|Cách nói nào đúng?",
+      "o": [
+       "卖 花 的 人 也 能 扫码|mài huā de rén yě néng sǎomǎ",
+       "只有 超市 能 扫码|zhǐyǒu chāoshì néng sǎomǎ",
+       "网购 能 用 现金|wǎnggòu néng yòng xiànjīn"
+      ],
+      "e": 8,
+      "x": {
+       "y": "Dòng 9: 不光超市，甚至卖花的人也能扫.",
+       "n": [
+        "Dòng 9: 不光超市 = không chỉ siêu thị.",
+        "Dòng 5: 网上不能用现金."
+       ],
+       "g": "不光…，甚至…也… = không chỉ…, thậm chí… cũng…."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b55-k2",
+    "t": "Internet và cuộc sống",
+    "hz": "互联网和生活",
+    "lines": [
+     "|互联网 让 我们 的 生活 变 得 很 方便。|hùliánwǎng ràng wǒmen de shēnghuó biàn de hěn fāngbiàn.|Internet khiến cuộc sống của chúng ta trở nên tiện lợi.",
+     "|我们 不仅 可以 在 线上 买 东西， 还 可以 免费 看 书、 学习。|wǒmen bùjǐn kěyǐ zài xiànshàng mǎi dōngxi, hái kěyǐ miǎnfèi kàn shū, xuéxí.|Chúng ta không những có thể mua đồ trực tuyến mà còn có thể đọc sách, học tập miễn phí.",
+     "|看到 有意思 的 图 或者 新闻， 大家 就 转发 给 朋友。|kàndào yǒuyìsi de tú huòzhě xīnwén, dàjiā jiù zhuǎnfā gěi péngyou.|Thấy hình hay tin tức thú vị là mọi người chuyển tiếp cho bạn bè.",
+     "|但是， 网上 的 信息 不 一定 都 是 真的。|dànshì, wǎngshang de xìnxī bù yídìng dōu shì zhēnde.|Nhưng thông tin trên mạng chưa chắc đều là thật.",
+     "|上 周， 有 人 给 我 发送 了 一 条 短信， 里面 有 一 个 网址， 说 我 可以 得到 一 个 新 手机。|shàng zhōu, yǒu rén gěi wǒ fāsòngle yì tiáo duǎnxìn, lǐmiàn yǒu yí ge wǎngzhǐ, shuō wǒ kěyǐ dédào yí ge xīn shǒujī.|Tuần trước có người gửi cho tôi một tin nhắn, bên trong có một địa chỉ web, nói tôi có thể nhận một chiếc điện thoại mới.",
+     "|我 觉得 很 奇怪， 于是 打电话 问 大明。|wǒ juéde hěn qíguài, yúshì dǎdiànhuà wèn Dàmíng.|Tôi thấy lạ nên gọi điện hỏi Đại Minh.",
+     "|他 让 我 不要 点 开， 也 不要 回复。|tā ràng wǒ búyào diǎn kāi, yě búyào huífù.|Cậu ấy bảo tôi đừng bấm vào, cũng đừng trả lời.",
+     "|这个 周末 我 去 爬 山， 山 上 没有 信号， 不 能 上网。|zhège zhōumò wǒ qù pá shān, shān shang méiyǒu xìnhào, bù néng shàngwǎng.|Cuối tuần này tôi đi leo núi, trên núi không có sóng, không lên mạng được.",
+     "|没有 手机 的 一 天， 我 心里 特别 安静。|méiyǒu shǒujī de yì tiān, wǒ xīnlǐ tèbié ānjìng.|Một ngày không có điện thoại, lòng tôi thấy đặc biệt yên tĩnh."
+    ],
+    "qs": [
+     {
+      "id": "b55-k2-c1",
+      "q": "短信 里 说 什么？|duǎnxìn li shuō shénme?|Tin nhắn nói gì?",
+      "o": [
+       "他 可以 得到 一 个 新 手机|tā kěyǐ dédào yí ge xīn shǒujī",
+       "他 的 密码 错 了|tā de mìmǎ cuò le",
+       "大明 要 去 爬 山|Dàmíng yào qù pá shān"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 说我可以得到一个新手机.",
+       "n": [
+        "Bài không nhắc đến mật khẩu.",
+        "Người đi leo núi là người kể (dòng 8)."
+       ],
+       "g": "网址 = địa chỉ web. 发送 = gửi (tin)."
+      }
+     },
+     {
+      "id": "b55-k2-c2",
+      "q": "大明 让 他 怎么 做？|Dàmíng ràng tā zěnme zuò?|Đại Minh bảo người này làm gì?",
+      "o": [
+       "不要 回复|búyào huífù",
+       "马上 点 开|mǎshàng diǎn kāi",
+       "转发 给 朋友|zhuǎnfā gěi péngyou"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7: 不要点开，也不要回复.",
+       "n": [
+        "Dòng 7 nói đừng bấm vào.",
+        "Chuyển tiếp là việc mọi người làm với tin hay (dòng 3)."
+       ],
+       "g": "回复 = trả lời tin nhắn, thư. …，于是… = …, thế là…."
+      }
+     },
+     {
+      "id": "b55-k2-c3",
+      "q": "他 在 山 上 为什么 不 能 上网？|tā zài shān shang wèishénme bù néng shàngwǎng?|Vì sao trên núi không lên mạng được?",
+      "o": [
+       "没有 信号|méiyǒu xìnhào",
+       "忘 了 带 手机|wàngle dài shǒujī",
+       "手机 坏 了|shǒujī huài le"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8: 山上没有信号，不能上网.",
+       "n": [
+        "Bài nói lý do là không có sóng.",
+        "Bài không nói điện thoại hỏng."
+       ],
+       "g": "信号 = sóng, tín hiệu."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "56": {
+  "texts": [
+   {
+    "id": "b56-k1",
+    "t": "Gửi đồ về nhà",
+    "hz": "寄快递",
+    "lines": [
+     "A|您 好， 我 要 寄 一 个 快递 到 越南。|nín hǎo, wǒ yào jì yí ge kuàidì dào Yuènán.|Chào anh, tôi muốn gửi chuyển phát nhanh sang Việt Nam.",
+     "B|好 的。 请 先 填写 这 张 表格， 再 给 我 看 一下儿 您 的 证件。|hǎo de. qǐng xiān tiánxiě zhè zhāng biǎogé, zài gěi wǒ kàn yíxiàr nín de zhèngjiàn.|Vâng. Mời chị điền tờ đơn này trước, rồi cho tôi xem giấy tờ của chị.",
+     "A|我 是 留学生， 没有 身份证， 护照 可以 吗？|wǒ shì liúxuéshēng, méiyǒu shēnfènzhèng, hùzhào kěyǐ ma?|Tôi là du học sinh, không có căn cước, hộ chiếu được không?",
+     "B|可以。 里面 装 的 是 什么？|kěyǐ. lǐmiàn zhuāng de shì shénme?|Được ạ. Bên trong đựng gì vậy?",
+     "A|一些 学习 资料， 还有 给 我 妈妈 买 的 衣服。|yìxiē xuéxí zīliào, háiyǒu gěi wǒ māma mǎi de yīfu.|Một ít tài liệu học tập, với quần áo mua cho mẹ tôi.",
+     "B|费用 是 一 百 八 十 五 块。|fèiyong shì yì bǎi bāshíwǔ kuài.|Chi phí là một trăm tám mươi lăm tệ.",
+     "A|我 没有 零钱， 可以 扫码 吗？|wǒ méiyǒu língqián, kěyǐ sǎomǎ ma?|Tôi không có tiền lẻ, quét mã được không?",
+     "B|可以。 下次 您 打 个 电话 就 行， 我们 上门 取 货。|kěyǐ. xiàcì nín dǎ ge diànhuà jiù xíng, wǒmen shàngmén qǔ huò.|Được ạ. Lần sau chị chỉ cần gọi điện, chúng tôi đến tận nơi lấy hàng.",
+     "A|上门 收费 吗？|shàngmén shōufèi ma?|Đến tận nơi có tính phí không?",
+     "B|不 收费。 您 的 东西 大概 十 天 能 到。|bù shōufèi. nín de dōngxi dàgài shí tiān néng dào.|Không ạ. Đồ của chị khoảng mười ngày là đến."
+    ],
+    "qs": [
+     {
+      "id": "b56-k1-c1",
+      "q": "他 用 什么 证件？|tā yòng shénme zhèngjiàn?|Người gửi dùng giấy tờ gì?",
+      "o": [
+       "护照|hùzhào",
+       "身份证|shēnfènzhèng",
+       "学生 证|xuésheng zhèng"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3: 护照可以吗？, dòng 4 nhân viên đáp 可以.",
+       "n": [
+        "Dòng 3: 没有身份证.",
+        "Hội thoại không nhắc đến thẻ sinh viên."
+       ],
+       "g": "证件 = giấy tờ tùy thân. 填写表格 = điền đơn."
+      }
+     },
+     {
+      "id": "b56-k1-c2",
+      "q": "他 寄 的 是 什么？|tā jì de shì shénme?|Người này gửi gì?",
+      "o": [
+       "资料 和 衣服|zīliào hé yīfu",
+       "吃 的 东西|chī de dōngxi",
+       "护照 和 表格|hùzhào hé biǎogé"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 一些学习资料，还有给我妈妈买的衣服.",
+       "n": [
+        "Bài không nhắc đến đồ ăn.",
+        "Đó là thứ dùng để làm thủ tục gửi."
+       ],
+       "g": "寄 = gửi (bưu điện), 取 = lấy."
+      }
+     },
+     {
+      "id": "b56-k1-c3",
+      "q": "下次 他 可以 怎么 做？|xiàcì tā kěyǐ zěnme zuò?|Lần sau người này có thể làm thế nào?",
+      "o": [
+       "打电话， 让 人 上门 取|dǎdiànhuà, ràng rén shàngmén qǔ",
+       "去 机场 寄|qù jīchǎng jì",
+       "多 付 一点儿 钱|duō fù yìdiǎnr qián"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8: 下次您打个电话就行，我们上门取货.",
+       "n": [
+        "Bài không nói vậy.",
+        "Dòng 10 nói đến tận nơi không thu phí."
+       ],
+       "g": "上门 = đến tận nhà. 收费 = thu phí."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b56-k2",
+    "t": "Hồ sơ của tôi",
+    "hz": "申请研究生",
+    "lines": [
+     "|为了 申请 研究生， 我 准备 了 很 多 材料。|wèile shēnqǐng yánjiūshēng, wǒ zhǔnbèile hěn duō cáiliào.|Để đăng ký học cao học, tôi chuẩn bị rất nhiều giấy tờ.",
+     "|学校 要 两 张 表 和 一 封 王 教授 写 的 信， 还 要 复印 护照。|xuéxiào yào liǎng zhāng biǎo hé yì fēng Wáng jiàoshòu xiě de xìn, hái yào fùyìn hùzhào.|Trường cần hai tờ đơn và một bức thư do giáo sư Vương viết, còn phải photocopy hộ chiếu.",
+     "|我 家 没有 打印机， 于是 我 去 学校 旁边 的 小 店 打印 文件。|wǒ jiā méiyǒu dǎyìnjī, yúshì wǒ qù xuéxiào pángbiān de xiǎo diàn dǎyìn wénjiàn.|Nhà tôi không có máy in, thế là tôi ra cửa hàng nhỏ cạnh trường in tài liệu.",
+     "|这些 文件 我 都 存 在 电脑 里， 不 怕 丢。|zhèxiē wénjiàn wǒ dōu cún zài diànnǎo li, bú pà diū.|Những tài liệu này tôi đều lưu trong máy tính, không sợ mất.",
+     "|寄 出 材料 以后， 我 每天 都 查 邮箱， 甚至 晚上 也 睡 不 好。|jì chū cáiliào yǐhòu, wǒ měitiān dōu chá yóuxiāng, shènzhì wǎnshang yě shuì bu hǎo.|Gửi hồ sơ xong, ngày nào tôi cũng kiểm tra hộp thư, thậm chí ban đêm cũng ngủ không ngon.",
+     "|一 个 星期 后， 学校 终于 回信 了， 请 我 下 个 月 去 考试。|yí ge xīngqī hòu, xuéxiào zhōngyú huíxìn le, qǐng wǒ xià ge yuè qù kǎoshì.|Một tuần sau, cuối cùng trường cũng hồi âm, mời tôi tháng sau đến thi.",
+     "|考试 费 是 一 百 块， 要 在 网上 付。|kǎoshì fèi shì yì bǎi kuài, yào zài wǎngshang fù.|Phí thi là một trăm tệ, phải trả trên mạng.",
+     "|我 马上 订 了 去 那个 城市 的 高铁 票。|wǒ mǎshàng dìngle qù nàge chéngshì de gāotiě piào.|Tôi đặt ngay vé tàu cao tốc đến thành phố đó.",
+     "|大明 说， 别 忘 了 带 学生 证， 买 票 能 便宜 一点儿。|Dàmíng shuō, bié wàngle dài xuésheng zhèng, mǎi piào néng piányi yìdiǎnr.|Đại Minh nói đừng quên mang thẻ sinh viên, mua vé có thể rẻ hơn một chút."
+    ],
+    "qs": [
+     {
+      "id": "b56-k2-c1",
+      "q": "他 去 小 店 做 什么？|tā qù xiǎo diàn zuò shénme?|Người này đến cửa hàng nhỏ làm gì?",
+      "o": [
+       "打印 文件|dǎyìn wénjiàn",
+       "买 打印机|mǎi dǎyìnjī",
+       "寄 快递|jì kuàidì"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3: 我去学校旁边的小店打印文件.",
+       "n": [
+        "Dòng 3 nói nhà không có máy in nên ra ngoài in, không phải đi mua.",
+        "Bài không nói gửi đồ ở cửa hàng này."
+       ],
+       "g": "打印 = in, 复印 = photocopy, 打印机 = máy in."
+      }
+     },
+     {
+      "id": "b56-k2-c2",
+      "q": "寄 出 材料 以后， 他 怎么样？|jì chū cáiliào yǐhòu, tā zěnmeyàng?|Sau khi gửi hồ sơ, người này thế nào?",
+      "o": [
+       "晚上 睡 不 好|wǎnshang shuì bu hǎo",
+       "心里 很 放心|xīnlǐ hěn fàngxīn",
+       "忘 了 这 件 事|wàngle zhè jiàn shì"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 甚至晚上也睡不好.",
+       "n": [
+        "Ngày nào cũng kiểm tra hộp thư, cho thấy đang sốt ruột.",
+        "Dòng 5: 我每天都查邮箱."
+       ],
+       "g": "甚至…也… = thậm chí… cũng…."
+      }
+     },
+     {
+      "id": "b56-k2-c3",
+      "q": "学校 回信 说 什么？|xuéxiào huíxìn shuō shénme?|Trường hồi âm nói gì?",
+      "o": [
+       "请 他 去 考试|qǐng tā qù kǎoshì",
+       "请 他 再 寄 一 次 材料|qǐng tā zài jì yí cì cáiliào",
+       "不要 他 了|búyào tā le"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 学校终于回信了，请我下个月去考试.",
+       "n": [
+        "Bài không nói phải gửi lại.",
+        "Trường mời đến thi, không từ chối."
+       ],
+       "g": "回信 = hồi âm. 订票 = đặt vé."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "57": {
+  "texts": [
+   {
+    "id": "b57-k1",
+    "t": "Xin lỗi cậu",
+    "hz": "我想跟你道歉",
+    "lines": [
+     "A|抱歉， 这么 晚 来 打扰 你。 我 想 跟 你 道歉。|bàoqiàn, zhème wǎn lái dǎrǎo nǐ. wǒ xiǎng gēn nǐ dàoqiàn.|Xin lỗi, muộn thế này còn đến làm phiền cậu. Mình muốn xin lỗi cậu.",
+     "B|怎么 了？ 进来 说 吧。|zěnme le? jìnlai shuō ba.|Sao thế? Vào nhà nói đi.",
+     "A|昨天 我 答应 陪 你 去 医院， 可是 我 忘 了， 手机 也 关机 了。|zuótiān wǒ dāying péi nǐ qù yīyuàn, kěshì wǒ wàng le, shǒujī yě guānjī le.|Hôm qua mình nhận lời đi bệnh viện cùng cậu, nhưng mình quên mất, điện thoại cũng tắt.",
+     "B|我 等 了 你 半 个 小时， 后来 自己 去 了。|wǒ děngle nǐ bàn ge xiǎoshí, hòulái zìjǐ qù le.|Mình đợi cậu nửa tiếng, sau đó tự đi.",
+     "A|你 能 原谅 我 吗？|nǐ néng yuánliàng wǒ ma?|Cậu tha lỗi cho mình được không?",
+     "B|没事儿。 我 以为 你 不 想 去， 是 我 误会 你 了。|méishìr. wǒ yǐwéi nǐ bù xiǎng qù, shì wǒ wùhuì nǐ le.|Không sao. Mình tưởng cậu không muốn đi, là mình hiểu lầm cậu.",
+     "A|下次 我 一定 陪 你 去。|xiàcì wǒ yídìng péi nǐ qù.|Lần sau mình nhất định đi cùng cậu.",
+     "B|下 周 三 早上 八 点， 你 来 得 了 吗？ 来不及 的话， 我 就 自己 去。|xià zhōu sān zǎoshang bā diǎn, nǐ lái de liǎo ma? láibují dehuà, wǒ jiù zìjǐ qù.|Tám giờ sáng thứ tư tuần sau, cậu đến được không? Không kịp thì mình tự đi.",
+     "A|来得及！ 我 六 点 就 起床。|láidejí! wǒ liù diǎn jiù qǐchuáng.|Kịp mà! Sáu giờ mình đã dậy rồi.",
+     "B|好。 先 喝 杯 茶 吧， 别的 事 明天 再说。|hǎo. xiān hē bēi chá ba, biéde shì míngtiān zàishuō.|Được. Uống cốc trà đã, chuyện khác mai hãy nói."
+    ],
+    "qs": [
+     {
+      "id": "b57-k1-c1",
+      "q": "昨天 他 为什么 没 去 医院？|zuótiān tā wèishénme méi qù yīyuàn?|Hôm qua vì sao người này không đến bệnh viện?",
+      "o": [
+       "他 忘 了|tā wàng le",
+       "他 生病 了|tā shēngbìng le",
+       "他 不 想 去|tā bù xiǎng qù"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3: 可是我忘了，手机也关机了.",
+       "n": [
+        "Bài không nói người này ốm.",
+        "Đó là điều người kia hiểu lầm (dòng 6)."
+       ],
+       "g": "答应 = nhận lời. 陪 + người + 去 = đi cùng ai."
+      }
+     },
+     {
+      "id": "b57-k1-c2",
+      "q": "朋友 误会 了 什么？|péngyou wùhuìle shénme?|Người bạn hiểu lầm điều gì?",
+      "o": [
+       "以为 他 不 想 去|yǐwéi tā bù xiǎng qù",
+       "以为 他 生气 了|yǐwéi tā shēngqì le",
+       "以为 他 丢 了 手机|yǐwéi tā diūle shǒujī"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 我以为你不想去，是我误会你了.",
+       "n": [
+        "Bài không nói vậy.",
+        "Điện thoại tắt máy, không phải mất (dòng 3)."
+       ],
+       "g": "以为 = tưởng (nhưng không phải). 误会 = hiểu lầm."
+      }
+     },
+     {
+      "id": "b57-k1-c3",
+      "q": "他们 下次 什么 时候 去 医院？|tāmen xiàcì shénme shíhou qù yīyuàn?|Lần sau họ đi bệnh viện khi nào?",
+      "o": [
+       "下 周 三 早上|xià zhōu sān zǎoshang",
+       "明天 早上|míngtiān zǎoshang",
+       "下 周 三 晚上|xià zhōu sān wǎnshang"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8: 下周三早上八点.",
+       "n": [
+        "明天 ở dòng 10 là nói về chuyện khác.",
+        "Dòng 8: 早上八点."
+       ],
+       "g": "来得及 = kịp, 来不及 = không kịp. Động từ + 得了 = làm được: 来得了."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b57-k2",
+    "t": "Bác hàng xóm",
+    "hz": "对面的老师傅",
+    "lines": [
+     "|刚 搬 到 这里 的 时候， 我 一 个 人 也 不 认识。|gāng bān dào zhèlǐ de shíhou, wǒ yí ge rén yě bú rènshi.|Lúc mới chuyển đến đây, tôi không quen một ai.",
+     "|有 一 天 晚上， 有 人 敲 门， 是 住 在 对面 的 一 位 老 师傅。|yǒu yì tiān wǎnshang, yǒu rén qiāo mén, shì zhù zài duìmiàn de yí wèi lǎo shīfu.|Một buổi tối có người gõ cửa, là một bác thợ già ở nhà đối diện.",
+     "|他 很 有 礼貌 地 说： 麻烦 你 帮 我 看 一下儿 电脑， 可以 吗？|tā hěn yǒu lǐmào de shuō: máfan nǐ bāng wǒ kàn yíxiàr diànnǎo, kěyǐ ma?|Bác rất lịch sự nói: phiền cháu xem giúp bác cái máy tính, được không?",
+     "|我 没有 拒绝， 很 快 就 帮 他 弄 好 了。|wǒ méiyǒu jùjué, hěn kuài jiù bāng tā nòng hǎo le.|Tôi không từ chối, chẳng mấy chốc đã sửa xong giúp bác.",
+     "|为了 感谢 我， 他 送 给 我 一 盘 饺子。|wèile gǎnxiè wǒ, tā sòng gěi wǒ yì pán jiǎozi.|Để cảm ơn tôi, bác tặng tôi một đĩa sủi cảo.",
+     "|从 那 天 起， 我们 见面 都 打招呼， 也 常常 互相 帮忙。|cóng nà tiān qǐ, wǒmen jiànmiàn dōu dǎzhāohu, yě chángcháng hùxiāng bāngmáng.|Từ hôm đó, gặp nhau chúng tôi đều chào hỏi, cũng hay giúp đỡ lẫn nhau.",
+     "|老 师傅 既 热情 又 友好， 我 难过 的 时候， 他 总是 鼓励 我。|lǎo shīfu jì rèqíng yòu yǒuhǎo, wǒ nánguò de shíhou, tā zǒngshì gǔlì wǒ.|Bác vừa nhiệt tình vừa thân thiện, lúc tôi buồn bác luôn động viên tôi.",
+     "|他 说， 邻居 应该 相互 支持： 你 关心 对方， 对方 也 会 关心 你。|tā shuō, línjū yīnggāi xiānghù zhīchí: nǐ guānxīn duìfāng, duìfāng yě huì guānxīn nǐ.|Bác nói hàng xóm nên ủng hộ lẫn nhau: mình quan tâm người ta thì người ta cũng sẽ quan tâm mình."
+    ],
+    "qs": [
+     {
+      "id": "b57-k2-c1",
+      "q": "老 师傅 为什么 来 敲 门？|lǎo shīfu wèishénme lái qiāo mén?|Vì sao bác thợ già đến gõ cửa?",
+      "o": [
+       "电脑 有 问题|diànnǎo yǒu wèntí",
+       "要 送 饺子|yào sòng jiǎozi",
+       "想 认识 新 邻居|xiǎng rènshi xīn línjū"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3: 麻烦你帮我看一下儿电脑.",
+       "n": [
+        "Tặng sủi cảo là để cảm ơn, sau khi đã được giúp (dòng 5).",
+        "Bác nhờ xem máy tính, không phải đến làm quen."
+       ],
+       "g": "麻烦你… = phiền bạn… (nhờ lịch sự). 敲门 = gõ cửa."
+      }
+     },
+     {
+      "id": "b57-k2-c2",
+      "q": "老 师傅 是 一 个 怎么样 的 人？|lǎo shīfu shì yí ge zěnmeyàng de rén?|Bác thợ già là người thế nào?",
+      "o": [
+       "既 热情 又 友好|jì rèqíng yòu yǒuhǎo",
+       "不 喜欢 说话|bù xǐhuan shuōhuà",
+       "总是 很 难过|zǒngshì hěn nánguò"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7: 老师傅既热情又友好.",
+       "n": [
+        "Bác chào hỏi, động viên người kể.",
+        "Người buồn là người kể, còn bác động viên."
+       ],
+       "g": "既…又… = vừa… vừa…. 鼓励 = động viên."
+      }
+     },
+     {
+      "id": "b57-k2-c3",
+      "q": "他 认为 邻居 应该 怎么样？|tā rènwéi línjū yīnggāi zěnmeyàng?|Bác cho rằng hàng xóm nên thế nào?",
+      "o": [
+       "相互 支持|xiānghù zhīchí",
+       "不要 打扰 对方|búyào dǎrǎo duìfāng",
+       "每天 一起 吃饭|měitiān yìqǐ chīfàn"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8: 邻居应该相互支持.",
+       "n": [
+        "Bác nói nên quan tâm nhau, không phải tránh nhau.",
+        "Bài không nói vậy."
+       ],
+       "g": "互相 = 相互 = lẫn nhau, đứng trước động từ. 对方 = đối phương."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "58": {
+  "texts": [
+   {
+    "id": "b58-k1",
+    "t": "Hẹn nhau tụ họp",
+    "hz": "周六聚一聚",
+    "lines": [
+     "A|喂， 大明， 周 六 晚上 有 时间 吗？ 我 想 邀请 你 参加 一 个 聚会。|wèi, Dàmíng, zhōu liù wǎnshang yǒu shíjiān ma? wǒ xiǎng yāoqǐng nǐ cānjiā yí ge jùhuì.|Alô, Đại Minh, tối thứ bảy có rảnh không? Mình muốn mời cậu tham gia một buổi tụ họp.",
+     "B|有 什么 好 事？|yǒu shénme hǎo shì?|Có chuyện gì vui thế?",
+     "A|我 考 上 研究生 了， 想 跟 老 同学 聚 一 聚， 庆祝 一下儿。|wǒ kǎo shang yánjiūshēng le, xiǎng gēn lǎo tóngxué jù yi jù, qìngzhù yíxiàr.|Mình đỗ cao học rồi, muốn tụ tập với bạn học cũ, ăn mừng một chút.",
+     "B|祝贺 你！ 都 有 谁？|zhùhè nǐ! dōu yǒu shéi?|Chúc mừng cậu! Có những ai?",
+     "A|还有 小 李 和 他 女朋友， 他们 俩 下 个 月 结婚。|háiyǒu Xiǎo Lǐ hé tā nǚpéngyou, tāmen liǎ xià ge yuè jiéhūn.|Còn có Tiểu Lý và bạn gái cậu ấy, hai người tháng sau cưới.",
+     "B|真的 吗？ 他们 是 怎么 开始 的？|zhēnde ma? tāmen shì zěnme kāishǐ de?|Thật à? Họ bắt đầu thế nào?",
+     "A|第 一 次 约会， 小 李 在 雪 里 给 她 唱歌， 唱 了 半 个 小时。|dì yī cì yuēhuì, Xiǎo Lǐ zài xuě li gěi tā chànggē, chàngle bàn ge xiǎoshí.|Lần đầu hẹn hò, Tiểu Lý đứng dưới tuyết hát cho cô ấy nghe, hát nửa tiếng liền.",
+     "B|太 浪漫 了！ 那 我们 得 准备 红包 了。|tài làngmàn le! nà wǒmen děi zhǔnbèi hóngbāo le.|Lãng mạn quá! Thế thì chúng mình phải chuẩn bị phong bì mừng rồi.",
+     "A|在 哪儿 聚餐， 咱们 商量 一下儿 吧。|zài nǎr jùcān, zánmen shāngliang yíxiàr ba.|Liên hoan ở đâu, chúng mình bàn một chút đi.",
+     "B|去 学校 旁边 的 饭馆 吧， 现在 订 还 来得及。|qù xuéxiào pángbiān de fànguǎn ba, xiànzài dìng hái láidejí.|Đến quán ăn cạnh trường đi, bây giờ đặt vẫn kịp."
+    ],
+    "qs": [
+     {
+      "id": "b58-k1-c1",
+      "q": "他们 为什么 要 聚会？|tāmen wèishénme yào jùhuì?|Vì sao họ muốn tụ họp?",
+      "o": [
+       "他 考 上 研究生 了|tā kǎo shang yánjiūshēng le",
+       "小 李 要 出国|Xiǎo Lǐ yào chūguó",
+       "大明 过 生日|Dàmíng guò shēngrì"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3: 我考上研究生了，想…庆祝一下儿.",
+       "n": [
+        "Bài nói Tiểu Lý sắp cưới, không phải ra nước ngoài.",
+        "Bài không nhắc đến sinh nhật."
+       ],
+       "g": "考上 = thi đỗ vào. 庆祝 = ăn mừng, 祝贺 + người = chúc mừng ai."
+      }
+     },
+     {
+      "id": "b58-k1-c2",
+      "q": "小 李 第 一 次 约会 做 了 什么？|Xiǎo Lǐ dì yī cì yuēhuì zuòle shénme?|Lần đầu hẹn hò Tiểu Lý đã làm gì?",
+      "o": [
+       "唱歌|chànggē",
+       "送 红包|sòng hóngbāo",
+       "请客 吃饭|qǐngkè chīfàn"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7: 小李在雪里给她唱歌.",
+       "n": [
+        "红包 là tiền mừng cưới bạn bè chuẩn bị (dòng 8).",
+        "Bài không nói vậy."
+       ],
+       "g": "约会 = hẹn hò. 浪漫 = lãng mạn."
+      }
+     },
+     {
+      "id": "b58-k1-c3",
+      "q": "他们 要 在 哪儿 聚餐？|tāmen yào zài nǎr jùcān?|Họ sẽ liên hoan ở đâu?",
+      "o": [
+       "学校 旁边 的 饭馆|xuéxiào pángbiān de fànguǎn",
+       "小 李 家|Xiǎo Lǐ jiā",
+       "学校 的 食堂|xuéxiào de shítáng"
+      ],
+      "e": 9,
+      "x": {
+       "y": "Dòng 10: 去学校旁边的饭馆吧.",
+       "n": [
+        "Bài không nói đến nhà Tiểu Lý.",
+        "Dòng 10 nói quán ăn cạnh trường, không phải nhà ăn."
+       ],
+       "g": "聚餐 = ăn uống chung. 俩 = hai người (他们俩, không thêm 个)."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b58-k2",
+    "t": "Bạn cũ",
+    "hz": "老同学",
+    "lines": [
+     "|周 六 晚上， 我们 六 个 老 同学 聚 在 一起 吃饭。|zhōu liù wǎnshang, wǒmen liù ge lǎo tóngxué jù zài yìqǐ chīfàn.|Tối thứ bảy, sáu bạn học cũ chúng tôi tụ tập ăn cơm.",
+     "|大家 好久 没 联系 了， 但是 感情 还 像 以前 一样 好。|dàjiā hǎojiǔ méi liánxì le, dànshì gǎnqíng hái xiàng yǐqián yíyàng hǎo.|Mọi người lâu rồi không liên lạc, nhưng tình cảm vẫn tốt như xưa.",
+     "|我们 互相 交流， 谈 工作， 谈 学习， 也 谈 爱情。|wǒmen hùxiāng jiāoliú, tán gōngzuò, tán xuéxí, yě tán àiqíng.|Chúng tôi trò chuyện với nhau, nói về công việc, học hành, cả tình yêu nữa.",
+     "|大明 既 聪明 又 幽默， 他 讲 了 几 个 笑话， 大家 笑 得 饭 都 吃 不 下去 了。|Dàmíng jì cōngmíng yòu yōumò, tā jiǎngle jǐ ge xiàohua, dàjiā xiào de fàn dōu chī bu xiàqù le.|Đại Minh vừa thông minh vừa hài hước, cậu ấy kể mấy chuyện cười, mọi người cười đến không ăn nổi cơm.",
+     "|后来 我们 讨论 了 一 个 问题： 爱情 和 友情， 哪个 更 重要？|hòulái wǒmen tǎolùnle yí ge wèntí: àiqíng hé yǒuqíng, nǎge gèng zhòngyào?|Sau đó chúng tôi thảo luận một câu hỏi: tình yêu và tình bạn, cái nào quan trọng hơn?",
+     "|小 李 说： 爱情 像 酒， 友情 像 茶， 生活 里 都 需要。|Xiǎo Lǐ shuō: àiqíng xiàng jiǔ, yǒuqíng xiàng chá, shēnghuó li dōu xūyào.|Tiểu Lý nói: tình yêu như rượu, tình bạn như trà, cuộc sống cần cả hai.",
+     "|他 还 约 大家 下 个 月 去 他 的 新 家 做客。|tā hái yuē dàjiā xià ge yuè qù tā de xīn jiā zuòkè.|Cậu ấy còn hẹn mọi người tháng sau đến nhà mới của cậu ấy chơi.",
+     "|最后， 我们 一起 说： 祝 大家 健康 快乐， 为 我们 的 友谊 干杯！|zuìhòu, wǒmen yìqǐ shuō: zhù dàjiā jiànkāng kuàilè, wèi wǒmen de yǒuyì gānbēi!|Cuối cùng chúng tôi cùng nói: chúc mọi người mạnh khỏe vui vẻ, cạn ly vì tình bạn của chúng ta!"
+    ],
+    "qs": [
+     {
+      "id": "b58-k2-c1",
+      "q": "他们 现在 的 感情 怎么样？|tāmen xiànzài de gǎnqíng zěnmeyàng?|Tình cảm của họ bây giờ thế nào?",
+      "o": [
+       "跟 以前 一样 好|gēn yǐqián yíyàng hǎo",
+       "没有 以前 好|méiyǒu yǐqián hǎo",
+       "不 太 好|bú tài hǎo"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 感情还像以前一样好.",
+       "n": [
+        "Dòng 2 nói vẫn tốt như xưa.",
+        "Trái với dòng 2."
+       ],
+       "g": "像…一样 + tính từ = … như…. 联系 = liên lạc."
+      }
+     },
+     {
+      "id": "b58-k2-c2",
+      "q": "大家 为什么 笑？|dàjiā wèishénme xiào?|Vì sao mọi người cười?",
+      "o": [
+       "大明 讲 了 笑话|Dàmíng jiǎngle xiàohua",
+       "小 李 唱 了 歌|Xiǎo Lǐ chàngle gē",
+       "大明 喝 多 了|Dàmíng hē duō le"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 他讲了几个笑话，大家笑得饭都吃不下去了.",
+       "n": [
+        "Hát là chuyện buổi hẹn đầu tiên ở bài trước.",
+        "Bài không nói vậy."
+       ],
+       "g": "幽默 = hài hước. 笑得… = cười đến mức…."
+      }
+     },
+     {
+      "id": "b58-k2-c3",
+      "q": "小 李 认为 友情 像 什么？|Xiǎo Lǐ rènwéi yǒuqíng xiàng shénme?|Tiểu Lý cho rằng tình bạn giống gì?",
+      "o": [
+       "茶|chá",
+       "酒|jiǔ",
+       "水|shuǐ"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 爱情像酒，友情像茶.",
+       "n": [
+        "Rượu là tình yêu: 爱情像酒.",
+        "Bài không nhắc đến nước."
+       ],
+       "g": "友情, 友谊 = tình bạn. 为…干杯 = cạn ly vì…."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "59": {
+  "texts": [
+   {
+    "id": "b59-k1",
+    "t": "Trong bếp",
+    "hz": "好香啊",
+    "lines": [
+     "A|好 香 啊！ 你 在 做 什么？|hǎo xiāng a! nǐ zài zuò shénme?|Thơm quá! Cậu đang nấu gì đấy?",
+     "B|鱼 汤。 你 尝 一下儿， 味道 怎么样？|yú tāng. nǐ cháng yíxiàr, wèidào zěnmeyàng?|Canh cá. Cậu nếm thử đi, mùi vị thế nào?",
+     "A|很 鲜， 不过 有点儿 咸， 盐 放 多 了。|hěn xiān, búguò yǒudiǎnr xián, yán fàng duō le.|Rất ngọt nước, có điều hơi mặn, cho nhiều muối quá rồi.",
+     "B|那 再 加 一点儿 水。 西红柿 鸡蛋 呢？|nà zài jiā yìdiǎnr shuǐ. xīhóngshì jīdàn ne?|Thế cho thêm ít nước. Còn trứng cà chua?",
+     "A|有点儿 酸， 放 一点儿 糖 吧。 这个 红色 的 菜 辣 吗？|yǒudiǎnr suān, fàng yìdiǎnr táng ba. zhège hóngsè de cài là ma?|Hơi chua, cho ít đường đi. Món màu đỏ này có cay không?",
+     "B|辣 是 辣， 不过 很 好吃。 今天 有 十 来 个 人， 这些 馒头 够 不 够？|là shì là, búguò hěn hǎochī. jīntiān yǒu shí lái ge rén, zhèxiē mántou gòu bu gòu?|Cay thì cay, nhưng rất ngon. Hôm nay có khoảng mười mấy người, chỗ bánh bao này có đủ không?",
+     "A|不 够， 至少 要 二 十 个。 我 去 买 吧， 还 要 什么？|bú gòu, zhìshǎo yào èrshí ge. wǒ qù mǎi ba, hái yào shénme?|Không đủ, ít nhất phải hai mươi cái. Để mình đi mua, còn cần gì nữa?",
+     "B|再 买 一点儿 葡萄 和 酸奶。|zài mǎi yìdiǎnr pútao hé suānnǎi.|Mua thêm ít nho và sữa chua.",
+     "A|酒 呢？|jiǔ ne?|Còn rượu?",
+     "B|白酒 和 葡萄酒 都 有 了， 不 喝 酒 的 人 可以 喝 果汁。|báijiǔ hé pútaojiǔ dōu yǒu le, bù hē jiǔ de rén kěyǐ hē guǒzhī.|Rượu trắng và rượu vang đều có rồi, ai không uống rượu thì uống nước hoa quả."
+    ],
+    "qs": [
+     {
+      "id": "b59-k1-c1",
+      "q": "鱼 汤 的 味道 怎么样？|yú tāng de wèidào zěnmeyàng?|Canh cá có vị thế nào?",
+      "o": [
+       "很 鲜， 有点儿 咸|hěn xiān, yǒudiǎnr xián",
+       "很 鲜， 有点儿 酸|hěn xiān, yǒudiǎnr suān",
+       "太 辣 了|tài là le"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3: 很鲜，不过有点儿咸，盐放多了.",
+       "n": [
+        "Chua là món trứng cà chua (dòng 5).",
+        "Cay là món màu đỏ (dòng 6)."
+       ],
+       "g": "鲜 = tươi, ngọt nước. 咸 = mặn. 放多了 = cho nhiều quá."
+      }
+     },
+     {
+      "id": "b59-k1-c2",
+      "q": "馒头 至少 要 多少 个？|mántou zhìshǎo yào duōshao ge?|Ít nhất cần bao nhiêu cái bánh bao?",
+      "o": [
+       "二 十 个|èrshí ge",
+       "十 来 个|shí lái ge",
+       "八 个|bā ge"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7: 不够，至少要二十个.",
+       "n": [
+        "十来个 là số người (dòng 6).",
+        "Không ai nói con số này."
+       ],
+       "g": "至少 = ít nhất. 十来个 = khoảng mười mấy. 够 = đủ."
+      }
+     },
+     {
+      "id": "b59-k1-c3",
+      "q": "不 喝 酒 的 人 喝 什么？|bù hē jiǔ de rén hē shénme?|Người không uống rượu thì uống gì?",
+      "o": [
+       "果汁|guǒzhī",
+       "酸奶|suānnǎi",
+       "鱼 汤|yú tāng"
+      ],
+      "e": 9,
+      "x": {
+       "y": "Dòng 10: 不喝酒的人可以喝果汁.",
+       "n": [
+        "Sữa chua là thứ mua thêm, không được nói là để uống thay rượu.",
+        "Bài không nói vậy."
+       ],
+       "g": "白酒 = rượu trắng, 葡萄酒 = rượu vang, 果汁 = nước ép."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b59-k2",
+    "t": "Em trai thích đồ ngọt",
+    "hz": "弟弟爱吃甜的",
+    "lines": [
+     "|我 弟弟 最 爱 吃 甜 的 东西。|wǒ dìdi zuì ài chī tián de dōngxi.|Em trai tôi thích ăn đồ ngọt nhất.",
+     "|巧克力、 饼干、 汽水， 他 每天 至少 要 吃 一样。|qiǎokèlì, bǐnggān, qìshuǐ, tā měitiān zhìshǎo yào chī yíyàng.|Sô-cô-la, bánh quy, nước ngọt có ga, mỗi ngày nó phải ăn ít nhất một thứ.",
+     "|妈妈 说 甜 的 吃 多 了 对 牙 不 好， 可是 他 不 听。|māma shuō tián de chī duōle duì yá bù hǎo, kěshì tā bù tīng.|Mẹ nói ăn nhiều đồ ngọt không tốt cho răng, nhưng nó không nghe.",
+     "|上 个 月， 他 牙 疼 得 睡 不 着 觉， 只能 去 医院。|shàng ge yuè, tā yá téng de shuì bu zháo jiào, zhǐnéng qù yīyuàn.|Tháng trước, nó đau răng không ngủ được, đành phải đi bệnh viện.",
+     "|医生 给 他 的 药 特别 苦， 他 吃 一 口 就 哭 了。|yīshēng gěi tā de yào tèbié kǔ, tā chī yì kǒu jiù kū le.|Thuốc bác sĩ cho đắng vô cùng, nó uống một ngụm là khóc.",
+     "|医生 告诉 他， 要 少 喝 汽水， 做 菜 的 时候 油 和 盐 也 要 少 放。|yīshēng gàosu tā, yào shǎo hē qìshuǐ, zuò cài de shíhou yóu hé yán yě yào shǎo fàng.|Bác sĩ bảo nó phải uống ít nước ngọt, khi nấu ăn dầu và muối cũng phải cho ít.",
+     "|现在 他 早上 吃 馒头、 喝 牛奶， 晚上 吃 烤 鱼 和 水果。|xiànzài tā zǎoshang chī mántou, hē niúnǎi, wǎnshang chī kǎo yú hé shuǐguǒ.|Bây giờ buổi sáng nó ăn bánh bao, uống sữa, buổi tối ăn cá nướng và hoa quả.",
+     "|昨天 我 问 他 巧克力 是 什么 味， 他 笑 着 说： 我 快 忘 了。|zuótiān wǒ wèn tā qiǎokèlì shì shénme wèi, tā xiàozhe shuō: wǒ kuài wàng le.|Hôm qua tôi hỏi nó sô-cô-la có vị gì, nó cười bảo: em sắp quên rồi."
+    ],
+    "qs": [
+     {
+      "id": "b59-k2-c1",
+      "q": "弟弟 为什么 去 医院？|dìdi wèishénme qù yīyuàn?|Vì sao em trai phải đi bệnh viện?",
+      "o": [
+       "牙 疼|yá téng",
+       "眼睛 疼|yǎnjing téng",
+       "感冒 了|gǎnmào le"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 他牙疼得睡不着觉，只能去医院.",
+       "n": [
+        "Dòng 4 nói đau răng.",
+        "Bài không nói bị cảm."
+       ],
+       "g": "Tính từ/động từ + 得 + bổ ngữ: 疼得睡不着觉 = đau đến mức không ngủ được."
+      }
+     },
+     {
+      "id": "b59-k2-c2",
+      "q": "医生 让 弟弟 怎么 做？|yīshēng ràng dìdi zěnme zuò?|Bác sĩ bảo em trai làm gì?",
+      "o": [
+       "少 喝 汽水|shǎo hē qìshuǐ",
+       "多 喝 牛奶|duō hē niúnǎi",
+       "不 吃 早饭|bù chī zǎofàn"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 要少喝汽水，做菜的时候油和盐也要少放.",
+       "n": [
+        "Uống sữa là việc em tự đổi sau này (dòng 7), bác sĩ không dặn.",
+        "Bài nói buổi sáng em ăn bánh bao."
+       ],
+       "g": "少 + động từ = … ít đi. 油 = dầu, 盐 = muối."
+      }
+     },
+     {
+      "id": "b59-k2-c3",
+      "q": "现在 弟弟 晚上 吃 什么？|xiànzài dìdi wǎnshang chī shénme?|Bây giờ buổi tối em trai ăn gì?",
+      "o": [
+       "烤 鱼 和 水果|kǎo yú hé shuǐguǒ",
+       "馒头 和 牛奶|mántou hé niúnǎi",
+       "饼干 和 巧克力|bǐnggān hé qiǎokèlì"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7: 晚上吃烤鱼和水果.",
+       "n": [
+        "Đó là bữa sáng.",
+        "Đó là đồ trước đây hay ăn (dòng 2)."
+       ],
+       "g": "烤 = nướng. 味 = 味道 = vị."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "60": {
+  "texts": [
+   {
+    "id": "b60-k1",
+    "t": "Ở nhà hàng",
+    "hz": "在餐厅",
+    "lines": [
+     "A|您 好， 请问 还有 座位 吗？|nín hǎo, qǐngwèn háiyǒu zuòwèi ma?|Chào anh, cho hỏi còn chỗ ngồi không?",
+     "B|现在 顾客 太 多， 要 等 半 个 小时。|xiànzài gùkè tài duō, yào děng bàn ge xiǎoshí.|Bây giờ đông khách quá, phải đợi nửa tiếng ạ.",
+     "A|没关系， 我们 等。 这儿 有 什么 好吃 的 中餐？|méiguānxi, wǒmen děng. zhèr yǒu shénme hǎochī de zhōngcān?|Không sao, chúng tôi đợi. Ở đây có món Trung nào ngon?",
+     "B|我们 的 厨师 是 南京 人， 他 做 的 烤 鱼 很 有名。|wǒmen de chúshī shì Nánjīng rén, tā zuò de kǎo yú hěn yǒumíng.|Đầu bếp của chúng tôi là người Nam Kinh, món cá nướng anh ấy làm rất nổi tiếng.",
+     "A|那 来 一 份 烤 鱼， 一 份 饺子， 汤 你 随便 介绍 一 个 吧。|nà lái yí fèn kǎo yú, yí fèn jiǎozi, tāng nǐ suíbiàn jièshào yí ge ba.|Thế cho một phần cá nướng, một phần sủi cảo, canh thì anh cứ giới thiệu một món đi.",
+     "B|西红柿 鸡蛋 汤 怎么样？ 又 好 喝 又 便宜。|xīhóngshì jīdàn tāng zěnmeyàng? yòu hǎo hē yòu piányi.|Canh cà chua trứng nhé? Vừa ngon vừa rẻ.",
+     "A|行。 等 菜 来 了， 再 给 我们 两 碗 米饭。|xíng. děng cài lái le, zài gěi wǒmen liǎng wǎn mǐfàn.|Được. Đợi món lên rồi cho chúng tôi thêm hai bát cơm.",
+     "B|好 的， 请 这边 坐。|hǎo de, qǐng zhèbian zuò.|Vâng, mời ngồi bên này.",
+     "A|服务员， 结账！ 这 顿 晚餐 真 不错。|fúwùyuán, jiézhàng! zhè dùn wǎncān zhēn búcuò.|Anh ơi, tính tiền! Bữa tối này ngon thật.",
+     "B|谢谢！ 快 到 八 月 十 五 了， 这 是 送 您 的 月饼。|xièxie! kuài dào bā yuè shíwǔ le, zhè shì sòng nín de yuèbing.|Cảm ơn chị! Sắp đến rằm tháng Tám rồi, đây là bánh trung thu tặng chị."
+    ],
+    "qs": [
+     {
+      "id": "b60-k1-c1",
+      "q": "他们 为什么 要 等？|tāmen wèishénme yào děng?|Vì sao họ phải đợi?",
+      "o": [
+       "顾客 太 多|gùkè tài duō",
+       "厨师 还 没 来|chúshī hái méi lái",
+       "来 得 太 早|lái de tài zǎo"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 现在顾客太多，要等半个小时.",
+       "n": [
+        "Đầu bếp chỉ được nhắc khi giới thiệu món (dòng 4).",
+        "Lý do là đông khách."
+       ],
+       "g": "顾客 = khách hàng. 座位 = chỗ ngồi."
+      }
+     },
+     {
+      "id": "b60-k1-c2",
+      "q": "汤 是 谁 选 的？|tāng shì shéi xuǎn de?|Món canh do ai chọn?",
+      "o": [
+       "服务员|fúwùyuán",
+       "厨师|chúshī",
+       "顾客 自己|gùkè zìjǐ"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5 khách nhờ giới thiệu, dòng 6 nhân viên gợi ý canh cà chua trứng.",
+       "n": [
+        "Đầu bếp nổi tiếng món cá nướng, không chọn canh.",
+        "Khách nhờ giới thiệu: 你随便介绍一个吧."
+       ],
+       "g": "随便 = tùy ý. 来一份… = cho một phần… (gọi món)."
+      }
+     },
+     {
+      "id": "b60-k1-c3",
+      "q": "餐厅 送 给 他们 什么？|cāntīng sòng gěi tāmen shénme?|Nhà hàng tặng họ gì?",
+      "o": [
+       "月饼|yuèbing",
+       "茶叶|cháyè",
+       "米饭|mǐfàn"
+      ],
+      "e": 9,
+      "x": {
+       "y": "Dòng 10: 这是送您的月饼.",
+       "n": [
+        "Hội thoại không nhắc đến trà.",
+        "Cơm là món khách gọi (dòng 7)."
+       ],
+       "g": "结账 = tính tiền. 顿 là lượng từ cho bữa ăn: 一顿晚餐."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b60-k2",
+    "t": "Phố ẩm thực",
+    "hz": "美食街",
+    "lines": [
+     "|我 家 附近 有 一 座 老 楼， 楼下 是 一 条 美食 街。|wǒ jiā fùjìn yǒu yí zuò lǎo lóu, lóuxià shì yì tiáo měishí jiē.|Gần nhà tôi có một tòa nhà cũ, dưới tầng là một phố ẩm thực.",
+     "|早餐 我 一般 喝 一 杯 牛奶， 吃 两 片 面包。|zǎocān wǒ yìbān hē yì bēi niúnǎi, chī liǎng piàn miànbāo.|Bữa sáng tôi thường uống một cốc sữa, ăn hai lát bánh mì.",
+     "|午餐 时间 很 短， 我 就 随便 吃 一点儿 快餐。|wǔcān shíjiān hěn duǎn, wǒ jiù suíbiàn chī yìdiǎnr kuàicān.|Giờ ăn trưa rất ngắn, tôi ăn tạm ít đồ ăn nhanh.",
+     "|等到 周末， 我 才 有 时间 去 那 条 街 吃 小吃。|děngdào zhōumò, wǒ cái yǒu shíjiān qù nà tiáo jiē chī xiǎochī.|Đợi đến cuối tuần tôi mới có thời gian ra phố đó ăn quà vặt.",
+     "|那里 的 食物 很 丰富， 很 多 地方 的 小吃 都 能 吃 到。|nàlǐ de shíwù hěn fēngfù, hěn duō dìfang de xiǎochī dōu néng chī dào.|Đồ ăn ở đó rất phong phú, ăn được món vặt của nhiều nơi.",
+     "|路口 有 一 家 餐厅， 旁边 是 食品 店， 卖 茶叶 和 零食。|lùkǒu yǒu yì jiā cāntīng, pángbiān shì shípǐn diàn, mài cháyè hé língshí.|Ở đầu phố có một nhà hàng, bên cạnh là cửa hàng thực phẩm, bán trà và đồ ăn vặt.",
+     "|我 常 给 爸爸 买 茶叶， 给 自己 买 零食。|wǒ cháng gěi bàba mǎi cháyè, gěi zìjǐ mǎi língshí.|Tôi hay mua trà cho bố, mua đồ ăn vặt cho mình.",
+     "|大明 说： 零食 虽然 好吃， 但是 吃 多 了 就 吃 不 下 饭 了。|Dàmíng shuō: língshí suīrán hǎochī, dànshì chī duōle jiù chī bu xià fàn le.|Đại Minh nói: đồ ăn vặt tuy ngon nhưng ăn nhiều thì không ăn nổi cơm nữa."
+    ],
+    "qs": [
+     {
+      "id": "b60-k2-c1",
+      "q": "他 午餐 为什么 吃 快餐？|tā wǔcān wèishénme chī kuàicān?|Vì sao bữa trưa người này ăn đồ ăn nhanh?",
+      "o": [
+       "时间 很 短|shíjiān hěn duǎn",
+       "快餐 最 好吃|kuàicān zuì hǎochī",
+       "快餐 最 便宜|kuàicān zuì piányi"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3: 午餐时间很短，我就随便吃一点儿快餐.",
+       "n": [
+        "Bài không khen đồ ăn nhanh ngon.",
+        "Bài không nói về giá."
+       ],
+       "g": "早餐, 午餐, 晚餐 = bữa sáng, trưa, tối. 随便 = tùy tiện, qua loa."
+      }
+     },
+     {
+      "id": "b60-k2-c2",
+      "q": "他 什么 时候 去 美食 街？|tā shénme shíhou qù měishí jiē?|Người này đến phố ẩm thực khi nào?",
+      "o": [
+       "周末|zhōumò",
+       "每天 中午|měitiān zhōngwǔ",
+       "每天 早上|měitiān zǎoshang"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 等到周末，我才有时间去那条街.",
+       "n": [
+        "Buổi trưa chỉ ăn đồ ăn nhanh.",
+        "Buổi sáng uống sữa, ăn bánh mì."
+       ],
+       "g": "等到…才… = đợi đến… mới…."
+      }
+     },
+     {
+      "id": "b60-k2-c3",
+      "q": "他 给 爸爸 买 什么？|tā gěi bàba mǎi shénme?|Người này mua gì cho bố?",
+      "o": [
+       "茶叶|cháyè",
+       "零食|língshí",
+       "月饼|yuèbing"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7: 我常给爸爸买茶叶，给自己买零食.",
+       "n": [
+        "Đồ ăn vặt là mua cho mình.",
+        "Bài khóa này không nhắc đến bánh trung thu."
+       ],
+       "g": "零食 = đồ ăn vặt, 小吃 = món ăn vặt đặc sản ngoài phố, 食品 = thực phẩm."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "61": {
+  "texts": [
+   {
+    "id": "b61-k1",
+    "t": "Đi khám",
+    "hz": "看大夫",
+    "lines": [
+     "B|你 哪儿 不 舒服？|nǐ nǎr bù shūfu?|Cậu khó chịu ở đâu?",
+     "A|大夫， 我 头痛， 咳嗽 得 厉害， 鼻子 也 难受。|dàifu, wǒ tóutòng, késou de lìhai, bízi yě nánshòu.|Thưa bác sĩ, em đau đầu, ho dữ lắm, mũi cũng khó chịu.",
+     "B|什么 时候 开始 的？|shénme shíhou kāishǐ de?|Bắt đầu từ khi nào?",
+     "A|前天 晚上。 昨天 出 了 很 多 汗， 今天 肚子 也 有点儿 痛。|qiántiān wǎnshang. zuótiān chūle hěn duō hàn, jīntiān dùzi yě yǒudiǎnr tòng.|Từ tối hôm kia. Hôm qua ra nhiều mồ hôi, hôm nay bụng cũng hơi đau.",
+     "B|你 的 体温 有点儿 高。 你 吸 烟 吗？|nǐ de tǐwēn yǒudiǎnr gāo. nǐ xī yān ma?|Nhiệt độ của cậu hơi cao. Cậu có hút thuốc không?",
+     "A|偶尔 吸。 大夫， 我 的 病 严重 吗？|ǒu'ěr xī. dàifu, wǒ de bìng yánzhòng ma?|Thỉnh thoảng ạ. Bác sĩ ơi, bệnh của em có nặng không?",
+     "B|不 严重， 是 感冒。 先 去 打针， 再 吃 三 天 药， 这 几 天 别 吸 烟。|bù yánzhòng, shì gǎnmào. xiān qù dǎzhēn, zài chī sān tiān yào, zhè jǐ tiān bié xī yān.|Không nặng, bị cảm thôi. Đi tiêm trước, rồi uống thuốc ba ngày, mấy hôm này đừng hút thuốc.",
+     "A|我 最 怕 打针 了！|wǒ zuì pà dǎzhēn le!|Em sợ tiêm nhất!",
+     "B|没什么 好 怕 的， 护士 打针 一点儿 也 不 疼。 要是 还 咳， 就 及时 来 医院。|méishénme hǎo pà de, hùshi dǎzhēn yìdiǎnr yě bù téng. yàoshi hái ké, jiù jíshí lái yīyuàn.|Có gì mà sợ, y tá tiêm không đau chút nào đâu. Nếu vẫn còn ho thì đến bệnh viện kịp thời nhé."
+    ],
+    "qs": [
+     {
+      "id": "b61-k1-c1",
+      "q": "他 是 什么 时候 开始 不 舒服 的？|tā shì shénme shíhou kāishǐ bù shūfu de?|Người này bắt đầu khó chịu từ khi nào?",
+      "o": [
+       "前天 晚上|qiántiān wǎnshang",
+       "昨天 早上|zuótiān zǎoshang",
+       "今天 上午|jīntiān shàngwǔ"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 前天晚上.",
+       "n": [
+        "Hôm qua là lúc ra nhiều mồ hôi.",
+        "Hôm nay thêm đau bụng, không phải lúc bắt đầu."
+       ],
+       "g": "是…的 hỏi thời gian của việc đã xảy ra. 出汗 = ra mồ hôi."
+      }
+     },
+     {
+      "id": "b61-k1-c2",
+      "q": "大夫 让 他 怎么 做？|dàifu ràng tā zěnme zuò?|Bác sĩ bảo người này làm gì?",
+      "o": [
+       "打针、 吃 药|dǎzhēn, chī yào",
+       "马上 住院|mǎshàng zhùyuàn",
+       "多 吸 烟|duō xī yān"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7: 先去打针，再吃三天药.",
+       "n": [
+        "Bác sĩ nói bệnh không nặng.",
+        "Bác sĩ dặn đừng hút thuốc."
+       ],
+       "g": "先…，再… = trước tiên…, rồi…. 严重 = nghiêm trọng."
+      }
+     },
+     {
+      "id": "b61-k1-c3",
+      "q": "他 怕 什么？|tā pà shénme?|Người này sợ gì?",
+      "o": [
+       "打针|dǎzhēn",
+       "吃 药|chī yào",
+       "护士|hùshi"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8: 我最怕打针了.",
+       "n": [
+        "Bài không nói sợ uống thuốc.",
+        "Bác sĩ khen y tá tiêm không đau."
+       ],
+       "g": "没什么好…的 = chẳng có gì đáng…: 没什么好怕的."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b61-k2",
+    "t": "Khám sức khỏe",
+    "hz": "一次体检",
+    "lines": [
+     "|今天， 公司 让 我们 去 医院 体检。|jīntiān, gōngsī ràng wǒmen qù yīyuàn tǐjiǎn.|Hôm nay công ty cho chúng tôi đi bệnh viện khám sức khỏe.",
+     "|早上 不 能 吃饭， 也 不 能 喝 水， 先 看 体重， 再 抽 血。|zǎoshang bù néng chīfàn, yě bù néng hē shuǐ, xiān kàn tǐzhòng, zài chōu xiě.|Buổi sáng không được ăn, cũng không được uống nước, cân trước rồi lấy máu.",
+     "|我 怕 看见 血， 就 一直 看 着 窗 外。|wǒ pà kànjiàn xiě, jiù yìzhí kànzhe chuāng wài.|Tôi sợ nhìn thấy máu nên cứ nhìn ra ngoài cửa sổ.",
+     "|护士 笑 着 说： 别 紧张， 把 胳膊 放 在 这儿， 很 快 就 好。|hùshi xiàozhe shuō: bié jǐnzhāng, bǎ gēbo fàng zài zhèr, hěn kuài jiù hǎo.|Y tá cười nói: đừng căng thẳng, để cánh tay ở đây, xong ngay thôi.",
+     "|后来， 大夫 看 了 看 我 手 上 的 皮肤， 问 我 是 怎么 受伤 的。|hòulái, dàifu kànle kàn wǒ shǒu shang de pífū, wèn wǒ shì zěnme shòushāng de.|Sau đó bác sĩ xem da trên tay tôi, hỏi tôi bị thương thế nào.",
+     "|我 说 是 上 周 打 篮球 的 时候 弄 的， 已经 不 痛 了。|wǒ shuō shì shàng zhōu dǎ lánqiú de shíhou nòng de, yǐjīng bú tòng le.|Tôi nói là bị lúc chơi bóng rổ tuần trước, hết đau rồi.",
+     "|大夫 说 我 的 身体 没什么 大 问题， 就 是 有点儿 胖。|dàifu shuō wǒ de shēntǐ méishénme dà wèntí, jiù shì yǒudiǎnr pàng.|Bác sĩ nói sức khỏe tôi không có vấn đề gì lớn, chỉ là hơi béo.",
+     "|我 决定 从 明天 起， 每天 早上 都 去 跑步。|wǒ juédìng cóng míngtiān qǐ, měitiān zǎoshang dōu qù pǎobù.|Tôi quyết định từ mai sáng nào cũng đi chạy bộ."
+    ],
+    "qs": [
+     {
+      "id": "b61-k2-c1",
+      "q": "体检 的 早上 不 能 做 什么？|tǐjiǎn de zǎoshang bù néng zuò shénme?|Buổi sáng khám sức khỏe không được làm gì?",
+      "o": [
+       "吃饭、 喝 水|chīfàn, hē shuǐ",
+       "走路|zǒulù",
+       "说话|shuōhuà"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 早上不能吃饭，也不能喝水.",
+       "n": [
+        "Bài không cấm đi bộ.",
+        "Bài không nói vậy."
+       ],
+       "g": "体检 = khám sức khỏe. 抽血 = lấy máu. 体重 = cân nặng."
+      }
+     },
+     {
+      "id": "b61-k2-c2",
+      "q": "他 的 手 是 怎么 受伤 的？|tā de shǒu shì zěnme shòushāng de?|Tay người này bị thương thế nào?",
+      "o": [
+       "打 篮球 的 时候 弄 的|dǎ lánqiú de shíhou nòng de",
+       "跑步 的 时候 弄 的|pǎobù de shíhou nòng de",
+       "抽 血 的 时候 弄 的|chōu xiě de shíhou nòng de"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 是上周打篮球的时候弄的.",
+       "n": [
+        "Chạy bộ là việc định làm từ ngày mai.",
+        "Vết thương có từ tuần trước."
+       ],
+       "g": "受伤 = bị thương. 皮肤 = da."
+      }
+     },
+     {
+      "id": "b61-k2-c3",
+      "q": "大夫 说 他 的 身体 怎么样？|dàifu shuō tā de shēntǐ zěnmeyàng?|Bác sĩ nói sức khỏe người này thế nào?",
+      "o": [
+       "没什么 大 问题|méishénme dà wèntí",
+       "很 严重|hěn yánzhòng",
+       "太 瘦 了|tài shòu le"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7: 没什么大问题，就是有点儿胖.",
+       "n": [
+        "Dòng 7 nói ngược lại.",
+        "Bác sĩ nói hơi béo."
+       ],
+       "g": "就是 = chỉ là (nêu một điểm chưa tốt)."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "62": {
+  "texts": [
+   {
+    "id": "b62-k1",
+    "t": "Buồn ngủ chết đi được",
+    "hz": "困死了",
+    "lines": [
+     "A|都 十 点 了， 你 还 躺 着！ 快 起床 吧。|dōu shí diǎn le, nǐ hái tǎngzhe! kuài qǐchuáng ba.|Mười giờ rồi mà cậu vẫn còn nằm! Dậy mau đi.",
+     "B|让 我 再 睡 一会儿， 困 死 了。|ràng wǒ zài shuì yíhuìr, kùn sǐ le.|Cho mình ngủ thêm lát nữa, buồn ngủ chết đi được.",
+     "A|昨天 晚上 又 玩儿 手机 了 吧？|zuótiān wǎnshang yòu wánr shǒujī le ba?|Tối qua lại nghịch điện thoại đúng không?",
+     "B|是 啊， 夜 里 两 点 才 睡， 现在 全身 没有 力气。|shì a, yè li liǎng diǎn cái shuì, xiànzài quánshēn méiyǒu lìqi.|Ừ, hai giờ đêm mới ngủ, giờ cả người không có sức.",
+     "A|你 这样， 身体 会 受不了 的。|nǐ zhèyàng, shēntǐ huì shòubuliǎo de.|Cậu cứ thế này, cơ thể sẽ không chịu nổi đâu.",
+     "B|我 也 知道 坏处 很 多， 可是 手机 太 好玩儿 了。|wǒ yě zhīdào huàichù hěn duō, kěshì shǒujī tài hǎowánr le.|Mình cũng biết nhiều tác hại, nhưng điện thoại vui quá.",
+     "A|从 今天 起， 晚上 十 一 点 我 准时 提醒 你 睡觉， 好 让 你 养成 好 习惯。|cóng jīntiān qǐ, wǎnshang shíyī diǎn wǒ zhǔnshí tíxǐng nǐ shuìjiào, hǎo ràng nǐ yǎngchéng hǎo xíguàn.|Từ hôm nay, mười một giờ tối mình sẽ nhắc cậu đi ngủ đúng giờ, để cậu tập được thói quen tốt.",
+     "B|好 吧。 那 早晨 呢？|hǎo ba. nà zǎochen ne?|Thôi được. Thế còn buổi sáng?",
+     "A|七 点 跟 我 去 跑步， 出 一 身 汗， 特别 舒服。|qī diǎn gēn wǒ qù pǎobù, chū yì shēn hàn, tèbié shūfu.|Bảy giờ đi chạy với mình, ra một trận mồ hôi, cực kỳ dễ chịu.",
+     "B|七 点？ 你 想 累 死 我 啊！|qī diǎn? nǐ xiǎng lèi sǐ wǒ a!|Bảy giờ á? Cậu muốn mình mệt chết à!"
+    ],
+    "qs": [
+     {
+      "id": "b62-k1-c1",
+      "q": "昨天 他 几 点 睡觉？|zuótiān tā jǐ diǎn shuìjiào?|Hôm qua người này ngủ lúc mấy giờ?",
+      "o": [
+       "夜 里 两 点|yè li liǎng diǎn",
+       "晚上 十 点|wǎnshang shí diǎn",
+       "晚上 十 一 点|wǎnshang shíyī diǎn"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 夜里两点才睡.",
+       "n": [
+        "Mười giờ là lúc nói chuyện, buổi sáng.",
+        "Đó là giờ bạn sẽ nhắc đi ngủ từ hôm nay."
+       ],
+       "g": "才 = mãi mới (muộn). 夜里 = ban đêm."
+      }
+     },
+     {
+      "id": "b62-k1-c2",
+      "q": "朋友 要 怎么 帮 他？|péngyou yào zěnme bāng tā?|Người bạn sẽ giúp thế nào?",
+      "o": [
+       "晚上 提醒 他 睡觉|wǎnshang tíxǐng tā shuìjiào",
+       "早上 帮 他 做饭|zǎoshang bāng tā zuòfàn",
+       "拿 走 他 的 手机|ná zǒu tā de shǒujī"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7: 晚上十一点我准时提醒你睡觉.",
+       "n": [
+        "Bài không nói nấu ăn.",
+        "Bạn chỉ nhắc nhở, không lấy điện thoại."
+       ],
+       "g": "…，好… = để… (mục đích): 好让你养成好习惯."
+      }
+     },
+     {
+      "id": "b62-k1-c3",
+      "q": "他 觉得 七 点 跑步 怎么样？|tā juéde qī diǎn pǎobù zěnmeyàng?|Người này thấy chạy bộ lúc bảy giờ thế nào?",
+      "o": [
+       "太 累 了|tài lèi le",
+       "很 舒服|hěn shūfu",
+       "太 晚 了|tài wǎn le"
+      ],
+      "e": 9,
+      "x": {
+       "y": "Dòng 10: 你想累死我啊.",
+       "n": [
+        "Đó là lời người bạn (dòng 9).",
+        "Anh ấy thấy sớm và mệt."
+       ],
+       "g": "Tính từ + 死了: … chết đi được. 一身汗 = mồ hôi khắp người (身 làm lượng từ)."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b62-k2",
+    "t": "Thói quen của ông",
+    "hz": "爷爷的习惯",
+    "lines": [
+     "|爷爷 今年 八 十 岁 了， 身体 还 很 健康。|yéye jīnnián bāshí suì le, shēntǐ hái hěn jiànkāng.|Ông tôi năm nay tám mươi tuổi, sức khỏe vẫn tốt.",
+     "|他 早晨 六 点 就 醒， 晚上 九 点 按时 睡觉， 每天 都 这样。|tā zǎochen liù diǎn jiù xǐng, wǎnshang jiǔ diǎn ànshí shuìjiào, měitiān dōu zhèyàng.|Sáng sáu giờ ông đã dậy, tối chín giờ đi ngủ đúng giờ, ngày nào cũng thế.",
+     "|他 说 人 不 能 懒， 多 运动 对 身体 有 很 多 好处。|tā shuō rén bù néng lǎn, duō yùndòng duì shēntǐ yǒu hěn duō hǎochù.|Ông nói con người không được lười, vận động nhiều có rất nhiều lợi ích cho sức khỏe.",
+     "|年轻 的 时候， 爷爷 每天 吸 烟， 夜晚 常常 咳嗽。|niánqīng de shíhou, yéye měitiān xī yān, yèwǎn chángcháng késou.|Hồi trẻ ngày nào ông cũng hút thuốc, ban đêm hay ho.",
+     "|大夫 告诉 他： 吸 烟 会 让 生命 变 短， 还 可能 会 死， 要 远离 烟。|dàifu gàosu tā: xī yān huì ràng shēngmìng biàn duǎn, hái kěnéng huì sǐ, yào yuǎnlí yān.|Bác sĩ bảo ông: hút thuốc làm tuổi thọ ngắn lại, còn có thể chết, phải tránh xa thuốc lá.",
+     "|爷爷 先 减少 吸 烟， 再 慢 慢 戒 烟， 用 了 半年 时间。|yéye xiān jiǎnshǎo xī yān, zài mànmàn jiè yān, yòngle bànnián shíjiān.|Ông hút ít đi trước, rồi cai dần, mất nửa năm.",
+     "|后来 他 的 咳嗽 减轻 了， 体重 也 减 了 五 公斤。|hòulái tā de késou jiǎnqīng le, tǐzhòng yě jiǎnle wǔ gōngjīn.|Sau đó ông đỡ ho, cân nặng cũng giảm năm cân.",
+     "|现在 我们 家里 禁止 吸 烟， 爸爸 想 吸 也 只能 去 外面。|xiànzài wǒmen jiālǐ jìnzhǐ xī yān, bàba xiǎng xī yě zhǐnéng qù wàimiàn.|Bây giờ nhà tôi cấm hút thuốc, bố muốn hút cũng chỉ có thể ra ngoài.",
+     "|每天 晚上 我 都 给 爷爷 打电话， 最后 总是 说： 爷爷， 晚安！|měitiān wǎnshang wǒ dōu gěi yéye dǎdiànhuà, zuìhòu zǒngshì shuō: yéye, wǎn'ān!|Tối nào tôi cũng gọi điện cho ông, cuối cùng luôn nói: ông ơi, chúc ông ngủ ngon!"
+    ],
+    "qs": [
+     {
+      "id": "b62-k2-c1",
+      "q": "爷爷 每天 几 点 起床？|yéye měitiān jǐ diǎn qǐchuáng?|Hằng ngày mấy giờ ông thức dậy?",
+      "o": [
+       "早晨 六 点|zǎochen liù diǎn",
+       "早晨 九 点|zǎochen jiǔ diǎn",
+       "早晨 七 点|zǎochen qī diǎn"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 他早晨六点就醒.",
+       "n": [
+        "Chín giờ là giờ đi ngủ buổi tối.",
+        "Bài không nói bảy giờ."
+       ],
+       "g": "就 = đã (sớm). 按时 = đúng giờ."
+      }
+     },
+     {
+      "id": "b62-k2-c2",
+      "q": "爷爷 以前 为什么 常常 咳嗽？|yéye yǐqián wèishénme chángcháng késou?|Trước đây vì sao ông hay ho?",
+      "o": [
+       "因为 吸 烟|yīnwèi xī yān",
+       "因为 感冒|yīnwèi gǎnmào",
+       "因为 天气 冷|yīnwèi tiānqì lěng"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 爷爷每天吸烟，夜晚常常咳嗽.",
+       "n": [
+        "Bài không nói bị cảm.",
+        "Bài không nhắc đến thời tiết."
+       ],
+       "g": "吸烟 = hút thuốc, 戒烟 = cai thuốc. 夜晚 = ban đêm."
+      }
+     },
+     {
+      "id": "b62-k2-c3",
+      "q": "爷爷 是 怎么 戒 烟 的？|yéye shì zěnme jiè yān de?|Ông cai thuốc thế nào?",
+      "o": [
+       "先 减少， 再 慢 慢 戒|xiān jiǎnshǎo, zài mànmàn jiè",
+       "一 天 就 戒 了|yì tiān jiù jiè le",
+       "吃 药 戒 的|chī yào jiè de"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 先减少吸烟，再慢慢戒烟，用了半年时间.",
+       "n": [
+        "Bài nói mất nửa năm.",
+        "Bài không nói dùng thuốc."
+       ],
+       "g": "减少 = giảm (số lượng), 减轻 = đỡ, nhẹ bớt, 减 = giảm."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "63": {
+  "texts": [
+   {
+    "id": "b63-k1",
+    "t": "Công việc mới",
+    "hz": "新工作怎么样",
+    "lines": [
+     "A|听说 你 找到 工作 了？ 是 什么 单位？|tīngshuō nǐ zhǎodào gōngzuò le? shì shénme dānwèi?|Nghe nói cậu tìm được việc rồi? Đơn vị nào thế?",
+     "B|一 家 工厂， 我 在 厂 里 的 办公室 工作， 负责 安排 会议。|yì jiā gōngchǎng, wǒ zài chǎng li de bàngōngshì gōngzuò, fùzé ānpái huìyì.|Một nhà máy, mình làm ở văn phòng trong xưởng, phụ trách sắp xếp các cuộc họp.",
+     "A|工资 高 吗？|gōngzī gāo ma?|Lương có cao không?",
+     "B|不 太 高， 不过 过年 的 时候 有 奖金。|bú tài gāo, búguò guònián de shíhou yǒu jiǎngjīn.|Không cao lắm, có điều dịp Tết có tiền thưởng.",
+     "A|要 加班 吗？|yào jiābān ma?|Có phải tăng ca không?",
+     "B|任务 多 的 时候 要 加班， 部门 负责人 还 常 让 我 出差。|rènwu duō de shíhou yào jiābān, bùmén fùzérén hái cháng ràng wǒ chūchāi.|Lúc nhiều nhiệm vụ thì phải, người phụ trách bộ phận còn hay cử mình đi công tác.",
+     "A|既然 这么 累， 你 就 换 一 个 工作 吧。|jìrán zhème lèi, nǐ jiù huàn yí ge gōngzuò ba.|Đã mệt như vậy thì cậu đổi việc khác đi.",
+     "B|我 不 想 换。 在 学习 方面， 这里 的 机会 很 多， 同事 也 都 很 友好。|wǒ bù xiǎng huàn. zài xuéxí fāngmiàn, zhèlǐ de jīhuì hěn duō, tóngshì yě dōu hěn yǒuhǎo.|Mình không muốn đổi. Về mặt học hỏi thì ở đây có nhiều cơ hội, đồng nghiệp cũng đều thân thiện.",
+     "A|那 就 努力 干 吧！ 下次 来 北京 出差， 别 忘 了 找 我。|nà jiù nǔlì gàn ba! xiàcì lái Běijīng chūchāi, bié wàngle zhǎo wǒ.|Thế thì cố gắng làm nhé! Lần sau đến Bắc Kinh công tác, đừng quên tìm mình."
+    ],
+    "qs": [
+     {
+      "id": "b63-k1-c1",
+      "q": "他 在 新 单位 负责 什么？|tā zài xīn dānwèi fùzé shénme?|Ở đơn vị mới người này phụ trách việc gì?",
+      "o": [
+       "安排 会议|ānpái huìyì",
+       "办理 证件|bànlǐ zhèngjiàn",
+       "开车|kāichē"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 负责安排会议.",
+       "n": [
+        "Bài không nói làm giấy tờ.",
+        "Bài không nói lái xe."
+       ],
+       "g": "负责 + động từ = phụ trách làm gì. 单位 = đơn vị, cơ quan."
+      }
+     },
+     {
+      "id": "b63-k1-c2",
+      "q": "什么 时候 有 奖金？|shénme shíhou yǒu jiǎngjīn?|Khi nào có tiền thưởng?",
+      "o": [
+       "过年 的 时候|guònián de shíhou",
+       "每 个 月|měi ge yuè",
+       "出差 的 时候|chūchāi de shíhou"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 过年的时候有奖金.",
+       "n": [
+        "Dòng 4 chỉ nói dịp Tết.",
+        "Đi công tác là một phần công việc, không gắn với tiền thưởng."
+       ],
+       "g": "工资 = lương, 奖金 = tiền thưởng."
+      }
+     },
+     {
+      "id": "b63-k1-c3",
+      "q": "他 为什么 不 想 换 工作？|tā wèishénme bù xiǎng huàn gōngzuò?|Vì sao người này không muốn đổi việc?",
+      "o": [
+       "学习 的 机会 多|xuéxí de jīhuì duō",
+       "工资 很 高|gōngzī hěn gāo",
+       "不用 加班|búyòng jiābān"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8: 在学习方面，这里的机会很多.",
+       "n": [
+        "Dòng 4 nói lương không cao lắm.",
+        "Dòng 6 nói nhiều việc thì phải tăng ca."
+       ],
+       "g": "既然…，就… = đã… thì…. 在…方面 = về mặt…."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b63-k2",
+    "t": "Nghề của mọi người trong nhà",
+    "hz": "我家人的职业",
+    "lines": [
+     "|我 家 每 个 人 的 职业 都 不 一样。|wǒ jiā měi ge rén de zhíyè dōu bù yíyàng.|Mỗi người trong nhà tôi làm một nghề khác nhau.",
+     "|爸爸 是 律师， 每天 办公 到 很 晚。|bàba shì lǜshī, měitiān bàngōng dào hěn wǎn.|Bố là luật sư, ngày nào cũng làm việc đến khuya.",
+     "|妈妈 是 警察， 每天 都 有 很 多 人 找 她 办理 证件。|māma shì jǐngchá, měitiān dōu yǒu hěn duō rén zhǎo tā bànlǐ zhèngjiàn.|Mẹ là cảnh sát, ngày nào cũng có nhiều người tìm mẹ làm giấy tờ.",
+     "|哥哥 以前 是 公园 的 售票员， 收入 不 高。|gēge yǐqián shì gōngyuán de shòupiàoyuán, shōurù bù gāo.|Anh trai trước đây bán vé ở công viên, thu nhập không cao.",
+     "|后来 他 努力 学习 外语， 成为 一 名 导游。|hòulái tā nǔlì xuéxí wàiyǔ, chéngwéi yì míng dǎoyóu.|Sau đó anh chăm chỉ học ngoại ngữ, trở thành hướng dẫn viên.",
+     "|这个 工作 很 累， 但是 能 去 很 多 地方， 使 他 非常 快乐。|zhège gōngzuò hěn lèi, dànshì néng qù hěn duō dìfang, shǐ tā fēicháng kuàilè.|Công việc này mệt nhưng được đi nhiều nơi, khiến anh rất vui.",
+     "|我 还是 学生， 放假 的 时候 在 一 家 饭馆 打工。|wǒ háishi xuésheng, fàngjià de shíhou zài yì jiā fànguǎn dǎgōng.|Tôi vẫn là sinh viên, kỳ nghỉ thì làm thêm ở một quán ăn.",
+     "|在 饭馆 干活儿， 使 我 懂得 了 钱 来 得 不 容易。|zài fànguǎn gànhuór, shǐ wǒ dǒngdele qián lái de bù róngyì.|Làm việc ở quán ăn khiến tôi hiểu ra đồng tiền kiếm được không dễ.",
+     "|爷爷 常 说： 既然 选择 了 一 个 职业， 就 要 努力， 帮 别人 办事， 要 让 人 放心。|yéye cháng shuō: jìrán xuǎnzéle yí ge zhíyè, jiù yào nǔlì, bāng biéren bànshì, yào ràng rén fàngxīn.|Ông hay nói: đã chọn một nghề thì phải cố gắng; làm việc giúp người khác thì phải để người ta yên tâm."
+    ],
+    "qs": [
+     {
+      "id": "b63-k2-c1",
+      "q": "谁 的 工作 是 帮 人 办理 证件？|shéi de gōngzuò shì bāng rén bànlǐ zhèngjiàn?|Ai làm công việc giúp người ta làm giấy tờ?",
+      "o": [
+       "妈妈|māma",
+       "爸爸|bàba",
+       "哥哥|gēge"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3: 妈妈是警察，每天都有很多人找她办理证件.",
+       "n": [
+        "Bố là luật sư.",
+        "Anh trai là hướng dẫn viên."
+       ],
+       "g": "办理 = làm (thủ tục). 职业 = nghề nghiệp."
+      }
+     },
+     {
+      "id": "b63-k2-c2",
+      "q": "哥哥 现在 做 什么 工作？|gēge xiànzài zuò shénme gōngzuò?|Bây giờ anh trai làm nghề gì?",
+      "o": [
+       "导游|dǎoyóu",
+       "售票员|shòupiàoyuán",
+       "律师|lǜshī"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 后来他努力学习外语，成为一名导游.",
+       "n": [
+        "Đó là việc trước đây (dòng 4).",
+        "Luật sư là bố."
+       ],
+       "g": "售票员 = nhân viên bán vé, 导游 = hướng dẫn viên. 收入 = thu nhập."
+      }
+     },
+     {
+      "id": "b63-k2-c3",
+      "q": "打工 使 他 懂得 了 什么？|dǎgōng shǐ tā dǒngdele shénme?|Làm thêm giúp người này hiểu ra điều gì?",
+      "o": [
+       "钱 来 得 不 容易|qián lái de bù róngyì",
+       "学 外语 不 容易|xué wàiyǔ bù róngyì",
+       "做 菜 很 简单|zuò cài hěn jiǎndān"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8: 使我懂得了钱来得不容易.",
+       "n": [
+        "Học ngoại ngữ là chuyện của anh trai.",
+        "Bài không nói vậy."
+       ],
+       "g": "使 + người + động từ/tính từ = khiến ai…."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "64": {
+  "texts": [
+   {
+    "id": "b64-k1",
+    "t": "Lần thất bại này",
+    "hz": "这次失败了",
+    "lines": [
+     "A|经理， 这 次 的 任务 失败 了， 是 我 的 责任。|jīnglǐ, zhè cì de rènwu shībài le, shì wǒ de zérèn.|Thưa giám đốc, nhiệm vụ lần này thất bại rồi, là trách nhiệm của em.",
+     "B|我 不 想 批评 你。 你 觉得 问题 在 哪儿？|wǒ bù xiǎng pīpíng nǐ. nǐ juéde wèntí zài nǎr?|Tôi không muốn phê bình cậu. Cậu thấy vấn đề ở đâu?",
+     "A|我 的 经验 太 少， 在 管理 方面， 能力 也 比较 差。|wǒ de jīngyàn tài shǎo, zài guǎnlǐ fāngmiàn, nénglì yě bǐjiào chà.|Kinh nghiệm của em quá ít, về mặt quản lý năng lực cũng khá kém.",
+     "B|谁 都 有 第 一 次。 拿 我 来 说， 刚 工作 的 时候 也 失败 过 很 多 次。|shéi dōu yǒu dì yī cì. ná wǒ lái shuō, gāng gōngzuò de shíhou yě shībàiguo hěn duō cì.|Ai cũng có lần đầu. Lấy tôi làm ví dụ, hồi mới đi làm cũng thất bại rất nhiều lần.",
+     "A|那 您 后来 是 怎么 成功 的？|nà nín hòulái shì zěnme chénggōng de?|Thế về sau anh thành công bằng cách nào ạ?",
+     "B|每 次 失败 以后， 我 都 认真 总结。 经验 是 慢 慢 积累 的。|měi cì shībài yǐhòu, wǒ dōu rènzhēn zǒngjié. jīngyàn shì mànmàn jīlěi de.|Sau mỗi lần thất bại tôi đều tổng kết kỹ. Kinh nghiệm là tích lũy dần dần.",
+     "A|现在 竞争 这么 大， 我 的 压力 也 很 大。|xiànzài jìngzhēng zhème dà, wǒ de yālì yě hěn dà.|Bây giờ cạnh tranh gay gắt thế này, em áp lực lắm.",
+     "B|有 压力 不 是 坏 事， 它 能 起到 好 的 作用， 使 你 更 努力。|yǒu yālì bú shì huài shì, tā néng qǐdào hǎo de zuòyòng, shǐ nǐ gèng nǔlì.|Có áp lực không phải chuyện xấu, nó có thể có tác dụng tốt, khiến cậu cố gắng hơn.",
+     "A|谢谢 经理！ 下 一 次 机会， 我 一定 不 会 错过。|xièxie jīnglǐ! xià yí cì jīhuì, wǒ yídìng bú huì cuòguò.|Cảm ơn giám đốc! Cơ hội lần sau em nhất định không bỏ lỡ."
+    ],
+    "qs": [
+     {
+      "id": "b64-k1-c1",
+      "q": "他 认为 这 次 为什么 失败？|tā rènwéi zhè cì wèishénme shībài?|Người này cho rằng lần này thất bại vì sao?",
+      "o": [
+       "经验 太 少|jīngyàn tài shǎo",
+       "时间 太 短|shíjiān tài duǎn",
+       "经理 不 帮忙|jīnglǐ bù bāngmáng"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3: 我的经验太少…能力也比较差.",
+       "n": [
+        "Bài không nói về thời gian.",
+        "Người này nhận trách nhiệm về mình."
+       ],
+       "g": "经验 = kinh nghiệm. 能力 = năng lực. 责任 = trách nhiệm."
+      }
+     },
+     {
+      "id": "b64-k1-c2",
+      "q": "经理 刚 工作 的 时候 怎么样？|jīnglǐ gāng gōngzuò de shíhou zěnmeyàng?|Hồi mới đi làm giám đốc thế nào?",
+      "o": [
+       "也 失败 过|yě shībàiguo",
+       "马上 就 成功 了|mǎshàng jiù chénggōng le",
+       "没有 压力|méiyǒu yālì"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 拿我来说，刚工作的时候也失败过很多次.",
+       "n": [
+        "Dòng 4 nói thất bại nhiều lần.",
+        "Bài không nói vậy."
+       ],
+       "g": "拿…来说 = lấy… làm ví dụ."
+      }
+     },
+     {
+      "id": "b64-k1-c3",
+      "q": "经理 觉得 压力 怎么样？|jīnglǐ juéde yālì zěnmeyàng?|Giám đốc thấy áp lực thế nào?",
+      "o": [
+       "能 使 人 更 努力|néng shǐ rén gèng nǔlì",
+       "对 身体 不 好|duì shēntǐ bù hǎo",
+       "是 一 件 坏 事|shì yí jiàn huài shì"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8: 它能起到好的作用，使你更努力.",
+       "n": [
+        "Bài không nói về sức khỏe.",
+        "Dòng 8: 有压力不是坏事."
+       ],
+       "g": "起到…作用 = có tác dụng…. 使 = khiến."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b64-k2",
+    "t": "Bác thợ Lý",
+    "hz": "李师傅",
+    "lines": [
+     "|李 师傅 在 工厂 工作 三 十 年 了， 技术 特别 好。|Lǐ shīfu zài gōngchǎng gōngzuò sānshí nián le, jìshù tèbié hǎo.|Bác thợ Lý làm ở nhà máy ba mươi năm rồi, tay nghề rất giỏi.",
+     "|很 多 年轻 人 跟 他 学习， 从 他 那里 获取 了 很 多 有用 的 知识。|hěn duō niánqīng rén gēn tā xuéxí, cóng tā nàlǐ huòqǔle hěn duō yǒuyòng de zhīshi.|Nhiều người trẻ học bác, thu nhận được từ bác nhiều kiến thức hữu ích.",
+     "|他 的 要求 很 严格， 拿 时间 来 说， 晚 来 一 分钟 他 都 会 批评。|tā de yāoqiú hěn yángé, ná shíjiān lái shuō, wǎn lái yì fēnzhōng tā dōu huì pīpíng.|Yêu cầu của bác rất nghiêm, lấy chuyện giờ giấc mà nói, đến muộn một phút bác cũng phê bình.",
+     "|但是， 谁 做 得 好， 他 也 会 马上 表扬。|dànshì, shéi zuò de hǎo, tā yě huì mǎshàng biǎoyáng.|Nhưng ai làm tốt bác cũng khen ngay.",
+     "|这个 方法 效果 很 好， 他 教 过 的 人 都 达到 了 厂 里 的 要求。|zhège fāngfǎ xiàoguǒ hěn hǎo, tā jiāoguo de rén dōu dádàole chǎng li de yāoqiú.|Cách này rất hiệu quả, những người bác dạy đều đạt yêu cầu của xưởng.",
+     "|今年， 他们 在 比赛 中 取得 了 第 一 名， 还 获得 了 一 万 块 奖金。|jīnnián, tāmen zài bǐsài zhōng qǔdéle dì yī míng, hái huòdéle yí wàn kuài jiǎngjīn.|Năm nay họ giành giải nhất trong cuộc thi, còn được một vạn tệ tiền thưởng.",
+     "|大家 都 说 李 师傅 是 最 优秀 的 老师。|dàjiā dōu shuō Lǐ shīfu shì zuì yōuxiù de lǎoshī.|Mọi người đều nói bác Lý là người thầy xuất sắc nhất.",
+     "|李 师傅 说： 我 的 经历 很 简单， 三 十 年 只 做 了 一 件 事。|Lǐ shīfu shuō: wǒ de jīnglì hěn jiǎndān, sānshí nián zhǐ zuòle yí jiàn shì.|Bác Lý nói: trải nghiệm của tôi rất đơn giản, ba mươi năm chỉ làm một việc."
+    ],
+    "qs": [
+     {
+      "id": "b64-k2-c1",
+      "q": "年轻 人 来 晚 了， 李 师傅 会 怎么样？|niánqīng rén lái wǎn le, Lǐ shīfu huì zěnmeyàng?|Người trẻ đến muộn thì bác Lý sẽ thế nào?",
+      "o": [
+       "批评 他们|pīpíng tāmen",
+       "表扬 他们|biǎoyáng tāmen",
+       "不 让 他们 干活儿|bú ràng tāmen gànhuór"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3: 晚来一分钟他都会批评.",
+       "n": [
+        "Khen là khi làm tốt (dòng 4).",
+        "Bài không nói vậy."
+       ],
+       "g": "批评 = phê bình, 表扬 = khen ngợi. 严格 = nghiêm khắc."
+      }
+     },
+     {
+      "id": "b64-k2-c2",
+      "q": "今年 他们 在 比赛 中 怎么样？|jīnnián tāmen zài bǐsài zhōng zěnmeyàng?|Năm nay họ thi đấu thế nào?",
+      "o": [
+       "得 了 第 一 名|déle dì yī míng",
+       "失败 了|shībài le",
+       "没有 参加|méiyǒu cānjiā"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 取得了第一名，还获得了一万块奖金.",
+       "n": [
+        "Dòng 6 nói giành giải nhất.",
+        "Họ có tham gia và đoạt giải."
+       ],
+       "g": "取得 + 成绩/第一名, 获得 + 奖金 = giành được, nhận được."
+      }
+     },
+     {
+      "id": "b64-k2-c3",
+      "q": "李 师傅 怎么 说 自己 的 经历？|Lǐ shīfu zěnme shuō zìjǐ de jīnglì?|Bác Lý nói về trải nghiệm của mình thế nào?",
+      "o": [
+       "三 十 年 只 做 一 件 事|sānshí nián zhǐ zuò yí jiàn shì",
+       "换 过 很 多 工作|huànguo hěn duō gōngzuò",
+       "失败 过 很 多 次|shībàiguo hěn duō cì"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8: 三十年只做了一件事.",
+       "n": [
+        "Bác làm một chỗ ba mươi năm.",
+        "Đó là lời giám đốc ở bài khóa trước."
+       ],
+       "g": "经历 = trải nghiệm, 经验 = kinh nghiệm."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "65": {
+  "texts": [
+   {
+    "id": "b65-k1",
+    "t": "Cuối tuần thư giãn",
+    "hz": "周末去看话剧",
+    "lines": [
+     "A|这个 周末 有 安排 吗？ 我们 去 放松 一下儿 吧。|zhège zhōumò yǒu ānpái ma? wǒmen qù fàngsōng yíxiàr ba.|Cuối tuần này có kế hoạch gì chưa? Chúng mình đi thư giãn chút đi.",
+     "B|好 啊， 去 逛 商场 还是 去 公园 散步？|hǎo a, qù guàng shāngchǎng háishi qù gōngyuán sànbù?|Được đấy, đi dạo trung tâm thương mại hay ra công viên đi bộ?",
+     "A|我 想 去 剧院 看 演出。 你 喜欢 京剧 吗？|wǒ xiǎng qù jùyuàn kàn yǎnchū. nǐ xǐhuan jīngjù ma?|Mình muốn đến nhà hát xem biểu diễn. Cậu có thích Kinh kịch không?",
+     "B|京剧 我 听 不 懂。 有 话剧 吗？|jīngjù wǒ tīng bu dǒng. yǒu huàjù ma?|Kinh kịch mình nghe không hiểu. Có kịch nói không?",
+     "A|有， 周 六 晚上 七 点， 演员 都 很 有名， 演 得 特别 好。|yǒu, zhōu liù wǎnshang qī diǎn, yǎnyuán dōu hěn yǒumíng, yǎn de tèbié hǎo.|Có, bảy giờ tối thứ bảy, diễn viên đều nổi tiếng, diễn cực hay.",
+     "B|那 就 看 话剧。 票 贵 不 贵？|nà jiù kàn huàjù. piào guì bu guì?|Vậy xem kịch nói. Vé có đắt không?",
+     "A|不 贵， 我 来 买。 不管 多 忙， 你 六 点 半 都 要 到， 否则 就 进 不 去 了。|bú guì, wǒ lái mǎi. bùguǎn duō máng, nǐ liù diǎn bàn dōu yào dào, fǒuzé jiù jìn bú qù le.|Không đắt, để mình mua. Dù bận thế nào, sáu rưỡi cậu cũng phải đến, nếu không sẽ không vào được.",
+     "B|放心 吧， 我 一定 准时 到！|fàngxīn ba, wǒ yídìng zhǔnshí dào!|Yên tâm, mình nhất định đến đúng giờ!"
+    ],
+    "qs": [
+     {
+      "id": "b65-k1-c1",
+      "q": "他们 周末 要 做 什么？|tāmen zhōumò yào zuò shénme?|Cuối tuần họ sẽ làm gì?",
+      "o": [
+       "看 话剧|kàn huàjù",
+       "看 京剧|kàn jīngjù",
+       "逛 商场|guàng shāngchǎng"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 那就看话剧.",
+       "n": [
+        "Dòng 4 nói nghe Kinh kịch không hiểu.",
+        "Đó chỉ là gợi ý ban đầu (dòng 2)."
+       ],
+       "g": "逛 = đi dạo (phố, cửa hàng), 散步 = đi bộ thư giãn. 演出 = buổi biểu diễn."
+      }
+     },
+     {
+      "id": "b65-k1-c2",
+      "q": "话剧 几 点 开始？|huàjù jǐ diǎn kāishǐ?|Vở kịch bắt đầu lúc mấy giờ?",
+      "o": [
+       "晚上 七 点|wǎnshang qī diǎn",
+       "六 点 半|liù diǎn bàn",
+       "八 点|bā diǎn"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 周六晚上七点.",
+       "n": [
+        "Đó là giờ phải có mặt (dòng 7).",
+        "Bài không nhắc đến tám giờ."
+       ],
+       "g": "准时 = đúng giờ. 演 = diễn, 演员 = diễn viên."
+      }
+     },
+     {
+      "id": "b65-k1-c3",
+      "q": "为什么 六 点 半 一定 要 到？|wèishénme liù diǎn bàn yídìng yào dào?|Vì sao nhất định phải đến lúc sáu rưỡi?",
+      "o": [
+       "晚 了 就 进 不 去 了|wǎnle jiù jìn bú qù le",
+       "要 先 买 票|yào xiān mǎi piào",
+       "要 先 吃饭|yào xiān chīfàn"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7: 否则就进不去了.",
+       "n": [
+        "Vé người bạn đã nhận mua.",
+        "Bài không nói vậy."
+       ],
+       "g": "不管…，都… = dù… cũng…. …，否则… = …, nếu không thì…."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b65-k2",
+    "t": "Kỳ nghỉ hè",
+    "hz": "难忘的暑假",
+    "lines": [
+     "|跟 寒假 相比， 我 更 喜欢 暑假， 因为 时间 长， 可以 去 很 多 地方 游玩。|gēn hánjià xiāngbǐ, wǒ gèng xǐhuan shǔjià, yīnwèi shíjiān cháng, kěyǐ qù hěn duō dìfang yóuwán.|So với nghỉ đông tôi thích nghỉ hè hơn, vì thời gian dài, có thể đi chơi nhiều nơi.",
+     "|今年 暑假， 我们 一 家人 去 海 边 度假。|jīnnián shǔjià, wǒmen yì jiārén qù hǎi biān dùjià.|Hè năm nay cả nhà tôi đi nghỉ ở bờ biển.",
+     "|节假日 人 太 多， 宾馆 也 贵， 所以 我们 选 了 七 月。|jiéjiàrì rén tài duō, bīnguǎn yě guì, suǒyǐ wǒmen xuǎnle qī yuè.|Ngày lễ đông người quá, khách sạn lại đắt, nên chúng tôi chọn tháng bảy.",
+     "|白天 我们 去 游泳， 晚上 在 海 边 散步， 非常 轻松。|báitiān wǒmen qù yóuyǒng, wǎnshang zài hǎi biān sànbù, fēicháng qīngsōng.|Ban ngày chúng tôi đi bơi, buổi tối đi dạo bên bờ biển, vô cùng thoải mái.",
+     "|有 一 天 晚上， 一 位 歌手 在 宾馆 门口 演唱， 他 自己 弹 琴， 自己 唱。|yǒu yì tiān wǎnshang, yí wèi gēshǒu zài bīnguǎn ménkǒu yǎnchàng, tā zìjǐ tán qín, zìjǐ chàng.|Một buổi tối, có một ca sĩ hát trước cửa khách sạn, anh tự đàn tự hát.",
+     "|他 的 歌声 很 好听， 不管 大人 还是 孩子， 都 不 愿意 离开。|tā de gēshēng hěn hǎotīng, bùguǎn dàren háishi háizi, dōu bú yuànyì líkāi.|Giọng hát của anh rất hay, dù người lớn hay trẻ con đều không muốn rời đi.",
+     "|妹妹 听 了 以后， 说 她 也 想 学 弹 钢琴。|mèimei tīngle yǐhòu, shuō tā yě xiǎng xué tán gāngqín.|Em gái nghe xong nói nó cũng muốn học đàn piano.",
+     "|妈妈 说： 学 琴 要 每天 练习， 否则 学 不 好。|māma shuō: xué qín yào měitiān liànxí, fǒuzé xué bu hǎo.|Mẹ nói: học đàn phải luyện hằng ngày, nếu không sẽ không giỏi được.",
+     "|现在， 每 个 假日 的 早上， 我 家 都 能 听到 妹妹 的 琴 声。|xiànzài, měi ge jiàrì de zǎoshang, wǒ jiā dōu néng tīngdào mèimei de qín shēng.|Bây giờ, sáng ngày nghỉ nào nhà tôi cũng nghe thấy tiếng đàn của em."
+    ],
+    "qs": [
+     {
+      "id": "b65-k2-c1",
+      "q": "他 为什么 更 喜欢 暑假？|tā wèishénme gèng xǐhuan shǔjià?|Vì sao người này thích nghỉ hè hơn?",
+      "o": [
+       "时间 长|shíjiān cháng",
+       "天气 凉快|tiānqì liángkuai",
+       "宾馆 便宜|bīnguǎn piányi"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Dòng 1: 因为时间长，可以去很多地方游玩.",
+       "n": [
+        "Bài không nói về thời tiết.",
+        "Giá khách sạn là lý do không đi vào ngày lễ."
+       ],
+       "g": "跟…相比 = so với…. 寒假 = nghỉ đông, 暑假 = nghỉ hè."
+      }
+     },
+     {
+      "id": "b65-k2-c2",
+      "q": "他们 为什么 没 在 节假日 去？|tāmen wèishénme méi zài jiéjiàrì qù?|Vì sao họ không đi vào ngày lễ?",
+      "o": [
+       "人 多， 宾馆 也 贵|rén duō, bīnguǎn yě guì",
+       "妹妹 要 练 琴|mèimei yào liàn qín",
+       "爸爸 要 加班|bàba yào jiābān"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3: 节假日人太多，宾馆也贵.",
+       "n": [
+        "Em gái học đàn sau chuyến đi.",
+        "Bài không nói vậy."
+       ],
+       "g": "度假 = đi nghỉ. 节假日 = ngày lễ, ngày nghỉ."
+      }
+     },
+     {
+      "id": "b65-k2-c3",
+      "q": "听 了 歌手 的 演唱， 妹妹 想 做 什么？|tīngle gēshǒu de yǎnchàng, mèimei xiǎng zuò shénme?|Nghe ca sĩ hát xong, em gái muốn làm gì?",
+      "o": [
+       "学 弹 钢琴|xué tán gāngqín",
+       "学 唱歌|xué chànggē",
+       "做 演员|zuò yǎnyuán"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7: 说她也想学弹钢琴.",
+       "n": [
+        "Dòng 7 nói học đàn.",
+        "Bài không nói vậy."
+       ],
+       "g": "弹 + 琴/钢琴 = chơi đàn. 歌手 = ca sĩ, 歌声 = tiếng hát."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "66": {
+  "texts": [
+   {
+    "id": "b66-k1",
+    "t": "Tâm trạng không vui",
+    "hz": "心情不好",
+    "lines": [
+     "A|你 怎么 了？ 心情 不 好 吗？|nǐ zěnme le? xīnqíng bù hǎo ma?|Cậu sao thế? Tâm trạng không vui à?",
+     "B|烦 死 了， 我 刚才 对 大明 发 脾气 了。|fán sǐ le, wǒ gāngcái duì Dàmíng fā píqi le.|Bực chết đi được, vừa nãy mình nổi nóng với Đại Minh.",
+     "A|因为 什么 事？|yīnwèi shénme shì?|Vì chuyện gì?",
+     "B|他 把 我 的 词典 弄 丢 了， 还 笑。 我 觉得 一点儿 也 不 好笑。|tā bǎ wǒ de cídiǎn nòng diū le, hái xiào. wǒ juéde yìdiǎnr yě bù hǎoxiào.|Cậu ấy làm mất từ điển của mình mà còn cười. Mình thấy chẳng buồn cười chút nào.",
+     "A|你 先 冷静 一下儿， 他 可能 只是 不好意思。|nǐ xiān lěngjìng yíxiàr, tā kěnéng zhǐshì bùhǎoyìsi.|Cậu bình tĩnh đã, có thể cậu ấy chỉ là ngại thôi.",
+     "B|其实 我 也 后悔 了， 我 说 的话 太 让 人 伤心 了。|qíshí wǒ yě hòuhuǐ le, wǒ shuō dehuà tài ràng rén shāngxīn le.|Thật ra mình cũng hối hận rồi, lời mình nói làm người ta buồn quá.",
+     "A|那 你 就 给 他 打 个 电话 道歉 吧。|nà nǐ jiù gěi tā dǎ ge diànhuà dàoqiàn ba.|Vậy cậu gọi điện xin lỗi cậu ấy đi.",
+     "B|我 有点儿 害羞， 不 知道 怎么 说。|wǒ yǒudiǎnr hàixiū, bù zhīdào zěnme shuō.|Mình hơi ngại, không biết nói thế nào.",
+     "A|朋友 有 了 烦恼， 说 出来 就 好 了。 快 打 吧！|péngyou yǒule fánnǎo, shuō chūlai jiù hǎo le. kuài dǎ ba!|Bạn bè có chuyện phiền lòng thì nói ra là ổn thôi. Gọi đi!",
+     "B|他 说 他 没 生气， 还 要 请 我 吃饭。 跟 他 相比， 我 的 脾气 真 不 好！|tā shuō tā méi shēngqì, hái yào qǐng wǒ chīfàn. gēn tā xiāngbǐ, wǒ de píqi zhēn bù hǎo!|Cậu ấy bảo không giận, còn định mời mình ăn cơm. So với cậu ấy, tính mình xấu thật!",
+     "A|好 了， 祝 你们 吃 得 愉快！|hǎo le, zhù nǐmen chī de yúkuài!|Được rồi, chúc hai cậu ăn vui vẻ!"
+    ],
+    "qs": [
+     {
+      "id": "b66-k1-c1",
+      "q": "他 为什么 对 大明 发 脾气？|tā wèishénme duì Dàmíng fā píqi?|Vì sao người này nổi nóng với Đại Minh?",
+      "o": [
+       "大明 弄 丢 了 他 的 词典|Dàmíng nòng diūle tā de cídiǎn",
+       "大明 忘 了 请 他 吃饭|Dàmíng wàngle qǐng tā chīfàn",
+       "大明 没 给 他 打电话|Dàmíng méi gěi tā dǎdiànhuà"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 他把我的词典弄丢了，还笑.",
+       "n": [
+        "Đại Minh mời ăn cơm sau đó (dòng 10).",
+        "Người gọi điện là người này."
+       ],
+       "g": "发脾气 = nổi nóng. 弄丢 = làm mất. 好笑 = buồn cười."
+      }
+     },
+     {
+      "id": "b66-k1-c2",
+      "q": "发 脾气 以后， 他 觉得 怎么样？|fā píqi yǐhòu, tā juéde zěnmeyàng?|Sau khi nổi nóng, người này thấy thế nào?",
+      "o": [
+       "很 后悔|hěn hòuhuǐ",
+       "很 愉快|hěn yúkuài",
+       "很 得意|hěn déyì"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 其实我也后悔了.",
+       "n": [
+        "愉快 là lời chúc ở cuối.",
+        "Bài không nói vậy."
+       ],
+       "g": "后悔 = hối hận. 伤心 = đau lòng."
+      }
+     },
+     {
+      "id": "b66-k1-c3",
+      "q": "打 完 电话， 大明 怎么样？|dǎ wán diànhuà, Dàmíng zěnmeyàng?|Gọi điện xong, Đại Minh thế nào?",
+      "o": [
+       "没 生气|méi shēngqì",
+       "很 伤心|hěn shāngxīn",
+       "不 想 见 他|bù xiǎng jiàn tā"
+      ],
+      "e": 9,
+      "x": {
+       "y": "Dòng 10: 他说他没生气，还要请我吃饭.",
+       "n": [
+        "Đó là điều người này lo, Đại Minh nói không giận.",
+        "Đại Minh còn mời ăn cơm."
+       ],
+       "g": "跟…相比 = so với…. 冷静 = bình tĩnh."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b66-k2",
+    "t": "Một bộ phim cảm động",
+    "hz": "感人的电影",
+    "lines": [
+     "|上 周 日 下雨， 我 一 个 人 在家 很 无聊， 就 看 了 一 个 电影。|shàng zhōu rì xiàyǔ, wǒ yí ge rén zàijiā hěn wúliáo, jiù kànle yí ge diànyǐng.|Chủ nhật tuần trước trời mưa, tôi ở nhà một mình rất chán nên xem một bộ phim.",
+     "|电影 里 有 个 女孩儿， 特别 讨厌 学习。|diànyǐng li yǒu ge nǚháir, tèbié tǎoyàn xuéxí.|Trong phim có một cô bé cực kỳ ghét học.",
+     "|她 弟弟 成绩 很 好， 是 爸爸 妈妈 的 骄傲， 她 又 羡慕 又 不满。|tā dìdi chéngjì hěn hǎo, shì bàba māma de jiāo'ào, tā yòu xiànmù yòu bùmǎn.|Em trai cô học giỏi, là niềm tự hào của bố mẹ, cô vừa ghen tị vừa bất mãn.",
+     "|她 怀疑 爸爸 妈妈 不 爱 自己， 对 他们 很 失望。|tā huáiyí bàba māma bú ài zìjǐ, duì tāmen hěn shīwàng.|Cô ngờ rằng bố mẹ không yêu mình, rất thất vọng về họ.",
+     "|有 一 天， 她 在 妈妈 的 本子 里 看到 很 多 照片， 有 哭 的， 有 笑 的， 都 是 她 小时候 的。|yǒu yì tiān, tā zài māma de běnzi li kàndào hěn duō zhàopiàn, yǒu kū de, yǒu xiào de, dōu shì tā xiǎoshíhou de.|Một hôm, cô thấy trong quyển sổ của mẹ có rất nhiều ảnh, có ảnh khóc, có ảnh cười, đều là ảnh cô hồi nhỏ.",
+     "|她 非常 吃惊， 内心 也 很 感动， 激动 得 哭 了。|tā fēicháng chījīng, nèixīn yě hěn gǎndòng, jīdòng de kū le.|Cô vô cùng ngạc nhiên, trong lòng cũng rất cảm động, xúc động đến bật khóc.",
+     "|从 那 天 起， 她 开始 努力 学习。|cóng nà tiān qǐ, tā kāishǐ nǔlì xuéxí.|Từ hôm đó cô bắt đầu chăm chỉ học.",
+     "|后来 她 考 了 第 一 名， 兴奋 地 告诉 妈妈， 妈妈 比 她 还 得意。|hòulái tā kǎole dì yī míng, xīngfèn de gàosu māma, māma bǐ tā hái déyì.|Sau đó cô thi được hạng nhất, phấn khởi báo cho mẹ, mẹ còn đắc ý hơn cả cô.",
+     "|这个 电影 很 感人， 让 我 很 难忘。|zhège diànyǐng hěn gǎnrén, ràng wǒ hěn nánwàng.|Bộ phim này rất cảm động, khiến tôi khó quên."
+    ],
+    "qs": [
+     {
+      "id": "b66-k2-c1",
+      "q": "女孩儿 怀疑 什么？|nǚháir huáiyí shénme?|Cô bé nghi ngờ điều gì?",
+      "o": [
+       "爸爸 妈妈 不 爱 她|bàba māma bú ài tā",
+       "弟弟 的 成绩 不 好|dìdi de chéngjì bù hǎo",
+       "妈妈 丢 了 她 的 照片|māma diūle tā de zhàopiàn"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 她怀疑爸爸妈妈不爱自己.",
+       "n": [
+        "Dòng 3 nói em trai học giỏi.",
+        "Mẹ giữ rất nhiều ảnh của cô (dòng 5)."
+       ],
+       "g": "怀疑 = nghi ngờ, ngờ rằng. 骄傲 = niềm tự hào; kiêu ngạo. 羡慕 = ngưỡng mộ, ghen tị."
+      }
+     },
+     {
+      "id": "b66-k2-c2",
+      "q": "她 在 妈妈 的 本子 里 看到 了 什么？|tā zài māma de běnzi li kàndàole shénme?|Cô thấy gì trong quyển sổ của mẹ?",
+      "o": [
+       "自己 小时候 的 照片|zìjǐ xiǎoshíhou de zhàopiàn",
+       "弟弟 的 作业|dìdi de zuòyè",
+       "妈妈 写 的 故事|māma xiě de gùshi"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 看到很多照片…都是她小时候的.",
+       "n": [
+        "Bài không nhắc đến bài tập.",
+        "Trong sổ là ảnh."
+       ],
+       "g": "有…的，有…的 = có cái…, có cái…."
+      }
+     },
+     {
+      "id": "b66-k2-c3",
+      "q": "看到 照片 以后， 她 怎么样？|kàndào zhàopiàn yǐhòu, tā zěnmeyàng?|Xem ảnh xong, cô thế nào?",
+      "o": [
+       "感动 得 哭 了|gǎndòng de kū le",
+       "更 生气 了|gèng shēngqì le",
+       "觉得 很 无聊|juéde hěn wúliáo"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 内心也很感动，激动得哭了.",
+       "n": [
+        "Bài nói cảm động.",
+        "Chán là cảm giác của người kể trước khi xem phim."
+       ],
+       "g": "吃惊 = ngạc nhiên. 感动 = cảm động (người), 感人 = làm người ta cảm động (phim, chuyện)."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "67": {
+  "texts": [
+   {
+    "id": "b67-k1",
+    "t": "Bạn trai của cậu",
+    "hz": "你的男朋友",
+    "lines": [
+     "A|听说 你 有 男朋友 了， 他 是 什么 样子 的？|tīngshuō nǐ yǒu nánpéngyou le, tā shì shénme yàngzi de?|Nghe nói cậu có bạn trai rồi, anh ấy trông thế nào?",
+     "B|尽管 他 不 太 帅， 但是 性格 很 活泼。|jǐnguǎn tā bú tài shuài, dànshì xìnggé hěn huópō.|Tuy anh ấy không đẹp trai lắm nhưng tính rất hoạt bát.",
+     "A|你们 是 怎么 认识 的？|nǐmen shì zěnme rènshi de?|Hai người quen nhau thế nào?",
+     "B|旅游 的 时候 我 丢 了 钱包， 是 这个 小伙子 送 回来 的。|lǚyóu de shíhou wǒ diūle qiánbāo, shì zhège xiǎohuǒzi sòng huílai de.|Lúc đi du lịch mình đánh rơi ví, chính chàng trai này mang trả lại.",
+     "A|他 真 诚实！ 你 对 他 的 印象 一定 很 好。|tā zhēn chéngshí! nǐ duì tā de yìnxiàng yídìng hěn hǎo.|Anh ấy thật thà ghê! Chắc cậu có ấn tượng rất tốt về anh ấy.",
+     "B|他 还 很 有 耐心， 从来 不 发 脾气。|tā hái hěn yǒu nàixīn, cónglái bù fā píqi.|Anh ấy còn rất kiên nhẫn, chưa bao giờ nổi nóng.",
+     "A|那 他 没有 不 好 的 地方 吗？|nà tā méiyǒu bù hǎo de dìfang ma?|Thế anh ấy không có điểm nào không tốt à?",
+     "B|有 啊， 他 很 粗心， 常常 忘记 带 钥匙。|yǒu a, tā hěn cūxīn, chángcháng wàngjì dài yàoshi.|Có chứ, anh ấy rất cẩu thả, hay quên mang chìa khóa.",
+     "A|你 这么 细心， 你们 俩 真 合适！|nǐ zhème xìxīn, nǐmen liǎ zhēn héshì!|Cậu tỉ mỉ thế này, hai người hợp nhau thật!"
+    ],
+    "qs": [
+     {
+      "id": "b67-k1-c1",
+      "q": "她 的 男朋友 性格 怎么样？|tā de nánpéngyou xìnggé zěnmeyàng?|Bạn trai cô ấy tính tình thế nào?",
+      "o": [
+       "很 活泼|hěn huópō",
+       "很 安静|hěn ānjìng",
+       "脾气 不 好|píqi bù hǎo"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 性格很活泼.",
+       "n": [
+        "Dòng 2 nói hoạt bát.",
+        "Dòng 6: 从来不发脾气."
+       ],
+       "g": "尽管…，但是… = mặc dù… nhưng…. 帅 = đẹp trai."
+      }
+     },
+     {
+      "id": "b67-k1-c2",
+      "q": "他们 是 怎么 认识 的？|tāmen shì zěnme rènshi de?|Họ quen nhau thế nào?",
+      "o": [
+       "他 送 回 了 她 的 钱包|tā sòng huíle tā de qiánbāo",
+       "他们 是 同学|tāmen shì tóngxué",
+       "朋友 介绍 的|péngyou jièshào de"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 我丢了钱包，是这个小伙子送回来的.",
+       "n": [
+        "Bài nói quen khi đi du lịch.",
+        "Bài không nói có người giới thiệu."
+       ],
+       "g": "小伙子 = chàng trai. 诚实 = thật thà."
+      }
+     },
+     {
+      "id": "b67-k1-c3",
+      "q": "他 有 什么 不 好 的 地方？|tā yǒu shénme bù hǎo de dìfang?|Anh ấy có điểm gì không tốt?",
+      "o": [
+       "很 粗心|hěn cūxīn",
+       "没有 耐心|méiyǒu nàixīn",
+       "不 诚实|bù chéngshí"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8: 他很粗心，常常忘记带钥匙.",
+       "n": [
+        "Dòng 6 nói rất kiên nhẫn.",
+        "Dòng 5 khen thật thà."
+       ],
+       "g": "粗心 = cẩu thả, trái nghĩa 细心 = tỉ mỉ. 从来不 = không bao giờ."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b67-k2",
+    "t": "Cô gái dũng cảm",
+    "hz": "勇敢的姑娘",
+    "lines": [
+     "|小 林 是 一 位 美丽 的 姑娘， 笑 起来 特别 美。|Xiǎo Lín shì yí wèi měilì de gūniang, xiào qǐlai tèbié měi.|Tiểu Lâm là một cô gái xinh đẹp, cười lên đặc biệt đẹp.",
+     "|刚 开学 的 时候， 她 很 不 自信， 从来 不 在 课堂 上 说话。|gāng kāixué de shíhou, tā hěn bú zìxìn, cónglái bú zài kètáng shang shuōhuà.|Lúc mới khai giảng cô rất thiếu tự tin, không bao giờ nói trong lớp.",
+     "|她 总 觉得 自己 很 笨， 学 得 比 别人 慢。|tā zǒng juéde zìjǐ hěn bèn, xué de bǐ biéren màn.|Cô luôn nghĩ mình kém cỏi, học chậm hơn người khác.",
+     "|老师 告诉 她： 不 练习 也 不 会 提高， 你 要 勇敢 一点儿。|lǎoshī gàosu tā: bú liànxí yě bú huì tígāo, nǐ yào yǒnggǎn yìdiǎnr.|Thầy bảo cô: không luyện tập thì cũng không tiến bộ được, em phải dũng cảm một chút.",
+     "|上 个 月， 学校 有 一 个 汉语 比赛， 不管 什么 性别、 什么 年级， 都 可以 参加。|shàng ge yuè, xuéxiào yǒu yí ge Hànyǔ bǐsài, bùguǎn shénme xìngbié, shénme niánjí, dōu kěyǐ cānjiā.|Tháng trước trường có một cuộc thi tiếng Hán, bất kể giới tính nào, khóa nào đều có thể tham gia.",
+     "|参加 此次 比赛 的 有 八 位 女性 和 四 位 男性。|cānjiā cǐcì bǐsài de yǒu bā wèi nǚxìng hé sì wèi nánxìng.|Tham gia cuộc thi lần này có tám nữ và bốn nam.",
+     "|尽管 小 林 很 紧张， 但是 她 说 得 很 好， 得 了 第二 名。|jǐnguǎn Xiǎo Lín hěn jǐnzhāng, dànshì tā shuō de hěn hǎo, déle dì'èr míng.|Mặc dù Tiểu Lâm rất căng thẳng nhưng cô nói rất hay, được giải nhì.",
+     "|一 位 男士 问 她 是 怎么 做 到 的， 她 笑 着 说： 别 怕 错 就 行。|yí wèi nánshì wèn tā shì zěnme zuò dào de, tā xiàozhe shuō: bié pà cuò jiù xíng.|Một quý ông hỏi cô làm thế nào mà được vậy, cô cười nói: đừng sợ sai là được.",
+     "|从此， 她 变 得 越 来 越 自信 了。|cóngcǐ, tā biàn de yuè lái yuè zìxìn le.|Từ đó cô trở nên ngày càng tự tin."
+    ],
+    "qs": [
+     {
+      "id": "b67-k2-c1",
+      "q": "刚 开学 的 时候， 小 林 怎么样？|gāng kāixué de shíhou, Xiǎo Lín zěnmeyàng?|Lúc mới khai giảng, Tiểu Lâm thế nào?",
+      "o": [
+       "不 自信|bú zìxìn",
+       "很 骄傲|hěn jiāo'ào",
+       "很 活泼|hěn huópō"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 她很不自信，从来不在课堂上说话.",
+       "n": [
+        "Bài nói cô thiếu tự tin.",
+        "Cô không bao giờ nói trong lớp."
+       ],
+       "g": "自信 = tự tin. 笨 = ngốc, vụng."
+      }
+     },
+     {
+      "id": "b67-k2-c2",
+      "q": "谁 可以 参加 这个 比赛？|shéi kěyǐ cānjiā zhège bǐsài?|Ai có thể tham gia cuộc thi này?",
+      "o": [
+       "什么 年级 的 人 都 可以|shénme niánjí de rén dōu kěyǐ",
+       "只有 女性|zhǐyǒu nǚxìng",
+       "只有 老师|zhǐyǒu lǎoshī"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 不管什么性别、什么年级，都可以参加.",
+       "n": [
+        "Có cả bốn nam tham gia (dòng 6).",
+        "Bài nói học sinh khóa nào cũng được."
+       ],
+       "g": "不管…都… = bất kể… đều…. 性别 = giới tính."
+      }
+     },
+     {
+      "id": "b67-k2-c3",
+      "q": "小 林 为什么 能 得 第二 名？|Xiǎo Lín wèishénme néng dé dì'èr míng?|Vì sao Tiểu Lâm được giải nhì?",
+      "o": [
+       "她 不 怕 错|tā bú pà cuò",
+       "她 一点儿 也 不 紧张|tā yìdiǎnr yě bù jǐnzhāng",
+       "参加 的 人 太 少|cānjiā de rén tài shǎo"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8: 她笑着说：别怕错就行.",
+       "n": [
+        "Dòng 7 nói cô rất căng thẳng.",
+        "Có mười hai người, và cô không nói lý do này."
+       ],
+       "g": "从此 = từ đó. 此次 = lần này (văn viết)."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "68": {
+  "texts": [
+   {
+    "id": "b68-k1",
+    "t": "Tìm con",
+    "hz": "孩子不见了",
+    "lines": [
+     "A|您 好， 我 的 孩子 不见 了， 能 帮 我 找 一下儿 吗？|nín hǎo, wǒ de háizi bújiàn le, néng bāng wǒ zhǎo yíxiàr ma?|Anh ơi, con tôi lạc mất rồi, anh tìm giúp tôi được không?",
+     "B|您 别 着急。 他 多 大 年龄？ 穿 什么 衣服？|nín bié zháojí. tā duō dà niánlíng? chuān shénme yīfu?|Chị đừng cuống. Cháu mấy tuổi? Mặc quần áo gì?",
+     "A|六 岁， 穿 着 一 件 厚 毛衣， 戴 着 红色 的 帽子 和 眼镜， 背 着 一 个 小 背包。|liù suì, chuānzhe yí jiàn hòu máoyī, dàizhe hóngsè de màozi hé yǎnjìng, bēizhe yí ge xiǎo bēibāo.|Sáu tuổi, mặc áo len dày, đội mũ đỏ, đeo kính, khoác một cái ba lô nhỏ.",
+     "B|他 没 穿 外套 吗？|tā méi chuān wàitào ma?|Cháu không mặc áo khoác à?",
+     "A|刚才 他 说 热， 就 把 外套 脱 了。|gāngcái tā shuō rè, jiù bǎ wàitào tuō le.|Vừa nãy cháu kêu nóng nên cởi áo khoác ra.",
+     "B|好， 我 马上 请 同事 们 帮忙 找。|hǎo, wǒ mǎshàng qǐng tóngshìmen bāngmáng zhǎo.|Vâng, tôi nhờ đồng nghiệp tìm giúp ngay.",
+     "A|麻烦 您 了！ 我 的 心 都 快 跳 出来 了。|máfan nín le! wǒ de xīn dōu kuài tiào chūlai le.|Phiền anh quá! Tim tôi sắp nhảy ra ngoài rồi.",
+     "B|您 听， 那边 有 个 孩子 在 喊 妈妈， 是 他 吗？|nín tīng, nàbian yǒu ge háizi zài hǎn māma, shì tā ma?|Chị nghe kìa, đằng kia có đứa trẻ đang gọi mẹ, có phải cháu không?",
+     "A|是 他！ 太 感谢 您 了！|shì tā! tài gǎnxiè nín le!|Đúng là cháu! Cảm ơn anh nhiều lắm!"
+    ],
+    "qs": [
+     {
+      "id": "b68-k1-c1",
+      "q": "孩子 穿 着 什么？|háizi chuānzhe shénme?|Đứa bé mặc gì?",
+      "o": [
+       "厚 毛衣|hòu máoyī",
+       "外套|wàitào",
+       "白 衬衫|bái chènshān"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3: 穿着一件厚毛衣.",
+       "n": [
+        "Áo khoác đã cởi ra (dòng 5).",
+        "Bài không nhắc đến áo sơ mi."
+       ],
+       "g": "穿 dùng cho quần áo, giày; 戴 dùng cho mũ, kính, đồng hồ. 背 (bēi) = đeo sau lưng."
+      }
+     },
+     {
+      "id": "b68-k1-c2",
+      "q": "孩子 为什么 脱 了 外套？|háizi wèishénme tuōle wàitào?|Vì sao đứa bé cởi áo khoác?",
+      "o": [
+       "他 觉得 热|tā juéde rè",
+       "外套 脏 了|wàitào zāng le",
+       "外套 太 小 了|wàitào tài xiǎo le"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 他说热，就把外套脱了.",
+       "n": [
+        "Bài không nói áo bẩn.",
+        "Bài không nói vậy."
+       ],
+       "g": "脱 = cởi, trái nghĩa với 穿/戴."
+      }
+     },
+     {
+      "id": "b68-k1-c3",
+      "q": "他们 怎么 知道 孩子 在 哪儿？|tāmen zěnme zhīdào háizi zài nǎr?|Làm sao họ biết đứa bé ở đâu?",
+      "o": [
+       "听到 他 喊 妈妈|tīngdào tā hǎn māma",
+       "看到 他 的 帽子|kàndào tā de màozi",
+       "他 打 来 电话|tā dǎ lái diànhuà"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8: 那边有个孩子在喊妈妈.",
+       "n": [
+        "Dòng 8 nói nghe thấy tiếng gọi.",
+        "Bài không nói vậy."
+       ],
+       "g": "喊 = gọi to. 年龄 = tuổi (cách hỏi lịch sự, trang trọng)."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b68-k2",
+    "t": "Trên tàu điện ngầm",
+    "hz": "早上的地铁",
+    "lines": [
+     "|早上 的 地铁 里， 什么 年龄 的 人 都 有。|zǎoshang de dìtiě li, shénme niánlíng de rén dōu yǒu.|Trên tàu điện ngầm buổi sáng, người ở độ tuổi nào cũng có.",
+     "|几 个 少年 戴 着 耳机 听 音乐， 几 个 青年 穿 着 皮鞋， 拿 着 咖啡， 好像 要 去 上班。|jǐ ge shàonián dàizhe ěrjī tīng yīnyuè, jǐ ge qīngnián chuānzhe píxié, názhe kāfēi, hǎoxiàng yào qù shàngbān.|Mấy thiếu niên đeo tai nghe nghe nhạc, mấy thanh niên đi giày da, cầm cà phê, hình như đi làm.",
+     "|一 位 中年 女士 抱 着 孩子， 站 在 门口。|yí wèi zhōngnián nǚshì bàozhe háizi, zhàn zài ménkǒu.|Một phụ nữ trung niên bế con đứng ở cửa.",
+     "|我 站 起来 请 她 坐， 她 笑 着 点头， 说 谢谢。|wǒ zhàn qǐlai qǐng tā zuò, tā xiàozhe diǎntóu, shuō xièxie.|Tôi đứng dậy mời chị ngồi, chị cười gật đầu nói cảm ơn.",
+     "|我 旁边 坐 着 一 位 老年 人， 他 的 手 很 粗， 拿 着 一 本 厚 书。|wǒ pángbiān zuòzhe yí wèi lǎonián rén, tā de shǒu hěn cū, názhe yì běn hòu shū.|Cạnh tôi có một người cao tuổi ngồi, bàn tay thô ráp, cầm một quyển sách dày.",
+     "|书 上 的 字 又 小 又 细， 他 看 了 很 久 才 抬头。|shū shang de zì yòu xiǎo yòu xì, tā kànle hěn jiǔ cái táitóu.|Chữ trong sách vừa nhỏ vừa mảnh, ông xem rất lâu mới ngẩng đầu lên.",
+     "|他 说 这 是 一 本 儿童 故事 书， 他 要 回家 讲 给 孩子 听。|tā shuō zhè shì yì běn értóng gùshi shū, tā yào huíjiā jiǎng gěi háizi tīng.|Ông nói đây là một quyển truyện thiếu nhi, ông sẽ về nhà kể cho cháu nghe.",
+     "|听 了 他 的话， 我 心里 很 暖和， 工作 的 压力 也 大大 减轻 了。|tīngle tā dehuà, wǒ xīnlǐ hěn nuǎnhuo, gōngzuò de yālì yě dàdà jiǎnqīng le.|Nghe ông nói, lòng tôi thấy ấm áp, áp lực công việc cũng nhẹ đi rất nhiều."
+    ],
+    "qs": [
+     {
+      "id": "b68-k2-c1",
+      "q": "他 为什么 站 起来？|tā wèishénme zhàn qǐlai?|Vì sao người kể đứng dậy?",
+      "o": [
+       "请 抱 孩子 的 女士 坐|qǐng bào háizi de nǚshì zuò",
+       "他 要 下车 了|tā yào xiàchē le",
+       "他 想 看 老人 的 书|tā xiǎng kàn lǎorén de shū"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 3–4: 一位中年女士抱着孩子…我站起来请她坐.",
+       "n": [
+        "Sau đó người kể vẫn ở trên tàu.",
+        "Bài không nói đứng dậy vì sách."
+       ],
+       "g": "抱 = bế, ôm. 点头 = gật đầu, 抬头 = ngẩng đầu."
+      }
+     },
+     {
+      "id": "b68-k2-c2",
+      "q": "老人 看 的 是 什么 书？|lǎorén kàn de shì shénme shū?|Ông cụ xem sách gì?",
+      "o": [
+       "儿童 故事|értóng gùshi",
+       "历史 书|lìshǐ shū",
+       "汉语 词典|Hànyǔ cídiǎn"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7: 这是一本儿童故事书.",
+       "n": [
+        "Dòng 7 nói truyện thiếu nhi.",
+        "Bài không nhắc đến từ điển."
+       ],
+       "g": "儿童 = trẻ em. 少年, 青年, 中年, 老年: thiếu niên, thanh niên, trung niên, người già."
+      }
+     },
+     {
+      "id": "b68-k2-c3",
+      "q": "听 了 老人 的话， 他 觉得 怎么样？|tīngle lǎorén dehuà, tā juéde zěnmeyàng?|Nghe ông cụ nói, người kể thấy thế nào?",
+      "o": [
+       "心里 很 暖和|xīnlǐ hěn nuǎnhuo",
+       "压力 更 大 了|yālì gèng dà le",
+       "很 困|hěn kùn"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8: 我心里很暖和，工作的压力也大大减轻了.",
+       "n": [
+        "Dòng 8 nói áp lực nhẹ đi nhiều.",
+        "Bài không nói vậy."
+       ],
+       "g": "大大 + động từ = … rất nhiều. 粗 = thô, 细 = mảnh."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "69": {
+  "texts": [
+   {
+    "id": "b69-k1",
+    "t": "Trời trở lạnh",
+    "hz": "明天要降温",
+    "lines": [
+     "A|听说 明天 要 降温， 气温 会 下降 十 摄氏度。|tīngshuō míngtiān yào jiàngwēn, qìwēn huì xiàjiàng shí shèshìdù.|Nghe nói mai trời trở lạnh, nhiệt độ sẽ giảm mười độ.",
+     "B|这么 多？ 那 最 低 温度 是 多少？|zhème duō? nà zuì dī wēndù shì duōshao?|Nhiều thế à? Vậy nhiệt độ thấp nhất là bao nhiêu?",
+     "A|零下 八 摄氏度， 明天 说 什么 也 得 穿 大衣。|língxià bā shèshìdù, míngtiān shuō shénme yě děi chuān dàyī.|Âm tám độ, mai thế nào cũng phải mặc áo khoác dày.",
+     "B|我 最 怕 低温 天气， 风 一 吹 就 感冒。|wǒ zuì pà dīwēn tiānqì, fēng yì chuī jiù gǎnmào.|Mình sợ nhất thời tiết nhiệt độ thấp, gió thổi một cái là cảm.",
+     "A|那 你 多 喝 热 水， 别 喝 凉 的。|nà nǐ duō hē rè shuǐ, bié hē liáng de.|Thế cậu uống nhiều nước nóng vào, đừng uống đồ lạnh.",
+     "B|你 家 那边 冬天 也 这么 冷 吗？|nǐ jiā nàbian dōngtiān yě zhème lěng ma?|Chỗ nhà cậu mùa đông cũng lạnh thế này à?",
+     "A|不 冷。 我 家 在 南部， 冬天 平常 也 有 十 五 摄氏度。|bù lěng. wǒ jiā zài nánbù, dōngtiān píngcháng yě yǒu shíwǔ shèshìdù.|Không lạnh. Nhà mình ở miền Nam, mùa đông bình thường cũng mười lăm độ.",
+     "B|真 羡慕 你！|zhēn xiànmù nǐ!|Ghen tị với cậu thật!",
+     "A|不过 夏天 的 高温 也 让 人 受不了， 我 最 喜欢 秋天。|búguò xiàtiān de gāowēn yě ràng rén shòubuliǎo, wǒ zuì xǐhuan qiūtiān.|Có điều cái nóng mùa hè cũng không chịu nổi, mình thích mùa thu nhất."
+    ],
+    "qs": [
+     {
+      "id": "b69-k1-c1",
+      "q": "明天 最 低 温度 是 多少？|míngtiān zuì dī wēndù shì duōshao?|Nhiệt độ thấp nhất ngày mai là bao nhiêu?",
+      "o": [
+       "零下 八 摄氏度|língxià bā shèshìdù",
+       "十 摄氏度|shí shèshìdù",
+       "十 五 摄氏度|shíwǔ shèshìdù"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3: 零下八摄氏度.",
+       "n": [
+        "Mười độ là mức giảm (dòng 1).",
+        "Đó là mùa đông ở miền Nam (dòng 7)."
+       ],
+       "g": "零下 = dưới 0. 降温 = hạ nhiệt độ, trở lạnh."
+      }
+     },
+     {
+      "id": "b69-k1-c2",
+      "q": "他 为什么 怕 低温 天气？|tā wèishénme pà dīwēn tiānqì?|Vì sao người này sợ thời tiết nhiệt độ thấp?",
+      "o": [
+       "容易 感冒|róngyì gǎnmào",
+       "没有 大衣|méiyǒu dàyī",
+       "不 能 出门|bù néng chūmén"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 风一吹就感冒.",
+       "n": [
+        "Bài không nói thiếu áo.",
+        "Bài không nói vậy."
+       ],
+       "g": "一…就… = hễ… là…. 吹 = thổi."
+      }
+     },
+     {
+      "id": "b69-k1-c3",
+      "q": "南部 的 冬天 怎么样？|nánbù de dōngtiān zěnmeyàng?|Mùa đông ở miền Nam thế nào?",
+      "o": [
+       "不 冷|bù lěng",
+       "比 北京 还 冷|bǐ Běijīng hái lěng",
+       "常常 下 雪|chángcháng xià xuě"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7: 我家在南部，冬天平常也有十五摄氏度.",
+       "n": [
+        "Bài nói miền Nam mười lăm độ.",
+        "Bài không nói vậy."
+       ],
+       "g": "平常 = bình thường. 说什么也得… = thế nào cũng phải…."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b69-k2",
+    "t": "Khí hậu Trung Quốc",
+    "hz": "中国的气候",
+    "lines": [
+     "|中国 很 大， 每 个 地方 的 气候 都 不同。|Zhōngguó hěn dà, měi ge dìfang de qìhòu dōu bùtóng.|Trung Quốc rất rộng, khí hậu mỗi nơi mỗi khác.",
+     "|北部 的 冬天 又 长 又 寒冷， 而 南部 的 冬天 很 暖和。|běibù de dōngtiān yòu cháng yòu hánlěng, ér nánbù de dōngtiān hěn nuǎnhuo.|Mùa đông miền Bắc vừa dài vừa giá lạnh, còn mùa đông miền Nam thì ấm.",
+     "|东部 离 海 近， 雨 水 多， 而 西部 离 海 远， 雨 水 少。|dōngbù lí hǎi jìn, yǔ shuǐ duō, ér xībù lí hǎi yuǎn, yǔ shuǐ shǎo.|Miền Đông gần biển, mưa nhiều; còn miền Tây xa biển, mưa ít.",
+     "|去年 夏天， 我 去 西部 旅游。|qùnián xiàtiān, wǒ qù xībù lǚyóu.|Mùa hè năm ngoái tôi đi du lịch miền Tây.",
+     "|那里 白天 阳光 很 好， 天 很 蓝， 一点儿 云 也 没有。|nàlǐ báitiān yángguāng hěn hǎo, tiān hěn lán, yìdiǎnr yún yě méiyǒu.|Ở đó ban ngày nắng đẹp, trời rất xanh, không một gợn mây.",
+     "|晚上 气温 降 得 很 快， 要 穿 毛衣。|wǎnshang qìwēn jiàng de hěn kuài, yào chuān máoyī.|Buổi tối nhiệt độ giảm rất nhanh, phải mặc áo len.",
+     "|那里 的 空气 特别 干净， 深 夜 抬头 就 能 看见 星星。|nàlǐ de kōngqì tèbié gānjìng, shēn yè táitóu jiù néng kànjiàn xīngxing.|Không khí ở đó đặc biệt trong lành, đêm khuya ngẩng đầu là thấy sao.",
+     "|朋友 说： 想 看 星星 吗？ 这里 有的 是！|péngyou shuō: xiǎng kàn xīngxing ma? zhèlǐ yǒude shì!|Bạn tôi nói: muốn ngắm sao à? Ở đây thiếu gì!",
+     "|离开 的 时候， 我 对 自己 说， 以后 一定 要 再次 来到 这里。|líkāi de shíhou, wǒ duì zìjǐ shuō, yǐhòu yídìng yào zàicì láidào zhèlǐ.|Lúc ra về, tôi tự nhủ sau này nhất định phải đến đây lần nữa."
+    ],
+    "qs": [
+     {
+      "id": "b69-k2-c1",
+      "q": "中国 哪里 雨 水 多？|Zhōngguó nǎlǐ yǔ shuǐ duō?|Ở Trung Quốc nơi nào mưa nhiều?",
+      "o": [
+       "东部|dōngbù",
+       "西部|xībù",
+       "北部|běibù"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3: 东部离海近，雨水多.",
+       "n": [
+        "Miền Tây xa biển, mưa ít.",
+        "Bài chỉ nói miền Bắc mùa đông lạnh."
+       ],
+       "g": "A…，而 B… = A…, còn B… (so sánh hai bên khác nhau)."
+      }
+     },
+     {
+      "id": "b69-k2-c2",
+      "q": "西部 的 晚上 怎么样？|xībù de wǎnshang zěnmeyàng?|Buổi tối ở miền Tây thế nào?",
+      "o": [
+       "气温 降 得 很 快|qìwēn jiàng de hěn kuài",
+       "跟 白天 一样 热|gēn báitiān yíyàng rè",
+       "常常 下雨|chángcháng xiàyǔ"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 晚上气温降得很快，要穿毛衣.",
+       "n": [
+        "Dòng 6 nói phải mặc áo len.",
+        "Dòng 3 nói miền Tây ít mưa."
+       ],
+       "g": "降, 下降 = giảm xuống. 气温 = nhiệt độ không khí."
+      }
+     },
+     {
+      "id": "b69-k2-c3",
+      "q": "朋友 的话 是 什么 意思？|péngyou dehuà shì shénme yìsi?|Lời người bạn có nghĩa là gì?",
+      "o": [
+       "这里 星星 很 多|zhèlǐ xīngxing hěn duō",
+       "这里 看 不 到 星星|zhèlǐ kàn bu dào xīngxing",
+       "星星 不 好看|xīngxing bù hǎokàn"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8: 这里有的是! có nghĩa là ở đây có rất nhiều.",
+       "n": [
+        "Dòng 7 nói ngẩng đầu là thấy.",
+        "Bài không nói vậy."
+       ],
+       "g": "有的是 = có rất nhiều, thiếu gì. 再次 = lần nữa."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "70": {
+  "texts": [
+   {
+    "id": "b70-k1",
+    "t": "Ở khu thắng cảnh",
+    "hz": "景区里的老桥",
+    "lines": [
+     "A|这里 的 风景 真 美！ 江 上 还有 一 座 老 桥。|zhèlǐ de fēngjǐng zhēn měi! jiāng shang háiyǒu yí zuò lǎo qiáo.|Phong cảnh ở đây đẹp thật! Trên sông còn có một cây cầu cổ.",
+     "B|是 啊， 这个 景区 最 有名 的 就 是 它。|shì a, zhège jǐngqū zuì yǒumíng de jiù shì tā.|Ừ, nổi tiếng nhất ở khu này chính là nó.",
+     "A|那边 的 森林 里 有 动物 吗？|nàbian de sēnlín li yǒu dòngwù ma?|Trong khu rừng đằng kia có động vật không?",
+     "B|听说 有 熊 和 老虎， 不过 我们 看 不 到。|tīngshuō yǒu xióng hé lǎohǔ, búguò wǒmen kàn bu dào.|Nghe nói có gấu và hổ, nhưng chúng mình không thấy được đâu.",
+     "A|我 想 在 树林 旁边 烤 鱼 吃， 行 吗？|wǒ xiǎng zài shùlín pángbiān kǎo yú chī, xíng ma?|Mình muốn nướng cá ăn cạnh rừng cây, được không?",
+     "B|不行！ 这里 禁止 用 火。 去年 有 人 不 小心， 树林 着火 了。|bùxíng! zhèlǐ jìnzhǐ yòng huǒ. qùnián yǒu rén bù xiǎoxīn, shùlín zháohuǒ le.|Không được! Ở đây cấm dùng lửa. Năm ngoái có người bất cẩn, rừng cây bị cháy.",
+     "A|太 可 怕 了！ 那 我们 吃 面包 吧。|tài kě pà le! nà wǒmen chī miànbāo ba.|Đáng sợ quá! Vậy chúng mình ăn bánh mì đi.",
+     "B|好。 吃 完 要 把 垃圾 带 走， 大家 都 要 注意 环保。|hǎo. chī wán yào bǎ lājī dài zǒu, dàjiā dōu yào zhùyì huánbǎo.|Được. Ăn xong phải mang rác đi, ai cũng phải chú ý bảo vệ môi trường.",
+     "A|对， 景色 这么 美， 不 能 弄 脏 了。|duì, jǐngsè zhème měi, bù néng nòng zāng le.|Đúng, cảnh đẹp thế này, không được làm bẩn."
+    ],
+    "qs": [
+     {
+      "id": "b70-k1-c1",
+      "q": "这个 景区 什么 最 有名？|zhège jǐngqū shénme zuì yǒumíng?|Ở khu này cái gì nổi tiếng nhất?",
+      "o": [
+       "江 上 的 老 桥|jiāng shang de lǎo qiáo",
+       "森林 里 的 老虎|sēnlín li de lǎohǔ",
+       "烤 鱼|kǎo yú"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 1–2: 江上还有一座老桥…最有名的就是它.",
+       "n": [
+        "Hổ chỉ là nghe nói, không nhìn thấy.",
+        "Nướng cá bị cấm."
+       ],
+       "g": "景区 = khu thắng cảnh. 座 là lượng từ cho cầu, núi, tòa nhà."
+      }
+     },
+     {
+      "id": "b70-k1-c2",
+      "q": "为什么 不 能 烤 鱼？|wèishénme bù néng kǎo yú?|Vì sao không được nướng cá?",
+      "o": [
+       "这里 禁止 用 火|zhèlǐ jìnzhǐ yòng huǒ",
+       "他们 没有 鱼|tāmen méiyǒu yú",
+       "江 里 禁止 打 鱼|jiāng li jìnzhǐ dǎ yú"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 这里禁止用火。去年…树林着火了.",
+       "n": [
+        "Bài không nói vậy.",
+        "Bài chỉ nói cấm dùng lửa."
+       ],
+       "g": "禁止 + động từ = cấm…. 着火 (zháohuǒ) = bị cháy."
+      }
+     },
+     {
+      "id": "b70-k1-c3",
+      "q": "吃 完 以后 他们 要 做 什么？|chī wán yǐhòu tāmen yào zuò shénme?|Ăn xong họ phải làm gì?",
+      "o": [
+       "带 走 垃圾|dài zǒu lājī",
+       "去 看 老虎|qù kàn lǎohǔ",
+       "在 树林 里 睡觉|zài shùlín li shuìjiào"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8: 吃完要把垃圾带走.",
+       "n": [
+        "Dòng 4 nói không thấy được hổ.",
+        "Bài không nói vậy."
+       ],
+       "g": "环保 = bảo vệ môi trường. 弄脏 = làm bẩn."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b70-k2",
+    "t": "Bảo vệ Trái Đất",
+    "hz": "保护地球",
+    "lines": [
+     "|海洋、 森林、 植物、 动物， 都 是 大自然 送 给 我们 的 礼物。|hǎiyáng, sēnlín, zhíwù, dòngwù, dōu shì dàzìrán sòng gěi wǒmen de lǐwù.|Đại dương, rừng, cây cỏ, muông thú đều là quà thiên nhiên tặng chúng ta.",
+     "|可是， 随着 城市 的 发展， 污染 越 来 越 严重。|kěshì, suízhe chéngshì de fāzhǎn, wūrǎn yuè lái yuè yánzhòng.|Thế nhưng, cùng với sự phát triển của thành phố, ô nhiễm ngày càng nghiêm trọng.",
+     "|全球 的 气候 也 在 变化， 亚洲 很 多 地方 的 夏天 越 来 越 热。|quánqiú de qìhòu yě zài biànhuà, Yàzhōu hěn duō dìfang de xiàtiān yuè lái yuè rè.|Khí hậu toàn cầu cũng đang thay đổi, mùa hè ở nhiều nơi tại châu Á ngày càng nóng.",
+     "|有的 地方 没有 树， 风 一 吹， 到处 都 是 土。|yǒude dìfang méiyǒu shù, fēng yì chuī, dàochù dōu shì tǔ.|Có nơi không có cây, gió thổi một cái là khắp nơi toàn đất bụi.",
+     "|保护 自然， 要 从小 事 做 起。|bǎohù zìrán, yào cóngxiǎo shì zuò qǐ.|Bảo vệ thiên nhiên phải bắt đầu từ việc nhỏ.",
+     "|每 年 春天， 我们 学校 的 师生 都 去 山 上 种 树， 我 已经 种 了 五 棵。|měi nián chūntiān, wǒmen xuéxiào de shīshēng dōu qù shān shang zhòng shù, wǒ yǐjīng zhòngle wǔ kē.|Mỗi mùa xuân, thầy trò trường tôi đều lên núi trồng cây, tôi đã trồng được năm cây.",
+     "|现在， 那 座 山 上 到处 都 是 鲜花， 那样 的 美景 让 人 难忘。|xiànzài, nà zuò shān shang dàochù dōu shì xiānhuā, nàyàng de měijǐng ràng rén nánwàng.|Bây giờ trên ngọn núi đó khắp nơi là hoa tươi, cảnh đẹp như vậy khiến người ta khó quên.",
+     "|只要 每 个 人 都 做 一点儿， 地球 就 会 更 美丽。|zhǐyào měi ge rén dōu zuò yìdiǎnr, dìqiú jiù huì gèng měilì.|Chỉ cần mỗi người làm một chút, Trái Đất sẽ đẹp hơn."
+    ],
+    "qs": [
+     {
+      "id": "b70-k2-c1",
+      "q": "为什么 有的 地方 到处 都 是 土？|wèishénme yǒude dìfang dàochù dōu shì tǔ?|Vì sao có nơi khắp nơi toàn đất bụi?",
+      "o": [
+       "没有 树|méiyǒu shù",
+       "垃圾 太 多|lājī tài duō",
+       "雨 下 得 太 大|yǔ xià de tài dà"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 有的地方没有树，风一吹，到处都是土.",
+       "n": [
+        "Bài không nêu lý do này.",
+        "Bài nói gió thổi, không nói mưa."
+       ],
+       "g": "随着…的发展 = cùng với sự phát triển của…. 污染 = ô nhiễm."
+      }
+     },
+     {
+      "id": "b70-k2-c2",
+      "q": "每 年 春天， 师生 们 做 什么？|měi nián chūntiān, shīshēngmen zuò shénme?|Mỗi mùa xuân, thầy trò làm gì?",
+      "o": [
+       "去 山 上 种 树|qù shān shang zhòng shù",
+       "去 海 边 游泳|qù hǎi biān yóuyǒng",
+       "去 森林 里 看 动物|qù sēnlín li kàn dòngwù"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 师生都去山上种树.",
+       "n": [
+        "Bài không nói vậy.",
+        "Bài không nói vậy."
+       ],
+       "g": "种 (zhòng) 树 = trồng cây. 棵 là lượng từ cho cây."
+      }
+     },
+     {
+      "id": "b70-k2-c3",
+      "q": "这 段 话 主要 想 说 什么？|zhè duàn huà zhǔyào xiǎng shuō shénme?|Đoạn này chủ yếu muốn nói gì?",
+      "o": [
+       "大家 都 要 保护 自然|dàjiā dōu yào bǎohù zìrán",
+       "夏天 要 去 旅游|xiàtiān yào qù lǚyóu",
+       "城市 不 能 发展|chéngshì bù néng fāzhǎn"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 5 và 8: 保护自然，要从小事做起…只要每个人都做一点儿，地球就会更美丽.",
+       "n": [
+        "Mùa hè chỉ nhắc khi nói khí hậu nóng lên.",
+        "Bài nói ô nhiễm, không nói phải ngừng phát triển."
+       ],
+       "g": "只要…就… = chỉ cần… là…. 从…做起 = bắt đầu làm từ…."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "71": {
+  "texts": [
+   {
+    "id": "b71-k1",
+    "t": "Sắp thi cuối kỳ",
+    "hz": "期末考试",
+    "lines": [
+     "A|期末 考试 快 到 了， 你 准备 得 怎么样 了？|qīmò kǎoshì kuài dào le, nǐ zhǔnbèi de zěnmeyàng le?|Sắp thi cuối kỳ rồi, cậu chuẩn bị đến đâu rồi?",
+     "B|阅读 还 行， 作文 不 好。 即使 每天 写， 分数 也 不 高。|yuèdú hái xíng, zuòwén bù hǎo. jíshǐ měitiān xiě, fēnshù yě bù gāo.|Đọc hiểu cũng tạm, viết văn thì kém. Dù ngày nào cũng viết, điểm vẫn không cao.",
+     "A|写 作文 以前， 要 仔细 看 试题， 找到 重点。|xiě zuòwén yǐqián, yào zǐxì kàn shìtí, zhǎodào zhòngdiǎn.|Trước khi viết phải đọc kỹ đề, tìm ra trọng tâm.",
+     "B|这个 我 知道， 就是 时间 太 短， 我 老 写 不 完。|zhège wǒ zhīdào, jiùshì shíjiān tài duǎn, wǒ lǎo xiě bu wán.|Cái này mình biết, chỉ là thời gian ngắn quá, mình hay viết không xong.",
+     "A|我们 有 一 个 学习 小组， 每 周 日 一起 复习， 你 也 来 吧。|wǒmen yǒu yí ge xuéxí xiǎozǔ, měi zhōu rì yìqǐ fùxí, nǐ yě lái ba.|Bọn mình có một nhóm học tập, chủ nhật hằng tuần cùng ôn bài, cậu cũng đến đi.",
+     "B|好 啊！ 你们 组 有 几 个 人？|hǎo a! nǐmen zǔ yǒu jǐ ge rén?|Được đấy! Nhóm cậu có mấy người?",
+     "A|四 个。 大家 互相 帮助， 期中 考试 都 合格 了。|sì ge. dàjiā hùxiāng bāngzhù, qīzhōng kǎoshì dōu hégé le.|Bốn người. Mọi người giúp đỡ nhau, thi giữa kỳ đều đạt cả.",
+     "B|真 好。 年底 还有 汉语 水平 考试， 你 报名 了 吗？|zhēn hǎo. niándǐ háiyǒu Hànyǔ shuǐpíng kǎoshì, nǐ bàomíng le ma?|Hay thật. Cuối năm còn có kỳ thi năng lực tiếng Hán, cậu đăng ký chưa?",
+     "A|报名 了。 咱们 一起 努力 吧！|bàomíng le. zánmen yìqǐ nǔlì ba!|Đăng ký rồi. Chúng mình cùng cố gắng nhé!"
+    ],
+    "qs": [
+     {
+      "id": "b71-k1-c1",
+      "q": "他 哪个 方面 不 好？|tā nǎge fāngmiàn bù hǎo?|Người này yếu mặt nào?",
+      "o": [
+       "作文|zuòwén",
+       "阅读|yuèdú",
+       "听力|tīnglì"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 阅读还行，作文不好.",
+       "n": [
+        "Dòng 2 nói đọc hiểu cũng tạm.",
+        "Hội thoại không nhắc đến kỹ năng nghe."
+       ],
+       "g": "即使…，也… = dù… cũng…. 作文 = bài văn."
+      }
+     },
+     {
+      "id": "b71-k1-c2",
+      "q": "他们 的 学习 小组 什么 时候 复习？|tāmen de xuéxí xiǎozǔ shénme shíhou fùxí?|Nhóm học tập ôn bài khi nào?",
+      "o": [
+       "每 周 日|měi zhōu rì",
+       "每天 晚上|měitiān wǎnshang",
+       "年底|niándǐ"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 每周日一起复习.",
+       "n": [
+        "Dòng 5 nói chủ nhật.",
+        "Cuối năm là kỳ thi năng lực tiếng Hán."
+       ],
+       "g": "小组 = 组 = nhóm."
+      }
+     },
+     {
+      "id": "b71-k1-c3",
+      "q": "期中 考试， 小组 的 人 考 得 怎么样？|qīzhōng kǎoshì, xiǎozǔ de rén kǎo de zěnmeyàng?|Thi giữa kỳ, người trong nhóm làm bài thế nào?",
+      "o": [
+       "都 合格 了|dōu hégé le",
+       "都 没 参加|dōu méi cānjiā",
+       "分数 都 不 高|fēnshù dōu bù gāo"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7: 期中考试都合格了.",
+       "n": [
+        "Dòng 7 nói đều đạt.",
+        "Điểm không cao là bài văn của người kia (dòng 2)."
+       ],
+       "g": "期中 = giữa kỳ, 期末 = cuối kỳ. 合格 = đạt."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b71-k2",
+    "t": "Kỳ thi đại học",
+    "hz": "高考",
+    "lines": [
+     "|对 中国 学生 来 说， 高考 是 非常 重要 的 考试， 每 年 六 月 考。|duì Zhōngguó xuésheng lái shuō, gāokǎo shì fēicháng zhòngyào de kǎoshì, měi nián liù yuè kǎo.|Đối với học sinh Trung Quốc, cao khảo là kỳ thi vô cùng quan trọng, thi vào tháng sáu hằng năm.",
+     "|每 年 都 有 一 千 多 万 考生 参加。|měi nián dōu yǒu yì qiān duō wàn kǎoshēng cānjiā.|Mỗi năm có hơn mười triệu thí sinh tham gia.",
+     "|高考 主要 是 笔试， 学校 和 学生 都 非常 重视。|gāokǎo zhǔyào shì bǐshì, xuéxiào hé xuésheng dōu fēicháng zhòngshì.|Cao khảo chủ yếu là thi viết, nhà trường và học sinh đều vô cùng coi trọng.",
+     "|大明 参加 高考 那 年， 老师 每天 早上 七 点 点名。|Dàmíng cānjiā gāokǎo nà nián, lǎoshī měitiān zǎoshang qī diǎn diǎnmíng.|Năm Đại Minh thi cao khảo, bảy giờ sáng hằng ngày thầy điểm danh.",
+     "|就是 下 大 雪， 也 没有 人 迟到。|jiùshì xià dà xuě, yě méiyǒu rén chídào.|Dù tuyết rơi dày cũng không ai đến muộn.",
+     "|那些 试题， 他 做 了 一 遍 又 一 遍， 已经 非常 熟悉 了。|nàxiē shìtí, tā zuòle yí biàn yòu yí biàn, yǐjīng fēicháng shúxī le.|Những đề thi đó cậu ấy làm đi làm lại, đã vô cùng quen thuộc.",
+     "|成绩 出来 以后， 学生 们 要 选择 报考 哪个 大学。|chéngjì chūlai yǐhòu, xuéshengmen yào xuǎnzé bàokǎo nǎge dàxué.|Có điểm rồi, học sinh phải chọn đăng ký vào trường đại học nào.",
+     "|大明 说： 那 一 年 很 累， 但是 也 很 难忘。|Dàmíng shuō: nà yì nián hěn lèi, dànshì yě hěn nánwàng.|Đại Minh nói: năm đó rất mệt, nhưng cũng khó quên."
+    ],
+    "qs": [
+     {
+      "id": "b71-k2-c1",
+      "q": "每 年 什么 时候 高考？|měi nián shénme shíhou gāokǎo?|Cao khảo diễn ra khi nào hằng năm?",
+      "o": [
+       "六 月|liù yuè",
+       "九 月|jiǔ yuè",
+       "年底|niándǐ"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Dòng 1: 每年六月考.",
+       "n": [
+        "Bài nói tháng sáu.",
+        "Bài không nói cuối năm."
+       ],
+       "g": "高考 = kỳ thi đại học của Trung Quốc. 考生 = thí sinh."
+      }
+     },
+     {
+      "id": "b71-k2-c2",
+      "q": "大明 那 年， 学生 们 怎么样？|Dàmíng nà nián, xuéshengmen zěnmeyàng?|Năm đó, học sinh thế nào?",
+      "o": [
+       "下 大 雪 也 不 迟到|xià dà xuě yě bù chídào",
+       "常常 不 来 上课|chángcháng bù lái shàngkè",
+       "不 重视 考试|bú zhòngshì kǎoshì"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 就是下大雪，也没有人迟到.",
+       "n": [
+        "Dòng 5 nói không ai đến muộn.",
+        "Dòng 3 nói học sinh vô cùng coi trọng."
+       ],
+       "g": "就是…，也… = dù… cũng… (khẩu ngữ hơn 即使)."
+      }
+     },
+     {
+      "id": "b71-k2-c3",
+      "q": "学生 们 什么 时候 选择 大学？|xuéshengmen shénme shíhou xuǎnzé dàxué?|Học sinh chọn trường đại học khi nào?",
+      "o": [
+       "成绩 出来 以后|chéngjì chūlai yǐhòu",
+       "参加 高考 以前|cānjiā gāokǎo yǐqián",
+       "开学 以后|kāixué yǐhòu"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7: 成绩出来以后，学生们要选择报考哪个大学.",
+       "n": [
+        "Dòng 7 nói sau khi có điểm.",
+        "Bài không nói vậy."
+       ],
+       "g": "报考 = đăng ký thi vào, 报名 = đăng ký (nói chung)."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "72": {
+  "texts": [
+   {
+    "id": "b72-k1",
+    "t": "Muốn đổi chuyên ngành",
+    "hz": "换专业",
+    "lines": [
+     "A|王 教授， 我 考虑 了 很 久， 想 换 一 个 专业， 您 有 什么 意见？|Wáng jiàoshòu, wǒ kǎolǜle hěn jiǔ, xiǎng huàn yí ge zhuānyè, nín yǒu shénme yìjiàn?|Thưa giáo sư Vương, em cân nhắc rất lâu rồi, muốn đổi chuyên ngành, thầy có ý kiến gì ạ?",
+     "B|你 能 说明 一下儿 原因 吗？|nǐ néng shuōmíng yíxiàr yuányīn ma?|Em nói rõ nguyên nhân được không?",
+     "A|现在 的 专业 不 是 不 好， 而 是 我 不 感兴趣。|xiànzài de zhuānyè bú shì bù hǎo, ér shì wǒ bù gǎnxìngqù.|Chuyên ngành hiện tại không phải không tốt, mà là em không hứng thú.",
+     "B|我 理解 你 的 想法。 你 爸爸 妈妈 是 什么 看法？|wǒ lǐjiě nǐ de xiǎngfǎ. nǐ bàba māma shì shénme kànfǎ?|Thầy hiểu suy nghĩ của em. Bố mẹ em có quan điểm thế nào?",
+     "A|我 估计 他们 会 反对。|wǒ gūjì tāmen huì fǎnduì.|Em đoán bố mẹ sẽ phản đối.",
+     "B|那 你 要 先 给 他们 解释 清楚。 我 的 建议 是， 别 马上 决定。|nà nǐ yào xiān gěi tāmen jiěshì qīngchu. wǒ de jiànyì shì, bié mǎshàng juédìng.|Vậy em phải giải thích rõ cho bố mẹ trước. Lời khuyên của thầy là đừng quyết định ngay.",
+     "A|您 的 意思 是 说， 我 不 能 换？|nín de yìsi shì shuō, wǒ bù néng huàn?|Ý thầy là em không đổi được ạ?",
+     "B|不 是 不 能 换， 而 是 要 先 了解 新 专业。 关键 是， 你 肯定 自己 真的 喜欢 吗？|bú shì bù néng huàn, ér shì yào xiān liǎojiě xīn zhuānyè. guānjiàn shì, nǐ kěndìng zìjǐ zhēnde xǐhuan ma?|Không phải không đổi được, mà là phải tìm hiểu ngành mới trước. Mấu chốt là em có chắc mình thật sự thích không?",
+     "A|我 明白 了， 我 再 考虑 一下儿。|wǒ míngbai le, wǒ zài kǎolǜ yíxiàr.|Em hiểu rồi ạ, em sẽ cân nhắc thêm."
+    ],
+    "qs": [
+     {
+      "id": "b72-k1-c1",
+      "q": "学生 为什么 想 换 专业？|xuésheng wèishénme xiǎng huàn zhuānyè?|Vì sao sinh viên muốn đổi chuyên ngành?",
+      "o": [
+       "对 现在 的 专业 不 感兴趣|duì xiànzài de zhuānyè bù gǎnxìngqù",
+       "现在 的 专业 太 难|xiànzài de zhuānyè tài nán",
+       "爸爸 妈妈 让 他 换|bàba māma ràng tā huàn"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3: 不是不好，而是我不感兴趣.",
+       "n": [
+        "Bài không nói khó.",
+        "Dòng 5 nói bố mẹ sẽ phản đối."
+       ],
+       "g": "不是…，而是… = không phải… mà là…."
+      }
+     },
+     {
+      "id": "b72-k1-c2",
+      "q": "他 觉得 爸爸 妈妈 会 怎么样？|tā juéde bàba māma huì zěnmeyàng?|Người này nghĩ bố mẹ sẽ thế nào?",
+      "o": [
+       "会 反对|huì fǎnduì",
+       "会 支持|huì zhīchí",
+       "没有 意见|méiyǒu yìjiàn"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 我估计他们会反对.",
+       "n": [
+        "Dòng 5 nói ngược lại.",
+        "Bài không nói vậy."
+       ],
+       "g": "估计 = đoán, ước chừng. 反对 = phản đối, trái nghĩa 支持."
+      }
+     },
+     {
+      "id": "b72-k1-c3",
+      "q": "王 教授 的 建议 是 什么？|Wáng jiàoshòu de jiànyì shì shénme?|Lời khuyên của giáo sư Vương là gì?",
+      "o": [
+       "别 马上 决定|bié mǎshàng juédìng",
+       "马上 换 专业|mǎshàng huàn zhuānyè",
+       "不 能 换 专业|bù néng huàn zhuānyè"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 我的建议是，别马上决定.",
+       "n": [
+        "Dòng 6: 别马上决定.",
+        "Dòng 8: 不是不能换."
+       ],
+       "g": "建议 = đề nghị, lời khuyên. 意见 = ý kiến. 关键 = mấu chốt."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b72-k2",
+    "t": "Hai cốc nước",
+    "hz": "两杯水",
+    "lines": [
+     "|昨天 上课， 老师 给 我们 看 了 两 杯 水。|zuótiān shàngkè, lǎoshī gěi wǒmen kànle liǎng bēi shuǐ.|Hôm qua lên lớp, cô giáo cho chúng tôi xem hai cốc nước.",
+     "|她 说： 这 两 杯 水 好像 相同， 其实 有 一点儿 区别， 请 大家 猜 一 猜。|tā shuō: zhè liǎng bēi shuǐ hǎoxiàng xiāngtóng, qíshí yǒu yìdiǎnr qūbié, qǐng dàjiā cāi yi cāi.|Cô nói: hai cốc nước này có vẻ giống nhau, thật ra có chút khác biệt, mời cả lớp đoán thử.",
+     "|有 人 猜 第 一 杯 温度 高， 也 有 人 的 看法 相反。|yǒu rén cāi dì yī bēi wēndù gāo, yě yǒu rén de kànfǎ xiāngfǎn.|Có người đoán cốc thứ nhất nhiệt độ cao, cũng có người có ý ngược lại.",
+     "|老师 说： 判断 一 件 事， 不 能 只是 猜， 要 用 方法 证明。|lǎoshī shuō: pànduàn yí jiàn shì, bù néng zhǐshì cāi, yào yòng fāngfǎ zhèngmíng.|Cô nói: phán đoán một việc không thể chỉ đoán, phải dùng phương pháp để chứng minh.",
+     "|于是， 我们 开始 研究， 并 把 过程 写 了 下来。|yúshì, wǒmen kāishǐ yánjiū, bìng bǎ guòchéng xiěle xiàlái.|Thế là chúng tôi bắt đầu nghiên cứu và ghi lại quá trình.",
+     "|我们 用 了 同样 的 方法 检查 两 杯 水， 结果 发现， 一 杯 里 有 一点儿 盐。|wǒmen yòngle tóngyàng de fāngfǎ jiǎnchá liǎng bēi shuǐ, jiéguǒ fāxiàn, yì bēi li yǒu yìdiǎnr yán.|Chúng tôi dùng cùng một cách kiểm tra hai cốc nước, kết quả phát hiện một cốc có chút muối.",
+     "|老师 说： 今天 的 目的 不 是 找到 答案， 而 是 学 会 方法。|lǎoshī shuō: jīntiān de mùdì bú shì zhǎodào dá'àn, ér shì xué huì fāngfǎ.|Cô nói: mục đích hôm nay không phải là tìm ra đáp án, mà là học được phương pháp.",
+     "|因此， 我 觉得 学习 的 过程 比 结果 更 重要。|yīncǐ, wǒ juéde xuéxí de guòchéng bǐ jiéguǒ gèng zhòngyào.|Vì vậy, tôi thấy quá trình học quan trọng hơn kết quả."
+    ],
+    "qs": [
+     {
+      "id": "b72-k2-c1",
+      "q": "两 杯 水 有 什么 区别？|liǎng bēi shuǐ yǒu shénme qūbié?|Hai cốc nước khác nhau ở đâu?",
+      "o": [
+       "一 杯 里 有 盐|yì bēi li yǒu yán",
+       "一 杯 温度 高|yì bēi wēndù gāo",
+       "一 杯 里 有 糖|yì bēi li yǒu táng"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 结果发现，一杯里有一点儿盐.",
+       "n": [
+        "Đó chỉ là lời đoán (dòng 3).",
+        "Dòng 6 nói là muối."
+       ],
+       "g": "区别 = khác biệt. 相同 = giống nhau, 相反 = ngược lại."
+      }
+     },
+     {
+      "id": "b72-k2-c2",
+      "q": "老师 认为 应该 怎么 判断？|lǎoshī rènwéi yīnggāi zěnme pànduàn?|Cô giáo cho rằng nên phán đoán thế nào?",
+      "o": [
+       "用 方法 证明|yòng fāngfǎ zhèngmíng",
+       "先 猜 一 猜|xiān cāi yi cāi",
+       "听 别人 的 看法|tīng biéren de kànfǎ"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 不能只是猜，要用方法证明.",
+       "n": [
+        "Đoán thôi chưa đủ (dòng 4).",
+        "Bài không nói vậy."
+       ],
+       "g": "判断 = phán đoán. 证明 = chứng minh."
+      }
+     },
+     {
+      "id": "b72-k2-c3",
+      "q": "今天 的 目的 是 什么？|jīntiān de mùdì shì shénme?|Mục đích hôm nay là gì?",
+      "o": [
+       "学 会 方法|xué huì fāngfǎ",
+       "找到 答案|zhǎodào dá'àn",
+       "学 做 菜|xué zuò cài"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7: 今天的目的不是找到答案，而是学会方法.",
+       "n": [
+        "Dòng 7: 不是找到答案.",
+        "Muối chỉ có trong thí nghiệm."
+       ],
+       "g": "目的 = mục đích. 因此 = vì vậy. 过程 = quá trình, 结果 = kết quả."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "73": {
+  "texts": [
+   {
+    "id": "b73-k1",
+    "t": "Về quê",
+    "hz": "回老家",
+    "lines": [
+     "A|放假 的 时候， 你 回 老家 了 吗？|fàngjià de shíhou, nǐ huí lǎojiā le ma?|Kỳ nghỉ cậu có về quê không?",
+     "B|回 了。 我 父母 和 亲戚 都 住 在 那儿。|huí le. wǒ fùmǔ hé qīnqi dōu zhù zài nàr.|Có về. Bố mẹ và họ hàng mình đều ở đó.",
+     "A|你 老家 在 农村 吧？|nǐ lǎojiā zài nóngcūn ba?|Quê cậu ở nông thôn nhỉ?",
+     "B|对， 一 个 很 小 的 村， 只有 五 十 多 家人。|duì, yí ge hěn xiǎo de cūn, zhǐyǒu wǔshí duō jiārén.|Ừ, một cái làng rất nhỏ, chỉ có hơn năm mươi nhà.",
+     "A|你 有 兄弟 姐妹 吗？|nǐ yǒu xiōngdì jiěmèi ma?|Cậu có anh chị em không?",
+     "B|有 一 个 哥哥。 他 有 一 个 儿子、 一 个 女儿。|yǒu yí ge gēge. tā yǒu yí ge érzi, yí ge nǚ'ér.|Có một anh trai. Anh ấy có một con trai, một con gái.",
+     "A|那 你 父亲 有 孙子， 也 有 孙女 了， 一定 很 高兴。|nà nǐ fùqīn yǒu sūnzi, yě yǒu sūnnǚ le, yídìng hěn gāoxìng.|Vậy bố cậu có cả cháu trai lẫn cháu gái rồi, chắc vui lắm.",
+     "B|是 啊， 他 每天 跟 两 个 孩子 玩儿， 日子 过 得 很 幸福。|shì a, tā měitiān gēn liǎng ge háizi wánr, rìzi guò de hěn xìngfú.|Ừ, ngày nào ông cũng chơi với hai đứa nhỏ, cuộc sống rất hạnh phúc.",
+     "A|无论 工作 多 忙， 我们 都 要 常 回家 看 看。|wúlùn gōngzuò duō máng, wǒmen dōu yào cháng huíjiā kàn kan.|Dù công việc bận thế nào, chúng mình cũng phải thường về nhà.",
+     "B|你 说 得 对。 我 以前 不 怎么 给 家里 打电话， 现在 每 周 都 打。|nǐ shuō de duì. wǒ yǐqián bù zěnme gěi jiālǐ dǎdiànhuà, xiànzài měi zhōu dōu dǎ.|Cậu nói đúng. Trước đây mình không hay gọi điện về nhà, bây giờ tuần nào cũng gọi."
+    ],
+    "qs": [
+     {
+      "id": "b73-k1-c1",
+      "q": "他 的 老家 怎么样？|tā de lǎojiā zěnmeyàng?|Quê của người này thế nào?",
+      "o": [
+       "是 一 个 很 小 的 村|shì yí ge hěn xiǎo de cūn",
+       "是 一 个 大 城市|shì yí ge dà chéngshì",
+       "只有 五 家人|zhǐyǒu wǔ jiārén"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 一个很小的村，只有五十多家人.",
+       "n": [
+        "Dòng 3–4 nói là nông thôn.",
+        "Dòng 4 nói hơn năm mươi nhà."
+       ],
+       "g": "老家 = quê nhà. 农村 = nông thôn, 村 = làng."
+      }
+     },
+     {
+      "id": "b73-k1-c2",
+      "q": "他 父亲 每天 做 什么？|tā fùqīn měitiān zuò shénme?|Bố của người này hằng ngày làm gì?",
+      "o": [
+       "跟 孩子 玩儿|gēn háizi wánr",
+       "去 城市 工作|qù chéngshì gōngzuò",
+       "给 他 打电话|gěi tā dǎdiànhuà"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8: 他每天跟两个孩子玩儿.",
+       "n": [
+        "Bài không nói vậy.",
+        "Gọi điện là việc của người con (dòng 10)."
+       ],
+       "g": "孙子 = cháu trai (con của con trai), 孙女 = cháu gái."
+      }
+     },
+     {
+      "id": "b73-k1-c3",
+      "q": "以前 他 怎么样？|yǐqián tā zěnmeyàng?|Trước đây người này thế nào?",
+      "o": [
+       "很 少 给 家里 打电话|hěn shǎo gěi jiālǐ dǎdiànhuà",
+       "每 周 都 打电话|měi zhōu dōu dǎdiànhuà",
+       "从来 不 回家|cónglái bù huíjiā"
+      ],
+      "e": 9,
+      "x": {
+       "y": "Dòng 10: 我以前不怎么给家里打电话.",
+       "n": [
+        "Đó là bây giờ.",
+        "Bài không nói vậy."
+       ],
+       "g": "不怎么 + động từ = không… mấy. 无论…都… = dù… cũng…."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b73-k2",
+    "t": "Mẹ tôi",
+    "hz": "我的母亲",
+    "lines": [
+     "|我 的 童年 是 在 农村 过 的， 我 爱 我 的 家乡。|wǒ de tóngnián shì zài nóngcūnguo de, wǒ ài wǒ de jiāxiāng.|Tuổi thơ của tôi trôi qua ở nông thôn, tôi yêu quê mình.",
+     "|母亲 没 上 过 大学， 但是 她 很 重视 教育。|mǔqīn méi shàngguo dàxué, dànshì tā hěn zhòngshì jiàoyù.|Mẹ chưa từng học đại học, nhưng rất coi trọng việc học.",
+     "|学校 请 家长 开会， 不论 刮 风 还是 下雨， 她 都 会 来。|xuéxiào qǐng jiāzhǎng kāihuì, búlùn guā fēng háishi xiàyǔ, tā dōu huì lái.|Trường mời phụ huynh họp, bất kể gió hay mưa mẹ đều đến.",
+     "|父亲 不 怎么 说话， 我们 父子 俩 常常 一起 去 河 边 坐 着， 什么 也 不 说。|fùqīn bù zěnme shuōhuà, wǒmen fùzǐ liǎ chángcháng yìqǐ qù hé biān zuòzhe, shénme yě bù shuō.|Bố ít nói, hai bố con tôi hay ra bờ sông ngồi, chẳng nói gì.",
+     "|妹妹 跟 他们 不 一样： 父女 俩 爱 开玩笑， 母女 俩 什么 都 谈。|mèimei gēn tāmen bù yíyàng: fùnǚ liǎ ài kāiwánxiào, mǔnǚ liǎ shénme dōu tán.|Em gái thì khác: hai bố con hay đùa nhau, hai mẹ con chuyện gì cũng nói.",
+     "|我 去 上 大学 那 天， 母亲 送 我 到 车站， 母子 俩 都 哭 了。|wǒ qù shàng dàxué nà tiān, mǔqīn sòng wǒ dào chēzhàn, mǔzǐ liǎ dōu kū le.|Hôm tôi đi học đại học, mẹ tiễn tôi ra bến xe, hai mẹ con đều khóc.",
+     "|她 说： 人生 很 长， 别 怕 走 错 路。|tā shuō: rénshēng hěn cháng, bié pà zǒu cuò lù.|Mẹ nói: đời người còn dài, đừng sợ đi nhầm đường.",
+     "|母亲 的 一生 都 给 了 这个 家庭， 我 非常 感谢 她。|mǔqīn de yìshēng dōu gěile zhège jiātíng, wǒ fēicháng gǎnxiè tā.|Cả đời mẹ dành cho gia đình này, tôi vô cùng biết ơn mẹ."
+    ],
+    "qs": [
+     {
+      "id": "b73-k2-c1",
+      "q": "学校 请 家长 开会 的 时候， 母亲 怎么样？|xuéxiào qǐng jiāzhǎng kāihuì de shíhou, mǔqīn zěnmeyàng?|Khi trường họp phụ huynh, mẹ thế nào?",
+      "o": [
+       "什么 天气 都 会 来|shénme tiānqì dōu huì lái",
+       "下雨 就 不 来|xiàyǔ jiù bù lái",
+       "让 父亲 去|ràng fùqīn qù"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3: 不论刮风还是下雨，她都会来.",
+       "n": [
+        "Dòng 3 nói mưa gió mẹ vẫn đến.",
+        "Bài không nói vậy."
+       ],
+       "g": "不论 = 无论 = bất kể. 家长 = phụ huynh."
+      }
+     },
+     {
+      "id": "b73-k2-c2",
+      "q": "他 和 父亲 在 一起 的 时候 做 什么？|tā hé fùqīn zài yìqǐ de shíhou zuò shénme?|Khi ở cùng bố, người này làm gì?",
+      "o": [
+       "在 河 边 坐 着|zài hé biān zuòzhe",
+       "开玩笑|kāiwánxiào",
+       "谈 学习|tán xuéxí"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 常常一起去河边坐着，什么也不说.",
+       "n": [
+        "Bố hay đùa với em gái (dòng 5).",
+        "Dòng 4 nói chẳng nói gì."
+       ],
+       "g": "父子 = bố và con trai, 父女 = bố và con gái, 母子, 母女 tương tự."
+      }
+     },
+     {
+      "id": "b73-k2-c3",
+      "q": "母亲 的话 是 什么 意思？|mǔqīn dehuà shì shénme yìsi?|Lời của mẹ có nghĩa là gì?",
+      "o": [
+       "错 了 也 没关系|cuòle yě méiguānxi",
+       "不要 去 太 远 的 地方|búyào qù tài yuǎn de dìfang",
+       "要 记住 回家 的 路|yào jìzhù huíjiā de lù"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7: 人生很长，别怕走错路.",
+       "n": [
+        "Mẹ tiễn con đi học xa, không ngăn.",
+        "走错路 ở đây nói về lựa chọn trong đời."
+       ],
+       "g": "人生 = cuộc đời (nói chung), 一生 = cả đời một người."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "74": {
+  "texts": [
+   {
+    "id": "b74-k1",
+    "t": "Đừng từ bỏ",
+    "hz": "不要放弃",
+    "lines": [
+     "A|听说 你 想 放弃 医院 的 工作， 为什么？|tīngshuō nǐ xiǎng fàngqì yīyuàn de gōngzuò, wèishénme?|Nghe nói cậu muốn bỏ việc ở bệnh viện, vì sao?",
+     "B|我 父亲 病 了， 家里 需要 钱， 我 不得不 找 一 个 工资 高 的 工作。|wǒ fùqīn bìng le, jiālǐ xūyào qián, wǒ bùdébù zhǎo yí ge gōngzī gāo de gōngzuò.|Bố mình ốm, nhà cần tiền, mình buộc phải tìm việc lương cao.",
+     "A|可是 你 从小 的 理想 就是 做 医生 啊。|kěshì nǐ cóngxiǎo de lǐxiǎng jiùshì zuò yīshēng a.|Nhưng ước mơ từ nhỏ của cậu là làm bác sĩ mà.",
+     "B|是 啊， 做梦 都 想。 但是 情况 变 了， 我 只能 接受。|shì a, zuòmèng dōu xiǎng. dànshì qíngkuàng biàn le, wǒ zhǐnéng jiēshòu.|Ừ, nằm mơ cũng muốn. Nhưng tình hình thay đổi rồi, mình chỉ có thể chấp nhận.",
+     "A|这样 的 情况 是 暂时 的， 别 失去 信心。 你 跟 院长 谈 过 吗？|zhèyàng de qíngkuàng shì zànshí de, bié shīqù xìnxīn. nǐ gēn yuànzhǎng tánguo ma?|Tình hình này chỉ là tạm thời, đừng mất niềm tin. Cậu nói chuyện với viện trưởng chưa?",
+     "B|还 没有， 我 怕 他 不 允许 我 请假。|hái méiyǒu, wǒ pà tā bù yǔnxǔ wǒ qǐngjià.|Chưa, mình sợ ông ấy không cho mình nghỉ phép.",
+     "A|不 谈 怎么 知道？ 梦想 不 能 随便 改。|bù tán zěnme zhīdào? mèngxiǎng bù néng suíbiàn gǎi.|Không nói thì sao biết được? Ước mơ không thể thay đổi tùy tiện.",
+     "B|你 说 得 对， 明天 我 就 去 找 他。|nǐ shuō de duì, míngtiān wǒ jiù qù zhǎo tā.|Cậu nói đúng, mai mình sẽ đi tìm ông ấy.",
+     "A|放心 吧， 一切 都 会 好 的！|fàngxīn ba, yíqiè dōu huì hǎo de!|Yên tâm, mọi chuyện rồi sẽ ổn thôi!"
+    ],
+    "qs": [
+     {
+      "id": "b74-k1-c1",
+      "q": "他 为什么 要 换 工作？|tā wèishénme yào huàn gōngzuò?|Vì sao người này phải đổi việc?",
+      "o": [
+       "家里 需要 钱|jiālǐ xūyào qián",
+       "不 喜欢 做 医生|bù xǐhuan zuò yīshēng",
+       "院长 不要 他|yuànzhǎng búyào tā"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 家里需要钱，我不得不找一个工资高的工作.",
+       "n": [
+        "Dòng 4 nói nằm mơ cũng muốn làm bác sĩ.",
+        "Hai người chưa nói chuyện với nhau."
+       ],
+       "g": "不得不 + động từ = buộc phải."
+      }
+     },
+     {
+      "id": "b74-k1-c2",
+      "q": "朋友 让 他 做 什么？|péngyou ràng tā zuò shénme?|Người bạn khuyên làm gì?",
+      "o": [
+       "跟 院长 谈 一 谈|gēn yuànzhǎng tán yi tán",
+       "马上 找 新 工作|mǎshàng zhǎo xīn gōngzuò",
+       "回家 休息|huíjiā xiūxi"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5 và 7: 你跟院长谈过吗？…不谈怎么知道？",
+       "n": [
+        "Bạn khuyên đừng bỏ ước mơ.",
+        "Bài không nói vậy."
+       ],
+       "g": "暂时 = tạm thời. 失去信心 = mất niềm tin."
+      }
+     },
+     {
+      "id": "b74-k1-c3",
+      "q": "他 怕 什么？|tā pà shénme?|Người này sợ điều gì?",
+      "o": [
+       "院长 不 让 他 请假|yuànzhǎng bú ràng tā qǐngjià",
+       "父亲 不 同意|fùqīn bù tóngyì",
+       "工资 会 变 低|gōngzī huì biàn dī"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 我怕他不允许我请假.",
+       "n": [
+        "Bài không nói vậy.",
+        "Bài không nói vậy."
+       ],
+       "g": "允许 = cho phép. 接受 = chấp nhận."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b74-k2",
+    "t": "Cô giáo Lâm",
+    "hz": "山里的林老师",
+    "lines": [
+     "|大学 毕业 以后， 林 老师 去 了 一 个 很 远 的 山 村。|dàxué bìyè yǐhòu, Lín lǎoshī qùle yí ge hěn yuǎn de shān cūn.|Tốt nghiệp đại học, cô Lâm đến một ngôi làng trên núi rất xa.",
+     "|为了 孩子 们 而 放弃 城市 的 生活， 很 多 人 都 不 理解。|wèile háizimen ér fàngqì chéngshì de shēnghuó, hěn duō rén dōu bù lǐjiě.|Vì bọn trẻ mà từ bỏ cuộc sống thành phố, nhiều người không hiểu nổi.",
+     "|刚 到 的 时候， 教室 里 无 水 无 电， 她 很 不 适应。|gāng dào de shíhou, jiàoshì li wú shuǐ wú diàn, tā hěn bú shìyìng.|Lúc mới đến, lớp học không điện không nước, cô rất không quen.",
+     "|可是， 孩子 们 的 眼睛 里 有 梦， 他们 都 想 去 外面 看 看。|kěshì, háizimen de yǎnjing li yǒu mèng, tāmen dōu xiǎng qù wàimiàn kàn kan.|Thế nhưng trong mắt bọn trẻ có ước mơ, đứa nào cũng muốn ra ngoài xem thế giới.",
+     "|她 尊重 每 一 个 孩子， 不断 改变 教学 方法， 放学 以后 还 管 他们 吃饭。|tā zūnzhòng měi yí ge háizi, búduàn gǎibiàn jiàoxué fāngfǎ, fàngxué yǐhòu hái guǎn tāmen chīfàn.|Cô tôn trọng từng đứa trẻ, không ngừng thay đổi cách dạy, tan học còn lo cơm cho chúng.",
+     "|十 年 过去 了， 她 教 过 的 学生 没有 一 个 不 感谢 她。|shí nián guòqù le, tā jiāoguo de xuésheng méiyǒu yí ge bù gǎnxiè tā.|Mười năm trôi qua, học trò cô dạy không ai là không biết ơn cô.",
+     "|有 人 问 她 今后 的 打算， 她 说： 我 永远 不 会 离开 这里。|yǒu rén wèn tā jīnhòu de dǎsuàn, tā shuō: wǒ yǒngyuǎn bú huì líkāi zhèlǐ.|Có người hỏi dự định sau này, cô nói: tôi sẽ mãi mãi không rời nơi đây.",
+     "|林 老师 很 有 爱心， 她 让 孩子 们 有 了 美好 的 将来。|Lín lǎoshī hěn yǒu àixīn, tā ràng háizimen yǒule měihǎo de jiānglái.|Cô Lâm rất giàu lòng nhân ái, cô cho bọn trẻ một tương lai tươi đẹp."
+    ],
+    "qs": [
+     {
+      "id": "b74-k2-c1",
+      "q": "林 老师 为什么 去 山 村？|Lín lǎoshī wèishénme qù shān cūn?|Vì sao cô Lâm đến ngôi làng trên núi?",
+      "o": [
+       "为了 那里 的 孩子|wèile nàlǐ de háizi",
+       "找 不 到 别的 工作|zhǎo bu dào biéde gōngzuò",
+       "那里 的 条件 好|nàlǐ de tiáojiàn hǎo"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 为了孩子们而放弃城市的生活.",
+       "n": [
+        "Bài không nói vậy.",
+        "Dòng 3 nói không điện không nước."
+       ],
+       "g": "为了…而… = vì… mà…."
+      }
+     },
+     {
+      "id": "b74-k2-c2",
+      "q": "刚 到 的 时候， 那里 怎么样？|gāng dào de shíhou, nàlǐ zěnmeyàng?|Lúc mới đến, nơi đó thế nào?",
+      "o": [
+       "没有 水， 也 没有 电|méiyǒu shuǐ, yě méiyǒu diàn",
+       "没有 学生|méiyǒu xuésheng",
+       "跟 城市 一样 方便|gēn chéngshì yíyàng fāngbiàn"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3: 教室里无水无电.",
+       "n": [
+        "Bài nói nhiều về bọn trẻ.",
+        "Dòng 3 cho thấy điều kiện rất khó khăn."
+       ],
+       "g": "无 = không có (văn viết). 适应 = thích nghi."
+      }
+     },
+     {
+      "id": "b74-k2-c3",
+      "q": "学生 们 怎么 看 林 老师？|xuéshengmen zěnme kàn Lín lǎoshī?|Học trò nghĩ về cô Lâm thế nào?",
+      "o": [
+       "都 很 感谢 她|dōu hěn gǎnxiè tā",
+       "有的 不 喜欢 她|yǒude bù xǐhuan tā",
+       "觉得 她 太 严格|juéde tā tài yángé"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 没有一个不感谢她 = ai cũng biết ơn cô.",
+       "n": [
+        "Dòng 6 nói không ai là không biết ơn.",
+        "Bài không nói vậy."
+       ],
+       "g": "没有…不… = không… nào không…, phủ định hai lần thành khẳng định."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "75": {
+  "texts": [
+   {
+    "id": "b75-k1",
+    "t": "Cuộc thi hát",
+    "hz": "唱歌大赛",
+    "lines": [
+     "A|学校 下 个 月 要 举办 唱歌 大赛， 你 参赛 吗？|xuéxiào xià ge yuè yào jǔbàn chànggē dàsài, nǐ cānsài ma?|Tháng sau trường tổ chức cuộc thi hát, cậu dự thi không?",
+     "B|我 唱 得 不 好， 怎么 都 得 不 了 奖。|wǒ chàng de bù hǎo, zěnme dōu dé buliǎo jiǎng.|Mình hát không hay, thế nào cũng không đoạt giải được.",
+     "A|你 可以 加入 我们 的 音乐 小组， 会员 每 周 练习 两 次。|nǐ kěyǐ jiārù wǒmen de yīnyuè xiǎozǔ, huìyuán měi zhōu liànxí liǎng cì.|Cậu có thể tham gia nhóm nhạc của bọn mình, thành viên tập hai buổi một tuần.",
+     "B|好， 比赛 什么 时候 举行？|hǎo, bǐsài shénme shíhou jǔxíng?|Được, khi nào cuộc thi diễn ra?",
+     "A|十 二 月 二 十 号 左右， 还有 一 个 多 月。|shí'èr yuè èrshí hào zuǒyòu, háiyǒu yí ge duō yuè.|Khoảng ngày hai mươi tháng mười hai, còn hơn một tháng.",
+     "B|那 我 参加！ 每天 练习， 一定 会 一 天 比 一 天 好。|nà wǒ cānjiā! měitiān liànxí, yídìng huì yì tiān bǐ yì tiān hǎo.|Thế mình tham gia! Ngày nào cũng tập, nhất định sẽ mỗi ngày một tốt hơn.",
+     "A|太 好 了！ 下 周 我们 要 选 一 个 人 当 小组 的 负责人， 你 也 来 吧。|tài hǎo le! xià zhōu wǒmen yào xuǎn yí ge rén dāng xiǎozǔ de fùzérén, nǐ yě lái ba.|Tuyệt quá! Tuần sau bọn mình bầu một người làm nhóm trưởng, cậu cũng đến nhé.",
+     "B|比赛 的 时候 观众 多 吗？|bǐsài de shíhou guānzhòng duō ma?|Lúc thi khán giả có đông không?",
+     "A|去年 大约 有 五 百 人 观看， 特别 热闹！|qùnián dàyuē yǒu wǔ bǎi rén guānkàn, tèbié rènao!|Năm ngoái có khoảng năm trăm người xem, cực kỳ náo nhiệt!"
+    ],
+    "qs": [
+     {
+      "id": "b75-k1-c1",
+      "q": "他 开始 为什么 不 想 参加？|tā kāishǐ wèishénme bù xiǎng cānjiā?|Lúc đầu vì sao người này không muốn tham gia?",
+      "o": [
+       "觉得 自己 唱 得 不 好|juéde zìjǐ chàng de bù hǎo",
+       "没有 时间|méiyǒu shíjiān",
+       "不 喜欢 音乐|bù xǐhuan yīnyuè"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 我唱得不好，怎么都得不了奖.",
+       "n": [
+        "Bài không nói bận.",
+        "Người này nhận lời vào nhóm nhạc."
+       ],
+       "g": "怎么都 + không… = thế nào cũng không…. 参赛 = dự thi."
+      }
+     },
+     {
+      "id": "b75-k1-c2",
+      "q": "会员 多 久 练习 一 次？|huìyuán duō jiǔ liànxí yí cì?|Thành viên bao lâu tập một lần?",
+      "o": [
+       "一 周 两 次|yì zhōu liǎng cì",
+       "一 个 月 两 次|yí ge yuè liǎng cì",
+       "每天 一 次|měitiān yí cì"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3: 会员每周练习两次.",
+       "n": [
+        "Dòng 3 nói hằng tuần.",
+        "Tập hằng ngày là việc người này tự làm (dòng 6)."
+       ],
+       "g": "加入 = gia nhập. 会员 = thành viên."
+      }
+     },
+     {
+      "id": "b75-k1-c3",
+      "q": "去年 有 多少 人 观看 比赛？|qùnián yǒu duōshao rén guānkàn bǐsài?|Năm ngoái có bao nhiêu người xem?",
+      "o": [
+       "五 百 人 左右|wǔ bǎi rén zuǒyòu",
+       "两 百 人 左右|liǎng bǎi rén zuǒyòu",
+       "二 十 人 左右|èrshí rén zuǒyòu"
+      ],
+      "e": 8,
+      "x": {
+       "y": "Dòng 9: 去年大约有五百人观看.",
+       "n": [
+        "Dòng 9 nói năm trăm.",
+        "Hai mươi là ngày thi (dòng 5)."
+       ],
+       "g": "大约 + số = số + 左右 = khoảng…."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b75-k2",
+    "t": "Trang nhật ký",
+    "hz": "我的日记",
+    "lines": [
+     "|十 二 月 二 十 日， 晴。|shí'èr yuè èrshí rì, qíng.|Ngày 20 tháng 12, trời nắng.",
+     "|今天 学校 举行 了 唱歌 大赛， 作为 参赛 的 人， 我 特别 紧张。|jīntiān xuéxiào jǔxíngle chànggē dàsài, zuòwéi cānsài de rén, wǒ tèbié jǐnzhāng.|Hôm nay trường tổ chức cuộc thi hát, là người dự thi, tôi vô cùng căng thẳng.",
+     "|比赛 前后 用 了 三 个 小时， 节目 都 很 精彩。|bǐsài qiánhòu yòngle sān ge xiǎoshí, jiémù dōu hěn jīngcǎi.|Cuộc thi kéo dài cả thảy ba tiếng, tiết mục nào cũng đặc sắc.",
+     "|当 我 站 在 观众 前面 的 时候， 紧张 得 忘 了 第 一 句。|dāng wǒ zhàn zài guānzhòng qiánmiàn de shíhou, jǐnzhāng de wàngle dì yī jù.|Khi đứng trước khán giả, tôi căng thẳng đến mức quên mất câu đầu.",
+     "|当时， 大家 都 笑 着 等 我， 还有 人 喊 我 的 名字。|dāngshí, dàjiā dōu xiàozhe děng wǒ, háiyǒu rén hǎn wǒ de míngzi.|Lúc đó mọi người đều mỉm cười đợi tôi, còn có người gọi tên tôi.",
+     "|我 慢 慢 冷静 下来， 把 歌 唱 完 了。|wǒ mànmàn lěngjìng xiàlái, bǎ gē chàng wán le.|Tôi dần bình tĩnh lại, hát hết bài.",
+     "|最后， 我们 小组 获奖 了！|zuìhòu, wǒmen xiǎozǔ huòjiǎng le!|Cuối cùng nhóm tôi đoạt giải!",
+     "|比赛 之后， 我们 还 参观 了 音乐 学院。|bǐsài zhīhòu, wǒmen hái cānguānle yīnyuè xuéyuàn.|Sau cuộc thi, chúng tôi còn đi tham quan học viện âm nhạc.",
+     "|每 年 这个 月份， 学校 的 活动 都 很 多， 比赛 之前 我 不 想 参加， 现在 我 都 想 参加 了。|měi nián zhège yuèfèn, xuéxiào de huódòng dōu hěn duō, bǐsài zhīqián wǒ bù xiǎng cānjiā, xiànzài wǒ dōu xiǎng cānjiā le.|Vào tháng này hằng năm trường có rất nhiều hoạt động, trước cuộc thi tôi không muốn tham gia, giờ thì hoạt động nào cũng muốn.",
+     "|晚上， 我 把 这 一 天 写 在 了 日记 里。|wǎnshang, wǒ bǎ zhè yì tiān xiě zàile rìjì li.|Buổi tối, tôi viết lại ngày hôm nay vào nhật ký."
+    ],
+    "qs": [
+     {
+      "id": "b75-k2-c1",
+      "q": "站 在 观众 前面 的 时候， 他 怎么 了？|zhàn zài guānzhòng qiánmiàn de shíhou, tā zěnme le?|Khi đứng trước khán giả, người này làm sao?",
+      "o": [
+       "忘 了 第 一 句|wàngle dì yī jù",
+       "忘 了 自己 的 名字|wàngle zìjǐ de míngzi",
+       "笑 了 起来|xiàole qǐlai"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 紧张得忘了第一句.",
+       "n": [
+        "Có người gọi tên người này (dòng 5).",
+        "Người mỉm cười là khán giả."
+       ],
+       "g": "当…的时候 = khi…. 作为 = với tư cách là."
+      }
+     },
+     {
+      "id": "b75-k2-c2",
+      "q": "观众 怎么样？|guānzhòng zěnmeyàng?|Khán giả thế nào?",
+      "o": [
+       "笑 着 等 他|xiàozhe děng tā",
+       "都 离开 了|dōu líkāi le",
+       "很 生气|hěn shēngqì"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 大家都笑着等我.",
+       "n": [
+        "Bài nói họ đợi.",
+        "Bài không nói vậy."
+       ],
+       "g": "当时 = lúc đó. Động từ + 着 + động từ: vừa… vừa…."
+      }
+     },
+     {
+      "id": "b75-k2-c3",
+      "q": "比赛 以后 他们 做 了 什么？|bǐsài yǐhòu tāmen zuòle shénme?|Sau cuộc thi họ làm gì?",
+      "o": [
+       "参观 音乐 学院|cānguān yīnyuè xuéyuàn",
+       "去 饭馆 聚餐|qù fànguǎn jùcān",
+       "又 唱 了 一 次|yòu chàngle yí cì"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8: 比赛之后，我们还参观了音乐学院.",
+       "n": [
+        "Bài không nói vậy.",
+        "Bài không nói vậy."
+       ],
+       "g": "之前 = 以前, 之后 = 以后. 获奖 = đoạt giải."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "76": {
+  "texts": [
+   {
+    "id": "b76-k1",
+    "t": "Lịch trình",
+    "hz": "做一个时间表",
+    "lines": [
+     "A|你 怎么 老是 说 没有 时间？|nǐ zěnme lǎoshì shuō méiyǒu shíjiān?|Sao cậu cứ nói là không có thời gian mãi thế?",
+     "B|本来 今天 要 写 作文， 可是 玩儿 了 一会儿 手机， 三 个 小时 就 过去 了。|běnlái jīntiān yào xiě zuòwén, kěshì wánrle yíhuìr shǒujī, sān ge xiǎoshí jiù guòqù le.|Vốn dĩ hôm nay phải viết văn, nhưng nghịch điện thoại một lúc là ba tiếng trôi qua.",
+     "A|我 以前 也 这样， 后来 做 了 一 个 时间表。|wǒ yǐqián yě zhèyàng, hòulái zuòle yí ge shíjiānbiǎo.|Trước đây mình cũng thế, sau đó mình lập một thời gian biểu.",
+     "B|怎么 做？|zěnme zuò?|Làm thế nào?",
+     "A|首先， 写 下 今天 要 做 的 事。 其次， 写 清楚 每 件 事 要 多 长 时间。|shǒuxiān, xiě xià jīntiān yào zuò de shì. qícì, xiě qīngchu měi jiàn shì yào duō cháng shíjiān.|Đầu tiên, viết ra những việc hôm nay phải làm. Thứ hai, ghi rõ mỗi việc cần bao lâu.",
+     "B|接着 呢？|jiēzhe ne?|Tiếp theo thì sao?",
+     "A|做 事 的 时候， 把 手机 放 远 一点儿。 休息 的 时间 在 十 分钟 以内， 不要 超过。|zuò shì de shíhou, bǎ shǒujī fàng yuǎn yìdiǎnr. xiūxi de shíjiān zài shí fēnzhōng yǐnèi, búyào chāoguò.|Lúc làm việc thì để điện thoại xa ra. Thời gian nghỉ trong vòng mười phút, đừng vượt quá.",
+     "B|原来 你 的 好 成绩 是 这样 来 的！|yuánlái nǐ de hǎo chéngjì shì zhèyàng lái de!|Hóa ra thành tích tốt của cậu là nhờ thế này!",
+     "A|时间表 往往 写 起来 容易， 做 起来 难， 要 坚持。|shíjiānbiǎo wǎngwǎng xiě qǐlai róngyì, zuò qǐlai nán, yào jiānchí.|Thời gian biểu thường viết thì dễ, làm mới khó, phải kiên trì.",
+     "B|好， 从 现在 起， 我 一 秒 也 不 玩儿 了！|hǎo, cóng xiànzài qǐ, wǒ yì miǎo yě bù wánr le!|Được, từ giờ mình không nghịch một giây nào nữa!"
+    ],
+    "qs": [
+     {
+      "id": "b76-k1-c1",
+      "q": "他 今天 本来 要 做 什么？|tā jīntiān běnlái yào zuò shénme?|Hôm nay vốn dĩ người này phải làm gì?",
+      "o": [
+       "写 作文|xiě zuòwén",
+       "玩儿 手机|wánr shǒujī",
+       "做 时间表|zuò shíjiānbiǎo"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 本来今天要写作文.",
+       "n": [
+        "Đó là việc đã làm thay vì viết văn.",
+        "Thời gian biểu là gợi ý của bạn."
+       ],
+       "g": "本来 = vốn dĩ. 老是 = cứ… mãi (thường là chê)."
+      }
+     },
+     {
+      "id": "b76-k1-c2",
+      "q": "休息 的 时候 要 注意 什么？|xiūxi de shíhou yào zhùyì shénme?|Khi nghỉ cần chú ý gì?",
+      "o": [
+       "不要 超过 十 分钟|búyào chāoguò shí fēnzhōng",
+       "要 睡 一会儿|yào shuì yíhuìr",
+       "要 写 下来|yào xiě xiàlái"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7: 休息的时间在十分钟以内，不要超过.",
+       "n": [
+        "Bài không nói ngủ.",
+        "Viết ra là việc phải làm và thời gian (dòng 5)."
+       ],
+       "g": "…以内 = trong vòng…. 超过 = vượt quá."
+      }
+     },
+     {
+      "id": "b76-k1-c3",
+      "q": "朋友 觉得 时间表 怎么样？|péngyou juéde shíjiānbiǎo zěnmeyàng?|Người bạn thấy thời gian biểu thế nào?",
+      "o": [
+       "写 容易， 做 难|xiě róngyì, zuò nán",
+       "写 难， 做 容易|xiě nán, zuò róngyì",
+       "没什么 用|méishénme yòng"
+      ],
+      "e": 8,
+      "x": {
+       "y": "Dòng 9: 往往写起来容易，做起来难.",
+       "n": [
+        "Dòng 9 nói ngược lại.",
+        "Người bạn nhờ nó mà học tốt."
+       ],
+       "g": "往往 = thường thường (có quy luật). 原来 = hóa ra. 首先…其次…接着…."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b76-k2",
+    "t": "Những tấm ảnh trong năm",
+    "hz": "这一年的照片",
+    "lines": [
+     "|新年 将要 到来， 我 开始 整理 这 一 年 的 照片。|xīnnián jiāngyào dàolái, wǒ kāishǐ zhěnglǐ zhè yì nián de zhàopiàn.|Năm mới sắp đến, tôi bắt đầu sắp xếp lại ảnh của năm nay.",
+     "|在 这些 照片 之中， 我 最 喜欢 在 江 边 照 的 那 张。|zài zhèxiē zhàopiàn zhīzhōng, wǒ zuì xǐhuan zài jiāng biān zhào de nà zhāng.|Trong những tấm ảnh này, tôi thích nhất tấm chụp bên bờ sông.",
+     "|当时 刚 开学， 同学 之间 还 不 太 熟悉。|dāngshí gāng kāixué, tóngxué zhījiān hái bú tài shúxī.|Lúc đó mới khai giảng, bạn học với nhau còn chưa thân.",
+     "|其中 有 几 个 人， 最终 成为 了 我 的 好 朋友。|qízhōng yǒu jǐ ge rén, zuìzhōng chéngwéile wǒ de hǎo péngyou.|Trong đó có mấy người cuối cùng trở thành bạn tốt của tôi.",
+     "|目前， 我 已 是 一 名 研究生， 同时 还 在 一 家 公司 打工。|mùqián, wǒ yǐ shì yì míng yánjiūshēng, tóngshí hái zài yì jiā gōngsī dǎgōng.|Hiện nay tôi đã là học viên cao học, đồng thời còn làm thêm ở một công ty.",
+     "|虽然 很 累， 但是 我 从中 学 到 了 很 多。|suīrán hěn lèi, dànshì wǒ cóngzhōng xué dàole hěn duō.|Tuy mệt nhưng tôi học được rất nhiều từ đó.",
+     "|有的 同学 已经 回 国， 我们 仍然 常常 联系。|yǒude tóngxué yǐjīng huí guó, wǒmen réngrán chángcháng liánxì.|Có bạn đã về nước, chúng tôi vẫn thường xuyên liên lạc.",
+     "|这些 美好 的 回忆， 我 永远 不 会 忘。|zhèxiē měihǎo de huíyì, wǒ yǒngyuǎn bú huì wàng.|Những kỷ niệm đẹp này tôi sẽ không bao giờ quên."
+    ],
+    "qs": [
+     {
+      "id": "b76-k2-c1",
+      "q": "他 最 喜欢 哪 张 照片？|tā zuì xǐhuan nǎ zhāng zhàopiàn?|Người này thích nhất tấm ảnh nào?",
+      "o": [
+       "在 江 边 照 的|zài jiāng biān zhào de",
+       "在 公司 照 的|zài gōngsī zhào de",
+       "在 学校 照 的|zài xuéxiào zhào de"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 我最喜欢在江边照的那张.",
+       "n": [
+        "Công ty là nơi làm thêm.",
+        "Dòng 2 nói bên bờ sông."
+       ],
+       "g": "在…之中 = trong số…. 之间 = giữa (hai hay nhiều bên)."
+      }
+     },
+     {
+      "id": "b76-k2-c2",
+      "q": "他 目前 怎么样？|tā mùqián zěnmeyàng?|Hiện nay người này thế nào?",
+      "o": [
+       "一边 学习， 一边 打工|yìbiān xuéxí, yìbiān dǎgōng",
+       "已经 回 国 了|yǐjīng huí guó le",
+       "已经 不 学习 了|yǐjīng bù xuéxí le"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 我已是一名研究生，同时还在一家公司打工.",
+       "n": [
+        "Người về nước là một số bạn học.",
+        "Dòng 5 nói là học viên cao học."
+       ],
+       "g": "目前 = hiện nay. 同时 = đồng thời. 已 = 已经 (văn viết)."
+      }
+     },
+     {
+      "id": "b76-k2-c3",
+      "q": "他 和 回 国 的 同学 怎么样？|tā hé huí guó de tóngxué zěnmeyàng?|Người này và các bạn đã về nước thế nào?",
+      "o": [
+       "还 常常 联系|hái chángcháng liánxì",
+       "不 再 联系|bú zài liánxì",
+       "每天 见面|měitiān jiànmiàn"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7: 我们仍然常常联系.",
+       "n": [
+        "Dòng 7 nói vẫn liên lạc.",
+        "Họ ở hai nước khác nhau."
+       ],
+       "g": "仍然 = 仍 = vẫn. 将要 = sắp."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "77": {
+  "texts": [
+   {
+    "id": "b77-k1",
+    "t": "Mua điện thoại",
+    "hz": "买手机",
+    "lines": [
+     "A|您 看， 这个 牌子 的 手机 今天 打折， 价钱 从 三 千 降 到 两 千 四。|nín kàn, zhège páizi de shǒujī jīntiān dǎzhé, jiàqián cóng sān qiān jiàng dào liǎng qiān sì.|Anh xem, điện thoại hãng này hôm nay giảm giá, từ ba nghìn còn hai nghìn tư.",
+     "B|质量 怎么样？|zhìliàng zěnmeyàng?|Chất lượng thế nào?",
+     "A|很 好。 对于 学生 来 说， 非常 适合。|hěn hǎo. duìyú xuésheng lái shuō, fēicháng shìhé.|Rất tốt. Đối với sinh viên thì cực kỳ phù hợp.",
+     "B|旁边 那个 看 上去 差不多， 价格 怎么 高 了 一 千？|pángbiān nàge kàn shàngqù chàbuduō, jiàgé zěnme gāole yì qiān?|Cái bên cạnh trông cũng tương tự, sao giá cao hơn một nghìn?",
+     "A|那个 是 今年 最 流行 的， 不过 普通 人 用 这个 就 可以 了。|nàge shì jīnnián zuì liúxíng de, búguò pǔtōng rén yòng zhège jiù kěyǐ le.|Cái đó đang thịnh hành nhất năm nay, có điều người bình thường dùng cái này là được.",
+     "B|究竟 买 哪个 呢？ 我 平时 就 上网、 看 视频， 加上 打电话。|jiūjìng mǎi nǎge ne? wǒ píngshí jiù shàngwǎng, kàn shìpín, jiāshàng dǎdiànhuà.|Rốt cuộc nên mua cái nào đây? Bình thường tôi chỉ lên mạng, xem video, cộng thêm gọi điện.",
+     "A|那 就 买 这个 吧， 很 值得。 里面 有 说明书， 一 看 就 懂。|nà jiù mǎi zhège ba, hěn zhídé. lǐmiàn yǒu shuōmíngshū, yí kàn jiù dǒng.|Vậy mua cái này đi, rất đáng. Bên trong có sách hướng dẫn, xem là hiểu ngay.",
+     "B|好， 就 要 它 了， 还 能 节约 一些 钱。|hǎo, jiù yào tā le, hái néng jiéyuē yìxiē qián.|Được, lấy cái này, còn tiết kiệm được ít tiền."
+    ],
+    "qs": [
+     {
+      "id": "b77-k1-c1",
+      "q": "这个 手机 现在 多少 钱？|zhège shǒujī xiànzài duōshao qián?|Chiếc điện thoại này bây giờ bao nhiêu tiền?",
+      "o": [
+       "两 千 四|liǎng qiān sì",
+       "三 千|sān qiān",
+       "一 千|yì qiān"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Dòng 1: 价钱从三千降到两千四.",
+       "n": [
+        "Đó là giá trước khi giảm.",
+        "Một nghìn là mức chênh với chiếc bên cạnh (dòng 4)."
+       ],
+       "g": "打折 = giảm giá. 价钱 = 价格 = giá."
+      }
+     },
+     {
+      "id": "b77-k1-c2",
+      "q": "旁边 的 手机 为什么 贵？|pángbiān de shǒujī wèishénme guì?|Vì sao chiếc bên cạnh đắt?",
+      "o": [
+       "今年 最 流行|jīnnián zuì liúxíng",
+       "质量 更 好|zhìliàng gèng hǎo",
+       "有 说明书|yǒu shuōmíngshū"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 那个是今年最流行的.",
+       "n": [
+        "Bài không so sánh chất lượng.",
+        "Sách hướng dẫn là của chiếc được mua."
+       ],
+       "g": "流行 = thịnh hành. 普通 = bình thường."
+      }
+     },
+     {
+      "id": "b77-k1-c3",
+      "q": "他 用 手机 做 什么？|tā yòng shǒujī zuò shénme?|Người này dùng điện thoại làm gì?",
+      "o": [
+       "上网、 看 视频|shàngwǎng, kàn shìpín",
+       "学习 语言|xuéxí yǔyán",
+       "工作|gōngzuò"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 我平时就上网、看视频，加上打电话.",
+       "n": [
+        "Bài không nói vậy.",
+        "Bài không nói vậy."
+       ],
+       "g": "究竟 = rốt cuộc (trong câu hỏi). 加上 = cộng thêm. 适合 + ai = hợp với ai."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b77-k2",
+    "t": "Có đáng không?",
+    "hz": "值不值",
+    "lines": [
+     "|妹妹 特别 喜欢 购物， 看到 降价 的 商品 就 想 买。|mèimei tèbié xǐhuan gòuwù, kàndào jiàngjià de shāngpǐn jiù xiǎng mǎi.|Em gái tôi cực kỳ thích mua sắm, thấy hàng giảm giá là muốn mua.",
+     "|上 个 月， 她 的 零花钱 不 到 十 天 就 没有 了。|shàng ge yuè, tā de línghuāqián bú dào shí tiān jiù méiyǒu le.|Tháng trước, tiền tiêu vặt của nó chưa đến mười ngày đã hết.",
+     "|妈妈 问 她： 你 购买 的 这些 东西， 究竟 用 过 几 次？|māma wèn tā: nǐ gòumǎi de zhèxiē dōngxi, jiūjìng yòngguo jǐ cì?|Mẹ hỏi nó: những thứ con mua rốt cuộc đã dùng được mấy lần?",
+     "|妹妹 说： 低价 的 时候 不 买， 以后 就 只能 高价 买 了。|mèimei shuō: dījià de shíhou bù mǎi, yǐhòu jiù zhǐnéng gāojià mǎi le.|Em nói: lúc giá thấp không mua thì sau này chỉ có thể mua giá cao.",
+     "|妈妈 说： 不 需要 的 东西， 再 便宜 也 是 浪费。|māma shuō: bù xūyào de dōngxi, zài piányi yě shì làngfèi.|Mẹ nói: thứ không cần thì rẻ đến mấy cũng là lãng phí.",
+     "|周末， 妈妈 让 她 去 市场 帮 阿姨 卖 水果， 一 天 赚 了 八 十 块 钱。|zhōumò, māma ràng tā qù shìchǎng bāng āyí mài shuǐguǒ, yì tiān zhuànle bāshí kuài qián.|Cuối tuần, mẹ bảo nó ra chợ bán hoa quả giúp dì, một ngày kiếm được tám mươi tệ.",
+     "|妹妹 累 坏 了， 她 说： 原来 赚 钱 这么 难！|mèimei lèi huài le, tā shuō: yuánlái zhuàn qián zhème nán!|Em mệt lử, nó nói: hóa ra kiếm tiền khó thế!",
+     "|从 那 以后， 买 东西 之前， 她 都 会 先 想 一 想： 这个 东西 值 不 值？|cóng nà yǐhòu, mǎi dōngxi zhīqián, tā dōu huì xiān xiǎng yi xiǎng: zhège dōngxi zhí bu zhí?|Từ đó, trước khi mua gì nó đều nghĩ trước: thứ này có đáng không?"
+    ],
+    "qs": [
+     {
+      "id": "b77-k2-c1",
+      "q": "妹妹 为什么 总 买 东西？|mèimei wèishénme zǒng mǎi dōngxi?|Vì sao em gái cứ mua đồ?",
+      "o": [
+       "看到 降价 就 想 买|kàndào jiàngjià jiù xiǎng mǎi",
+       "家里 需要|jiālǐ xūyào",
+       "妈妈 让 她 买|māma ràng tā mǎi"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Dòng 1: 看到降价的商品就想买.",
+       "n": [
+        "Mẹ nói đó là những thứ không cần.",
+        "Mẹ không tán thành."
+       ],
+       "g": "降价 = giảm giá, 低价 = giá thấp, 高价 = giá cao. 商品 = hàng hóa."
+      }
+     },
+     {
+      "id": "b77-k2-c2",
+      "q": "妈妈 认为 什么 是 浪费？|māma rènwéi shénme shì làngfèi?|Mẹ cho rằng thế nào là lãng phí?",
+      "o": [
+       "买 不 需要 的 东西|mǎi bù xūyào de dōngxi",
+       "买 高价 的 东西|mǎi gāojià de dōngxi",
+       "去 市场 买 水果|qù shìchǎng mǎi shuǐguǒ"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 不需要的东西，再便宜也是浪费.",
+       "n": [
+        "Mẹ nói rẻ đến mấy cũng lãng phí nếu không cần.",
+        "Ra chợ là để bán hoa quả giúp dì."
+       ],
+       "g": "再 + tính từ + 也… = … đến mấy cũng…. 浪费 = lãng phí, trái nghĩa 节约."
+      }
+     },
+     {
+      "id": "b77-k2-c3",
+      "q": "妹妹 是 怎么 改变 的？|mèimei shì zěnme gǎibiàn de?|Em gái thay đổi nhờ đâu?",
+      "o": [
+       "知道 了 赚 钱 很 难|zhīdàole zhuàn qián hěn nán",
+       "零花钱 没有 了|línghuāqián méiyǒu le",
+       "阿姨 批评 了 她|āyí pīpíngle tā"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7: 原来赚钱这么难！",
+       "n": [
+        "Hết tiền tiêu vặt là chuyện tháng trước, lúc đó em chưa đổi.",
+        "Bài không nói vậy."
+       ],
+       "g": "赚钱 = kiếm tiền. 值 = 值得 = đáng."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "78": {
+  "texts": [
+   {
+    "id": "b78-k1",
+    "t": "Tính xem mua bao nhiêu",
+    "hz": "买多少水果",
+    "lines": [
+     "A|你 算 一下儿， 这 次 活动 要 买 多少 水果？|nǐ suàn yíxiàr, zhè cì huódòng yào mǎi duōshao shuǐguǒ?|Cậu tính xem hoạt động lần này phải mua bao nhiêu hoa quả?",
+     "B|人数 是 六 十， 每 个 人 两 百 克， 共 十 二 千克。|rénshù shì liùshí, měi ge rén liǎng bǎi kè, gòng shí'èr qiānkè.|Số người là sáu mươi, mỗi người hai trăm gam, tổng cộng mười hai ki-lô-gam.",
+     "A|买 苹果 和 香蕉 吧， 多数 人 都 喜欢。|mǎi píngguǒ hé xiāngjiāo ba, duōshù rén dōu xǐhuan.|Mua táo và chuối đi, đa số mọi người đều thích.",
+     "B|少数 人 不 吃 香蕉， 再 买 少量 葡萄 吧。|shǎoshù rén bù chī xiāngjiāo, zài mǎi shǎoliàng pútao ba.|Một số ít người không ăn chuối, mua thêm ít nho đi.",
+     "A|行。 这 家 的 苹果 五 块 一 斤， 对面 仅仅 三 块 五。|xíng. zhè jiā de píngguǒ wǔ kuài yì jīn, duìmiàn jǐnjǐn sān kuài wǔ.|Được. Táo nhà này năm tệ một cân, bên kia chỉ có ba tệ rưỡi.",
+     "B|那 就 去 对面 买。 饮料 呢？|nà jiù qù duìmiàn mǎi. yǐnliào ne?|Thế sang bên kia mua. Còn đồ uống?",
+     "A|去年 买 了 二 十 杯， 全都 喝 完 了， 有 人 还 没 喝 到。|qùnián mǎile èrshí bēi, quándōu hē wán le, yǒu rén hái méi hē dào.|Năm ngoái mua hai mươi cốc, uống hết sạch, có người còn không được uống.",
+     "B|今年 的 人数 是 去年 的 两 倍， 要 多 买 一些。|jīnnián de rénshù shì qùnián de liǎng bèi, yào duō mǎi yìxiē.|Số người năm nay gấp đôi năm ngoái, phải mua nhiều hơn.",
+     "A|好， 数量 我 写 下来， 所有 东西 今天 全部 买 完！|hǎo, shùliàng wǒ xiě xiàlái, suǒyǒu dōngxi jīntiān quánbù mǎi wán!|Được, để mình ghi lại số lượng, tất cả đồ hôm nay mua hết luôn!"
+    ],
+    "qs": [
+     {
+      "id": "b78-k1-c1",
+      "q": "一共 要 买 多少 水果？|yígòng yào mǎi duōshao shuǐguǒ?|Tổng cộng phải mua bao nhiêu hoa quả?",
+      "o": [
+       "十 二 千克|shí'èr qiānkè",
+       "两 百 克|liǎng bǎi kè",
+       "六 十 千克|liùshí qiānkè"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 每个人两百克，共十二千克.",
+       "n": [
+        "Đó là phần của mỗi người.",
+        "Sáu mươi là số người."
+       ],
+       "g": "克 = gam, 千克 = ki-lô-gam. 共 = tổng cộng."
+      }
+     },
+     {
+      "id": "b78-k1-c2",
+      "q": "为什么 要 买 葡萄？|wèishénme yào mǎi pútao?|Vì sao phải mua nho?",
+      "o": [
+       "有 人 不 吃 香蕉|yǒu rén bù chī xiāngjiāo",
+       "葡萄 最 便宜|pútao zuì piányi",
+       "多数 人 喜欢 葡萄|duōshù rén xǐhuan pútao"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 少数人不吃香蕉，再买少量葡萄吧.",
+       "n": [
+        "Bài không nói giá nho.",
+        "Đa số thích táo và chuối (dòng 3)."
+       ],
+       "g": "多数 = đa số, 少数 = thiểu số. 少量 = lượng ít."
+      }
+     },
+     {
+      "id": "b78-k1-c3",
+      "q": "去年 来 了 多少 人？|qùnián láile duōshao rén?|Năm ngoái có bao nhiêu người đến?",
+      "o": [
+       "三 十 人 左右|sānshí rén zuǒyòu",
+       "六 十 人 左右|liùshí rén zuǒyòu",
+       "一 百 二 十 人 左右|yì bǎi èrshí rén zuǒyòu"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 2 và 8: năm nay sáu mươi người, 是去年的两倍, nên năm ngoái khoảng ba mươi.",
+       "n": [
+        "Sáu mươi là năm nay.",
+        "Năm nay gấp đôi năm ngoái, không phải ngược lại."
+       ],
+       "g": "A 是 B 的两倍 = A gấp đôi B."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b78-k2",
+    "t": "Những con số",
+    "hz": "数字里的中国",
+    "lines": [
+     "|有些 数字 能 帮 我们 了解 一 个 国家。|yǒuxiē shùzì néng bāng wǒmen liǎojiě yí ge guójiā.|Có những con số giúp chúng ta hiểu một đất nước.",
+     "|北京 有 两 千 多 万 人， 比 许多 国家 的 人数 都 多。|Běijīng yǒu liǎng qiān duō wàn rén, bǐ xǔduō guójiā de rénshù dōu duō.|Bắc Kinh có hơn hai mươi triệu người, nhiều hơn dân số của nhiều nước.",
+     "|从 北京 到 南京 大约 一 千 公里， 坐 高铁 仅 要 三 个 多 小时。|cóng Běijīng dào Nánjīng dàyuē yì qiān gōnglǐ, zuò gāotiě jǐn yào sān ge duō xiǎoshí.|Từ Bắc Kinh đến Nam Kinh khoảng một nghìn ki-lô-mét, đi tàu cao tốc chỉ mất hơn ba tiếng.",
+     "|冬天， 北部 有 一 部分 地方 的 气温 低于 零下 三 十 摄氏度。|dōngtiān, běibù yǒu yí bùfen dìfang de qìwēn dīyú língxià sānshí shèshìdù.|Mùa đông, một phần miền Bắc nhiệt độ thấp hơn âm ba mươi độ.",
+     "|夏天， 整个 南部 的 气温 常常 高于 三 十 五 摄氏度。|xiàtiān, zhěnggè nánbù de qìwēn chángcháng gāoyú sānshíwǔ shèshìdù.|Mùa hè, nhiệt độ khắp miền Nam thường cao hơn ba mươi lăm độ.",
+     "|常用 的 汉字 有 三 千 五 百 个 左右， 学 会 这个 数， 就 能 看 懂 大量 的 书 和 报纸。|chángyòng de hànzì yǒu sān qiān wǔ bǎi ge zuǒyòu, xué huì zhège shù, jiù néng kàn dǒng dàliàng de shū hé bàozhǐ.|Chữ Hán thường dùng có khoảng ba nghìn năm trăm chữ, học được chừng đó là đọc hiểu được rất nhiều sách báo.",
+     "|这些 字， 我 整 整 学 了 四 年。|zhèxiē zì, wǒ zhěng zhěng xuéle sì nián.|Những chữ này tôi học suốt bốn năm trời.",
+     "|数字 不 会 说话， 但是 它们 告诉 了 我们 许多 事。|shùzì bú huì shuōhuà, dànshì tāmen gàosule wǒmen xǔduō shì.|Con số không biết nói, nhưng chúng cho ta biết nhiều điều."
+    ],
+    "qs": [
+     {
+      "id": "b78-k2-c1",
+      "q": "从 北京 到 南京 坐 高铁 要 多 长 时间？|cóng Běijīng dào Nánjīng zuò gāotiě yào duō cháng shíjiān?|Từ Bắc Kinh đến Nam Kinh đi tàu cao tốc mất bao lâu?",
+      "o": [
+       "三 个 多 小时|sān ge duō xiǎoshí",
+       "一 个 多 小时|yí ge duō xiǎoshí",
+       "十 个 小时|shí ge xiǎoshí"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3: 坐高铁仅要三个多小时.",
+       "n": [
+        "Bài nói hơn ba tiếng.",
+        "Bài nói hơn ba tiếng."
+       ],
+       "g": "仅 = 仅仅 = chỉ (văn viết). 公里 = ki-lô-mét."
+      }
+     },
+     {
+      "id": "b78-k2-c2",
+      "q": "夏天， 南部 的 气温 怎么样？|xiàtiān, nánbù de qìwēn zěnmeyàng?|Mùa hè, nhiệt độ miền Nam thế nào?",
+      "o": [
+       "常常 高于 三 十 五 摄氏度|chángcháng gāoyú sānshíwǔ shèshìdù",
+       "低于 三 十 摄氏度|dīyú sānshí shèshìdù",
+       "低于 零下 三 十 摄氏度|dīyú língxià sānshí shèshìdù"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 常常高于三十五摄氏度.",
+       "n": [
+        "Dòng 5 nói cao hơn ba mươi lăm độ.",
+        "Đó là mùa đông ở một phần miền Bắc."
+       ],
+       "g": "高于 = cao hơn (văn viết), 低于 = thấp hơn."
+      }
+     },
+     {
+      "id": "b78-k2-c3",
+      "q": "他 学 那些 常用 汉字 用 了 多 长 时间？|tā xué nàxiē chángyòng hànzì yòngle duō cháng shíjiān?|Người này học những chữ Hán thường dùng mất bao lâu?",
+      "o": [
+       "四 年|sì nián",
+       "三 年|sān nián",
+       "五 年|wǔ nián"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7: 我整整学了四年.",
+       "n": [
+        "Dòng 7 nói bốn năm.",
+        "Dòng 7 nói bốn năm."
+       ],
+       "g": "整整 + thời gian = suốt, tròn. 整个 = toàn bộ, cả."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "79": {
+  "texts": [
+   {
+    "id": "b79-k1",
+    "t": "Phỏng vấn",
+    "hz": "面试",
+    "lines": [
+     "B|请坐， 先 介绍 一下儿 你 自己 吧。|qǐngzuò, xiān jièshào yíxiàr nǐ zìjǐ ba.|Mời ngồi, em giới thiệu về mình trước đi.",
+     "A|各位 老师 好！ 我 是 今年 毕业 的 研究生， 来 应聘 翻译。|gèwèi lǎoshī hǎo! wǒ shì jīnnián bìyè de yánjiūshēng, lái yìngpìn fānyì.|Chào các thầy cô ạ! Em là học viên cao học tốt nghiệp năm nay, đến ứng tuyển vị trí phiên dịch.",
+     "B|你 的 优点 是 什么？|nǐ de yōudiǎn shì shénme?|Điểm mạnh của em là gì?",
+     "A|我 的 工作 态度 很 积极， 翻译 得 也 很 准确。|wǒ de gōngzuò tàidù hěn jījí, fānyì de yě hěn zhǔnquè.|Thái độ làm việc của em tích cực, dịch cũng rất chính xác.",
+     "B|缺点 呢？|quēdiǎn ne?|Còn điểm yếu?",
+     "A|我 的 口语 不如 听力， 不过 我 每天 都 在 练习。|wǒ de kǒuyǔ bùrú tīnglì, búguò wǒ měitiān dōu zài liànxí.|Khẩu ngữ của em không bằng kỹ năng nghe, có điều ngày nào em cũng luyện.",
+     "B|翻译 人员 要 常常 出差， 你 能否 接受？|fānyì rényuán yào chángcháng chūchāi, nǐ néngfǒu jiēshòu?|Nhân viên phiên dịch phải thường xuyên đi công tác, em có chấp nhận được không?",
+     "A|没 问题。 请问， 公司 是否 提供 住 的 地方？|méi wèntí. qǐngwèn, gōngsī shìfǒu tígōng zhù de dìfang?|Không vấn đề gì ạ. Cho em hỏi công ty có cung cấp chỗ ở không?",
+     "B|提供。 面试 的 结果 由 经理 决定， 一 周 以内 通知 你。|tígōng. miànshì de jiéguǒ yóu jīnglǐ juédìng, yì zhōu yǐnèi tōngzhī nǐ.|Có. Kết quả phỏng vấn do giám đốc quyết định, trong vòng một tuần sẽ báo cho em.",
+     "A|谢谢 各位！|xièxie gèwèi!|Cảm ơn các thầy cô ạ!"
+    ],
+    "qs": [
+     {
+      "id": "b79-k1-c1",
+      "q": "他 来 应聘 什么 工作？|tā lái yìngpìn shénme gōngzuò?|Người này đến ứng tuyển việc gì?",
+      "o": [
+       "翻译|fānyì",
+       "经理|jīnglǐ",
+       "导游|dǎoyóu"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 我…来应聘翻译.",
+       "n": [
+        "Giám đốc là người quyết định kết quả.",
+        "Bài không nhắc đến hướng dẫn viên."
+       ],
+       "g": "应聘 = ứng tuyển, 招聘 = tuyển dụng, 面试 = phỏng vấn."
+      }
+     },
+     {
+      "id": "b79-k1-c2",
+      "q": "他 的 缺点 是 什么？|tā de quēdiǎn shì shénme?|Điểm yếu của người này là gì?",
+      "o": [
+       "口语 没有 听力 好|kǒuyǔ méiyǒu tīnglì hǎo",
+       "听力 没有 口语 好|tīnglì méiyǒu kǒuyǔ hǎo",
+       "不 愿意 出差|bú yuànyì chūchāi"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 我的口语不如听力.",
+       "n": [
+        "Dòng 6 nói ngược lại.",
+        "Dòng 8 nói không vấn đề gì."
+       ],
+       "g": "A 不如 B = A không bằng B. 优点 = điểm mạnh, 缺点 = điểm yếu."
+      }
+     },
+     {
+      "id": "b79-k1-c3",
+      "q": "谁 决定 面试 的 结果？|shéi juédìng miànshì de jiéguǒ?|Ai quyết định kết quả phỏng vấn?",
+      "o": [
+       "经理|jīnglǐ",
+       "翻译 人员|fānyì rényuán",
+       "各位 老师|gèwèi lǎoshī"
+      ],
+      "e": 8,
+      "x": {
+       "y": "Dòng 9: 面试的结果由经理决定.",
+       "n": [
+        "Đó là vị trí đang tuyển.",
+        "Dòng 9 nói do giám đốc quyết định."
+       ],
+       "g": "由 + người + động từ = do ai…. 能否 = có thể… không, 是否 = có… không."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b79-k2",
+    "t": "Phỏng vấn lần hai",
+    "hz": "第二次面试",
+    "lines": [
+     "|毕业 之前， 我 参加 了 一 个 专门 为 留学生 举办 的 招聘 活动。|bìyè zhīqián, wǒ cānjiāle yí ge zhuānmén wèi liúxuéshēng jǔbàn de zhāopìn huódòng.|Trước khi tốt nghiệp, tôi tham gia một buổi tuyển dụng tổ chức riêng cho du học sinh.",
+     "|第 一 次 面试， 我 表现 得 很 差， 紧张 得 说 不 出 话。|dì yī cì miànshì, wǒ biǎoxiàn de hěn chà, jǐnzhāng de shuō bu chū huà.|Lần phỏng vấn đầu tôi thể hiện rất tệ, căng thẳng đến không nói nên lời.",
+     "|公司 表示， 我 的 专业 符合 要求， 但是 经验 太 少。|gōngsī biǎoshì, wǒ de zhuānyè fúhé yāoqiú, dànshì jīngyàn tài shǎo.|Công ty cho biết chuyên ngành của tôi phù hợp yêu cầu, nhưng kinh nghiệm quá ít.",
+     "|回家 以后， 我 把 问题 写 下来， 与 同学 一起 练习。|huíjiā yǐhòu, wǒ bǎ wèntí xiě xiàlái, yǔ tóngxué yìqǐ liànxí.|Về nhà tôi viết các câu hỏi ra, luyện tập cùng bạn học.",
+     "|我 发现， 能够 通过 面试 的 人 都 有 一 个 特点： 自信。|wǒ fāxiàn, nénggòu tōngguò miànshì de rén dōu yǒu yí ge tèdiǎn: zìxìn.|Tôi phát hiện những người qua được phỏng vấn đều có một đặc điểm: tự tin.",
+     "|第二 次 面试， 我 积极 回答 了 每 一 个 问题。|dì'èr cì miànshì, wǒ jījí huídále měi yí ge wèntí.|Lần phỏng vấn thứ hai, tôi tích cực trả lời từng câu hỏi.",
+     "|三 天 以后， 我 接 到 通知， 成为 了 公司 的 正式 人员。|sān tiān yǐhòu, wǒ jiē dào tōngzhī, chéngwéile gōngsī de zhèngshì rényuán.|Ba ngày sau tôi nhận được thông báo, trở thành nhân viên chính thức của công ty.",
+     "|从 那 以后， 我 再 也 不 怕 面试 了。|cóng nà yǐhòu, wǒ zài yě bú pà miànshì le.|Từ đó tôi không bao giờ sợ phỏng vấn nữa."
+    ],
+    "qs": [
+     {
+      "id": "b79-k2-c1",
+      "q": "第 一 次 面试 他 怎么样？|dì yī cì miànshì tā zěnmeyàng?|Lần phỏng vấn đầu người này thế nào?",
+      "o": [
+       "紧张 得 说 不 出 话|jǐnzhāng de shuō bu chū huà",
+       "回答 得 很 积极|huídá de hěn jījí",
+       "迟到 了|chídào le"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 我表现得很差，紧张得说不出话.",
+       "n": [
+        "Đó là lần thứ hai (dòng 6).",
+        "Bài không nói vậy."
+       ],
+       "g": "表现 = thể hiện. Tính từ + 得 + kết quả: đến mức…."
+      }
+     },
+     {
+      "id": "b79-k2-c2",
+      "q": "公司 第 一 次 为什么 没 要 他？|gōngsī dì yī cì wèishénme méi yào tā?|Lần đầu vì sao công ty không nhận người này?",
+      "o": [
+       "经验 太 少|jīngyàn tài shǎo",
+       "专业 不 符合 要求|zhuānyè bù fúhé yāoqiú",
+       "汉语 说 得 不 好|Hànyǔ shuō de bù hǎo"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3: 专业符合要求，但是经验太少.",
+       "n": [
+        "Dòng 3 nói chuyên ngành phù hợp.",
+        "Bài không nói vậy."
+       ],
+       "g": "符合要求 = phù hợp yêu cầu. 表示 = cho biết, bày tỏ."
+      }
+     },
+     {
+      "id": "b79-k2-c3",
+      "q": "能够 通过 面试 的 人 有 什么 特点？|nénggòu tōngguò miànshì de rén yǒu shénme tèdiǎn?|Người qua được phỏng vấn có đặc điểm gì?",
+      "o": [
+       "自信|zìxìn",
+       "年轻|niánqīng",
+       "认识 经理|rènshi jīnglǐ"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 能够通过面试的人都有一个特点：自信.",
+       "n": [
+        "Bài không nói vậy.",
+        "Bài không nói vậy."
+       ],
+       "g": "再也不…了 = không bao giờ… nữa. 与 = và, với (văn viết)."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "80": {
+  "texts": [
+   {
+    "id": "b80-k1",
+    "t": "Đổi kế hoạch",
+    "hz": "新的计划",
+    "lines": [
+     "A|经理， 明天 的 会议 要 取消 吗？|jīnglǐ, míngtiān de huìyì yào qǔxiāo ma?|Thưa giám đốc, cuộc họp ngày mai có hủy không ạ?",
+     "B|不 取消， 推迟 一 天。 你 把 计划 再 看 看， 有的 地方 要 改。|bù qǔxiāo, tuīchí yì tiān. nǐ bǎ jìhuà zài kàn kan, yǒude dìfang yào gǎi.|Không hủy, lùi lại một ngày. Cậu xem lại kế hoạch đi, có chỗ phải sửa.",
+     "A|我们 什么 时候 推出 新 手机？|wǒmen shénme shíhou tuīchū xīn shǒujī?|Khi nào chúng ta ra mắt điện thoại mới ạ?",
+     "B|本来 是 六 月， 现在 要 提前 到 五 月， 所以 工作 要 加快。|běnlái shì liù yuè, xiànzài yào tíqián dào wǔ yuè, suǒyǐ gōngzuò yào jiākuài.|Vốn là tháng sáu, giờ phải đẩy lên tháng năm, nên phải tăng tốc công việc.",
+     "A|时间 这么 短， 我 怕 质量 会 低于 标准。|shíjiān zhème duǎn, wǒ pà zhìliàng huì dīyú biāozhǔn.|Thời gian ngắn thế này, em sợ chất lượng thấp hơn tiêu chuẩn.",
+     "B|质量 不 能 降低， 这 是 公司 的 规定。 可以 增加 几 个 人。|zhìliàng bù néng jiàngdī, zhè shì gōngsī de guīdìng. kěyǐ zēngjiā jǐ ge rén.|Chất lượng không được giảm, đó là quy định của công ty. Có thể tăng thêm vài người.",
+     "A|明白 了。 那 钱 呢？|míngbai le. nà qián ne?|Em hiểu rồi. Còn tiền thì sao ạ?",
+     "B|基本上 没 问题。 不过， 这些 钱 只能 用于 研究， 不 能 用来 请客。|jīběnshàng méi wèntí. búguò, zhèxiē qián zhǐnéng yòngyú yánjiū, bù néng yònglái qǐngkè.|Về cơ bản không vấn đề gì. Có điều số tiền này chỉ được dùng cho nghiên cứu, không được dùng để mời khách.",
+     "A|放心 吧， 实际 使用 了 多少， 我 每 周 都 会 写 清楚。|fàngxīn ba, shíjì shǐyòngle duōshao, wǒ měi zhōu dōu huì xiě qīngchu.|Anh yên tâm, thực tế dùng bao nhiêu tuần nào em cũng ghi rõ."
+    ],
+    "qs": [
+     {
+      "id": "b80-k1-c1",
+      "q": "明天 的 会议 怎么样 了？|míngtiān de huìyì zěnmeyàng le?|Cuộc họp ngày mai thế nào?",
+      "o": [
+       "推迟 一 天|tuīchí yì tiān",
+       "取消 了|qǔxiāo le",
+       "提前 一 天|tíqián yì tiān"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 不取消，推迟一天.",
+       "n": [
+        "Dòng 2: 不取消.",
+        "Đẩy sớm lên là việc ra mắt điện thoại (dòng 4)."
+       ],
+       "g": "取消 = hủy, 推迟 = lùi lại, 提前 = làm sớm lên."
+      }
+     },
+     {
+      "id": "b80-k1-c2",
+      "q": "他们 什么 时候 推出 新 手机？|tāmen shénme shíhou tuīchū xīn shǒujī?|Khi nào họ ra mắt điện thoại mới?",
+      "o": [
+       "五 月|wǔ yuè",
+       "六 月|liù yuè",
+       "下 周|xià zhōu"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 本来是六月，现在要提前到五月.",
+       "n": [
+        "Đó là kế hoạch cũ.",
+        "Bài không nói vậy."
+       ],
+       "g": "推出 = ra mắt. 加快 = tăng tốc."
+      }
+     },
+     {
+      "id": "b80-k1-c3",
+      "q": "这些 钱 能 用来 做 什么？|zhèxiē qián néng yònglái zuò shénme?|Số tiền này được dùng làm gì?",
+      "o": [
+       "做 研究|zuò yánjiū",
+       "请客|qǐngkè",
+       "发 奖金|fā jiǎngjīn"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8: 只能用于研究.",
+       "n": [
+        "Dòng 8: 不能用来请客.",
+        "Bài không nói vậy."
+       ],
+       "g": "用于 + mục đích = dùng cho…; 用来 + động từ = dùng để…."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b80-k2",
+    "t": "Việc buôn bán của cô",
+    "hz": "阿姨的生意",
+    "lines": [
+     "|阿姨 在 学校 附近 开 了 一 家 小 店， 卖 早餐。|āyí zài xuéxiào fùjìn kāile yì jiā xiǎo diàn, mài zǎocān.|Cô tôi mở một cửa hàng nhỏ gần trường, bán đồ ăn sáng.",
+     "|开始 的 时候， 她 的 生意 不如 对面 的 快餐 店。|kāishǐ de shíhou, tā de shēngyi bùrú duìmiàn de kuàicān diàn.|Lúc đầu việc buôn bán của cô không bằng quán ăn nhanh đối diện.",
+     "|她 降低 了 价格， 但是 完全 没有 效果。|tā jiàngdīle jiàgé, dànshì wánquán méiyǒu xiàoguǒ.|Cô giảm giá, nhưng hoàn toàn không có hiệu quả.",
+     "|后来， 她 常常 跟 顾客 进行 交流， 发现 学生 早上 都 没 时间 等。|hòulái, tā chángcháng gēn gùkè jìnxíng jiāoliú, fāxiàn xuésheng zǎoshang dōu méi shíjiān děng.|Về sau cô thường trò chuyện với khách, phát hiện sinh viên buổi sáng đều không có thời gian đợi.",
+     "|于是 她 换 了 一 种 方式： 晚上 在 手机 上 订 早餐， 早上 来 了 就 能 拿 走。|yúshì tā huànle yì zhǒng fāngshì: wǎnshang zài shǒujī shang dìng zǎocān, zǎoshang láile jiù néng ná zǒu.|Thế là cô đổi cách làm: tối đặt bữa sáng trên điện thoại, sáng đến là lấy được ngay.",
+     "|她 还 加强 了 管理， 每天 检查 食品 是否 新鲜。|tā hái jiāqiángle guǎnlǐ, měitiān jiǎnchá shípǐn shìfǒu xīnxiān.|Cô còn tăng cường quản lý, ngày nào cũng kiểm tra thực phẩm có tươi không.",
+     "|半年 以后， 店 里 的 收入 增长 了 一 倍， 早餐 基本 每天 都 能 卖 完。|bànnián yǐhòu, diàn li de shōurù zēngzhǎngle yí bèi, zǎocān jīběn měitiān dōu néng mài wán.|Nửa năm sau, thu nhập của quán tăng gấp đôi, bữa sáng về cơ bản ngày nào cũng bán hết.",
+     "|随着 经济 的 发展， 生活 方式 也 在 变化。 实际上， 做 生意 最 重要 的 是 知道 顾客 需要 什么。|suízhe jīngjì de fāzhǎn, shēnghuó fāngshì yě zài biànhuà. shíjìshàng, zuò shēngyi zuì zhòngyào de shì zhīdào gùkè xūyào shénme.|Kinh tế phát triển, lối sống cũng thay đổi. Thực ra buôn bán quan trọng nhất là biết khách cần gì."
+    ],
+    "qs": [
+     {
+      "id": "b80-k2-c1",
+      "q": "降低 价格 以后， 生意 怎么样？|jiàngdī jiàgé yǐhòu, shēngyi zěnmeyàng?|Sau khi giảm giá, việc buôn bán thế nào?",
+      "o": [
+       "没有 变 好|méiyǒu biàn hǎo",
+       "增长 了 一 倍|zēngzhǎngle yí bèi",
+       "比 对面 好|bǐ duìmiàn hǎo"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3: 她降低了价格，但是完全没有效果.",
+       "n": [
+        "Đó là sau khi đổi cách làm (dòng 7).",
+        "Dòng 2 nói không bằng quán đối diện."
+       ],
+       "g": "降低 = giảm, hạ. 完全 = hoàn toàn."
+      }
+     },
+     {
+      "id": "b80-k2-c2",
+      "q": "学生 们 早上 有 什么 问题？|xuéshengmen zǎoshang yǒu shénme wèntí?|Buổi sáng sinh viên gặp vấn đề gì?",
+      "o": [
+       "没 时间 等|méi shíjiān děng",
+       "没有 钱|méiyǒu qián",
+       "不 想 吃 早餐|bù xiǎng chī zǎocān"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 发现学生早上都没时间等.",
+       "n": [
+        "Bài không nói vậy.",
+        "Bài không nói vậy."
+       ],
+       "g": "进行交流 = tiến hành trao đổi (进行 + động từ hai âm tiết)."
+      }
+     },
+     {
+      "id": "b80-k2-c3",
+      "q": "她 认为 做 生意 什么 最 重要？|tā rènwéi zuò shēngyi shénme zuì zhòngyào?|Cô cho rằng buôn bán điều gì quan trọng nhất?",
+      "o": [
+       "知道 顾客 需要 什么|zhīdào gùkè xūyào shénme",
+       "价格 要 低|jiàgé yào dī",
+       "店 要 大|diàn yào dà"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8: 做生意最重要的是知道顾客需要什么.",
+       "n": [
+        "Giảm giá không có hiệu quả (dòng 3).",
+        "Quán của cô là quán nhỏ."
+       ],
+       "g": "实际上 = thực ra. 增长 = tăng trưởng, 增加 = tăng thêm. 基本 = về cơ bản."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "81": {
+  "texts": [
+   {
+    "id": "b81-k1",
+    "t": "Ở sân bay",
+    "hz": "在机场",
+    "lines": [
+     "A|您 好， 请问 去 北京 的 航班 在 哪儿 登机？|nín hǎo, qǐngwèn qù Běijīng de hángbān zài nǎr dēngjī?|Chào chị, cho hỏi chuyến bay đi Bắc Kinh lên máy bay ở đâu?",
+     "B|请 先 去 大厅 左边 安检。 我 看 一下儿 您 的 护照。|qǐng xiān qù dàtīng zuǒbian ānjiǎn. wǒ kàn yíxiàr nín de hùzhào.|Mời anh qua kiểm tra an ninh ở bên trái đại sảnh trước. Cho tôi xem hộ chiếu của anh.",
+     "A|给 您。 我 是 越南 国籍， 这 是 我 的 签证。|gěi nín. wǒ shì Yuènán guójí, zhè shì wǒ de qiānzhèng.|Đây ạ. Tôi quốc tịch Việt Nam, đây là visa của tôi.",
+     "B|好 的。 行李 里 有 水 吗？ 有 的话， 请 把 水 喝 了。|hǎo de. xíngli li yǒu shuǐ ma? yǒu dehuà, qǐng bǎ shuǐ hē le.|Vâng. Trong hành lý có nước không? Nếu có thì mời anh uống hết đi.",
+     "A|有 一点儿， 我 现在 就 喝。 我 还 要 在 南京 转机， 来得及 吗？|yǒu yìdiǎnr, wǒ xiànzài jiù hē. wǒ hái yào zài Nánjīng zhuǎnjī, láidejí ma?|Có một ít, tôi uống ngay đây. Tôi còn phải chuyển máy bay ở Nam Kinh, có kịp không?",
+     "B|来得及。 您 的 飞机 下午 一 点 在 南京 降落， 三 点 再 起飞。|láidejí. nín de fēijī xiàwǔ yì diǎn zài Nánjīng jiàngluò, sān diǎn zài qǐfēi.|Kịp ạ. Máy bay của anh hạ cánh ở Nam Kinh lúc một giờ chiều, ba giờ mới bay tiếp.",
+     "A|行李 要 取 出来 吗？|xíngli yào qǔ chūlai ma?|Có phải lấy hành lý ra không?",
+     "B|不用， 会 送 到 北京。 请 从 三 号 入口 进， 并且 准备 好 您 的 机票。|búyòng, huì sòng dào Běijīng. qǐng cóng sān hào rùkǒu jìn, bìngqiě zhǔnbèi hǎo nín de jīpiào.|Không cần, sẽ được chuyển đến Bắc Kinh. Mời anh vào từ lối số ba, và chuẩn bị sẵn vé máy bay.",
+     "A|谢谢！|xièxie!|Cảm ơn chị!",
+     "B|祝 您 旅行 顺利！|zhù nín lǚxíng shùnlì!|Chúc anh chuyến đi thuận lợi!"
+    ],
+    "qs": [
+     {
+      "id": "b81-k1-c1",
+      "q": "他 的 目的地 是 哪儿？|tā de mùdìdì shì nǎr?|Điểm đến của người này là đâu?",
+      "o": [
+       "北京|Běijīng",
+       "南京|Nánjīng",
+       "越南|Yuènán"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Dòng 1: 去北京的航班在哪儿登机？",
+       "n": [
+        "Nam Kinh là nơi chuyển máy bay.",
+        "Việt Nam là quốc tịch của người này."
+       ],
+       "g": "目的地 = điểm đến. 转机 = chuyển máy bay. 航班 = chuyến bay."
+      }
+     },
+     {
+      "id": "b81-k1-c2",
+      "q": "安检 的 人 让 他 把 水 怎么样？|ānjiǎn de rén ràng tā bǎ shuǐ zěnmeyàng?|Nhân viên an ninh bảo người này làm gì với nước?",
+      "o": [
+       "喝 了|hē le",
+       "扔 了|rēng le",
+       "放 在 行李 里|fàng zài xíngli li"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 请把水喝了.",
+       "n": [
+        "Dòng 4 bảo uống hết.",
+        "Nước không được để trong hành lý."
+       ],
+       "g": "把 + tân ngữ + động từ + 了: xử lý xong, hết."
+      }
+     },
+     {
+      "id": "b81-k1-c3",
+      "q": "飞机 几 点 在 南京 降落？|fēijī jǐ diǎn zài Nánjīng jiàngluò?|Máy bay hạ cánh ở Nam Kinh lúc mấy giờ?",
+      "o": [
+       "下午 一 点|xiàwǔ yì diǎn",
+       "下午 三 点|xiàwǔ sān diǎn",
+       "上午 十 点|shàngwǔ shí diǎn"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 下午一点在南京降落，三点再起飞.",
+       "n": [
+        "Ba giờ là giờ bay tiếp.",
+        "Bài không nói vậy."
+       ],
+       "g": "降落 = hạ cánh, 起飞 = cất cánh. 并且 = và, hơn nữa."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b81-k2",
+    "t": "Chuyến đi một mình",
+    "hz": "一个人旅行",
+    "lines": [
+     "|去年 冬天， 我 第 一 次 一 个 人 外出 旅行， 目的地 是 一 座 小 城。|qùnián dōngtiān, wǒ dì yī cì yí ge rén wàichū lǚxíng, mùdìdì shì yí zuò xiǎo chéng.|Mùa đông năm ngoái, lần đầu tôi đi du lịch một mình, điểm đến là một thành phố nhỏ.",
+     "|出行 以前， 我 在 网上 订 了 一 家 旅馆。|chūxíng yǐqián, wǒ zài wǎngshang dìngle yì jiā lǚguǎn.|Trước khi đi, tôi đặt một nhà nghỉ trên mạng.",
+     "|国际 航班 晚点 了， 我 从 出口 出来 的 时候， 已经 是 夜 里 十 点。|guójì hángbān wǎndiǎn le, wǒ cóng chūkǒu chūlai de shíhou, yǐjīng shì yè li shí diǎn.|Chuyến bay quốc tế bị trễ, lúc tôi ra khỏi cửa đã là mười giờ đêm.",
+     "|外面 下 着 大 雪， 别的 旅客 都 走 了， 我 却 找 不 到 车。|wàimiàn xiàzhe dà xuě, biéde lǚkè dōu zǒu le, wǒ què zhǎo bu dào chē.|Bên ngoài tuyết rơi dày, hành khách khác đều đi cả rồi, tôi lại không tìm được xe.",
+     "|旅馆 经理 知道 以后， 开车 来 接 我， 我 终于 顺利 入住 了。|lǚguǎn jīnglǐ zhīdào yǐhòu, kāichē lái jiē wǒ, wǒ zhōngyú shùnlì rùzhù le.|Quản lý nhà nghỉ biết chuyện, lái xe đến đón, cuối cùng tôi cũng nhận phòng suôn sẻ.",
+     "|第二 天， 我 的 护照 不见 了， 急 得 饭 也 吃 不 下。|dì'èr tiān, wǒ de hùzhào bújiàn le, jí de fàn yě chī bu xià.|Hôm sau hộ chiếu của tôi biến mất, tôi cuống đến mức không ăn nổi cơm.",
+     "|经理 帮 我 给 使馆 打电话， 后来， 护照 在 我 的 大衣 里 找到 了！|jīnglǐ bāng wǒ gěi shǐguǎn dǎdiànhuà, hòulái, hùzhào zài wǒ de dàyī li zhǎodào le!|Quản lý giúp tôi gọi cho đại sứ quán, về sau thì tìm thấy hộ chiếu ngay trong áo khoác của tôi!",
+     "|那 座 小 城 没有 首都 那么 大， 却 让 我 永远 难忘。|nà zuò xiǎo chéng méiyǒu shǒudū nàme dà, què ràng wǒ yǒngyuǎn nánwàng.|Thành phố nhỏ ấy không lớn bằng thủ đô, nhưng lại khiến tôi mãi không quên."
+    ],
+    "qs": [
+     {
+      "id": "b81-k2-c1",
+      "q": "他 为什么 很 晚 才 出来？|tā wèishénme hěn wǎn cái chūlai?|Vì sao người này ra muộn?",
+      "o": [
+       "航班 晚点 了|hángbān wǎndiǎn le",
+       "找 不 到 出口|zhǎo bu dào chūkǒu",
+       "护照 不见 了|hùzhào bújiàn le"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3: 国际航班晚点了.",
+       "n": [
+        "Bài không nói vậy.",
+        "Mất hộ chiếu là chuyện hôm sau."
+       ],
+       "g": "晚点 = trễ giờ (tàu, máy bay). 旅客 = hành khách."
+      }
+     },
+     {
+      "id": "b81-k2-c2",
+      "q": "他 是 怎么 去 旅馆 的？|tā shì zěnme qù lǚguǎn de?|Người này đến nhà nghỉ bằng cách nào?",
+      "o": [
+       "经理 来 接 他|jīnglǐ lái jiē tā",
+       "坐 出租车|zuò chūzūchē",
+       "自己 走路|zìjǐ zǒulù"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 旅馆经理…开车来接我.",
+       "n": [
+        "Dòng 4 nói không tìm được xe.",
+        "Bài không nói vậy."
+       ],
+       "g": "入住 = nhận phòng. 却 = lại, nhưng lại, đứng sau chủ ngữ."
+      }
+     },
+     {
+      "id": "b81-k2-c3",
+      "q": "护照 最后 在 哪儿 找到 了？|hùzhào zuìhòu zài nǎr zhǎodào le?|Cuối cùng tìm thấy hộ chiếu ở đâu?",
+      "o": [
+       "大衣 里|dàyī li",
+       "使馆|shǐguǎn",
+       "飞机 上|fēijī shang"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7: 护照在我的大衣里找到了.",
+       "n": [
+        "Đại sứ quán chỉ là nơi gọi điện hỏi.",
+        "Bài không nói vậy."
+       ],
+       "g": "使馆 = đại sứ quán. 急得… = cuống đến mức…."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "82": {
+  "texts": [
+   {
+    "id": "b82-k1",
+    "t": "Tắc đường rồi",
+    "hz": "又堵车了",
+    "lines": [
+     "A|前面 的 车 怎么 都 停 了？ 又 堵车 了！|qiánmiàn de chē zěnme dōu tíng le? yòu dǔchē le!|Sao xe phía trước dừng hết rồi? Lại tắc đường!",
+     "B|好像 是。 十字路口 还有 交警。|hǎoxiàng shì. shízìlùkǒu háiyǒu jiāojǐng.|Hình như vậy. Ở ngã tư còn có cảnh sát giao thông.",
+     "A|动车 六 点 开， 我 怕 赶 不 上。|dòngchē liù diǎn kāi, wǒ pà gǎn bu shang.|Tàu sáu giờ chạy, mình sợ không kịp.",
+     "B|别 急， 我们 换 一 条 街道， 从 高速 走。|bié jí, wǒmen huàn yì tiáo jiēdào, cóng gāosù zǒu.|Đừng sốt ruột, chúng mình đổi đường khác, đi đường cao tốc.",
+     "A|车 还有 油 吗？|chē háiyǒu yóu ma?|Xe còn xăng không?",
+     "B|不 多 了。 前面 会 路过 一 个 加油站， 加油 只要 五 分钟。|bù duō le. qiánmiàn huì lùguò yí ge jiāyóuzhàn, jiāyóu zhǐyào wǔ fēnzhōng.|Không còn nhiều. Phía trước sẽ đi ngang một trạm xăng, đổ xăng chỉ mất năm phút.",
+     "A|那 你 开 快 一点儿！|nà nǐ kāi kuài yìdiǎnr!|Thế cậu lái nhanh lên!",
+     "B|不行， 在 高速 公路 上， 车速 也 不 能 超过 一 百 二 十 公里。|bùxíng, zài gāosù gōnglù shang, chēsù yě bù néng chāoguò yì bǎi èrshí gōnglǐ.|Không được, trên đường cao tốc tốc độ xe cũng không được vượt quá một trăm hai mươi ki-lô-mét.",
+     "A|车站 好 停车 吗？|chēzhàn hǎo tíngchē ma?|Ở ga có dễ đỗ xe không?",
+     "B|停车场 的 车位 很 多， 放心 吧， 一定 能 赶上！|tíngchēchǎng de chēwèi hěn duō, fàngxīn ba, yídìng néng gǎnshàng!|Bãi đỗ nhiều chỗ lắm, yên tâm, nhất định kịp!"
+    ],
+    "qs": [
+     {
+      "id": "b82-k1-c1",
+      "q": "他们 要 去 哪儿？|tāmen yào qù nǎr?|Họ đang đi đâu?",
+      "o": [
+       "车站|chēzhàn",
+       "机场|jīchǎng",
+       "加油站|jiāyóuzhàn"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3: 动车六点开，我怕赶不上.",
+       "n": [
+        "Dòng 3 nói đi tàu, không đi máy bay.",
+        "Chỉ ghé qua trên đường."
+       ],
+       "g": "赶上 = kịp, 赶不上 = không kịp. 动车 = tàu cao tốc loại D."
+      }
+     },
+     {
+      "id": "b82-k1-c2",
+      "q": "他们 为什么 换 了 一 条 路？|tāmen wèishénme huànle yì tiáo lù?|Vì sao họ đổi đường?",
+      "o": [
+       "前面 堵车|qiánmiàn dǔchē",
+       "车 没有 油 了|chē méiyǒu yóu le",
+       "走 错 路 了|zǒu cuò lù le"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Dòng 1 và 4: 又堵车了…我们换一条街道.",
+       "n": [
+        "Dòng 6 nói xăng còn, chỉ không nhiều.",
+        "Bài không nói vậy."
+       ],
+       "g": "堵车 = tắc đường. 十字路口 = ngã tư. 交警 = cảnh sát giao thông."
+      }
+     },
+     {
+      "id": "b82-k1-c3",
+      "q": "高速 公路 上， 车速 不 能 超过 多少？|gāosù gōnglù shang, chēsù bù néng chāoguò duōshao?|Trên đường cao tốc, tốc độ không được vượt quá bao nhiêu?",
+      "o": [
+       "一 百 二 十 公里|yì bǎi èrshí gōnglǐ",
+       "一 百 公里|yì bǎi gōnglǐ",
+       "六 十 公里|liùshí gōnglǐ"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8: 车速也不能超过一百二十公里.",
+       "n": [
+        "Bài nói một trăm hai mươi.",
+        "Bài không nhắc đến con số này."
+       ],
+       "g": "车速 = tốc độ xe. 停车场 = bãi đỗ xe, 车位 = chỗ đỗ."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b82-k2",
+    "t": "Đường đi làm",
+    "hz": "怎么去上班",
+    "lines": [
+     "|我 家 离 公司 十 五 公里， 上班 要 一 个 小时 左右。|wǒ jiā lí gōngsī shíwǔ gōnglǐ, shàngbān yào yí ge xiǎoshí zuǒyòu.|Nhà tôi cách công ty mười lăm ki-lô-mét, đi làm mất khoảng một tiếng.",
+     "|以前 我 自己 开车， 但是 道路 上车 太 多， 到 了 公司 却 找 不 到 车位。|yǐqián wǒ zìjǐ kāichē, dànshì dàolù shàngchē tài duō, dàole gōngsī què zhǎo bu dào chēwèi.|Trước đây tôi tự lái xe, nhưng trên đường quá nhiều xe, đến công ty lại không tìm được chỗ đỗ.",
+     "|后来 我 改 乘 地铁， 中间 要 换乘 一 次。|hòulái wǒ gǎi chéng dìtiě, zhōngjiān yào huànchéng yí cì.|Sau đó tôi chuyển sang đi tàu điện ngầm, giữa đường phải đổi tuyến một lần.",
+     "|早上 乘客 很 多， 但是 地铁 又 快 又 准时。|zǎoshang chéngkè hěn duō, dànshì dìtiě yòu kuài yòu zhǔnshí.|Buổi sáng hành khách rất đông, nhưng tàu điện ngầm vừa nhanh vừa đúng giờ.",
+     "|下雨 的 时候， 我 就 坐 公司 的 大巴， 在 小区 门口 上车。|xiàyǔ de shíhou, wǒ jiù zuò gōngsī de dàbā, zài xiǎoqū ménkǒu shàngchē.|Lúc trời mưa tôi đi xe buýt của công ty, lên xe ngay cổng khu nhà.",
+     "|有 一 天 我 起 晚 了， 赶 到 地铁 站 的 时候， 车 刚 走， 只能 乘坐 出租车。|yǒu yì tiān wǒ qǐ wǎn le, gǎn dào dìtiě zhàn de shíhou, chē gāng zǒu, zhǐnéng chéngzuò chūzūchē.|Một hôm tôi dậy muộn, chạy đến ga thì tàu vừa đi, đành phải đi taxi.",
+     "|同事 说： 买 一 辆 电动车 吧， 又 便宜 又 方便。|tóngshì shuō: mǎi yí liàng diàndòngchē ba, yòu piányi yòu fāngbiàn.|Đồng nghiệp nói: mua một chiếc xe điện đi, vừa rẻ vừa tiện.",
+     "|我 觉得 他 说 得 对。 不过， 不管 怎么 去， 交通 安全 最 重要。|wǒ juéde tā shuō de duì. búguò, bùguǎn zěnme qù, jiāotōng ānquán zuì zhòngyào.|Tôi thấy anh ấy nói đúng. Có điều, dù đi bằng gì thì an toàn giao thông vẫn là quan trọng nhất."
+    ],
+    "qs": [
+     {
+      "id": "b82-k2-c1",
+      "q": "他 为什么 不 自己 开车 了？|tā wèishénme bú zìjǐ kāichē le?|Vì sao người này không tự lái xe nữa?",
+      "o": [
+       "车 多， 也 没有 车位|chē duō, yě méiyǒu chēwèi",
+       "车 坏 了|chē huài le",
+       "不 会 开车|bú huì kāichē"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 道路上车太多，到了公司却找不到车位.",
+       "n": [
+        "Bài không nói xe hỏng.",
+        "Trước đây vẫn tự lái."
+       ],
+       "g": "却 = lại, nhưng lại. 车位 = chỗ đỗ xe."
+      }
+     },
+     {
+      "id": "b82-k2-c2",
+      "q": "下雨 的 时候 他 怎么 去 公司？|xiàyǔ de shíhou tā zěnme qù gōngsī?|Trời mưa người này đi làm bằng gì?",
+      "o": [
+       "坐 公司 的 大巴|zuò gōngsī de dàbā",
+       "坐 出租车|zuò chūzūchē",
+       "坐 地铁|zuò dìtiě"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 下雨的时候，我就坐公司的大巴.",
+       "n": [
+        "Đi taxi là hôm dậy muộn.",
+        "Trời mưa thì đi xe buýt của công ty."
+       ],
+       "g": "乘 = 乘坐 = 坐 (văn viết). 换乘 = đổi tuyến."
+      }
+     },
+     {
+      "id": "b82-k2-c3",
+      "q": "他 认为 什么 最 重要？|tā rènwéi shénme zuì zhòngyào?|Người này cho rằng điều gì quan trọng nhất?",
+      "o": [
+       "安全|ānquán",
+       "便宜|piányi",
+       "时间|shíjiān"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8: 不管怎么去，交通安全最重要.",
+       "n": [
+        "Rẻ là lời đồng nghiệp nói về xe điện.",
+        "Bài không nói vậy."
+       ],
+       "g": "不管…，… = dù…. 赶到 = chạy (vội) đến."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "83": {
+  "texts": [
+   {
+    "id": "b83-k1",
+    "t": "Trận bóng hôm qua",
+    "hz": "昨天的比赛",
+    "lines": [
+     "A|昨天 的 排球 比赛 你 看 了 吗？|zuótiān de páiqiú bǐsài nǐ kàn le ma?|Trận bóng chuyền hôm qua cậu xem chưa?",
+     "B|看 了！ 我们 学校 的 球队 赢 了。 那 场 比赛 太 精彩 了！|kàn le! wǒmen xuéxiào de qiúduì yíng le. nà chǎng bǐsài tài jīngcǎi le!|Xem rồi! Đội trường mình thắng. Trận đó hay quá!",
+     "A|是 啊， 开始 的 时候 我们 连 输 两 次， 差点儿 就 没 希望 了。|shì a, kāishǐ de shíhou wǒmen lián shū liǎng cì, chàdiǎnr jiù méi xīwàng le.|Ừ, lúc đầu mình thua liền hai hiệp, suýt nữa thì hết hy vọng.",
+     "B|后来， 教练 让 队长 休息， 换 上 了 一 个 新 队员。|hòulái, jiàoliàn ràng duìzhǎng xiūxi, huàn shangle yí ge xīn duìyuán.|Sau đó huấn luyện viên cho đội trưởng nghỉ, thay một cầu thủ mới vào.",
+     "A|那个 队员 真 强！ 速度 快， 跳 得 也 高。|nàge duìyuán zhēn qiáng! sùdù kuài, tiào de yě gāo.|Cầu thủ đó mạnh thật! Tốc độ nhanh, bật cũng cao.",
+     "B|最后， 我们 队 打败 了 去年 的 第 一 名， 赢得 了 奖金。|zuìhòu, wǒmen duì dǎbàile qùnián de dì yī míng, yíngdéle jiǎngjīn.|Cuối cùng đội mình đánh bại đội hạng nhất năm ngoái, giành được tiền thưởng.",
+     "A|球迷 都 高兴 得 跳 起来 了。 今天 下午 去 打 乒乓球 吗？|qiúmí dōu gāoxìng de tiào qǐlai le. jīntiān xiàwǔ qù dǎ pīngpāngqiú ma?|Người hâm mộ vui đến nhảy cả lên. Chiều nay đi đánh bóng bàn không?",
+     "B|我 有点儿 累， 你 打 你 的 吧， 我 在 旁边 看。|wǒ yǒudiǎnr lèi, nǐ dǎ nǐ de ba, wǒ zài pángbiān kàn.|Mình hơi mệt, cậu cứ đánh đi, mình ngồi bên cạnh xem."
+    ],
+    "qs": [
+     {
+      "id": "b83-k1-c1",
+      "q": "比赛 开始 的 时候 怎么样？|bǐsài kāishǐ de shíhou zěnmeyàng?|Lúc đầu trận đấu thế nào?",
+      "o": [
+       "他们 输 了 两 次|tāmen shūle liǎng cì",
+       "他们 一直 赢|tāmen yìzhí yíng",
+       "队长 受伤 了|duìzhǎng shòushāng le"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3: 开始的时候我们连输两次.",
+       "n": [
+        "Dòng 3 nói thua liền hai hiệp.",
+        "Đội trưởng chỉ được cho nghỉ."
+       ],
+       "g": "连 + động từ + số lần = … liên tiếp. 赢 = thắng, 输 = thua. 差点儿 = suýt."
+      }
+     },
+     {
+      "id": "b83-k1-c2",
+      "q": "教练 做 了 什么？|jiàoliàn zuòle shénme?|Huấn luyện viên đã làm gì?",
+      "o": [
+       "换 上 了 新 队员|huàn shangle xīn duìyuán",
+       "批评 了 队员|pīpíngle duìyuán",
+       "自己 参加 比赛|zìjǐ cānjiā bǐsài"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 教练让队长休息，换上了一个新队员.",
+       "n": [
+        "Bài không nói vậy.",
+        "Bài không nói vậy."
+       ],
+       "g": "教练 = huấn luyện viên. 队长 = đội trưởng, 队员 = thành viên đội."
+      }
+     },
+     {
+      "id": "b83-k1-c3",
+      "q": "你 打 你 的 吧， 是 什么 意思？|nǐ dǎ nǐ de ba, shì shénme yìsi?|\"你打你的吧\" nghĩa là gì?",
+      "o": [
+       "你 自己 打， 我 不 打|nǐ zìjǐ dǎ, wǒ bù dǎ",
+       "我们 一起 打|wǒmen yìqǐ dǎ",
+       "你 别 打 了|nǐ bié dǎ le"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8: 我有点儿累，你打你的吧，我在旁边看.",
+       "n": [
+        "Người này nói mệt, chỉ ngồi xem.",
+        "Người này không ngăn bạn chơi."
+       ],
+       "g": "你 + động từ + 你的 (吧) = cậu cứ… đi, đừng bận tâm đến tôi."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b83-k2",
+    "t": "Tập gym",
+    "hz": "去健身房",
+    "lines": [
+     "|三 个 月 以前， 我 走 几 步 路 就 累， 上 三 楼 都 要 休息 一会儿。|sān ge yuè yǐqián, wǒ zǒu jǐ bù lù jiù lèi, shàng sān lóu dōu yào xiūxi yíhuìr.|Ba tháng trước, tôi đi vài bước đã mệt, lên tầng ba cũng phải nghỉ một lúc.",
+     "|大夫 让 我 多 运动， 于是 我 去 了 健身房。|dàifu ràng wǒ duō yùndòng, yúshì wǒ qùle jiànshēnfáng.|Bác sĩ bảo tôi vận động nhiều hơn, thế là tôi đến phòng gym.",
+     "|教练 先 教 我 跑步， 然后 教 我 举 重。|jiàoliàn xiān jiāo wǒ pǎobù, ránhòu jiāo wǒ jǔ zhòng.|Huấn luyện viên dạy tôi chạy bộ trước, rồi dạy tôi nâng tạ.",
+     "|开始 的 时候， 五 公斤 我 都 举 不 起来， 有 一 次， 东西 掉 了 下来， 差点儿 受伤。|kāishǐ de shíhou, wǔ gōngjīn wǒ dōu jǔ bu qǐlai, yǒu yí cì, dōngxi diàole xiàlái, chàdiǎnr shòushāng.|Lúc đầu năm cân tôi cũng không nâng nổi, có lần tạ rơi xuống, suýt bị thương.",
+     "|教练 说： 别 想 快速 变 强， 要 一 步 一 步 来。|jiàoliàn shuō: bié xiǎng kuàisù biàn qiáng, yào yí bù yi bù lái.|Huấn luyện viên nói: đừng mong mạnh lên nhanh chóng, phải từng bước một.",
+     "|我 每 周 去 健身 三 次， 还 常常 拉 着 大明 一起 去。|wǒ měi zhōu qù jiànshēn sān cì, hái chángcháng lāzhe Dàmíng yìqǐ qù.|Mỗi tuần tôi đi tập ba buổi, còn hay kéo Đại Minh đi cùng.",
+     "|现在 我 能 举 二 十 公斤 了， 跑步 的 速度 也 比 以前 快 多 了。|xiànzài wǒ néng jǔ èrshí gōngjīn le, pǎobù de sùdù yě bǐ yǐqián kuài duō le.|Bây giờ tôi nâng được hai mươi cân rồi, tốc độ chạy cũng nhanh hơn trước nhiều.",
+     "|上 个 月， 我 加入 了 学校 的 排球 队， 第 一 场 比赛 就 赢 了！|shàng ge yuè, wǒ jiārùle xuéxiào de páiqiú duì, dì yī chǎng bǐsài jiù yíng le!|Tháng trước tôi gia nhập đội bóng chuyền của trường, trận đầu tiên đã thắng!"
+    ],
+    "qs": [
+     {
+      "id": "b83-k2-c1",
+      "q": "他 为什么 去 健身房？|tā wèishénme qù jiànshēnfáng?|Vì sao người này đến phòng gym?",
+      "o": [
+       "大夫 让 他 多 运动|dàifu ràng tā duō yùndòng",
+       "大明 让 他 去|Dàmíng ràng tā qù",
+       "他 要 参加 比赛|tā yào cānjiā bǐsài"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 大夫让我多运动，于是我去了健身房.",
+       "n": [
+        "Người này kéo Đại Minh đi cùng.",
+        "Tham gia đội bóng là chuyện sau này."
+       ],
+       "g": "健身 = tập thể hình, 健身房 = phòng gym."
+      }
+     },
+     {
+      "id": "b83-k2-c2",
+      "q": "有 一 次 发生 了 什么？|yǒu yí cì fāshēngle shénme?|Có lần đã xảy ra chuyện gì?",
+      "o": [
+       "他 差点儿 受伤|tā chàdiǎnr shòushāng",
+       "他 受伤 了|tā shòushāng le",
+       "教练 生气 了|jiàoliàn shēngqì le"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 东西掉了下来，差点儿受伤.",
+       "n": [
+        "差点儿受伤 = suýt bị thương, thực tế không bị.",
+        "Bài không nói vậy."
+       ],
+       "g": "差点儿 + việc không mong muốn = suýt… (nhưng không xảy ra). 掉 = rơi."
+      }
+     },
+     {
+      "id": "b83-k2-c3",
+      "q": "教练 的话 是 什么 意思？|jiàoliàn dehuà shì shénme yìsi?|Lời huấn luyện viên có nghĩa là gì?",
+      "o": [
+       "要 慢 慢 提高|yào mànmàn tígāo",
+       "要 走 着 来 健身房|yào zǒuzhe lái jiànshēnfáng",
+       "要 快速 变 强|yào kuàisù biàn qiáng"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 要一步一步来.",
+       "n": [
+        "一步一步 ở đây nghĩa là từng bước, không phải đi bộ.",
+        "Huấn luyện viên nói 别想快速变强."
+       ],
+       "g": "一步一步 = từng bước một. 拉着 + người = kéo ai theo."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "84": {
+  "texts": [
+   {
+    "id": "b84-k1",
+    "t": "Xếp hàng mua bánh bao",
+    "hz": "排队买包子",
+    "lines": [
+     "A|你 去 哪儿 了？ 你 的 手机 响 了 好 几 次。|nǐ qù nǎr le? nǐ de shǒujī xiǎngle hǎo jǐ cì.|Cậu đi đâu thế? Điện thoại cậu reo mấy lần rồi.",
+     "B|我 去 楼下 排队 买 包子 了， 连 手机 都 忘 了 带。|wǒ qù lóuxià páiduì mǎi bāozi le, lián shǒujī dōu wàngle dài.|Mình xuống nhà xếp hàng mua bánh bao, đến điện thoại cũng quên mang.",
+     "A|好 香！ 我 一 闻 就 知道 是 肉 包子。|hǎo xiāng! wǒ yì wén jiù zhīdào shì ròu bāozi.|Thơm quá! Mình ngửi cái là biết bánh bao thịt.",
+     "B|给 你 留 了 三 个， 路上 我 吃 了 两 个， 盒子 快 空 了。|gěi nǐ liúle sān ge, lùshang wǒ chīle liǎng ge, hézi kuài kōng le.|Để phần cậu ba cái, trên đường mình ăn hai cái, hộp sắp hết rồi.",
+     "A|谢谢！ 我 给 你 倒 杯 茶。|xièxie! wǒ gěi nǐ dào bēi chá.|Cảm ơn cậu! Để mình rót cho cậu cốc trà.",
+     "B|别 倒 太 满， 小心 流 出来。|bié dào tài mǎn, xiǎoxīn liú chūlai.|Đừng rót đầy quá, cẩn thận tràn ra.",
+     "A|这个 包子 怎么 压 坏 了？|zhège bāozi zěnme yā huài le?|Cái bánh bao này sao bị bẹp thế?",
+     "B|没关系， 还 能 吃。 下午 你 陪 我 去 一 趟 体育馆 吧。|méiguānxi, hái néng chī. xiàwǔ nǐ péi wǒ qù yí tàng tǐyùguǎn ba.|Không sao, vẫn ăn được. Chiều cậu đi với mình một chuyến đến nhà thi đấu nhé.",
+     "A|去 干什么？|qù gànshénme?|Đến làm gì?",
+     "B|学 功夫！ 昨天 老师 表扬 我 动作 做 得 好。|xué gōngfu! zuótiān lǎoshī biǎoyáng wǒ dòngzuò zuò de hǎo.|Học kung fu! Hôm qua thầy khen mình làm động tác tốt.",
+     "A|真 巧， 我 也 想 学！|zhēn qiǎo, wǒ yě xiǎng xué!|Khéo thật, mình cũng muốn học!"
+    ],
+    "qs": [
+     {
+      "id": "b84-k1-c1",
+      "q": "他 为什么 没 接 电话？|tā wèishénme méi jiē diànhuà?|Vì sao người này không nghe điện thoại?",
+      "o": [
+       "没 带 手机|méi dài shǒujī",
+       "手机 坏 了|shǒujī huài le",
+       "在 学 功夫|zài xué gōngfu"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 连手机都忘了带.",
+       "n": [
+        "Điện thoại vẫn reo.",
+        "Học kung fu là hôm qua và chiều nay."
+       ],
+       "g": "连…都/也… = đến… cũng…. 排队 = xếp hàng."
+      }
+     },
+     {
+      "id": "b84-k1-c2",
+      "q": "他 给 朋友 留 了 几 个 包子？|tā gěi péngyou liúle jǐ ge bāozi?|Người này để phần bạn mấy cái bánh bao?",
+      "o": [
+       "三 个|sān ge",
+       "两 个|liǎng ge",
+       "五 个|wǔ ge"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 给你留了三个.",
+       "n": [
+        "Hai cái là số đã ăn trên đường.",
+        "Năm là tổng số."
+       ],
+       "g": "留 = để lại, để phần. 空 (kōng) = trống."
+      }
+     },
+     {
+      "id": "b84-k1-c3",
+      "q": "下午 他们 要 去 做 什么？|xiàwǔ tāmen yào qù zuò shénme?|Buổi chiều họ sẽ làm gì?",
+      "o": [
+       "学 功夫|xué gōngfu",
+       "买 包子|mǎi bāozi",
+       "喝 茶|hē chá"
+      ],
+      "e": 9,
+      "x": {
+       "y": "Dòng 8–10: 下午你陪我去一趟体育馆吧…学功夫.",
+       "n": [
+        "Bánh bao đã mua rồi.",
+        "Họ đang uống trà lúc nói chuyện."
+       ],
+       "g": "趟 = chuyến (lượt đi và về). 表扬 + người + lý do: 表扬我动作做得好."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b84-k2",
+    "t": "Thầy dạy kung fu",
+    "hz": "功夫老师",
+    "lines": [
+     "|教 我们 功夫 的 老师 六 十 多 岁 了， 头发 全 白 了， 眼睛 却 很 亮。|jiāo wǒmen gōngfu de lǎoshī liùshí duō suì le, tóufa quán bái le, yǎnjing què hěn liàng.|Thầy dạy kung fu của chúng tôi ngoài sáu mươi tuổi, tóc bạc trắng, nhưng mắt rất sáng.",
+     "|他 生 在 一 个 小 村， 从小 跟 爷爷 练 功夫。|tā shēng zài yí ge xiǎo cūn, cóngxiǎo gēn yéye liàn gōngfu.|Thầy sinh ra ở một ngôi làng nhỏ, từ bé tập võ với ông nội.",
+     "|上课 的 时候， 我们 排 好 队， 他 一 个 一 个 地 检查 动作。|shàngkè de shíhou, wǒmen pái hǎo duì, tā yí ge yi ge de jiǎnchá dòngzuò.|Trong giờ học, chúng tôi xếp hàng ngay ngắn, thầy kiểm tra động tác từng người.",
+     "|他 轻 轻 一 转， 就 能 跳 得 很 高， 我们 却 连 站 都 站 不 住。|tā qīng qīng yì zhuǎn, jiù néng tiào de hěn gāo, wǒmen què lián zhàn dōu zhàn bu zhù.|Thầy khẽ xoay người là bật lên rất cao, còn chúng tôi đến đứng cũng không vững.",
+     "|有 一 次， 他 指 着 我 的 腿， 指出 我 的 问题： 你 不 缺少 力气， 缺 的 是 耐心。|yǒu yí cì, tā zhǐzhe wǒ de tuǐ, zhǐchū wǒ de wèntí: nǐ bù quēshǎo lìqi, quē de shì nàixīn.|Có lần thầy chỉ vào chân tôi, nói rõ vấn đề của tôi: em không thiếu sức, cái em thiếu là kiên nhẫn.",
+     "|开始 有 二 十 个 学生， 后来 只 剩 下 八 个 人。|kāishǐ yǒu èrshí ge xuésheng, hòulái zhǐ shèng xià bā ge rén.|Lúc đầu có hai mươi học trò, sau chỉ còn lại tám người.",
+     "|留下 的 人， 每 次 都 练 得 全身 流 汗。|liúxià de rén, měi cì dōu liàn de quánshēn liú hàn.|Những người ở lại, buổi nào cũng tập đến mồ hôi chảy khắp người.",
+     "|老师 说： 功夫 是 活 的， 不 能 只 学 动作， 还 要 学 做 人。|lǎoshī shuō: gōngfu shì huó de, bù néng zhǐ xué dòngzuò, hái yào xué zuò rén.|Thầy nói: võ là thứ sống động, không thể chỉ học động tác, còn phải học làm người."
+    ],
+    "qs": [
+     {
+      "id": "b84-k2-c1",
+      "q": "老师 是 跟 谁 学 的 功夫？|lǎoshī shì gēn shéi xué de gōngfu?|Thầy học võ với ai?",
+      "o": [
+       "爷爷|yéye",
+       "父亲|fùqīn",
+       "学校 的 教练|xuéxiào de jiàoliàn"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 从小跟爷爷练功夫.",
+       "n": [
+        "Dòng 2 nói học với ông nội.",
+        "Bài không nói vậy."
+       ],
+       "g": "生在 + nơi = sinh ra ở…. 从小 = từ nhỏ."
+      }
+     },
+     {
+      "id": "b84-k2-c2",
+      "q": "老师 认为 他 缺少 什么？|lǎoshī rènwéi tā quēshǎo shénme?|Thầy cho rằng người này thiếu gì?",
+      "o": [
+       "耐心|nàixīn",
+       "力气|lìqi",
+       "时间|shíjiān"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 缺的是耐心.",
+       "n": [
+        "Dòng 5: 你不缺少力气.",
+        "Bài không nói vậy."
+       ],
+       "g": "缺 = 缺少 = thiếu. 指 = chỉ (bằng tay), 指出 = chỉ ra."
+      }
+     },
+     {
+      "id": "b84-k2-c3",
+      "q": "后来 还有 多少 学生？|hòulái háiyǒu duōshao xuésheng?|Về sau còn bao nhiêu học trò?",
+      "o": [
+       "八 个|bā ge",
+       "二 十 个|èrshí ge",
+       "十 二 个|shí'èr ge"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 开始有二十个学生，后来只剩下八个人.",
+       "n": [
+        "Hai mươi là số lúc đầu.",
+        "Mười hai là số người bỏ học."
+       ],
+       "g": "剩下 = còn lại. 留下 = ở lại. 流汗 = chảy mồ hôi."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "85": {
+  "texts": [
+   {
+    "id": "b85-k1",
+    "t": "Chiếc máy tính biết nói",
+    "hz": "会说话的电脑",
+    "lines": [
+     "A|前方 就是 科学 楼， 今天 可以 免费 参观。|qiánfāng jiùshì kēxué lóu, jīntiān kěyǐ miǎnfèi cānguān.|Phía trước là tòa nhà khoa học, hôm nay được tham quan miễn phí.",
+     "B|这么 多 人！ 他们 在 看 什么？|zhème duō rén! tāmen zài kàn shénme?|Đông người thế! Họ đang xem gì vậy?",
+     "A|一 台 会 说话 的 电脑， 特别 吸引 孩子。|yì tái huì shuōhuà de diànnǎo, tèbié xīyǐn háizi.|Một chiếc máy tính biết nói, cực kỳ thu hút trẻ con.",
+     "B|它 到底 能 做 什么？|tā dàodǐ néng zuò shénme?|Rốt cuộc nó làm được gì?",
+     "A|你 问 它 问题， 它 马上 发出 声音， 回答 得 很 详细。|nǐ wèn tā wèntí, tā mǎshàng fāchū shēngyīn, huídá de hěn xiángxì.|Cậu hỏi nó, nó phát ra tiếng ngay, trả lời rất chi tiết.",
+     "B|它 怎么 会 知道 答案 呢？|tā zěnme huì zhīdào dá'àn ne?|Sao nó lại biết câu trả lời nhỉ?",
+     "A|这个 很 复杂， 我 也 说 不 清楚。 你 看， 下面 的 介绍 分为 三 个 部分。|zhège hěn fùzá, wǒ yě shuō bu qīngchu. nǐ kàn, xiàmiàn de jièshào fēnwéi sān ge bùfen.|Cái này phức tạp lắm, mình cũng không nói rõ được. Cậu xem, phần giới thiệu bên dưới chia làm ba phần.",
+     "B|字 写 得 这么 小， 老人 看 着 很 不便。|zì xiě de zhème xiǎo, lǎorén kànzhe hěn búbiàn.|Chữ viết nhỏ thế này, người già đọc rất bất tiện.",
+     "A|旁边 还有 大 字 的， 便于 老人 看。|pángbiān háiyǒu dà zì de, biànyú lǎorén kàn.|Bên cạnh còn có bản chữ to, tiện cho người già xem.",
+     "B|现在 的 科技 发展 得 真 快！|xiànzài de kējì fāzhǎn de zhēn kuài!|Khoa học kỹ thuật bây giờ phát triển nhanh thật!"
+    ],
+    "qs": [
+     {
+      "id": "b85-k1-c1",
+      "q": "什么 东西 特别 吸引 孩子？|shénme dōngxi tèbié xīyǐn háizi?|Thứ gì đặc biệt thu hút trẻ con?",
+      "o": [
+       "会 说话 的 电脑|huì shuōhuà de diànnǎo",
+       "大 字 的 介绍|dà zì de jièshào",
+       "科学 楼 的 图片|kēxué lóu de túpiàn"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3: 一台会说话的电脑，特别吸引孩子.",
+       "n": [
+        "Bản chữ to là để người già xem.",
+        "Bài không nhắc đến tranh ảnh."
+       ],
+       "g": "台 là lượng từ cho máy móc. 吸引 = thu hút."
+      }
+     },
+     {
+      "id": "b85-k1-c2",
+      "q": "那 台 电脑 回答 得 怎么样？|nà tái diànnǎo huídá de zěnmeyàng?|Chiếc máy tính trả lời thế nào?",
+      "o": [
+       "很 详细|hěn xiángxì",
+       "很 慢|hěn màn",
+       "常常 答 错|chángcháng dá cuò"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 它马上发出声音，回答得很详细.",
+       "n": [
+        "Dòng 5: 马上发出声音.",
+        "Bài không nói vậy."
+       ],
+       "g": "详细 = chi tiết. 发出 = phát ra."
+      }
+     },
+     {
+      "id": "b85-k1-c3",
+      "q": "为什么 还有 大 字 的 介绍？|wèishénme háiyǒu dà zì de jièshào?|Vì sao còn có bản giới thiệu chữ to?",
+      "o": [
+       "便于 老人 看|biànyú lǎorén kàn",
+       "孩子 喜欢|háizi xǐhuan",
+       "小 字 的 丢 了|xiǎo zì de diū le"
+      ],
+      "e": 8,
+      "x": {
+       "y": "Dòng 9: 旁边还有大字的，便于老人看.",
+       "n": [
+        "Bài nói tiện cho người già.",
+        "Bản chữ nhỏ vẫn còn đó."
+       ],
+       "g": "便于 + động từ = tiện cho việc…. 不便 = bất tiện. 分为 = chia thành."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b85-k2",
+    "t": "Điện thoại và xã hội",
+    "hz": "手机和社会",
+    "lines": [
+     "|进入 二 十 一 世纪 以后， 手机 出现 在 每 个 人 的 生活 里。|jìnrù èrshíyī shìjì yǐhòu, shǒujī chūxiàn zài měi ge rén de shēnghuó li.|Bước sang thế kỷ hai mươi mốt, điện thoại di động xuất hiện trong cuộc sống của mọi người.",
+     "|提到 手机， 大家 都 说 它 方便。|tídào shǒujī, dàjiā dōu shuō tā fāngbiàn.|Nhắc đến điện thoại, ai cũng nói nó tiện.",
+     "|然而， 它 也 产生 了 一些 新 问题。|rán'ér, tā yě chǎnshēngle yìxiē xīn wèntí.|Thế nhưng nó cũng nảy sinh một số vấn đề mới.",
+     "|面对 眼前 的 家人， 有的 人 却 一直 看 手机。|miànduì yǎnqián de jiārén, yǒude rén què yìzhí kàn shǒujī.|Đối diện với người nhà ngay trước mắt, có người lại chỉ chăm chăm nhìn điện thoại.",
+     "|这 引起 了 社会 的 关注： 到底 是 人 在 用 手机， 还是 手机 在 用 人？|zhè yǐnqǐle shèhuì de guānzhù: dàodǐ shì rén zài yòng shǒujī, háishi shǒujī zài yòng rén?|Điều này khiến xã hội quan tâm: rốt cuộc là người dùng điện thoại, hay điện thoại dùng người?",
+     "|有的 学校 想 了 一 个 有效 的 办法： 上课 以前， 学生 把 手机 放 进 一 个 大 盒子 里。|yǒude xuéxiào xiǎngle yí ge yǒuxiào de bànfǎ: shàngkè yǐqián, xuésheng bǎ shǒujī fàng jìn yí ge dà hézi li.|Có trường nghĩ ra một cách hiệu quả: trước giờ học, học sinh bỏ điện thoại vào một cái hộp to.",
+     "|下课 以后， 同学 们 一起 聊天儿、 学习 艺术、 了解 不同 民族 的 文化。|xiàkè yǐhòu, tóngxuémen yìqǐ liáotiānr, xuéxí yìshù, liǎojiě bùtóng mínzú de wénhuà.|Sau giờ học, các bạn cùng trò chuyện, học nghệ thuật, tìm hiểu văn hóa các dân tộc.",
+     "|老师 说： 手机， 能 少 看 一 分钟 是 一 分钟。|lǎoshī shuō: shǒujī, néng shǎo kàn yì fēnzhōng shì yì fēnzhōng.|Thầy cô nói: điện thoại, bớt xem được phút nào hay phút ấy."
+    ],
+    "qs": [
+     {
+      "id": "b85-k2-c1",
+      "q": "有的 人 面对 家人 的 时候 怎么样？|yǒude rén miànduì jiārén de shíhou zěnmeyàng?|Có người khi ở trước mặt người nhà thì thế nào?",
+      "o": [
+       "一直 看 手机|yìzhí kàn shǒujī",
+       "一起 聊天儿|yìqǐ liáotiānr",
+       "总是 生气|zǒngshì shēngqì"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 面对眼前的家人，有的人却一直看手机.",
+       "n": [
+        "Đó là học sinh sau giờ học (dòng 7).",
+        "Bài không nói vậy."
+       ],
+       "g": "面对 = đối mặt với. 眼前 = trước mắt. 然而 = tuy nhiên (văn viết)."
+      }
+     },
+     {
+      "id": "b85-k2-c2",
+      "q": "学校 想 了 什么 办法？|xuéxiào xiǎngle shénme bànfǎ?|Nhà trường nghĩ ra cách gì?",
+      "o": [
+       "把 手机 放 进 盒子 里|bǎ shǒujī fàng jìn hézi li",
+       "不 让 学生 买 手机|bú ràng xuésheng mǎi shǒujī",
+       "上课 用 手机 学习|shàngkè yòng shǒujī xuéxí"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 上课以前，学生把手机放进一个大盒子里.",
+       "n": [
+        "Bài không cấm mua.",
+        "Học sinh cất điện thoại trước giờ học."
+       ],
+       "g": "有效 = có hiệu quả."
+      }
+     },
+     {
+      "id": "b85-k2-c3",
+      "q": "老师 的话 是 什么 意思？|lǎoshī dehuà shì shénme yìsi?|Lời thầy cô có nghĩa là gì?",
+      "o": [
+       "少 看 手机|shǎo kàn shǒujī",
+       "每天 只 看 一 分钟|měitiān zhǐ kàn yì fēnzhōng",
+       "不 能 用 手机|bù néng yòng shǒujī"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8: 能少看一分钟是一分钟.",
+       "n": [
+        "能…一分钟是一分钟 nghĩa là được phút nào hay phút ấy.",
+        "Thầy cô nói bớt xem, không cấm hẳn."
+       ],
+       "g": "能 + động từ + 一X是一X = được… nào hay… ấy."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "86": {
+  "texts": [
+   {
+    "id": "b86-k1",
+    "t": "Phát thanh pháp luật",
+    "hz": "法律广播",
+    "lines": [
+     "A|各位 听众， 大家 好！ 欢迎 收听 法律 广播。 今天 我们 请 来 了 李 律师。|gèwèi tīngzhòng, dàjiā hǎo! huānyíng shōutīng fǎlǜ guǎngbō. jīntiān wǒmen qǐng láile Lǐ lǜshī.|Kính chào quý thính giả! Chào mừng quý vị nghe chương trình phát thanh pháp luật. Hôm nay chúng tôi mời được luật sư Lý.",
+     "B|大家 好！|dàjiā hǎo!|Xin chào mọi người!",
+     "A|有 听众 问： 在 餐厅 吃饭， 发现 食物 不 卫生， 怎么办？|yǒu tīngzhòng wèn: zài cāntīng chīfàn, fāxiàn shíwù bú wèishēng, zěnmebàn?|Có thính giả hỏi: ăn ở nhà hàng, phát hiện đồ ăn không vệ sinh thì làm thế nào?",
+     "B|首先， 把 食物 留下， 拍照， 然后 直接 找 餐厅 经理。|shǒuxiān, bǎ shíwù liúxià, pāizhào, ránhòu zhíjiē zhǎo cāntīng jīnglǐ.|Trước hết, giữ lại đồ ăn, chụp ảnh, rồi trực tiếp tìm quản lý nhà hàng.",
+     "A|要是 经理 不管 呢？|yàoshi jīnglǐ bùguǎn ne?|Nếu quản lý mặc kệ thì sao?",
+     "B|那 就 给 有关 部门 打电话， 他们 会 来 调查。|nà jiù gěi yǒuguān bùmén dǎdiànhuà, tāmen huì lái diàochá.|Thì gọi điện cho cơ quan có liên quan, họ sẽ đến điều tra.",
+     "A|很 多 人 怕 麻烦， 不 是 什么 都 不 说， 就是 以后 不 去 了。|hěn duō rén pà máfan, bú shì shénme dōu bù shuō, jiùshì yǐhòu bú qù le.|Nhiều người ngại phiền, không im lặng thì cũng là từ đó không đến nữa.",
+     "B|这样 做 不够。 法律 保护 每 一 个 人， 我们 怎么 能 不用 呢？|zhèyàng zuò búgòu. fǎlǜ bǎohù měi yí ge rén, wǒmen zěnme néng búyòng ne?|Làm vậy chưa đủ. Pháp luật bảo vệ mọi người, sao chúng ta lại không dùng chứ?",
+     "A|您 说 得 对。 现在 我们 播放 一 段 音乐， 请 大家 不要 离开。|nín shuō de duì. xiànzài wǒmen bōfàng yí duàn yīnyuè, qǐng dàjiā búyào líkāi.|Ông nói đúng. Bây giờ chúng tôi phát một đoạn nhạc, mời quý vị đừng rời đi."
+    ],
+    "qs": [
+     {
+      "id": "b86-k1-c1",
+      "q": "发现 食物 不 卫生， 首先 应该 怎么 做？|fāxiàn shíwù bú wèishēng, shǒuxiān yīnggāi zěnme zuò?|Phát hiện đồ ăn không vệ sinh, trước hết nên làm gì?",
+      "o": [
+       "留下 食物， 拍照|liúxià shíwù, pāizhào",
+       "把 食物 扔 了|bǎ shíwù rēng le",
+       "马上 离开|mǎshàng líkāi"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 首先，把食物留下，拍照.",
+       "n": [
+        "Luật sư bảo giữ lại.",
+        "Bỏ đi thì chưa đủ (dòng 8)."
+       ],
+       "g": "直接 = trực tiếp. 卫生 = vệ sinh."
+      }
+     },
+     {
+      "id": "b86-k1-c2",
+      "q": "经理 不管 的话， 可以 找 谁？|jīnglǐ bùguǎn dehuà, kěyǐ zhǎo shéi?|Quản lý mặc kệ thì có thể tìm ai?",
+      "o": [
+       "有关 部门|yǒuguān bùmén",
+       "餐厅 的 厨师|cāntīng de chúshī",
+       "广播 的 听众|guǎngbō de tīngzhòng"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 给有关部门打电话，他们会来调查.",
+       "n": [
+        "Bài không nói vậy.",
+        "Thính giả là người hỏi."
+       ],
+       "g": "有关部门 = cơ quan có liên quan. 调查 = điều tra."
+      }
+     },
+     {
+      "id": "b86-k1-c3",
+      "q": "李 律师 是 什么 意思？|Lǐ lǜshī shì shénme yìsi?|Ý luật sư Lý là gì?",
+      "o": [
+       "应该 用 法律|yīnggāi yòng fǎlǜ",
+       "不 应该 用 法律|bù yīnggāi yòng fǎlǜ",
+       "不 去 那 家 餐厅 就 行|bú qù nà jiā cāntīng jiù xíng"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8: 我们怎么能不用呢？ nghĩa là nên dùng.",
+       "n": [
+        "怎么能不用呢？ là câu hỏi tu từ, ý là phải dùng.",
+        "Dòng 8 nói làm vậy chưa đủ."
+       ],
+       "g": "Câu hỏi tu từ 怎么能不…呢 = nhất định phải…. 不是…，就是… = không… thì cũng…."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b86-k2",
+    "t": "Đêm cháy",
+    "hz": "小区着火了",
+    "lines": [
+     "|上 个 月， 我们 小区 着火 了， 正好 是 夜 里 两 点。|shàng ge yuè, wǒmen xiǎoqū zháohuǒ le, zhènghǎo shì yè li liǎng diǎn.|Tháng trước khu nhà tôi bị cháy, đúng lúc hai giờ đêm.",
+     "|电梯 不 能 正常 使用， 大家 只好 走 楼梯。|diàntī bù néng zhèngcháng shǐyòng, dàjiā zhǐhǎo zǒu lóutī.|Thang máy không dùng được bình thường, mọi người đành đi cầu thang bộ.",
+     "|有 一 位 老人 走路 有 困难， 两 个 小伙子 就 背 他 下 楼。|yǒu yí wèi lǎorén zǒulù yǒu kùnnan, liǎng ge xiǎohuǒzi jiù bēi tā xià lóu.|Có một ông cụ đi lại khó khăn, hai chàng trai cõng ông xuống.",
+     "|警察 很 快 就 来 查看 情况， 调查 原因。|jǐngchá hěn kuài jiù lái chákàn qíngkuàng, diàochá yuányīn.|Cảnh sát nhanh chóng đến kiểm tra tình hình, điều tra nguyên nhân.",
+     "|原来， 有 人 把 电动车 停 在 楼 里， 引起 了 火。|yuánlái, yǒu rén bǎ diàndòngchē tíng zài lóu li, yǐnqǐle huǒ.|Hóa ra có người để xe điện trong tòa nhà, gây ra cháy.",
+     "|在 公共 的 地方 乱 停 电动车， 不但 危险， 法律 也 是 禁止 的。|zài gōnggòng de dìfang luàn tíng diàndòngchē, búdàn wēixiǎn, fǎlǜ yě shì jìnzhǐ de.|Để xe điện bừa bãi ở nơi công cộng không những nguy hiểm mà pháp luật cũng cấm.",
+     "|警察 说： 谁 不 想 安全 呢？ 可是， 不 注意 的 人 实在 太 多 了。|jǐngchá shuō: shéi bù xiǎng ānquán ne? kěshì, bú zhùyì de rén shízài tài duō le.|Cảnh sát nói: ai mà không muốn an toàn? Thế nhưng người không để ý thực sự quá nhiều.",
+     "|从 那 以后， 小区 每 个 月 都 有 安全 活动， 教 大家 查找 危险。|cóng nà yǐhòu, xiǎoqū měi ge yuè dōu yǒu ānquán huódòng, jiāo dàjiā cházhǎo wēixiǎn.|Từ đó, tháng nào khu nhà cũng có hoạt động an toàn, dạy mọi người tìm ra chỗ nguy hiểm.",
+     "|这些 知识， 我们 确实 应该 好好 学 一 学。|zhèxiē zhīshi, wǒmen quèshí yīnggāi hǎohǎo xué yi xué.|Những kiến thức này, chúng ta quả thật nên học cho kỹ."
+    ],
+    "qs": [
+     {
+      "id": "b86-k2-c1",
+      "q": "大家 为什么 走 楼梯？|dàjiā wèishénme zǒu lóutī?|Vì sao mọi người đi cầu thang bộ?",
+      "o": [
+       "电梯 不 能 用|diàntī bù néng yòng",
+       "走 楼梯 更 快|zǒu lóutī gèng kuài",
+       "楼 不 高|lóu bù gāo"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 电梯不能正常使用，大家只好走楼梯.",
+       "n": [
+        "Bài không nói vậy.",
+        "Bài không nói vậy."
+       ],
+       "g": "只好 = đành phải. 正常 = bình thường. 正好 = đúng lúc."
+      }
+     },
+     {
+      "id": "b86-k2-c2",
+      "q": "为什么 会 着火？|wèishénme huì zháohuǒ?|Vì sao xảy ra cháy?",
+      "o": [
+       "有 人 把 电动车 停 在 楼 里|yǒu rén bǎ diàndòngchē tíng zài lóu li",
+       "有 人 在 家里 吸 烟|yǒu rén zài jiālǐ xī yān",
+       "有 人 在 楼下 烤 肉|yǒu rén zài lóuxià kǎo ròu"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 有人把电动车停在楼里，引起了火.",
+       "n": [
+        "Bài không nói vậy.",
+        "Bài không nói vậy."
+       ],
+       "g": "引起 = gây ra. 原来 = hóa ra."
+      }
+     },
+     {
+      "id": "b86-k2-c3",
+      "q": "谁 不 想 安全 呢， 这 句 话 是 什么 意思？|shéi bù xiǎng ānquán ne, zhè jù huà shì shénme yìsi?|\"谁不想安全呢\" nghĩa là gì?",
+      "o": [
+       "大家 都 想 安全|dàjiā dōu xiǎng ānquán",
+       "没有 人 想 安全|méiyǒu rén xiǎng ānquán",
+       "有的 人 不 想 安全|yǒude rén bù xiǎng ānquán"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7: 谁不想安全呢？ = ai cũng muốn an toàn.",
+       "n": [
+        "Câu hỏi tu từ, nghĩa ngược lại.",
+        "Câu này nói ai cũng muốn."
+       ],
+       "g": "谁不…呢？ = ai mà chẳng…. 实在 = thực sự. 确实 = quả thật."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "87": {
+  "texts": [
+   {
+    "id": "b87-k1",
+    "t": "Tối qua xem Kinh kịch",
+    "hz": "著名的演员",
+    "lines": [
+     "A|昨天 的 京剧， 你 感觉 怎么样？|zuótiān de jīngjù, nǐ gǎnjué zěnmeyàng?|Vở Kinh kịch hôm qua cậu cảm thấy thế nào?",
+     "B|棒 极 了！ 尤其 是 那 位 女 演员， 唱 得 太 好 了。|bàng jí le! yóuqí shì nà wèi nǚ yǎnyuán, chàng de tài hǎo le.|Tuyệt vời! Nhất là nữ diễn viên đó, hát hay quá.",
+     "A|她 很 著名， 每 年 都 去 各地 演出。|tā hěn zhùmíng, měi nián dōu qù gèdì yǎnchū.|Cô ấy rất nổi tiếng, năm nào cũng đi diễn khắp nơi.",
+     "B|听说 她 六 岁 就 开始 学， 每天 早上 五 点 起床， 多么 辛苦 啊！|tīngshuō tā liù suì jiù kāishǐ xué, měitiān zǎoshang wǔ diǎn qǐchuáng, duōme xīnkǔ a!|Nghe nói sáu tuổi cô ấy đã bắt đầu học, ngày nào cũng dậy lúc năm giờ sáng, vất vả biết bao!",
+     "A|是 啊， 要是 我， 我 可 不 敢 保证 能 坚持。|shì a, yàoshi wǒ, wǒ kě bù gǎn bǎozhèng néng jiānchí.|Ừ, phải mình thì mình không dám chắc là kiên trì được.",
+     "B|我 也 是， 稍微 早 起 一会儿 就 觉得 困。|wǒ yě shì, shāowēi zǎo qǐ yíhuìr jiù juéde kùn.|Mình cũng thế, dậy sớm hơn một chút là thấy buồn ngủ.",
+     "A|演出 以后， 我 还 跟 她 聊 了 几 句， 她 十分 友好。|yǎnchū yǐhòu, wǒ hái gēn tā liáole jǐ jù, tā shífēn yǒuhǎo.|Sau buổi diễn mình còn nói chuyện với cô ấy mấy câu, cô ấy rất thân thiện.",
+     "B|你 真 敢！ 她 说 了 什么？|nǐ zhēn gǎn! tā shuōle shénme?|Cậu dám thật! Cô ấy nói gì?",
+     "A|她 说， 各 人 有 各 人 的 路， 喜欢 就 别 放弃。|tā shuō, gè rén yǒu gè rén de lù, xǐhuan jiù bié fàngqì.|Cô ấy nói, mỗi người có con đường của mình, thích thì đừng từ bỏ."
+    ],
+    "qs": [
+     {
+      "id": "b87-k1-c1",
+      "q": "昨天 的 京剧 怎么样？|zuótiān de jīngjù zěnmeyàng?|Vở Kinh kịch hôm qua thế nào?",
+      "o": [
+       "非常 好|fēicháng hǎo",
+       "有点儿 无聊|yǒudiǎnr wúliáo",
+       "时间 太 长|shíjiān tài cháng"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 棒极了！",
+       "n": [
+        "Dòng 2 khen tuyệt vời.",
+        "Bài không nói vậy."
+       ],
+       "g": "Tính từ + 极了 = cực kỳ…. 棒 = giỏi, tuyệt. 尤其是 = nhất là."
+      }
+     },
+     {
+      "id": "b87-k1-c2",
+      "q": "那 位 演员 什么 时候 开始 学 京剧？|nà wèi yǎnyuán shénme shíhou kāishǐ xué jīngjù?|Nữ diễn viên bắt đầu học Kinh kịch khi nào?",
+      "o": [
+       "六 岁|liù suì",
+       "五 岁|wǔ suì",
+       "大学 毕业 以后|dàxué bìyè yǐhòu"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 她六岁就开始学.",
+       "n": [
+        "Năm là giờ thức dậy.",
+        "Dòng 4 nói sáu tuổi."
+       ],
+       "g": "辛苦 = vất vả. 多么…啊 = biết bao…."
+      }
+     },
+     {
+      "id": "b87-k1-c3",
+      "q": "她 对 他 说 了 什么？|tā duì tā shuōle shénme?|Cô ấy nói gì với người này?",
+      "o": [
+       "喜欢 就 别 放弃|xǐhuan jiù bié fàngqì",
+       "要 每天 早 起|yào měitiān zǎo qǐ",
+       "不要 学 京剧|búyào xué jīngjù"
+      ],
+      "e": 8,
+      "x": {
+       "y": "Dòng 9: 各人有各人的路，喜欢就别放弃.",
+       "n": [
+        "Dậy sớm là chuyện của cô ấy, không phải lời khuyên.",
+        "Bài không nói vậy."
+       ],
+       "g": "各…有各…的… = mỗi… có… riêng. 敢 = dám. 保证 = cam đoan."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b87-k2",
+    "t": "Đồng nghiệp của tôi",
+    "hz": "我的同事们",
+    "lines": [
+     "|我们 公司 里， 有着 来自 各地 的 人。|wǒmen gōngsī li, yǒuzhe láizì gèdì de rén.|Công ty tôi có người từ khắp nơi đến.",
+     "|小 李 算 数字 算 得 特别 准， 各个 部门 都 请 他 帮忙。|Xiǎo Lǐ suàn shùzì suàn de tèbié zhǔn, gègè bùmén dōu qǐng tā bāngmáng.|Tiểu Lý tính toán rất chuẩn, các bộ phận đều nhờ cậu ấy giúp.",
+     "|老张 十分 有趣， 讲 什么 都 能 让 人 笑， 这样 的 人 很 少见。|LǎoZhāng shífēn yǒuqù, jiǎng shénme dōu néng ràng rén xiào, zhèyàng de rén hěn shǎojiàn.|Lão Trương rất thú vị, kể gì cũng làm người ta cười, người như vậy hiếm thấy.",
+     "|我 刚 来 的 时候， 大家 下班 以后 各 走 各 的， 不 怎么 聊天儿。|wǒ gāng lái de shíhou, dàjiā xiàbān yǐhòu gè zǒu gè de, bù zěnme liáotiānr.|Lúc tôi mới đến, tan làm là ai đi đường nấy, chẳng mấy khi trò chuyện.",
+     "|后来， 我们 发现 了 一 个 共同 的 爱好： 做 菜。|hòulái, wǒmen fāxiànle yí ge gòngtóng de àihào: zuò cài.|Về sau chúng tôi phát hiện một sở thích chung: nấu ăn.",
+     "|每 周 五， 每 个 人 都 带 一 个 家乡 的 菜， 菜 稍 辣 一点儿、 稍 咸 一点儿 都 没关系。|měi zhōu wǔ, měi ge rén dōu dài yí ge jiāxiāng de cài, cài shāo là yìdiǎnr, shāo xián yìdiǎnr dōu méiguānxi.|Thứ sáu hằng tuần, mỗi người mang một món quê mình, hơi cay một chút, hơi mặn một chút cũng không sao.",
+     "|吃 着 各种 味道 的 菜， 我 感受 到 了 家 的 温度。|chīzhe gèzhǒng wèidào de cài, wǒ gǎnshòu dàole jiā de wēndù.|Ăn những món đủ mùi vị, tôi cảm nhận được hơi ấm gia đình.",
+     "|现在， 我 更加 喜欢 这个 工作 了。|xiànzài, wǒ gèngjiā xǐhuan zhège gōngzuò le.|Bây giờ tôi càng thích công việc này hơn."
+    ],
+    "qs": [
+     {
+      "id": "b87-k2-c1",
+      "q": "小 李 有 什么 特点？|Xiǎo Lǐ yǒu shénme tèdiǎn?|Tiểu Lý có đặc điểm gì?",
+      "o": [
+       "算 得 很 准|suàn de hěn zhǔn",
+       "很 幽默|hěn yōumò",
+       "做 菜 最好|zuò cài zuìhǎo"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 小李算数字算得特别准.",
+       "n": [
+        "Người hài hước là lão Trương.",
+        "Bài không nói vậy."
+       ],
+       "g": "准 = chính xác. 各个 = từng… một, các."
+      }
+     },
+     {
+      "id": "b87-k2-c2",
+      "q": "刚 来 的 时候， 同事 们 下班 以后 怎么样？|gāng lái de shíhou, tóngshìmen xiàbān yǐhòu zěnmeyàng?|Lúc mới đến, đồng nghiệp tan làm thì thế nào?",
+      "o": [
+       "各 走 各 的|gè zǒu gè de",
+       "一起 做 菜|yìqǐ zuò cài",
+       "一起 去 喝 酒|yìqǐ qù hē jiǔ"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 大家下班以后各走各的.",
+       "n": [
+        "Đó là chuyện sau này.",
+        "Bài không nói vậy."
+       ],
+       "g": "各 + động từ + 各的 = ai… việc nấy."
+      }
+     },
+     {
+      "id": "b87-k2-c3",
+      "q": "每 周 五 他们 做 什么？|měi zhōu wǔ tāmen zuò shénme?|Thứ sáu hằng tuần họ làm gì?",
+      "o": [
+       "一起 吃 家乡 的 菜|yìqǐ chī jiāxiāng de cài",
+       "一起 回 家乡|yìqǐ huí jiāxiāng",
+       "一起 去 餐厅|yìqǐ qù cāntīng"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 每周五，每个人都带一个家乡的菜.",
+       "n": [
+        "Mỗi người mang món quê nhà đến.",
+        "Món ăn do mọi người tự mang."
+       ],
+       "g": "稍 = 稍微 = hơi. 共同 = chung. 感受到 = cảm nhận được."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "88": {
+  "texts": [
+   {
+    "id": "b88-k1",
+    "t": "Lên lịch hoạt động",
+    "hz": "安排活动",
+    "lines": [
+     "A|活动 的 内容 都 列 出来 了 吗？|huódòng de nèiróng dōu liè chūlai le ma?|Nội dung hoạt động đã liệt kê hết chưa?",
+     "B|嗯， 列 好 了， 一共 八 项， 你 看 一 遍。|ǹg, liè hǎo le, yígòng bā xiàng, nǐ kàn yí biàn.|Ừ, liệt kê xong rồi, tất cả tám mục, cậu xem một lượt đi.",
+     "A|活动 只有 两 个 小时， 八 项 恐怕 太 多 了。|huódòng zhǐyǒu liǎng ge xiǎoshí, bā xiàng kǒngpà tài duō le.|Hoạt động chỉ có hai tiếng, tám mục e là nhiều quá.",
+     "B|那 就 减 两 项。 一 方面 时间 够， 另 一 方面 大家 也 不 累。|nà jiù jiǎn liǎng xiàng. yì fāngmiàn shíjiān gòu, lìng yì fāngmiàn dàjiā yě bú lèi.|Vậy bớt hai mục. Một mặt thời gian đủ, mặt khác mọi người cũng không mệt.",
+     "A|按照 现有 的 人数， 一 间 教室 不够 坐。|ànzhào xiànyǒu de rénshù, yì jiān jiàoshì búgòu zuò.|Theo số người hiện có, một phòng học không đủ chỗ.",
+     "B|我 另外 再 借 一 间。|wǒ lìngwài zài jiè yì jiān.|Mình mượn thêm một phòng khác.",
+     "A|你 千万 要 提醒 大家， 参加 者 都 要 带 学生 证。|nǐ qiānwàn yào tíxǐng dàjiā, cānjiā zhě dōu yào dài xuésheng zhèng.|Cậu nhất định phải nhắc mọi người, người tham gia đều phải mang thẻ sinh viên.",
+     "B|放心， 通知 里 都 写 了： 自 三 月 一 日 起 报名， 请 从 东 门 入 内。|fàngxīn, tōngzhī li dōu xiě le: zì sān yuè yí rì qǐ bàomíng, qǐng cóng dōng mén rù nèi.|Yên tâm, trong thông báo ghi cả rồi: đăng ký từ ngày một tháng ba, mời vào bằng cổng đông.",
+     "A|校长 来 吗？|xiàozhǎng lái ma?|Hiệu trưởng có đến không?",
+     "B|他 那 天 要 开会， 也许 来 不 了， 真 可惜！|tā nà tiān yào kāihuì, yěxǔ lái bu liǎo, zhēn kěxī!|Hôm đó thầy phải họp, có lẽ không đến được, tiếc thật!"
+    ],
+    "qs": [
+     {
+      "id": "b88-k1-c1",
+      "q": "他们 最后 安排 几 项 内容？|tāmen zuìhòu ānpái jǐ xiàng nèiróng?|Cuối cùng họ sắp xếp mấy mục?",
+      "o": [
+       "六 项|liù xiàng",
+       "八 项|bā xiàng",
+       "两 项|liǎng xiàng"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 2 và 4: 一共八项…那就减两项, còn sáu mục.",
+       "n": [
+        "Tám mục là lúc đầu, sau đó bớt hai.",
+        "Hai là số mục bị bớt."
+       ],
+       "g": "项 là lượng từ cho mục, hạng mục. 恐怕 = e rằng."
+      }
+     },
+     {
+      "id": "b88-k1-c2",
+      "q": "为什么 要 再 借 一 间 教室？|wèishénme yào zài jiè yì jiān jiàoshì?|Vì sao phải mượn thêm một phòng học?",
+      "o": [
+       "人 太 多|rén tài duō",
+       "教室 太 旧|jiàoshì tài jiù",
+       "时间 不够|shíjiān búgòu"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 按照现有/的人数，一间教室不够坐.",
+       "n": [
+        "Bài không nói vậy.",
+        "Thời gian là lý do bớt mục."
+       ],
+       "g": "按照 = theo. 另外 = khác, thêm."
+      }
+     },
+     {
+      "id": "b88-k1-c3",
+      "q": "校长 为什么 可能 不 来？|xiàozhǎng wèishénme kěnéng bù lái?|Vì sao hiệu trưởng có thể không đến?",
+      "o": [
+       "他 要 开会|tā yào kāihuì",
+       "他 生病 了|tā shēngbìng le",
+       "他 不 知道 这个 活动|tā bù zhīdào zhège huódòng"
+      ],
+      "e": 9,
+      "x": {
+       "y": "Dòng 10: 他那天要开会，也许来不了.",
+       "n": [
+        "Bài không nói vậy.",
+        "Bài không nói vậy."
+       ],
+       "g": "也许 = có lẽ. 一方面…，另一方面… = một mặt…, mặt khác…. 者 = người (làm gì)."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b88-k2",
+    "t": "Phòng đọc của khu nhà",
+    "hz": "小区里的图书室",
+    "lines": [
+     "|我们 小区 有 一 个 图 书 室， 自 去年 九 月 起， 每 个 人 都 可以 免费 借 书。|wǒmen xiǎoqū yǒu yí ge tú shū shì, zì qùnián jiǔ yuè qǐ, měi ge rén dōu kěyǐ miǎnfèi jiè shū.|Khu nhà tôi có một phòng đọc, từ tháng chín năm ngoái ai cũng được mượn sách miễn phí.",
+     "|室 内 有 三 千 多 本 书， 内容 十分 多样。|shì nèi yǒu sān qiān duō běn shū, nèiróng shífēn duōyàng.|Trong phòng có hơn ba nghìn quyển sách, nội dung rất đa dạng.",
+     "|按 规定， 每 个 人 一 次 能 借 三 本， 一 个 月 之 内 还。|àn guīdìng, měi ge rén yí cì néng jiè sān běn, yí ge yuè zhī nèi huán.|Theo quy định, mỗi người một lần được mượn ba quyển, trả trong vòng một tháng.",
+     "|此外， 每 周 六 下午 还有 读书 活动。|cǐwài, měi zhōu liù xiàwǔ háiyǒu dúshū huódòng.|Ngoài ra, chiều thứ bảy hằng tuần còn có hoạt động đọc sách.",
+     "|管理 图 书 室 的 王 奶奶 把 每 本 书 都 看 了 一 遍， 你 想 看 什么， 她 都 能 介绍。|guǎnlǐ tú shū shì de Wáng nǎinai bǎ měi běn shū dōu kànle yí biàn, nǐ xiǎng kàn shénme, tā dōu néng jièshào.|Bà Vương quản lý phòng đọc đã xem mỗi quyển một lượt, bạn muốn đọc gì bà đều giới thiệu được.",
+     "|她 常 说： 读书 的 重要 性， 我 年轻 的 时候 不 懂， 老 了 才 明白。|tā cháng shuō: dúshū de zhòngyào xìng, wǒ niánqīng de shíhou bù dǒng, lǎole cái míngbai.|Bà hay nói: tầm quan trọng của việc đọc sách, hồi trẻ tôi không hiểu, già rồi mới thấu.",
+     "|可惜， 图 书 室 晚上 不 开 门， 上班 的 人 来 不 了。|kěxī, tú shū shì wǎnshang bù kāi mén, shàngbān de rén lái bu liǎo.|Đáng tiếc phòng đọc buổi tối không mở cửa, người đi làm không đến được.",
+     "|也许 有 一 天， 每 个 小区 都 会 有 这样 的 地方。|yěxǔ yǒu yì tiān, měi ge xiǎoqū dōu huì yǒu zhèyàng de dìfang.|Có lẽ một ngày nào đó, khu nhà nào cũng sẽ có một nơi như thế."
+    ],
+    "qs": [
+     {
+      "id": "b88-k2-c1",
+      "q": "一 次 能 借 几 本 书？|yí cì néng jiè jǐ běn shū?|Một lần được mượn mấy quyển?",
+      "o": [
+       "三 本|sān běn",
+       "一 本|yì běn",
+       "九 本|jiǔ běn"
+      ],
+      "e": 2,
+      "x": {
+       "y": "Dòng 3: 每个人一次能借三本.",
+       "n": [
+        "Dòng 3 nói ba quyển.",
+        "Chín là tháng bắt đầu mở (dòng 1)."
+       ],
+       "g": "按规定 = theo quy định. 还 đọc huán = trả. …之内 = trong vòng…."
+      }
+     },
+     {
+      "id": "b88-k2-c2",
+      "q": "王 奶奶 为什么 什么 书 都 能 介绍？|Wáng nǎinai wèishénme shénme shū dōu néng jièshào?|Vì sao sách nào bà Vương cũng giới thiệu được?",
+      "o": [
+       "每 本 书 她 都 看 过|měi běn shū tā dōu kànguo",
+       "她 是 老师|tā shì lǎoshī",
+       "她 在 网上 查 过|tā zài wǎngshang cháguo"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 王奶奶把每本书都看了一遍.",
+       "n": [
+        "Bài không nói vậy.",
+        "Bài không nói vậy."
+       ],
+       "g": "把 + tân ngữ + động từ + số lần: 把书看了一遍."
+      }
+     },
+     {
+      "id": "b88-k2-c3",
+      "q": "图 书 室 有 什么 不 方便 的 地方？|tú shū shì yǒu shénme bù fāngbiàn de dìfang?|Phòng đọc có điểm gì bất tiện?",
+      "o": [
+       "晚上 不 开 门|wǎnshang bù kāi mén",
+       "书 太 少|shū tài shǎo",
+       "要 收费|yào shōufèi"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7: 可惜，图书室晚上不开门.",
+       "n": [
+        "Dòng 2 nói hơn ba nghìn quyển.",
+        "Dòng 1 nói miễn phí."
+       ],
+       "g": "可惜 = đáng tiếc. 此外 = ngoài ra. 性 = tính: 重要性 = tầm quan trọng."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "89": {
+  "texts": [
+   {
+    "id": "b89-k1",
+    "t": "Truyện lên phim",
+    "hz": "小说和电视剧",
+    "lines": [
+     "A|你 看， 杂志 上 有 个 好 消息： 那 部 小说 要 拍 电视剧 了！|nǐ kàn, zázhì shang yǒu ge hǎo xiāoxi: nà bù xiǎoshuō yào pāi diànshìjù le!|Cậu xem này, trên tạp chí có tin vui: bộ tiểu thuyết đó sắp được dựng thành phim truyền hình!",
+     "B|难道 是 我们 上课 时 读 过 的 那 部？|nándào shì wǒmen shàngkè shí dúguo de nà bù?|Chẳng lẽ là bộ chúng mình từng đọc trên lớp?",
+     "A|对， 就是 那 部。 作者 还 要 在 电视剧 里 唱 一 首 歌。|duì, jiùshì nà bù. zuòzhě hái yào zài diànshìjù li chàng yì shǒu gē.|Đúng, chính là bộ đó. Tác giả còn sẽ hát một bài trong phim.",
+     "B|真的 吗？ 不 会 是 广告 吧？|zhēnde ma? bú huì shì guǎnggào ba?|Thật không? Không phải quảng cáo đấy chứ?",
+     "A|不 是， 是 一 篇 文章。 记者 跟 那 位 作家 谈 了 一 个 小时。|bú shì, shì yì piān wénzhāng. jìzhě gēn nà wèi zuòjiā tánle yí ge xiǎoshí.|Không, là một bài viết. Phóng viên đã nói chuyện với nhà văn đó một tiếng.",
+     "B|他 的 作品 我 都 喜欢， 光 那 部 小说 我 就 看 了 三 遍！|tā de zuòpǐn wǒ dōu xǐhuan, guāng nà bù xiǎoshuō wǒ jiù kànle sān biàn!|Tác phẩm của ông ấy mình đều thích, chỉ riêng bộ tiểu thuyết đó mình đã đọc ba lần!",
+     "A|我 也 是。|wǒ yě shì.|Mình cũng thế.",
+     "B|时间 定 了 吗？ 什么 时候 能 看到？|shíjiān dìng le ma? shénme shíhou néng kàndào?|Đã định thời gian chưa? Khi nào xem được?",
+     "A|还 没有， 说 不 定 是 明年 春天。|hái méiyǒu, shuō bu dìng shì míngnián chūntiān.|Chưa, không chừng là mùa xuân năm sau.",
+     "B|那 时候， 我 就 待 在 家里， 哪儿 也 不 去！|nà shíhou, wǒ jiù dāi zài jiālǐ, nǎr yě bú qù!|Đến lúc đó mình sẽ ở lì trong nhà, chẳng đi đâu cả!"
+    ],
+    "qs": [
+     {
+      "id": "b89-k1-c1",
+      "q": "杂志 上 有 什么 消息？|zázhì shang yǒu shénme xiāoxi?|Trên tạp chí có tin gì?",
+      "o": [
+       "小说 要 拍 电视剧|xiǎoshuō yào pāi diànshìjù",
+       "作家 写 了 新 小说|zuòjiā xiěle xīn xiǎoshuō",
+       "作家 要 来 学校|zuòjiā yào lái xuéxiào"
+      ],
+      "e": 0,
+      "x": {
+       "y": "Dòng 1: 那部小说要拍电视剧了.",
+       "n": [
+        "Bài nói về bộ tiểu thuyết đã đọc.",
+        "Bài không nói vậy."
+       ],
+       "g": "拍电视剧 = quay phim truyền hình. 消息 = tin tức. 部 là lượng từ cho phim, truyện dài."
+      }
+     },
+     {
+      "id": "b89-k1-c2",
+      "q": "那 部 小说 他 看 了 几 遍？|nà bù xiǎoshuō tā kànle jǐ biàn?|Bộ tiểu thuyết đó người này đọc mấy lần?",
+      "o": [
+       "三 遍|sān biàn",
+       "一 遍|yí biàn",
+       "没 看 过|méi kànguo"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 光那部小说我就看了三遍.",
+       "n": [
+        "Dòng 6 nói ba lần.",
+        "Dòng 2 và 6 cho thấy đã đọc."
+       ],
+       "g": "光…就… = chỉ riêng… đã…. 作品 = tác phẩm."
+      }
+     },
+     {
+      "id": "b89-k1-c3",
+      "q": "电视剧 什么 时候 能 看到？|diànshìjù shénme shíhou néng kàndào?|Khi nào xem được bộ phim?",
+      "o": [
+       "还 没 定|hái méi dìng",
+       "今年 春天|jīnnián chūntiān",
+       "下 个 月|xià ge yuè"
+      ],
+      "e": 8,
+      "x": {
+       "y": "Dòng 8–9: 时间定了吗？…还没有.",
+       "n": [
+        "Dòng 9 nói năm sau, và cũng chưa chắc.",
+        "Bài không nói vậy."
+       ],
+       "g": "说不定 = không chừng. 难道…？ = chẳng lẽ…? 待 (dāi) = ở lại."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b89-k2",
+    "t": "Bài viết của tôi",
+    "hz": "我的第一篇文章",
+    "lines": [
+     "|大学 的 时候， 我 给 一 家 杂志 写 过 一 篇 文章。|dàxué de shíhou, wǒ gěi yì jiā zázhì xiěguo yì piān wénzhāng.|Hồi đại học tôi từng viết một bài cho một tạp chí.",
+     "|写 的 是 我 奶奶 和 她 画 的 一 幅 画。|xiě de shì wǒ nǎinai hé tā huà de yì fú huà.|Bài viết về bà nội tôi và một bức tranh bà vẽ.",
+     "|画 上 有 一 道 门， 门 里 有 光， 奶奶 说 那 是 她 小时候 的 家。|huà shang yǒu yí dào mén, mén li yǒu guāng, nǎinai shuō nà shì tā xiǎoshíhou de jiā.|Trong tranh có một cánh cửa, trong cửa có ánh sáng, bà nói đó là ngôi nhà thời thơ ấu của bà.",
+     "|文章 寄 出去 以后， 一直 没有 消息， 我 以为 失败 了。|wénzhāng jì chūqu yǐhòu, yìzhí méiyǒu xiāoxi, wǒ yǐwéi shībài le.|Gửi bài đi rồi mãi không có tin, tôi tưởng hỏng rồi.",
+     "|一 个 月 以后， 我 忽然 收到 一 封 信， 他们 竟然 要 用 我 的 文章！|yí ge yuè yǐhòu, wǒ hūrán shōudào yì fēng xìn, tāmen jìngrán yào yòng wǒ de wénzhāng!|Một tháng sau tôi bỗng nhận được một bức thư, họ lại muốn dùng bài của tôi thật!",
+     "|很 多 读者 给 我 写 信， 说 他们 看 的 时候 哭 了。|hěn duō dúzhě gěi wǒ xiě xìn, shuō tāmen kàn de shíhou kū le.|Nhiều độc giả viết thư cho tôi, nói họ đã khóc khi đọc.",
+     "|有 一 位 读者 问 我： 你 为什么 不 当 一 名 作家 呢？|yǒu yí wèi dúzhě wèn wǒ: nǐ wèishénme bù dāng yì míng zuòjiā ne?|Có một độc giả hỏi tôi: sao bạn không làm nhà văn?",
+     "|现在， 我 每天 都 写 一点儿。 只要 还有 一 个 读者， 我 就 会 写 下去。|xiànzài, wǒ měitiān dōu xiě yìdiǎnr. zhǐyào háiyǒu yí ge dúzhě, wǒ jiù huì xiě xiàqù.|Bây giờ ngày nào tôi cũng viết một chút. Chỉ cần còn một độc giả, tôi sẽ viết tiếp."
+    ],
+    "qs": [
+     {
+      "id": "b89-k2-c1",
+      "q": "文章 写 的 是 什么？|wénzhāng xiě de shì shénme?|Bài viết nói về gì?",
+      "o": [
+       "奶奶 和 她 的 画|nǎinai hé tā de huà",
+       "一 次 旅行|yí cì lǚxíng",
+       "一 位 作家|yí wèi zuòjiā"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 写的是我奶奶和她画的一幅画.",
+       "n": [
+        "Bài không nói vậy.",
+        "Nhà văn là gợi ý của độc giả."
+       ],
+       "g": "幅 là lượng từ cho tranh, 篇 cho bài viết, 道 cho cửa, tường."
+      }
+     },
+     {
+      "id": "b89-k2-c2",
+      "q": "收到 信 的 时候， 他 觉得 怎么样？|shōudào xìn de shíhou, tā juéde zěnmeyàng?|Khi nhận được thư, người này thấy thế nào?",
+      "o": [
+       "没 想 到|méi xiǎng dào",
+       "很 失望|hěn shīwàng",
+       "早 就 知道|zǎo jiù zhīdào"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 他们竟然要用我的文章. 竟然 cho thấy bất ngờ.",
+       "n": [
+        "Thư báo tin vui.",
+        "Trước đó tưởng đã thất bại (dòng 4)."
+       ],
+       "g": "竟然 = không ngờ lại…. 忽然 = bỗng nhiên."
+      }
+     },
+     {
+      "id": "b89-k2-c3",
+      "q": "他 现在 怎么样？|tā xiànzài zěnmeyàng?|Bây giờ người này thế nào?",
+      "o": [
+       "每天 写 一点儿|měitiān xiě yìdiǎnr",
+       "不 再 写 文章|bú zài xiě wénzhāng",
+       "当 了 记者|dāngle jìzhě"
+      ],
+      "e": 7,
+      "x": {
+       "y": "Dòng 8: 我每天都写一点儿.",
+       "n": [
+        "Dòng 8 nói sẽ viết tiếp.",
+        "Bài không nói vậy."
+       ],
+       "g": "Động từ + 下去 = tiếp tục…: 写下去."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "90": {
+  "texts": [
+   {
+    "id": "b90-k1",
+    "t": "Đến muộn",
+    "hz": "迟到了",
+    "lines": [
+     "A|你 怎么 这么 晚 才 来？ 我 差点儿 生气 了。|nǐ zěnme zhème wǎn cái lái? wǒ chàdiǎnr shēngqì le.|Sao giờ cậu mới đến? Mình suýt nổi giận rồi.",
+     "B|对不起， 我 不 是 故意 的。 地铁 暂停 了， 我 只好 走 过来。|duìbuqǐ, wǒ bú shì gùyì de. dìtiě zàntíng le, wǒ zhǐhǎo zǒu guòlái.|Xin lỗi, mình không cố ý. Tàu điện ngầm tạm dừng, mình đành đi bộ đến.",
+     "A|那 你 怎么 不 打电话？|nà nǐ zěnme bù dǎdiànhuà?|Thế sao cậu không gọi điện?",
+     "B|打 了， 一直 打 不 通。|dǎ le, yìzhí dǎ bu tōng.|Gọi rồi, mãi không được.",
+     "A|晚 就 晚 吧。 赶紧 进去， 理发 店 要 关 门 了。|wǎn jiù wǎn ba. gǎnjǐn jìnqu, lǐfà diàn yào guān mén le.|Muộn thì muộn vậy. Vào mau, tiệm cắt tóc sắp đóng cửa rồi.",
+     "B|好。 理发 以后， 你 能 顺便 陪 我 去 交 电 费 吗？|hǎo. lǐfà yǐhòu, nǐ néng shùnbiàn péi wǒ qù jiāo diàn fèi ma?|Được. Cắt tóc xong, tiện thể cậu đi đóng tiền điện với mình được không?",
+     "A|现在 手机 上 就 能 交， 省 时间。|xiànzài shǒujī shang jiù néng jiāo, shěng shíjiān.|Bây giờ đóng trên điện thoại là được, đỡ tốn thời gian.",
+     "B|真的 吗？ 我 试 过 一 次， 没 成功。|zhēnde ma? wǒ shìguo yí cì, méi chénggōng.|Thật à? Mình thử một lần rồi mà không được.",
+     "A|你 按 顺序 重新 填写 一 遍 就 行。 赶快 走 吧， 否则 真的 来不及 了！|nǐ àn shùnxù chóngxīn tiánxiě yí biàn jiù xíng. gǎnkuài zǒu ba, fǒuzé zhēnde láibují le!|Cậu điền lại từ đầu theo thứ tự là được. Đi nhanh thôi, không thì không kịp thật đấy!"
+    ],
+    "qs": [
+     {
+      "id": "b90-k1-c1",
+      "q": "他 为什么 来 晚 了？|tā wèishénme lái wǎn le?|Vì sao người này đến muộn?",
+      "o": [
+       "地铁 暂停 了|dìtiě zàntíng le",
+       "起 晚 了|qǐ wǎn le",
+       "走 错 路 了|zǒu cuò lù le"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 地铁暂停了，我只好走过来.",
+       "n": [
+        "Bài không nói dậy muộn.",
+        "Bài không nói đi nhầm."
+       ],
+       "g": "故意 = cố ý. 暂停 = tạm dừng. 只好 = đành phải."
+      }
+     },
+     {
+      "id": "b90-k1-c2",
+      "q": "他们 先 去 哪儿？|tāmen xiān qù nǎr?|Họ đi đâu trước?",
+      "o": [
+       "理发 店|lǐfà diàn",
+       "地铁 站|dìtiě zhàn",
+       "银行|yínháng"
+      ],
+      "e": 4,
+      "x": {
+       "y": "Dòng 5: 赶紧进去，理发店要关门了.",
+       "n": [
+        "Người này vừa đi bộ từ đó đến.",
+        "Bài không nhắc đến ngân hàng."
+       ],
+       "g": "赶紧 = 赶快 = nhanh lên, mau. X就X吧 = … thì… vậy (chấp nhận)."
+      }
+     },
+     {
+      "id": "b90-k1-c3",
+      "q": "电 费 可以 怎么 交？|diàn fèi kěyǐ zěnme jiāo?|Có thể đóng tiền điện thế nào?",
+      "o": [
+       "在 手机 上 交|zài shǒujī shang jiāo",
+       "去 理发 店 交|qù lǐfà diàn jiāo",
+       "打电话 交|dǎdiànhuà jiāo"
+      ],
+      "e": 6,
+      "x": {
+       "y": "Dòng 7: 现在手机上就能交，省时间.",
+       "n": [
+        "Bài không nói vậy.",
+        "Bài không nói vậy."
+       ],
+       "g": "交 = nộp, đóng. 省 = tiết kiệm (thời gian, tiền). 顺便 = tiện thể. 重新 = lại từ đầu."
+      }
+     }
+    ]
+   },
+   {
+    "id": "b90-k2",
+    "t": "Một ngày bình thường",
+    "hz": "普通的一天",
+    "lines": [
+     "|我 住 的 这个 区， 距离 学校 只有 两 公里。|wǒ zhù de zhège qū, jùlí xuéxiào zhǐyǒu liǎng gōnglǐ.|Khu tôi ở chỉ cách trường hai ki-lô-mét.",
+     "|每天 早上， 我 先 量 一下儿 体重， 再 去 公园 跑步。|měitiān zǎoshang, wǒ xiān liáng yíxiàr tǐzhòng, zài qù gōngyuán pǎobù.|Sáng nào tôi cũng cân trước, rồi ra công viên chạy bộ.",
+     "|秋天， 叶子 落 了 一 地， 空气 很 凉。|qiūtiān, yèzi luòle yì de, kōngqì hěn liáng.|Mùa thu, lá rụng đầy đất, không khí mát lạnh.",
+     "|公园 旁边 有 一 条 小 街， 叫作 花 街， 街 上 的 小 店 普遍 开 门 很 早。|gōngyuán pángbiān yǒu yì tiáo xiǎo jiē, jiàozuò huā jiē, jiē shang de xiǎo diàn pǔbiàn kāi mén hěn zǎo.|Cạnh công viên có một con phố nhỏ tên là phố Hoa, các cửa hàng trên phố nhìn chung mở cửa rất sớm.",
+     "|来 中国 四 年 了， 我 认识 了 来自 十 几 个 省 的 朋友。|lái Zhōngguó sì nián le, wǒ rènshile láizì shí jǐ ge shěng de péngyou.|Đến Trung Quốc bốn năm, tôi quen bạn bè từ mười mấy tỉnh.",
+     "|有 人 说， 网上 的 朋友 都 是 假 的， 可是 大明 就是 我 在 网上 认识 的。|yǒu rén shuō, wǎngshang de péngyou dōu shì jiǎ de, kěshì Dàmíng jiùshì wǒ zài wǎngshang rènshi de.|Có người nói bạn trên mạng đều là giả, thế nhưng chính Đại Minh là người tôi quen trên mạng.",
+     "|日常 生活 很 普通， 每天 三 分 之 一 的 时间 都 在 学习。|rìcháng shēnghuó hěn pǔtōng, měitiān sān fēn zhī yī de shíjiān dōu zài xuéxí.|Cuộc sống hằng ngày rất bình thường, mỗi ngày một phần ba thời gian là học.",
+     "|有些 事 我 无法 改变， 但是 我 从来 没有 停止 努力。|yǒuxiē shì wǒ wúfǎ gǎibiàn, dànshì wǒ cónglái méiyǒu tíngzhǐ nǔlì.|Có những việc tôi không thể thay đổi, nhưng tôi chưa bao giờ ngừng cố gắng.",
+     "|迟 一点儿 没关系， 每 一 天 都 可以 重新 开始。|chí yìdiǎnr méiguānxi, měi yì tiān dōu kěyǐ chóngxīn kāishǐ.|Muộn một chút cũng không sao, ngày nào cũng có thể bắt đầu lại."
+    ],
+    "qs": [
+     {
+      "id": "b90-k2-c1",
+      "q": "他 每天 早上 先 做 什么？|tā měitiān zǎoshang xiān zuò shénme?|Mỗi sáng người này làm gì trước?",
+      "o": [
+       "量 体重|liáng tǐzhòng",
+       "跑步|pǎobù",
+       "吃 早饭|chī zǎofàn"
+      ],
+      "e": 1,
+      "x": {
+       "y": "Dòng 2: 我先量一下儿体重，再去公园跑步.",
+       "n": [
+        "Chạy bộ là việc làm sau: 再去公园跑步.",
+        "Bài không nói vậy."
+       ],
+       "g": "量 (liáng) = đo, cân. 先…再… = trước… rồi…."
+      }
+     },
+     {
+      "id": "b90-k2-c2",
+      "q": "花 街 的 小 店 怎么样？|huā jiē de xiǎo diàn zěnmeyàng?|Các cửa hàng ở phố Hoa thế nào?",
+      "o": [
+       "开 门 很 早|kāi mén hěn zǎo",
+       "价格 很 高|jiàgé hěn gāo",
+       "晚上 才 开 门|wǎnshang cái kāi mén"
+      ],
+      "e": 3,
+      "x": {
+       "y": "Dòng 4: 街上的小店普遍开门很早.",
+       "n": [
+        "Bài không nói vậy.",
+        "Dòng 4 nói mở cửa rất sớm."
+       ],
+       "g": "普遍 = phổ biến, nhìn chung. 叫作 = gọi là. 距离 = cách."
+      }
+     },
+     {
+      "id": "b90-k2-c3",
+      "q": "他 和 大明 是 怎么 认识 的？|tā hé Dàmíng shì zěnme rènshi de?|Người này và Đại Minh quen nhau thế nào?",
+      "o": [
+       "在 网上|zài wǎngshang",
+       "在 公园|zài gōngyuán",
+       "在 花 街|zài huā jiē"
+      ],
+      "e": 5,
+      "x": {
+       "y": "Dòng 6: 大明就是我在网上认识的.",
+       "n": [
+        "Công viên là nơi chạy bộ.",
+        "Bài không nói vậy."
+       ],
+       "g": "假 (jiǎ) = giả, trái nghĩa 真. 无法 = không thể. 停止 = ngừng. 三分之一 = một phần ba."
+      }
+     }
+    ]
+   }
+  ]
  }
 };

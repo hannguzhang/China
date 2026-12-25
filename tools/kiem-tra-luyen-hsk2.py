@@ -3,6 +3,7 @@
 Với --cap 3: kiểm tra bản HSK 3 (data-hoithoai-hsk3.js, data-doc-hsk3.js, data-shadow-hsk3.js), từ được phép thêm thẻ HSK 3,
 hội thoại 10–16 lượt lời, bài đọc 120–220 chữ, mỗi hội thoại và bài đọc dùng ít nhất 6 thẻ HSK 3 khác nhau,
 mã bài h3hk-, h3doc-, h3sd- không trùng mã HSK 2. File nào chưa có thì bỏ qua (làm theo đợt).
+Với --cap 4: bản HSK 4, được dùng thêm thẻ HSK 4, bài đọc 160–280 chữ, mỗi bài dùng ít nhất 8 thẻ HSK 4 khác nhau, mã h4…
 
 - Mã bài không trùng, đúng tiền tố (h2hk-, h2doc-, h2sd-).
 - Mọi chữ Hán (câu, câu hỏi, lựa chọn, giải thích, ghi chú ngữ pháp) tách được thành thẻ HSK 1, thẻ HSK 2, chữ số
@@ -13,7 +14,7 @@ mã bài h3hk-, h3doc-, h3sd- không trùng mã HSK 2. File nào chưa có thì 
 - Shadowing: bài nguồn và câu có thật, không có hai bài trùng nhau.
 Số bài so với mục tiêu (15 / 20 / 20) chỉ in ra để theo dõi, không tính là lỗi.
 
-Chạy: python3 tools/kiem-tra-luyen-hsk2.py [--cap 3]   (thoát với mã 1 nếu có lỗi). Cần macOS (đọc file JS bằng osascript).
+Chạy: python3 tools/kiem-tra-luyen-hsk2.py [--cap 3 | --cap 4]   (thoát với mã 1 nếu có lỗi). Cần macOS (đọc file JS bằng osascript).
 """
 import re, sys, json, pathlib, subprocess
 
@@ -26,22 +27,24 @@ def load(*files):
     if out.returncode: sys.exit('Không đọc được dữ liệu: ' + out.stderr)
     return json.loads(out.stdout)
 
-CAP = 3 if '--cap' in sys.argv and sys.argv[sys.argv.index('--cap') + 1] == '3' else 2
+CAP = int(sys.argv[sys.argv.index('--cap') + 1]) if '--cap' in sys.argv else 2
+if CAP not in (2, 3, 4): sys.exit('--cap phải là 2, 3 hoặc 4')
 FILES = [f'data-{x}-hsk{CAP}.js' for x in ('hoithoai', 'doc', 'shadow')]
 W = load(*[f for f in FILES if (js / f).exists()])
 D, G, R, SH = W.get(f'DIALOGS{CAP}', []), W.get(f'DOC{CAP}_GROUPS', []), W.get(f'READINGS{CAP}', []), W.get(f'SHADOW{CAP}', [])
-NL, NC = ((8, 14), (80, 150)) if CAP == 2 else ((10, 16), (120, 220))
+NL, NC, NT = {2: ((8, 14), (80, 150), 0), 3: ((10, 16), (120, 220), 6), 4: ((10, 16), (160, 280), 8)}[CAP]   # số lượt lời, số chữ bài đọc, số thẻ của cấp
 TARGET = (15, 20, 20)
 
 # ---- từ được phép ----
 core = [l.split('|')[0] for u in re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`', rd('data-hsk1.js'), re.S) for l in u.strip().splitlines()]
 core2 = [l.split('|')[0] for u in re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`', rd('data-hsk2.js'), re.S) for l in u.strip().splitlines()]
 ext = [l.split('|')[0] for l in re.search(r'EXT_WORDS = `\n(.*?)`', rd('data-mo-rong.js'), re.S).group(1).strip().splitlines()]
-core3 = [l.split('|')[0] for u in re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`', rd('data-hsk3.js'), re.S) for l in u.strip().splitlines()] if CAP == 3 else []
-known = set(core) | set(core2) | set(core3) | set(ext)
-NEW3 = set(core3) - set(core) - set(core2)
+core3 = [l.split('|')[0] for u in re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`', rd('data-hsk3.js'), re.S) for l in u.strip().splitlines()] if CAP >= 3 else []
+core4 = [l.split('|')[0] for u in re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`', rd('data-hsk4.js'), re.S) for l in u.strip().splitlines()] if CAP == 4 else []
+known = set(core) | set(core2) | set(core3) | set(core4) | set(ext)
+NEW3 = set(core4) - set(core) - set(core2) - set(core3) if CAP == 4 else set(core3) - set(core) - set(core2)
 def lv3(txt):
-    """các thẻ HSK 3 khác nhau dùng trong đoạn chữ đã cách theo từ"""
+    """các thẻ của cấp đang kiểm tra (HSK 3 hoặc HSK 4) dùng trong đoạn chữ đã cách theo từ"""
     return {re.sub(r'[，。？！、：；]', '', t) for t in txt.split()} & NEW3
 DIG = set('零一二三四五六七八九十百')
 HAN = re.compile('[㐀-鿿]')
@@ -61,7 +64,7 @@ err = []
 def words(where, txt):
     for run in re.findall('[㐀-鿿][㐀-鿿 ]*', txt or ''):
         for w, miss in seg(run.replace(' ', '')):
-            if miss and w != '儿': err.append(f'{where}: "{w}" không phải thẻ HSK 1/2 hay từ mở rộng — {run.strip()}')
+            if miss and w != '儿': err.append(f'{where}: "{w}" không phải thẻ đã học hay từ mở rộng — {run.strip()}')
 
 def tokens_ok(where, zh):
     """chữ đã cách theo từ: mỗi cụm phải là một từ biết (để chạm xem nghĩa đúng từ)"""
@@ -120,7 +123,7 @@ for d in D:
         L.append(c)
     if not NL[0] <= len(L) <= NL[1]: err.append(f'{w0}: {len(L)} lượt lời (cần {NL[0]}–{NL[1]})')
     d['_3'] = lv3(' '.join(c[1] for c in L if c))
-    if CAP == 3 and len(d['_3']) < 6: err.append(f'{w0}: chỉ dùng {len(d["_3"])} thẻ HSK 3 (cần ≥ 6)')
+    if len(d['_3']) < NT: err.append(f'{w0}: chỉ dùng {len(d["_3"])} thẻ HSK {CAP} (cần ≥ {NT})')
     if len(set(c[1] for c in L if c)) != len(L): err.append(f'{w0}: có câu lặp lại')
     for g in d['gram']: words(w0 + ' ngữ pháp', g.get('t', '') + g.get('x', ''))
     kinds = set()
@@ -168,7 +171,7 @@ for r in R:
     n = sum(len(HAN.findall(c[0])) for c in L)
     if not NC[0] <= n <= NC[1]: err.append(f'{w0}: {n} chữ Hán (cần {NC[0]}–{NC[1]})')
     r['_3'] = lv3(' '.join(c[0] for c in L))
-    if CAP == 3 and len(r['_3']) < 6: err.append(f'{w0}: chỉ dùng {len(r["_3"])} thẻ HSK 3 (cần ≥ 6)')
+    if len(r['_3']) < NT: err.append(f'{w0}: chỉ dùng {len(r["_3"])} thẻ HSK {CAP} (cần ≥ {NT})')
     r['_n'] = n
     qs = r['qs']
     if len(qs) < 5: err.append(f'{w0}: {len(qs)} câu hỏi (cần ≥ 5)')
@@ -217,15 +220,15 @@ for s in SH:
 
 # ---- không đè mã cũ ----
 old = set(re.findall(r'"id":\s*"([^"]+)"', rd('data-read.js')))
-if CAP == 3:
-    W2 = load('data-hoithoai-hsk2.js', 'data-doc-hsk2.js', 'data-shadow-hsk2.js')
-    old |= {x['id'] for k in ('DIALOGS2', 'READINGS2', 'SHADOW2') for x in W2[k]}
+for c in range(2, CAP):
+    W2 = load(*[f'data-{x}-hsk{c}.js' for x in ('hoithoai', 'doc', 'shadow')])
+    old |= {x['id'] for k in ('DIALOGS', 'READINGS', 'SHADOW') for x in W2[k + str(c)]}
 for i in ids & old: err.append('trùng mã với dữ liệu cũ: ' + i)
 
 print(f'HSK {CAP}: Hội thoại {len(D)}/{TARGET[0]} · Đọc hiểu {len(R)}/{TARGET[1]} · Shadowing {len(SH)}/{TARGET[2]} (mục tiêu)')
 for g in G: print(f'  nhóm {g["name"]}: {sum(r["g"] == g["k"] for r in R)} bài')
-for r in R: print(f'  {r["id"]}: {r["_n"]} chữ Hán, {len(r["qs"])} câu hỏi' + (f', {len(r["_3"])} thẻ HSK 3' if CAP == 3 else ''))
-for d in D: print(f'  {d["id"]}: {len(d["lines"])} lượt lời, {len(d["ex"])} bài luyện' + (f', {len(d["_3"])} thẻ HSK 3' if CAP == 3 else ''))
+for r in R: print(f'  {r["id"]}: {r["_n"]} chữ Hán, {len(r["qs"])} câu hỏi' + (f', {len(r["_3"])} thẻ HSK {CAP}' if CAP >= 3 else ''))
+for d in D: print(f'  {d["id"]}: {len(d["lines"])} lượt lời, {len(d["ex"])} bài luyện' + (f', {len(d["_3"])} thẻ HSK {CAP}' if CAP >= 3 else ''))
 if err:
     print('\nLỖI:'); [print(' -', e) for e in err]; sys.exit(1)
 print('Không có lỗi.')

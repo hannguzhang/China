@@ -401,7 +401,7 @@ window.HSK3_RAW = [
 心里|xīn lǐ|trong lòng|名
 以后|yǐ hòu|sau này; sau khi|名
 羽毛球|yǔ máo qiú|cầu lông|名
-种|zhǒng|loại, kiểu|量
+种|zhǒng|loại, kiểu; zhòng: trồng|量
 注意|zhù yì|chú ý|动
 最近|zuì jìn|gần đây|名
 低|dī|thấp|形
@@ -562,7 +562,7 @@ window.HSK3_RAW = [
 难听|nán tīng|khó nghe|形
 室|shì|phòng (办公室, 教室)|名
 同事|tóng shì|đồng nghiệp|名
-为|wèi|vì, cho|介
+为|wèi|vì, cho; wéi: là, làm|介
 休假|xiū jià|nghỉ phép|动
 邮箱|yóu xiāng|hộp thư, hòm thư điện tử|名
 愿意|yuàn yì|muốn, bằng lòng|动

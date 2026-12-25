@@ -16,6 +16,8 @@ function num(h){let n=0,ok=true;const D='零一二三四五六七八九';let cur
 function info(h){
   const w=WMAP.get(h); if(w)return {kind:'core',h,p:w.p,m:w.m,U:w.U,gram:GRAMW.has(h)};
   const x=EXT.get(h); if(x)return {kind:x.k,h,p:x.p,m:x.m,pos:x.pos};
+  /* tính từ lặp AABB của một từ đã có (干干净净, 高高兴兴) */
+  if(h.length===4&&h[0]===h[1]&&h[2]===h[3]&&h[0]!==h[2]&&h!=='学学习习'){const y=info(h[0]+h[2]);if(y&&y.p.split(' ').length===2){const [a,b]=y.p.split(' ');return {...y,h,p:`${a} ${a} ${b} ${b}`,m:y.m+' (dạng lặp, nhấn mạnh)'}}}
   if([...h].length>1&&[...h].every(c=>DIG[c]))return {kind:'num',h,p:[...h].map(c=>DIG[c]).join(' '),m:'số '+num(h)};
   return null;
 }
@@ -25,6 +27,7 @@ function seg(t){
   const c=[...t],n=c.length,b=new Array(n+1).fill(null); b[0]={x:0,k:0,w:[]};
   for(let i=0;i<n;i++){if(!b[i])continue;
     for(let L=1;L<=Math.min(5,n-i);L++){const w=c.slice(i,i+L).join(''),ok=info(w); if(!ok&&L>1)continue;
+      if((w==='有的'&&c[i-1]==='所')||(w==='的话'&&i>0&&(i+L<n||c[i-1]==='说')))continue;   /* 所有|的 · 他的|话使…, 说的|话; 的话 (nếu) đứng cuối vế */
       const z={x:b[i].x+(ok?0:1),k:b[i].k+1,w:[...b[i].w,w]},o=b[i+L]; if(!o||z.x<o.x||(z.x===o.x&&z.k<o.k))b[i+L]=z}}
   return b[n].w;
 }
@@ -169,10 +172,22 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 function pyOf(src){
   const t=parts(src), out=[]; const tn=w=>{const x=w&&info(w);return x?toneOf(x.p.split(' ')[0]):0};
   t.forEach((w,i)=>{if(!isHan(w)){if(out.length)out[out.length-1]+=({'，':',','。':'.','？':'?','！':'!','、':',','：':':'})[w]||'';return}
-    const x=info(w); if(!x)return; let p=x.p.split(' ').reduce((r,y)=>r+(r&&/^[aāáǎàeēéěèoōóǒò]/.test(y)?"'":'')+y,''); const a=t[i-1],b=t[i+1];
+    const x=info(w); if(!x){if(w==='儿'&&t[i-1]==='无')out.push('ér');return} let p=x.p.split(' ').reduce((r,y)=>r+(r&&/^[aāáǎàeēéěèoōóǒò]/.test(y)?"'":'')+y,''); const a=t[i-1],b=t[i+1];
     if(w==='一'&&b&&isHan(b)&&a!=='第'&&a!=='星期'&&!['月','号','点','楼'].includes(b))p=tn(b)===4||b==='个'?'yí':'yì';
     if(w==='不'&&b&&isHan(b))p=a===b?'bu':tn(b)===4?'bú':'bù';
-    if(w==='个')p='ge'; if(w==='过'&&VERB.has(a))p='guo'; if(w==='上'&&['桌子','床','山'].includes(a))p='shang';
+    /* chữ đa âm theo ngữ cảnh (mẫu ngữ pháp HSK 4, 24/12/2026): 也得 děi · 来不了, 来得了 liǎo · 得了第一名 dé · 睡不着, 没睡着 zháo · 种着 zhòng · 得马上… děi · 一打 dá · 贵点儿 diǎnr · 啊 đầu câu */
+    if(w==='得'&&b&&isHan(b)&&a==='也')p='děi';
+    if(w==='得'&&a&&!isHan(a)&&b&&isHan(b)&&!['了','很','不','多'].includes(b))p='děi'; if(w==='得'&&!a&&b==='这')p='dé';
+    if(w==='得'&&b==='了'&&!(a&&VERB.has(a)))p='dé';
+    if(w==='了'&&((a==='不'&&t[i-2]&&isHan(t[i-2]))||(a==='得'&&VERB.has(t[i-2]))))p='liǎo';
+    if(w==='着'&&(a==='不'||(a==='睡'&&t[i-2]==='没')))p='zháo';
+    if(w==='种'&&(b==='着'||b==='了'||(['树','花'].includes(b)&&!['这','那','哪','一','两','几','各','每','多'].includes(a))))p='zhòng';
+    if(w==='不'&&a&&isHan(a)&&(b==='了'||b==='着'||(a==='说'&&b==='定')))p='bu';
+    if(w==='不'&&['坐','站','说','看','听','找','买','吃','想','赶','写','睡','学','记','做'].includes(a)&&['住','上','出','出来','起来','下来','下去','完','到','懂','见','清楚','开','动'].includes(b))p='bu';   /* 看不懂, 坐不住: bổ ngữ khả năng */
+    if(w==='打'&&['一','两','半'].includes(a)&&b&&isHan(b))p='dá';
+    if(w==='点'&&b==='儿')p='diǎnr';
+    if(w==='啊'&&!(a&&isHan(a)))p=b==='？'?'á':t[i+2]==='原来'?'à':'ā';
+    if(w==='个')p='ge'; if(w==='过'&&(VERB.has(a)||a==='听说'))p='guo'; if(w==='上'&&['桌子','床','山','说明书'].includes(a))p='shang';
     out.push(p)});
   return out.join(' ');
 }

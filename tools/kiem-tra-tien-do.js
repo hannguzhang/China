@@ -147,6 +147,10 @@ function tests(){
   var t3=m(JSON.parse(JSON.stringify(tA)),JSON.parse(JSON.stringify(tB)));
   ok('HSK 3: bài đang học HSK 3 theo máy có lần học HSK 3 gần hơn, HSK 2 theo mốc riêng',t3.h2l.hk3==='h3hk-04'&&t3.h2l.hk==='h2hk-01'&&t3.h2l.at.hk3===900&&t3.h2l.at.hk===200,t3.h2l);
   ok('HSK 3: điểm bài HSK 3 theo giá trị lớn nhất',t3.best['h3hk-02']===80,t3.best);
+  /* --- luyện HSK 4: khóa hk4/doc4/sd4, không đè bài đang học của HSK 3 --- */
+  var t4=m({h2l:{hk3:'h3hk-02',doc4:'h4doc-01',at:{hk3:900,doc4:100}},best:{'h4doc-01':50}},{h2l:{hk3:'h3hk-04',doc4:'h4doc-07',at:{hk3:100,doc4:800}},best:{'h4doc-01':83}});
+  ok('HSK 4: bài đang học theo máy có lần học HSK 4 gần hơn, HSK 3 theo mốc riêng',t4.h2l.doc4==='h4doc-07'&&t4.h2l.hk3==='h3hk-02'&&t4.h2l.at.doc4===800,t4.h2l);
+  ok('HSK 4: điểm bài HSK 4 theo giá trị lớn nhất',t4.best['h4doc-01']===83,t4.best);
   /* --- Gõ từ theo nghĩa: mỗi từ giữ lần sai và lần đúng mới nhất của hai máy; chế độ theo máy hiện tại --- */
   var gA={gotu:{mode:'chon',n:20,sai:{'老师':[100,50],'学生':[10,80]}}}, gB={gotu:{mode:'han',n:10,sai:{'老师':[90,200],'朋友':[30,0]}}};
   var gm=m(JSON.parse(JSON.stringify(gA)),JSON.parse(JSON.stringify(gB))).gotu;

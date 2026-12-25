@@ -22,7 +22,7 @@ WEB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NGUON = os.path.join(os.path.dirname(WEB), 'docs', 'HSK3-NGUON-NGHE4.txt')
 RA = os.path.join(WEB, 'js', 'data-nghe4.js')
 HEAD = 'window.NGHE4 = '
-DAU = 33
+DAU, CUOI = 33, 50
 
 def doc():
     bai, n, t, q = {}, None, None, None
@@ -65,8 +65,10 @@ def tao():
     body = raw[i:].rstrip().rstrip(';').rstrip()
     tail = raw[i + len(body):]
     D = json.loads(body)
+    sau = {k: v for k, v in D.items() if int(k) > CUOI}      # bài HSK 4 (tools/tao-nghe4-hsk4.py) giữ nguyên
     D = {k: v for k, v in D.items() if int(k) < DAU}
     for n, texts in doc().items(): D[n] = {'texts': texts}
+    D.update(sau)
     return raw[:i] + json.dumps(D, ensure_ascii=False, indent=1) + tail
 
 if __name__ == '__main__':

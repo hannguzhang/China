@@ -69,7 +69,7 @@ window.HSK1_RAW = [
 十|shí|mười
 零|líng|số không
 百|bǎi|trăm
-两|liǎng|hai (dùng trước lượng từ)
+两|liǎng|hai (dùng trước lượng từ); lạng (50 gam)
 半|bàn|một nửa, rưỡi
 一半|yí bàn|một nửa
 几|jǐ|mấy
@@ -834,7 +834,7 @@ window.HSK1_RAW = [
 工作|gōng zuò|làm việc; công việc
 开会|kāi huì|họp
 请假|qǐng jià|xin nghỉ
-干|gàn|làm
+干|gàn|làm; gān: khô
 干什么|gàn shén me|làm gì
 事|shì|việc
 打开|dǎ kāi|mở ra
@@ -845,10 +845,10 @@ window.HSK1_RAW = [
 帮|bāng|giúp
 帮忙|bāng máng|giúp đỡ
 准备|zhǔn bèi|chuẩn bị
-等|děng|đợi
+等|děng|đợi; vân vân
 动|dòng|động, cử động
 动作|dòng zuò|động tác
-着|zhe|đang (trợ từ tiếp diễn)`,`
+着|zhe|đang (trợ từ tiếp diễn); zháo: cháy, bén; trúng, được (bổ ngữ)`,`
 我 早上 七 点 起床。|wǒ zǎoshang qī diǎn qǐchuáng.|Buổi sáng tôi dậy lúc bảy giờ.
 你 在 干什么？|nǐ zài gàn shénme?|Bạn đang làm gì?
 请 帮 我 开 门。|qǐng bāng wǒ kāi mén.|Làm ơn mở cửa giúp tôi.
@@ -940,7 +940,7 @@ window.HSK1_RAW = [
 错|cuò|sai; lỗi (是我的错)
 差|chà|kém
 行|xíng|được, ổn
-重|zhòng|nặng
+重|zhòng|nặng; chóng: lại, lần nữa
 比|bǐ|so với
 漂亮|piào liang|đẹp
 怎么样|zěn me yàng|thế nào`,`

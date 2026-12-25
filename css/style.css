@@ -407,7 +407,7 @@ select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid 
   .lhead{grid-template-columns:1fr}
   .wlayout{grid-template-columns:minmax(0,1fr)}
   .pad{position:static;order:-1}
-  .exhead{top:96px}
+  .exhead{top:111px}
 }
 @media (max-width:520px){
   .stat span{display:none}
@@ -1248,9 +1248,38 @@ body.h2rec{overflow:hidden;touch-action:none;overscroll-behavior:none}
 .e3pyt{display:inline-flex;align-items:center;gap:6px;margin:8px 0 0;font-size:14px;color:var(--muted);cursor:pointer}
 .e3wrap.nopy .htx small{display:none}
 .e3doc{line-height:1.7}
+.tbank.e4cau{grid-template-columns:1fr}
+.e4nghe{margin-top:14px} .e4nghe .meta{margin:0 0 8px}
+.e4sao{color:var(--cinnabar)}
 .w1b{display:inline-flex;flex-direction:column;align-items:center;vertical-align:bottom;margin:0 2px}
 .w1b small{display:block!important;font-size:13px;color:var(--cinnabar);line-height:1.1}
 .w3in textarea{width:100%;max-width:520px;font-size:18px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-family:inherit}
 .qitem.selfq{border-style:dashed}
 [data-self].sel{border-color:var(--ink);font-weight:700}
 .e3dl{display:flex;gap:6px;align-items:baseline}
+
+/* ===== Bài tập tổng hợp HSK 4 (baitap-hsk4.js) ===== */
+.btsrc a{color:inherit;font-weight:600}
+.btcre{margin-top:14px;font-size:12.5px}
+.btq{margin-top:8px} .btq .qtext .hz,.btq .opt .htx.hz{font-size:22px;font-weight:600;line-height:1.5}
+#btp{flex:none;scroll-margin-top:84px}
+.btgap{color:var(--jade);font-weight:700;white-space:nowrap} .btgap.on{background:var(--jade-soft);border-radius:6px} .btfill{color:var(--ok)}
+.btdoc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.btdoc p{margin:0 0 10px} .btdoc p.hz{font-size:20px;line-height:1.85;text-indent:2em} .btdoc .btvi{margin:10px 0 0;font-size:14.5px;line-height:1.65;color:var(--muted)}
+.btgl{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;color:var(--muted)} .btgl .hz{font-size:16px;color:var(--ink)}
+.btx{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--ink)} .btx .hz{font-size:16px}
+.btq .qexp{color:var(--ink)} .btq .qexp>p:first-child{margin:0 0 8px} .btq .qexp:empty{display:none}
+.btrows{display:flex;flex-direction:column;gap:8px}
+.btrow{display:flex;gap:10px;align-items:baseline;text-align:left;width:100%;min-height:48px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+.btrow>.hz{font-size:19px;line-height:1.7;min-width:0} .btrow.on{border-color:var(--jade);box-shadow:inset 0 0 0 1px var(--jade)}
+.btno{flex:none;min-width:26px;font-size:12.5px;font-weight:700;color:var(--muted);font-family:var(--f-ui)}
+.btslot{display:inline-block;min-width:64px;padding:0 8px;margin:0 2px;border-bottom:2px solid var(--line);text-align:center;font-family:var(--f-ui);font-size:15px}
+.btslot.hz{font-family:var(--f-hz);font-size:inherit} .btslot.f{color:var(--jade);font-weight:700;border-color:var(--jade)}
+.btbank{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border:1px dashed var(--line);border-radius:12px} .btbank .btn,.btline .btn{min-height:44px} .btbank .btn.hz,.btline .btn.hz{font-family:var(--f-hz);font-size:19px;font-weight:600}
+.btbank .btn:disabled{opacity:.35} .btbank.dai{flex-direction:column;align-items:stretch} .btbank.dai .btn{justify-content:flex-start;text-align:left}
+.btline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:64px;padding:10px;border-bottom:2px solid var(--line)}
+.btres{display:flex;flex-direction:column;gap:12px} .btr{border-left:3px solid var(--ok);padding-left:12px} .btr.no{border-color:var(--cinnabar)} .btr p{margin:0 0 4px;font-size:14px} .btr p .hz{font-size:17px}
+.btin{display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:var(--muted)} .btin textarea{font-family:var(--f-hz);font-size:21px;line-height:1.5;color:var(--ink);padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--surface);width:100%;min-width:0;box-sizing:border-box;resize:vertical} .btin textarea:focus{border-color:var(--jade);outline:none}
+.btmy{margin:0;font-size:14.5px} .btmy .hz{font-size:19px} .btans{display:flex;flex-direction:column;gap:8px} .btans p{margin:0}
+.btq #btnext{scroll-margin-bottom:90px}
+#btb{margin-bottom:14px}

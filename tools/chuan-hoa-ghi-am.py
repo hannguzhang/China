@@ -7,7 +7,7 @@ Chạy: python3 tools/chuan-hoa-ghi-am.py <thư mục nguồn, tên file là ch�
 (thay vì mức giữa của riêng thư mục nguồn) và không ghi đè file đã có.
 Tên file đích: mã Unicode của từng chữ, nối bằng dấu gạch (手机 → 624b-673a.mp3).
 """
-import sys, os, wave, struct, math, subprocess, tempfile, pathlib
+import sys, os, multiprocessing, wave, struct, math, subprocess, tempfile, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 src, dst = pathlib.Path(sys.argv[1]), root / 'audio' / 'tu'
 BR = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160]
@@ -34,10 +34,12 @@ def info(f):
     a = next(i for i, v in enumerate(x) if abs(v) >= th); b = next(i for i in range(len(x) - 1, -1, -1) if abs(x[i]) >= th)
     v = x[a:b + 1]; return a / sr, (len(x) - b) / sr, pk, math.sqrt(sum(y * y for y in v) / len(v))
 
-files = sorted(src.glob('*.mp3')); I = {f: info(f) for f in files}
+# đo nhiều file cùng lúc (kết quả như đo lần lượt)
+do = lambda fs: multiprocessing.get_context('fork').Pool(6).map(info, fs, 8)
+files = sorted(src.glob('*.mp3')); I = dict(zip(files, do(files)))
 THEM = '--theo-hien-co' in sys.argv
 if THEM:
-    co = sorted(dst.glob('*.mp3')); target = sorted(info(f)[3] for f in co)[len(co) // 2]
+    co = sorted(dst.glob('*.mp3')); target = sorted(i[3] for i in do(co))[len(co) // 2]
     files = [f for f in files if not (dst / ('-'.join('%x' % ord(c) for c in f.stem) + '.mp3')).exists()]
 else:
     target = sorted(r for *_, r in I.values())[len(files) // 2]

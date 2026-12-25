@@ -27,6 +27,27 @@ BANG3 = os.path.join(DOCS, 'HSK3-DOI-CHIEU-TU-VUNG.csv')
 # HSK 3: thẻ "theo đề cương ngữ pháp" (NP3 của tools/tao-hsk3.py, duyệt 11/12/2026): ngoài 500 từ thi, cấp 0
 NP3 = ('不必', '盘', '所')
 
+# HSK 4 (24/12/2026): thẻ mới của data-hsk4.js, cấp 4. Thẻ "theo giáo trình" / "theo đề cương ngữ pháp" của HSK 3 mà danh sách HSK 4 có
+# (bảng docs/HSK4-DOI-CHIEU-TU-VUNG.csv) được ghi cấp 4 thay cho 0: khi học HSK 3 vẫn mang nhãn cũ (js/curriculum.js).
+HSK4 = os.path.join(WEB, 'js', 'data-hsk4.js')
+BANG4 = os.path.join(DOCS, 'HSK4-DOI-CHIEU-TU-VUNG.csv')
+THEM4 = [
+    ('啊 ā', '啊', 'thán từ ā thêm vào thẻ HSK 2 啊'),
+    ('重 chóng', '重', 'chóng "lại, lần nữa" thêm vào thẻ HSK 1 重 zhòng'),
+    ('等', '等', 'trợ từ "vân vân" thêm vào thẻ HSK 1 等'),
+    ('干 gān', '干', 'gān "khô" thêm vào thẻ HSK 1 干 gàn'),
+    ('两', '两', '"lạng" thêm vào thẻ HSK 1 两'),
+    ('为 wéi', '为', 'wéi "là, làm" thêm vào thẻ HSK 3 为 wèi'),
+    ('着 zháo', '着', 'zháo "cháy; trúng" thêm vào thẻ HSK 1 着 zhe'),
+    ('种 zhòng', '种', 'zhòng "trồng" thêm vào thẻ HSK 3 种 zhǒng'),
+]
+def the_hsk4():
+    if not os.path.exists(HSK4): return []
+    src = open(HSK4, encoding='utf-8').read()
+    return [l.split('|')[0] for u in re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`', src, re.S) for l in u.strip().splitlines()]
+def muc_hsk4():
+    return {r['Mục từ'] for r in csv.DictReader(open(BANG4, encoding='utf-8-sig')) if r['Trạng thái trên web'].startswith('đã có thẻ')}
+
 def the_hsk3():
     """(từ thi, từ theo giáo trình, từ theo đề cương ngữ pháp) của data-hsk3.js theo thứ tự; từ theo giáo trình = từ không có STT đề cương trong bảng HSK 3."""
     if not os.path.exists(HSK3): return [], [], []
@@ -102,7 +123,9 @@ def tao():
     moi2 = the_hsk2()
     dong += ['%s|2|%s|' % (h, DANG2.get(h, '')) for h in moi2]
     moi3, gt3, np3 = the_hsk3()
-    dong += ['%s|3||' % h for h in moi3] + ['%s|0||' % h for h in gt3] + ['%s|0||' % h for h in np3]
+    m4 = muc_hsk4(); moi4 = the_hsk4()
+    dong += ['%s|3||' % h for h in moi3] + ['%s|%d||' % (h, 4 if h in m4 else 0) for h in gt3 + np3]
+    dong += ['%s|4||' % h for h in moi4]
     t = ['%s|%s|%s' % (r['Chữ Hán'], r['Pinyin'], r['STT đề cương 2025']) for r in thieu if r['Chữ Hán'] not in co]
     so1 = sum(1 for d in dong if d.split('|')[1] == '1' and not d.split('|')[3])   # thẻ thi HSK 1, không đếm thẻ bổ trợ
     bo_tro = [d.split('|')[0] for d in dong if d.split('|')[1] == '1' and d.split('|')[3]]
@@ -122,6 +145,8 @@ def tao():
         '   THEM3: mục HSK 3 trùng chữ với thẻ HSK 1/2, phủ bằng nghĩa thêm vào thẻ cũ: mục|thẻ|ghi chú.\n'
         '   GT3: thẻ HSK 3 "theo giáo trình" (新HSK教程3, ngoài đề cương), cấp 0, nhãn "Mở rộng · theo giáo trình".\n'
         '   NP3: thẻ HSK 3 "theo đề cương ngữ pháp" (có trong phần ngữ pháp của đề cương, ngoài 500 từ thi), cấp 0.\n'
+        '   MOI4: thẻ HSK 4 mới của js/data-hsk4.js (24/12/2026), cấp 4. Thẻ GT3/NP3 có trong danh sách HSK 4 cũng ghi cấp 4.\n'
+        '   THEM4: mục HSK 4 trùng chữ với thẻ cũ, phủ bằng nghĩa thêm vào thẻ cũ: mục|thẻ|ghi chú.\n'
         '   THIEU: từ HSK 1 của đề cương web chưa có thẻ: chữ|pinyin|STT đề cương. */\n'
         'window.CAP30 = {\n'
         '  ten: "中文水平考试 HSK 考试大纲",\n'
@@ -139,9 +164,11 @@ def tao():
         '  GT3: "%s",\n'
         '  NP3: "%s",\n'
         '  THEM3: `\n%s\n`,\n'
+        '  MOI4: "%s",\n'
+        '  THEM4: `\n%s\n`,\n'
         '  THIEU: `\n%s\n`\n'
         '};\n'
-    ) % (len(dong), so1, ' '.join(bo_tro), '\n'.join(dong), ' '.join(moi), ' '.join(moi2), '\n'.join('|'.join(x) for x in THEM2), ' '.join(moi3), ' '.join(gt3), ' '.join(np3), '\n'.join('|'.join(x) for x in THEM3), '\n'.join(t))
+    ) % (len(dong), so1, ' '.join(bo_tro), '\n'.join(dong), ' '.join(moi), ' '.join(moi2), '\n'.join('|'.join(x) for x in THEM2), ' '.join(moi3), ' '.join(gt3), ' '.join(np3), '\n'.join('|'.join(x) for x in THEM3), ' '.join(moi4), '\n'.join('|'.join(x) for x in THEM4), '\n'.join(t))
     return out, so1, len(t), len(dong), len(moi)
 
 if __name__ == '__main__':

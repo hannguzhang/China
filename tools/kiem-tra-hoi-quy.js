@@ -31,7 +31,7 @@ function grab(c){
   const oR=Math.random; Math.random=seeded(12345);
   try{history.replaceState(null,'','#'+c.r);A.route();A.renderStats();
     const t=(document.querySelector('header')||{}).innerText+'\n'+document.querySelector('#root').innerText;
-    return t.replace(/\d+ (phút|giờ) trước/g,'~ trước')}
+    return t.replace(/\d+ (phút|giờ) trước/g,'~ trước').replace('HSK 3\nHSK 4\nĐồng bộ','HSK 3\nĐồng bộ') /* nút HSK 4 có từ 25/12/2026 */}
   catch(e){return 'LỖI '+e.message}
   finally{Math.random=oR;A.cleanup()}
 }

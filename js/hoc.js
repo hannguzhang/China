@@ -42,7 +42,13 @@ function renderTab(){
   ({vocab:renderVocab,flash:startFlash,game:renderGames,listen:renderListen,gram:renderGram,khoa:renderKhoa}[S.tab]||renderVocab)();
 }
 
-const renderKhoa=()=>A.khoa.render(HM,S.unit);
+/* cấp mới (HSK 4) có thẻ trước, bài khóa soạn sau: báo rõ thay vì để trang hỏng */
+const renderKhoa=()=>{
+  if(A.khoa.has(S.unit))return A.khoa.render(HM,S.unit);
+  A.cleanup(); HM.innerHTML=`<div class="sec"><h3>Bài khóa đang được biên soạn</h3><p class="meta">Bài ${A.bn(S.unit)} chưa có bài khóa. Trong lúc chờ, bạn học từ mới, flashcard và luyện nghe của bài này.</p>
+    <div class="row l"><button class="btn primary" id="kvoc">Về tab Từ vựng</button></div></div>`;
+  $('#kvoc').onclick=()=>{S.tab='vocab';save();renderTab()};
+};
 
 /* ---------- ngữ pháp của bài (điểm ngữ pháp được gán tự động trong js/grammar.js) ---------- */
 function renderGram(){
@@ -88,7 +94,7 @@ function exampleFor(w){
 function flashHead(scope){
   const R=A.srs, c=R.counts(A.thiFilter(scope==='every'?A.ALL_WORDS:scope==='all'?A.ALLWORDS:scope==='weak'?R.weakWords():A.unitWords()));
   return `<div class="frow">
-      <div class="seg" id="fscope"><button data-sc="unit" class="${scope==='unit'?'on':''}">${S.prev&&S.unit>A.FIRST?`Bài 1–${A.bn(S.unit)}`:`Bài ${A.bn(S.unit)}`}</button><button data-sc="all" class="${scope==='all'?'on':''}">Ôn tổng hợp</button>${A.hasLevel(2)?`<button data-sc="every" class="${scope==='every'?'on':''}">${A.hasLevel(3)?'Cả HSK 1–3':'Cả HSK 1 + 2'}</button>`:''}${R.weakWords().length?`<button data-sc="weak" class="${scope==='weak'?'on':''}">Từ hay quên</button>`:''}</div>
+      <div class="seg" id="fscope"><button data-sc="unit" class="${scope==='unit'?'on':''}">${S.prev&&S.unit>A.FIRST?`Bài 1–${A.bn(S.unit)}`:`Bài ${A.bn(S.unit)}`}</button><button data-sc="all" class="${scope==='all'?'on':''}">Ôn tổng hợp</button>${A.hasLevel(2)?`<button data-sc="every" class="${scope==='every'?'on':''}">${A.hasLevel(3)?'Cả HSK 1–'+A.LEVELS.filter(x=>A.hasLevel(x.L)).length:'Cả HSK 1 + 2'}</button>`:''}${R.weakWords().length?`<button data-sc="weak" class="${scope==='weak'?'on':''}">Từ hay quên</button>`:''}</div>
       <label class="thitoggle" title="Chỉ hiện thẻ thuộc ${A.soTuThi} từ ${A.thiName} của đề cương thi HSK 2025. Lựa chọn lưu trên máy này."><input type="checkbox" id="fthi" ${A.thiOnly()?'checked':''}> Chỉ từ thi ${A.thiName}</label>
       <label class="fnew">Từ mới/ngày <input type="number" id="fnpd" min="0" max="50" step="1" value="${R.newPerDay()}" inputmode="numeric"></label></div>
     <div class="srsbar" aria-label="Tình trạng ghi nhớ">

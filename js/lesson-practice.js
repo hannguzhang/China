@@ -10,7 +10,9 @@ const GAMES=[['match','配对','Ghép cặp','Nối chữ Hán với nghĩa ti�
 const LIS=[['lword','Cấp 1','Nghe và chọn từ','Nghe một từ, chọn chữ Hán.'],['lsent','Cấp 2','Nghe và chọn nghĩa','Nghe một câu, chọn nghĩa tiếng Việt.'],['lfill','Cấp 3','Nghe và điền từ','Nghe câu, chọn từ còn thiếu.'],['lcomp','Cấp 4','Nghe và hiểu','Nghe bài khóa, trả lời câu hỏi.']];
 /* bài đã có bộ câu nghe dạng đề HSK 1 (js/data-nghe4.js): cấp 4 dùng bộ đó, bài chưa có bộ này vẫn nghe bài khóa như cũ */
 const N4=n=>!!(window.NGHE4&&window.NGHE4[n]);
-const lisDesc=(k,c,n)=>k==='lcomp'&&N4(n)?(n>32?'Hội thoại hai hoặc bốn lượt và đoạn ngắn như đề HSK 3, nghe câu hỏi rồi chọn.':n>22?'Câu ngắn, hội thoại hai lượt như đề HSK 2, nghe câu hỏi rồi chọn.':'Câu ngắn, hội thoại hai lượt như đề HSK 1, trả lời câu hỏi.'):c;
+const lisDesc=(k,c,n)=>k==='lcomp'&&N4(n)?(n>50?'Hội thoại hai hoặc bốn lượt và đoạn ngắn như đề HSK 4, nghe câu hỏi rồi chọn 1 trong 4.':n>32?'Hội thoại hai hoặc bốn lượt và đoạn ngắn như đề HSK 3, nghe câu hỏi rồi chọn.':n>22?'Câu ngắn, hội thoại hai lượt như đề HSK 2, nghe câu hỏi rồi chọn.':'Câu ngắn, hội thoại hai lượt như đề HSK 1, trả lời câu hỏi.'):c;
+/* bài chưa có bài khóa (HSK 4 đang soạn): bỏ nghe cấp 4, nói một đoạn bài khóa và câu hỏi đọc, các phần khác vẫn chạy */
+const coKhoa=n=>A.khoa.has(n), LISn=n=>LIS.filter(([k])=>k!=='lcomp'||N4(n)||coKhoa(n)), SPKn=n=>SPK.filter(([k])=>k!=='khoa'||coKhoa(n));
 const SPK=[['word','Từ vựng của bài'],['sent','Câu ví dụ'],['khoa','Một đoạn bài khóa']];
 L.PRAC={GAMES:GAMES.map(x=>x[0]),LIS:LIS.map(x=>x[0])};
 const keyOf=k=>k==='order'?'lorder':k;
@@ -22,9 +24,9 @@ function prac(root,n){
   const card=(attr,k,a,b,c,done)=>`<button type="button" class="gcard" data-${attr}="${k}"><span class="ghz">${a}</span><b>${b}</b><small>${c}</small>${done?'<em>Đã làm</em>':''}</button>`;
   M.innerHTML=`<h2 class="sect"><span class="hz">${u.hz}</span> Luyện tập bài ${A.bn(n)}</h2><p class="lead">${L.finished(n)?'Bạn đã qua phần học chính. ':''}Chọn vài bài bạn thích, không cần làm hết.</p>
     <h3 class="eyebrow">Trò chơi từ vựng</h3><div class="gmenu">${GAMES.map(([k,a,b,c])=>card('g',k,a,b,c,did(keyOf(k),n))).join('')}</div>
-    <h3 class="eyebrow">Luyện nghe</h3><div class="gmenu">${LIS.map(([k,a,b,c])=>card('l',k,`<span class="lvl">${a}</span>`,b,lisDesc(k,c,n),did(k,n))).join('')}</div>
-    <h3 class="eyebrow">Luyện nói</h3><div class="gmenu">${SPK.map(([k,b])=>card('s',k,'说',b,'Nghe mẫu, ghi âm, nghe lại'+(k==='word'?', kiểm tra thanh điệu':''),did('spk'+k,n))).join('')}</div>
-    <h3 class="eyebrow">Kiểm tra cuối bài</h3><div class="gmenu"><button type="button" class="gcard" data-f="1"><span class="ghz">考</span><b>Kiểm tra ngắn</b><small>Từ vựng, ngữ pháp, nghe, đọc của bài ${A.bn(n)}.</small>${best!=null?`<em>Tốt nhất ${best}%</em>`:''}</button></div>`;
+    <h3 class="eyebrow">Luyện nghe</h3><div class="gmenu">${LISn(n).map(([k,a,b,c])=>card('l',k,`<span class="lvl">${a}</span>`,b,lisDesc(k,c,n),did(k,n))).join('')}</div>
+    <h3 class="eyebrow">Luyện nói</h3><div class="gmenu">${SPKn(n).map(([k,b])=>card('s',k,'说',b,'Nghe mẫu, ghi âm, nghe lại'+(k==='word'?', kiểm tra thanh điệu':''),did('spk'+k,n))).join('')}</div>
+    <h3 class="eyebrow">Kiểm tra cuối bài</h3><div class="gmenu"><button type="button" class="gcard" data-f="1"><span class="ghz">考</span><b>Kiểm tra ngắn</b><small>${L.finalDesc(n)} của bài ${A.bn(n)}.</small>${best!=null?`<em>Tốt nhất ${best}%</em>`:''}</button></div>`;
   $('#ppath').onclick=()=>{A.cleanup();L.goto('#bai')}; $('#pend').onclick=()=>{L.goStage(n,'end')};
   const open=(label,f)=>{A.cleanup();f(L.frame(root,{n,label}),()=>prac(root,n))};
   $$('[data-g]',M).forEach(b=>b.onclick=()=>{const k=b.dataset.g;open('Trò chơi',(el,back)=>k==='vc'?vc(n,back):k==='mem'?mem(el,n,back):A.hocx.run(keyOf(k),el,back))});
@@ -59,14 +61,14 @@ function lfillRounds(n,max){
 function lfill(n,back){A.runMC({key:'lfill',title:'Nghe và điền từ',rounds:lfillRounds(n,8),replay:()=>lfill(n,back),back,backLabel:'Chọn bài khác'})}
 /* ---------- nghe cấp 4 / đọc hiểu: câu hỏi bài khóa ---------- */
 function khoaRounds(n,listen){
-  const K=A.khoa.data[n];
+  const K=A.khoa.data[n]; if(!K)return [];
   /* mỗi câu đi kèm đúng bài khóa của nó: hiện / đọc bài khóa T rồi hỏi câu của T */
   return K.texts.flatMap(T=>T.qs.map(q=>({T,q}))).map(({T,q})=>{const ev=T.lines[q.e], right=q.o[0], os=shuffle(q.o.map((o,i)=>({...o,ok:i===0,i})));
     return {cat:listen?'nghe':'đọc',prompt:`<div class="q">${listen?`Nghe bài “${esc(T.t)}” rồi trả lời`:'Đọc rồi trả lời'}</div>${listen?A.listenBtns():`<div class="lvread">${A.khoa.isDlg(T)?T.lines.map(l=>`<div>${l.who?`<b>${l.who}:</b> `:''}<span class="hz">${esc(l.h)}</span></div>`).join(''):`<div class="hz">${esc(T.lines.map(l=>l.h).join(''))}</div>`}</div>`}<div class="mid" style="font-size:20px">${q.q.h?esc(q.q.h):''}</div><div class="q">${esc(q.q.m.replace(/^Trong bài \d+, ?/,''))}</div>`,cols:'one',
       options:os.map(o=>({ok:o.ok,html:`<span class="hz">${esc(o.h)}</span>`})),onShow:listen?()=>A.bindListen(T.lines.map(l=>l.h).join('')):null,explain:(k,ok)=>E().read(q.q,right,k>=0?os[k]:right,ev,ok||k<0,q.x)}});
 }
 /* ---------- nghe cấp 4 dạng đề HSK 1 / HSK 2 (js/data-nghe4.js) ----------
-   mỗi câu: nghe một câu hoặc hội thoại hai lượt (tự phát một lần, bấm nghe lại / nghe chậm), rồi chọn 1 trong 3 lựa chọn có pinyin */
+   mỗi câu: nghe một câu hoặc hội thoại hai lượt (tự phát một lần, bấm nghe lại / nghe chậm), rồi chọn 1 trong 3 lựa chọn (HSK 4: 1 trong 4) có pinyin */
 const N4KIND={dap:'Nghe câu nói, chọn câu đáp phù hợp',hoi:'Nghe hội thoại rồi trả lời',cau:'Nghe câu nói rồi trả lời'};
 const cut4=x=>{const [h,p,m]=x.split('|');return {raw:h,h:h.replace(/\s+/g,''),p:p||'',m:m||''}};
 function nghe4Rounds(n){
@@ -76,7 +78,7 @@ function nghe4Rounds(n){
     const ev={raw:ls.map(l=>(l.who?l.who+'：':'')+l.raw).join(' '),p:ls.map(l=>l.p).join(' '),m:ls.map(l=>(l.who?l.who+': ':'')+l.m).join(' ')};
     return {cat:'nghe',prompt:`<div class="q">${n>32&&T.d==='cau'?'Nghe một đoạn rồi trả lời':N4KIND[T.d]||'Nghe rồi trả lời'}</div>${A.listenBtns()}${q.h?`<div class="mid hz" style="font-size:20px">${esc(q.h)}</div><div class="meta">${esc(q.p)}</div>`:''}<div class="q">${esc(q.m)}</div>`,cols:'one',
       options:os.map(x=>({ok:x.ok,html:`<span class="hz">${esc(x.h)}</span> <small class="xp">${esc(x.p)}</small>`})),
-      onShow:()=>bind4(n>N1U?[...ls,{who:'Q',h:q.h}]:ls,n),explain:(k,ok)=>E().read(q,right,k>=0?os[k]:right,ev,ok||k<0,q0.x)}});
+      onShow:()=>bind4(n>N1U?[...(n>50&&T.d==='cau'?catCau(ls[0]):ls),{who:'Q',h:q.h}]:ls,n),explain:(k,ok)=>E().read(q,right,k>=0?os[k]:right,ev,ok||k<0,q0.x)}});
 }
 /* phát lời nghe cấp 4 gần với đề HSK 1: tốc độ riêng (mặc định 0,6 ≈ 160–170 chữ/phút với giọng Lili trên Mac, đo 10/12/2026; nút Chậm 0,45),
    hội thoại đọc từng lượt, nghỉ 0,8 giây giữa hai lượt, người B dùng giọng khác nếu máy có giọng thứ hai cùng vùng (zh-CN / zh-TW).
@@ -87,6 +89,8 @@ const N4RATE=0.6, N4SLOW=0.45, N4GAP=800;
 const N1U=22, N4RATE2=0.85, N4SLOW2=0.6;
 const rate4=(n,slow)=>n>N1U?(slow?N4SLOW2:N4RATE2):(slow?N4SLOW:N4RATE);
 let n4tok=0;
+/* đoạn dài (HSK 4) đọc từng câu, nghỉ ngắn giữa các câu: giọng mạng của Chrome có thể dừng giữa chừng khi một lượt quá dài */
+const catCau=l=>(l.h.match(/[^。？！]+[。？！]*/g)||[l.h]).map((h,i)=>({who:l.who,h,...(i?{gap:250}:{})}));
 function voiceB(){const v=A.voices?A.voices():{main:null,all:[]}, m=v.main; if(!m)return null; const reg=x=>(x.lang||'').replace('_','-').toLowerCase().slice(0,5);
   return v.all.find(x=>x!==m&&x.name!==m.name&&reg(x)===reg(m)&&!/grandma|grandpa|rocko|shelley|sandy|reed/i.test(x.name))||null}
 async function play4(ls,rate,btn){
@@ -94,9 +98,11 @@ async function play4(ls,rate,btn){
   for(let i=0;i<ls.length;i++){
     if(tok!==n4tok||(btn&&!document.contains(btn)))return;
     await A.tts(ls[i].h,rate,btn,null,ls[i].who==='B'?vb:null);
-    if(i<ls.length-1)await new Promise(r=>setTimeout(r,ls[i+1].who==='Q'?N4GAP*1.5:N4GAP));
+    if(i<ls.length-1)await new Promise(r=>setTimeout(r,ls[i+1].gap||(ls[i+1].who==='Q'?N4GAP*1.5:N4GAP)));
   }
 }
+/* đề mô phỏng HSK 4 (js/exam-hsk4.js) dùng chung cách phát: từng lượt, có nghỉ, hai giọng nếu máy có */
+A.play4={run:play4,rate:rate4,stop:()=>{n4tok++}};
 function bind4(ls,n){const p=$('#play'),s=$('#slow');
   A.onCleanup(()=>{n4tok++});
   p.onclick=()=>play4(ls,rate4(n),p); s.onclick=()=>play4(ls,rate4(n,1),s);

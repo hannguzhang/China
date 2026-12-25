@@ -27,6 +27,11 @@ core3 = {}
 if (js / 'data-hsk3.js').exists():
     for u in re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`', rd('data-hsk3.js'), re.S):
         for l in u.strip().splitlines(): core3[l.split('|')[0]] = l.split('|')
+# HSK 4 (24/12/2026): như HSK 3, chỉ so pinyin
+core4 = {}
+if (js / 'data-hsk4.js').exists():
+    for u in re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`', rd('data-hsk4.js'), re.S):
+        for l in u.strip().splitlines(): core4[l.split('|')[0]] = l.split('|')
 ext_src = rd('data-mo-rong.js')
 block = lambda n: re.search(n + r' = `\n(.*?)`', ext_src, re.S).group(1).strip().splitlines()
 err, ext = [], {}
@@ -40,6 +45,8 @@ for l in block('EXT_WORDS'):
         err.append('pinyin từ mở rộng %s (%s) khác thẻ HSK 2 (%s)' % (c[0], c[1], core2[c[0]][1]))
     if c[0] in core3 and c[1].replace(' ', '') != core3[c[0]][1].replace(' ', ''):
         err.append('pinyin từ mở rộng %s (%s) khác thẻ HSK 3 (%s)' % (c[0], c[1], core3[c[0]][1]))
+    if c[0] in core4 and c[1].replace(' ', '') != core4[c[0]][1].replace(' ', ''):
+        err.append('pinyin từ mở rộng %s (%s) khác thẻ HSK 4 (%s)' % (c[0], c[1], core4[c[0]][1]))
     ext[c[0]] = c
 for l in block('WORD_NOTES'):
     if l.split('|')[0] not in core: err.append('ghi chú cho từ không phải thẻ học: ' + l.split('|')[0])
@@ -62,7 +69,8 @@ def seg(t, known=known):
 kraw = rd('data-khoa.js'); K = json.loads(kraw[kraw.index('window.KHOA = ') + 14:].rstrip().rstrip(';'))
 khoa1 = json.dumps({n: k for n, k in K.items() if int(n) <= 22}, ensure_ascii=False)
 khoa2 = json.dumps({n: k for n, k in K.items() if 22 < int(n) <= 32}, ensure_ascii=False)
-khoa3 = json.dumps({n: k for n, k in K.items() if int(n) > 32}, ensure_ascii=False)
+khoa3 = json.dumps({n: k for n, k in K.items() if 32 < int(n) <= 50}, ensure_ascii=False)
+khoa4 = json.dumps({n: k for n, k in K.items() if int(n) > 50}, ensure_ascii=False)
 cau2 = '\n'.join(re.findall(r'`,`(.*?)`', rd('data-hsk2.js'), re.S)) if (js / 'data-hsk2.js').exists() else ''
 extra = rd('data-extra.js')
 between = lambda a, b: extra[extra.index(a):extra.index(b)]
@@ -89,8 +97,24 @@ parts3['Bài khóa HSK 3'] = khoa3   # bài khóa HSK 3 (bước 2): tách bằn
 # 3 module luyện HSK 3 (kiểm tra chi tiết ở tools/kiem-tra-luyen-hsk2.py --cap 3)
 for f, n in (('data-hoithoai-hsk3.js', 'Hội thoại HSK 3'), ('data-doc-hsk3.js', 'Đọc hiểu HSK 3'), ('data-shadow-hsk3.js', 'Shadowing HSK 3')):
     if (js / f).exists(): parts3[n] = rd(f)
-for name, txt in list(parts.items()) + list(parts2.items()) + list(parts3.items()):
-    kn = known3 if name in parts3 else known2 if name in parts2 else known
+# HSK 4 (bước 2): thẻ ngữ pháp và phần chi tiết tách bằng thẻ HSK 1–4 (bài cụ thể do tools/tao-ngu-phap-hsk4.py kiểm)
+known4 = known3 | set(core4)
+g4 = rd('data-gram-hsk4.js') if (js / 'data-gram-hsk4.js').exists() else ''
+if 'const C4=[' in g4: g4 = g4[g4.index('const C4=['):g4.index('/* cấp theo đề cương')]
+parts4 = {'Ngữ pháp HSK 4': g4} if g4 else {}
+# 3 module luyện HSK 4 (bước 7; kiểm tra chi tiết ở tools/kiem-tra-luyen-hsk2.py --cap 4)
+for f, n in (('data-hoithoai-hsk4.js', 'Hội thoại HSK 4'), ('data-doc-hsk4.js', 'Đọc hiểu HSK 4'), ('data-shadow-hsk4.js', 'Shadowing HSK 4')):
+    if (js / f).exists(): parts4[n] = rd(f)
+parts4['Bài khóa HSK 4'] = khoa4   # bước 4: bài cụ thể do tools/kiem-tra-bai-khoa.py kiểm
+# bài tập HSK 4 (bước 3): bỏ dòng chú thích đầu file; lựa chọn cố ý sai của đề (一分之五, 一遍读) vẫn tách được
+bt4 = rd('data-baitap-hsk4.js') if (js / 'data-baitap-hsk4.js').exists() else ''
+if bt4:
+    # mỗi câu một dòng JSON; bỏ đáp án chấp nhận thêm (m) vì không hiện trên trang
+    bt4 = '\n'.join(json.dumps({k: v for k, v in json.loads(l.rstrip(',')).items() if k != 'm'}, ensure_ascii=False) if l.startswith('{"n"') else l
+                    for l in bt4[bt4.index('window.BAITAP4'):].splitlines())
+    parts4['Bài tập HSK 4'] = re.sub(r'([㐀-鿿])\1([㐀-鿿])\2', lambda m: m.group(1) + m.group(2) if m.group(1) + m.group(2) in known4 else m.group(0), bt4)
+for name, txt in list(parts.items()) + list(parts2.items()) + list(parts3.items()) + list(parts4.items()):
+    kn = known4 if name in parts4 else known3 if name in parts3 else known2 if name in parts2 else known
     for run in re.findall('[㐀-鿿][㐀-鿿 ]*', txt):
         for w, miss in seg(run.replace(' ', ''), kn):
             if miss and w != '儿': err.append(f'{name}: "{w}" chưa phân loại — {run.strip()}')

@@ -19,11 +19,11 @@ const capTxt=c=>({'1':'HSK 1 thi','1+':'HSK 1 thi · có phần mở rộng','2'
 const capTxt2=c=>({'1':'HSK 1 · ôn ở HSK 2','1+':'HSK 1 · có phần HSK 2','2':'HSK 2 thi','2-3':'HSK 2 thi · có phần HSK 3','gt':'Mở rộng · theo giáo trình'})[c]||'';
 /* khi học HSK 3 (bước ngữ pháp HSK 3): thẻ cấp 3 là "HSK 3 thi"; thẻ HSK 1–2 ở mục ôn lại ghi rõ thẻ thuộc cấp nào */
 A.gramTag=g=>{const c=g&&g.cap;if(!c)return '';const esc=A.esc;
-  if(LEVEL===3){const L=lvOf(g),t=L===3?({'3':'HSK 3 thi','gt':'Mở rộng · theo giáo trình'})[c.c]:`HSK ${L} · ôn ở HSK 3`;if(!t)return '';return ` <span class="ctag ${L===3&&c.c==='3'?'c-thi':'c-mr'}" title="${esc('语法大纲: '+c.dc)}">${t}</span>`}
+  if(LEVEL>=3){const L=lvOf(g),t=L===LEVEL?({[LEVEL]:`HSK ${LEVEL} thi`,'gt':'Mở rộng · theo giáo trình'})[c.c]:`HSK ${L} · ôn ở HSK ${LEVEL}`;if(!t)return '';return ` <span class="ctag ${L===LEVEL&&c.c===String(LEVEL)?'c-thi':'c-mr'}" title="${esc('语法大纲: '+c.dc)}">${t}</span>`}
   if(LEVEL===2){const t=capTxt2(c.c);if(!t)return '';return ` <span class="ctag ${c.c[0]==='2'?'c-thi':'c-mr'}" title="${esc('语法大纲: '+c.dc)}">${t}</span>`}
   if(!capTxt(c.c))return '';
   return ` <span class="ctag ${c.c[0]==='1'?'c-thi':'c-mr'}" title="${esc('语法大纲: '+c.dc+(c.mr?' · Ngoài HSK 1: '+c.mr:''))}">${capTxt(c.c)}</span>`};
-A.gramMr=g=>{const c=g&&g.cap;if(LEVEL===3&&lvOf(g)<3)return '';return c&&c.mr&&(c.c==='1+'||c.c==='gt')?`<p class="gmr">${c.c==='gt'?'Ngoài đề cương thi HSK':'Phần mở rộng (ngoài HSK 1 thi)'}: ${A.esc(c.mr)}.</p>`:''};
+A.gramMr=g=>{const c=g&&g.cap;if(LEVEL>=3&&lvOf(g)<LEVEL)return '';return c&&c.mr&&(c.c==='1+'||c.c==='gt')?`<p class="gmr">${c.c==='gt'?'Ngoài đề cương thi HSK':'Phần mở rộng (ngoài HSK 1 thi)'}: ${A.esc(c.mr)}.</p>`:''};
 /* bài một từ được dạy = bài sớm nhất có từ đó trong danh sách từ vựng HOẶC trong câu mẫu.
    Lý do: ngữ pháp cần được giải thích ở chỗ người học gặp từ lần đầu. Hiện các hư từ 是 吗 的 有 了 在 đã nằm ở bài 1–3
    và ví dụ ngữ pháp chỉ dùng từ của bài 1–3, nên các điểm ngữ pháp cơ bản rơi vào bài 1–3.
