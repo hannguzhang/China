@@ -13773,7 +13773,7 @@ window.NGHE4 = {
     "d": "hoi",
     "lines": [
      "A|小文， 你 的 奖学金 申请 了 吗？|Xiǎo Wén, nǐ de jiǎngxuéjīn shēnqǐng le ma?|Tiểu Văn, cậu xin học bổng chưa?",
-     "B|还 没有， 要 先 请 院长 写 一 封 信。|hái méiyǒu, yào xiān qǐng yuànzhǎng xiě yì fēng xìn.|Chưa, phải nhờ viện trưởng viết một lá thư trước đã."
+     "B|还 没有， 要 先 请 院长 写 一 封 信。|hái méiyǒu, yào xiān qǐng yuànzhǎng xiě yì fēng xìn.|Chưa, phải nhờ trưởng khoa viết một lá thư trước đã."
     ],
     "qs": [
      {
@@ -13896,12 +13896,12 @@ window.NGHE4 = {
     "id": "n51-5",
     "d": "cau",
     "lines": [
-     "|同学 们， 明天 欢迎 大家 来 我们 学院。 上午 可以 去 看 看 教学楼， 中午 在 食堂 吃饭， 下午 院长 会 在 大 教室 介绍 学校 的 专业。|tóngxuémen, míngtiān huānyíng dàjiā lái wǒmen xuéyuàn. shàngwǔ kěyǐ qù kàn kan jiàoxuélóu, zhōngwǔ zài shítáng chīfàn, xiàwǔ yuànzhǎng huì zài dà jiàoshì jièshào xuéxiào de zhuānyè.|Các em, ngày mai mời mọi người đến trường chúng tôi. Buổi sáng có thể đi xem khu giảng đường, trưa ăn ở nhà ăn, buổi chiều viện trưởng sẽ giới thiệu các ngành của trường ở phòng học lớn."
+     "|同学 们， 明天 欢迎 大家 来 我们 学院。 上午 可以 去 看 看 教学楼， 中午 在 食堂 吃饭， 下午 院长 会 在 大 教室 介绍 学校 的 专业。|tóngxuémen, míngtiān huānyíng dàjiā lái wǒmen xuéyuàn. shàngwǔ kěyǐ qù kàn kan jiàoxuélóu, zhōngwǔ zài shítáng chīfàn, xiàwǔ yuànzhǎng huì zài dà jiàoshì jièshào xuéxiào de zhuānyè.|Các em, ngày mai mời mọi người đến trường chúng tôi. Buổi sáng có thể đi xem khu giảng đường, trưa ăn ở nhà ăn, buổi chiều trưởng khoa sẽ giới thiệu các ngành của trường ở phòng học lớn."
     ],
     "qs": [
      {
       "id": "n51-5-c1",
-      "q": "院长 下午 要 做 什么？|yuànzhǎng xiàwǔ yào zuò shénme?|Buổi chiều viện trưởng làm gì?",
+      "q": "院长 下午 要 做 什么？|yuànzhǎng xiàwǔ yào zuò shénme?|Buổi chiều trưởng khoa làm gì?",
       "o": [
        "介绍 专业|jièshào zhuānyè",
        "去 食堂 吃饭|qù shítáng chīfàn",
@@ -14445,7 +14445,7 @@ window.NGHE4 = {
         "Người con đang sắp xếp đồ.",
         "Không ai nhắc đến khách."
        ],
-       "g": "乱 = lộn xộn · 整理 = sắp xếp · 装 = đóng · 抬 = nâng"
+       "g": "乱 = lộn xộn · 整理 = sắp xếp · 装 = đựng, cho vào · 抬 = nâng"
       }
      }
     ]
@@ -14474,7 +14474,7 @@ window.NGHE4 = {
         "Đó là việc của bố.",
         "Đó là việc của người nói."
        ],
-       "g": "收拾 = dọn dẹp · 修 = sửa · 擦 = lau, chùi · 装 = đóng"
+       "g": "收拾 = dọn dẹp · 修 = sửa · 擦 = lau, chùi · 装 = đựng, cho vào"
       }
      }
     ]
@@ -14950,7 +14950,7 @@ window.NGHE4 = {
     "lines": [
      "A|你 跟 大明 怎么 了？ 好 几 天 没 说话 了。|nǐ gēn Dàmíng zěnme le? hǎo jǐ tiān méi shuōhuà le.|Cậu với Đại Minh sao thế? Mấy ngày rồi không nói chuyện.",
      "B|我 忘 了 还 他 钱， 他 生气 了。|wǒ wàngle huán tā qián, tā shēngqì le.|Mình quên trả tiền cậu ấy, cậu ấy giận.",
-     "A|这 是 误会， 你 跟 他 道歉 就 好 了。|zhè shì wùhuì, nǐ gēn tā dàoqiàn jiù hǎo le.|Đây là hiểu lầm thôi, cậu xin lỗi cậu ấy là được.",
+     "A|这 是 小 事， 你 跟 他 道歉 就 好 了。|zhè shì xiǎo shì, nǐ gēn tā dàoqiàn jiù hǎo le.|Chuyện nhỏ thôi, cậu xin lỗi cậu ấy là được.",
      "B|你 说 得 对， 我 明天 就 去 找 他。|nǐ shuō de duì, wǒ míngtiān jiù qù zhǎo tā.|Cậu nói đúng, mai mình đi tìm cậu ấy."
     ],
     "qs": [
@@ -14971,7 +14971,7 @@ window.NGHE4 = {
         "Lý do giận là quên trả tiền.",
         "Không ai nói đến từ chối giúp."
        ],
-       "g": "误会 = hiểu lầm · 道歉 = xin lỗi"
+       "g": "道歉 = xin lỗi"
       }
      }
     ]
@@ -15112,14 +15112,14 @@ window.NGHE4 = {
       "id": "n58-2-c1",
       "q": "他们 可能 在 哪儿？|tāmen kěnéng zài nǎr?|Họ có thể đang ở đâu?",
       "o": [
-       "结婚 晚会 上|jiéhūn wǎnhuì shang",
+       "饭店 里|fàndiàn li",
        "公司 会议 上|gōngsī huìyì shang",
        "医院 里|yīyuàn li",
        "机场|jīchǎng"
       ],
       "e": 0,
       "x": {
-       "y": "Người kia nói 祝贺你们俩结婚 và mừng phong bì.",
+       "y": "Mừng cưới 祝贺你们俩结婚, đưa phong bì và mời uống rượu: đây là tiệc cưới, thường tổ chức ở nhà hàng.",
        "n": [
         "Ở cuộc họp không ai mừng phong bì cưới.",
         "Không có gì cho thấy đang ở bệnh viện.",
@@ -18546,7 +18546,7 @@ window.NGHE4 = {
     "id": "n76-5",
     "d": "cau",
     "lines": [
-     "|时间 过 得 真 快， 我 来 中国 已 超过 五 年 了。 刚 来 的 时候， 我 往往 听 不 懂 别人 说 什么， 买 东西 也 只能 用 手 说话。 现在， 我 不但 能 看 中文 电影， 而且 将要 在 一 所 中学 教 书。|shíjiān guò de zhēn kuài, wǒ lái Zhōngguó yǐ chāoguò wǔ nián le. gāng lái de shíhou, wǒ wǎngwǎng tīng bu dǒng biéren shuō shénme, mǎi dōngxi yě zhǐnéng yòng shǒu shuōhuà. xiànzài, wǒ búdàn néng kàn Zhōngwén diànyǐng, érqiě jiāngyào zài yì suǒ zhōngxué jiāo shū.|Thời gian trôi nhanh thật, tôi đến Trung Quốc đã hơn năm năm. Hồi mới sang, tôi thường nghe không hiểu người khác nói gì, mua đồ cũng chỉ biết ra hiệu bằng tay. Bây giờ tôi không những xem được phim tiếng Trung mà còn sắp dạy học ở một trường trung học."
+     "|时间 过 得 真 快， 我 来 中国 已经 超过 五 年 了。 刚 来 的 时候， 我 往往 听 不 懂 别人 说 什么， 买 东西 也 只能 用 手 说话。 现在， 我 不但 能 看 中文 电影， 而且 将要 在 一 所 中学 教 书。|shíjiān guò de zhēn kuài, wǒ lái Zhōngguó yǐjīng chāoguò wǔ nián le. gāng lái de shíhou, wǒ wǎngwǎng tīng bu dǒng biéren shuō shénme, mǎi dōngxi yě zhǐnéng yòng shǒu shuōhuà. xiànzài, wǒ búdàn néng kàn Zhōngwén diànyǐng, érqiě jiāngyào zài yì suǒ zhōngxué jiāo shū.|Thời gian trôi nhanh thật, tôi đến Trung Quốc đã hơn năm năm. Hồi mới sang, tôi thường nghe không hiểu người khác nói gì, mua đồ cũng chỉ biết ra hiệu bằng tay. Bây giờ tôi không những xem được phim tiếng Trung mà còn sắp dạy học ở một trường trung học."
     ],
     "qs": [
      {
@@ -18566,7 +18566,7 @@ window.NGHE4 = {
         "Đoạn không nói vậy.",
         "Người nói đi dạy, không phải đi học."
        ],
-       "g": "已 = đã · 超过 = vượt quá · 往往 = thường thường · 将要 = sắp, chuẩn bị"
+       "g": "超过 = vượt quá · 往往 = thường thường · 将要 = sắp, chuẩn bị"
       }
      }
     ]
@@ -18761,7 +18761,7 @@ window.NGHE4 = {
     "id": "n77-6",
     "d": "cau",
     "lines": [
-     "|我 从 大学 开始 自己 管 钱。 每 个 月 父母 给 我 的 零花钱， 我 都 会 先 存 一些， 再 去 买 书。 毕业 的 时候， 我 用 存 的 钱 给 母亲 买 了 一 件 大衣。 她 说， 这 是 她 收到 的 最 值得 高兴 的 礼物。|wǒ cóng dàxué kāishǐ zìjǐ guǎn qián. měi ge yuè fùmǔ gěi wǒ de línghuāqián, wǒ dōu huì xiān cún yìxiē, zài qù mǎi shū. bìyè de shíhou, wǒ yòng cún de qián gěi mǔqīn mǎile yí jiàn dàyī. tā shuō, zhè shì tā shōudào de zuì zhídé gāoxìng de lǐwù.|Từ đại học tôi bắt đầu tự quản lý tiền. Tiền tiêu vặt bố mẹ cho mỗi tháng, tôi đều để dành một ít trước rồi mới đi mua sách. Lúc tốt nghiệp, tôi dùng tiền để dành mua cho mẹ một cái áo khoác. Mẹ nói đó là món quà đáng vui nhất mẹ nhận được."
+     "|我 从 大学 开始 自己 管 钱。 每 个 月 父母 给 我 的 零花钱， 我 都 会 先 存 一些， 再 去 买 书。 毕业 的 时候， 我 用 存 的 钱 给 母亲 买 了 一 件 大衣。 她 说， 这 是 最 让 她 高兴 的 礼物。|wǒ cóng dàxué kāishǐ zìjǐ guǎn qián. měi ge yuè fùmǔ gěi wǒ de línghuāqián, wǒ dōu huì xiān cún yìxiē, zài qù mǎi shū. bìyè de shíhou, wǒ yòng cún de qián gěi mǔqīn mǎile yí jiàn dàyī. tā shuō, zhè shì zuì ràng tā gāoxìng de lǐwù.|Từ đại học tôi bắt đầu tự quản lý tiền. Tiền tiêu vặt bố mẹ cho mỗi tháng, tôi đều để dành một ít trước rồi mới đi mua sách. Lúc tốt nghiệp, tôi dùng tiền để dành mua cho mẹ một cái áo khoác. Mẹ nói đó là món quà khiến mẹ vui nhất."
     ],
     "qs": [
      {
@@ -18781,7 +18781,7 @@ window.NGHE4 = {
         "Đoạn không nhắc đến điện thoại.",
         "Đoạn không nhắc đến đồng hồ."
        ],
-       "g": "零花钱 = tiền tiêu vặt · 值得 = đáng"
+       "g": "零花钱 = tiền tiêu vặt"
       }
      }
     ]
@@ -19042,7 +19042,7 @@ window.NGHE4 = {
     "lines": [
      "A|您 好， 我 想 应聘 贵 公司 的 翻译。|nín hǎo, wǒ xiǎng yìngpìn guì gōngsī de fānyì.|Chào chị, tôi muốn ứng tuyển vị trí phiên dịch của quý công ty.",
      "B|您 会 说 几 种 语言？|nín huì shuō jǐ zhǒng yǔyán?|Anh nói được mấy ngôn ngữ?",
-     "A|汉语 和 英国 语言， 都 很 流利。|Hànyǔ hé Yīngguó yǔyán, dōu hěn liúlì.|Tiếng Trung và ngôn ngữ của Anh, đều trôi chảy.",
+     "A|汉语 和 越南语， 都 很 流利。|Hànyǔ hé Yuènányǔ, dōu hěn liúlì.|Tiếng Trung và tiếng Việt, đều trôi chảy.",
      "B|很 好， 请 提供 一下 您 的 证件。|hěn hǎo, qǐng tígōng yíxià nín de zhèngjiàn.|Rất tốt, mời anh cung cấp giấy tờ."
     ],
     "qs": [
@@ -19196,8 +19196,8 @@ window.NGHE4 = {
     "id": "n80-2",
     "d": "hoi",
     "lines": [
-     "A|会议 推 迟到 什么 时候？|huìyì tuī chídào shénme shíhou?|Cuộc họp hoãn đến khi nào?",
-     "B|经理 还 没 规定， 估计 是 下 星期 三。|jīnglǐ hái méi guīdìng, gūjì shì xià xīngqī sān.|Giám đốc chưa định, chắc là thứ tư tuần sau."
+     "A|会议 推迟 到 什么 时候？|huìyì tuīchí dào shénme shíhou?|Cuộc họp hoãn đến khi nào?",
+     "B|经理 还 没 决定， 估计 是 下 星期 三。|jīnglǐ hái méi juédìng, gūjì shì xià xīngqī sān.|Giám đốc chưa quyết định, chắc là thứ tư tuần sau."
     ],
     "qs": [
      {
@@ -19217,7 +19217,7 @@ window.NGHE4 = {
         "Cuộc họp hoãn lại, không sớm hơn.",
         "Cuộc họp chưa diễn ra."
        ],
-       "g": "规定 = quy định"
+       "g": "推迟 = hoãn"
       }
      }
     ]
@@ -21086,9 +21086,9 @@ window.NGHE4 = {
     "id": "n90-3",
     "d": "hoi",
     "lines": [
-     "A|怎么 突然 停 了？ 还 没 到 呢。|zěnme tūrán tíng le? hái méi dào ne.|Sao tự nhiên dừng? Đã tới đâu.",
-     "B|没 气 了， 得 赶紧 去 加油站。|méi qì le, děi gǎnjǐn qù jiāyóuzhàn.|Hết ga rồi, phải mau đến trạm.",
-     "A|最近 的 加油站 离 这儿 多 远？|zuìjìn de jiāyóuzhàn lí zhèr duō yuǎn?|Trạm gần nhất cách đây bao xa?",
+     "A|怎么 开 得 这么 慢？ 还 没 到 呢。|zěnme kāi de zhème màn? hái méi dào ne.|Sao đi chậm thế? Vẫn chưa tới mà.",
+     "B|快 没 油 了， 得 赶紧 去 加油站。|kuài méi yóu le, děi gǎnjǐn qù jiāyóuzhàn.|Sắp hết xăng rồi, phải mau đến trạm xăng.",
+     "A|最近 的 加油站 离 这儿 多 远？|zuìjìn de jiāyóuzhàn lí zhèr duō yuǎn?|Trạm xăng gần nhất cách đây bao xa?",
      "B|两 公里 左右， 慢 慢 开 应该 能 到。|liǎng gōnglǐ zuǒyòu, mànmàn kāi yīnggāi néng dào.|Khoảng hai cây số, đi chậm chắc tới được."
     ],
     "qs": [
@@ -21105,11 +21105,11 @@ window.NGHE4 = {
       "x": {
        "y": "Người kia nói 得赶紧去加油站.",
        "n": [
-        "Họ cần nạp ga.",
-        "Họ cần nạp ga.",
-        "Họ cần nạp ga."
+        "Họ cần đổ xăng.",
+        "Họ cần đổ xăng.",
+        "Họ cần đổ xăng."
        ],
-       "g": "气 = khí · 赶紧 = mau lên, nhanh lên"
+       "g": "赶紧 = mau lên, nhanh lên"
       }
      }
     ]

@@ -124,7 +124,7 @@ window.BAITAP4 = [
 {"n":109,"q":"( )学习方面，他帮了我很多。","o":["在","对","从","为"],"a":0,"x":"在……方面: về mặt…","v":"Về mặt học tập, anh ấy đã giúp tôi rất nhiều."},
 {"n":110,"q":"昨天喝酒喝多了，特别难受，我( )不喝了。","o":["从来","偶尔","往往","再也"],"a":3,"x":"再也不……了: không bao giờ… nữa.","v":"Hôm qua uống nhiều rượu quá, rất khó chịu, tôi không bao giờ uống nữa."},
 {"n":111,"q":"南方已经开花了，( )北方还在下雪。","o":["并","而","与","既"],"a":1,"x":"而 nối hai vế trái ngược: còn, mà.","v":"Miền Nam hoa đã nở, còn miền Bắc vẫn đang có tuyết."},
-{"n":112,"q":"我们班有二十( )个学生。","o":["左右","大约","来","前后"],"a":2,"x":"来: Số chẵn chục + 来 + lượng từ: khoảng; 左右 đứng sau lượng từ / danh từ.","v":"Lớp chúng tôi có khoảng hơn hai mươi học sinh."},
+{"n":112,"q":"我们班有二十( )个学生。","o":["左右","大约","来","前后"],"a":2,"x":"来: Số chẵn chục + 来 + lượng từ: khoảng; 左右 đứng sau lượng từ / danh từ.","v":"Lớp chúng tôi có khoảng hai mươi học sinh."},
 {"n":113,"q":"从这儿到机场要一个小时( )。","o":["大约","来","左右","差不多"],"a":2,"x":"左右 đứng cuối, 大约 và 差不多 đứng trước số lượng.","v":"Từ đây đến sân bay mất khoảng một tiếng."},
 {"n":114,"q":"去年有一百个学生，今年有两百个，增加了( )。","o":["一倍","两倍","一半","百分之五十"],"a":0,"x":"一倍: 增加了 chỉ phần tăng thêm: từ 100 lên 200 là tăng một lần (100%).","v":"Năm ngoái có một trăm học sinh, năm nay có hai trăm, tăng thêm một lần (100%)."},
 {"n":115,"q":"班里有五十个学生，其中十个是女生，也就是( )。","o":["五分之一","一分之五","五点一","五倍"],"a":0,"x":"五分之一: Phân số đọc mẫu số trước: 五分之一 = 1/5.","v":"Trong lớp có năm mươi học sinh, trong đó mười bạn là nữ, tức là một phần năm."},

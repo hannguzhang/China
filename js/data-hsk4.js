@@ -167,7 +167,7 @@ window.HSK4_RAW = [
 盒子|hé zi|cái hộp|名
 桶|tǒng|thùng|名
 垃圾|lā jī|rác|名
-扔|rēng|ném|动
+扔|rēng|ném; vứt|动
 擦|cā|lau, chùi|动
 收拾|shōu shi|dọn dẹp|动
 整理|zhěng lǐ|sắp xếp|动
@@ -183,7 +183,7 @@ window.HSK4_RAW = [
 乱|luàn|lộn xộn|形、副
 底|dǐ|đáy|名
 底下|dǐ xia|bên dưới|名
-装|zhuāng|đóng; lắp|动
+装|zhuāng|đựng, cho vào; lắp|动
 `,`
 洗 完 脸， 用 毛巾 擦 一 擦。|xǐ wán liǎn, yòng máojīn cā yi cā.|Rửa mặt xong thì lấy khăn lau đi.
 你 有 纸巾 吗？ 我 想 擦 一下儿 桌子。|nǐ yǒu zhǐjīn ma? wǒ xiǎng cā yíxiàr zhuōzi.|Bạn có khăn giấy không? Tôi muốn lau bàn một chút.
@@ -309,7 +309,7 @@ window.HSK4_RAW = [
 `,""],
 ["Giúp đỡ và phép lịch sự","谢",`
 感谢|gǎn xiè|cảm ơn|动
-麻烦|má fan|phiền phức|名、动、形
+麻烦|má fan|phiền phức; làm phiền|名、动、形
 打扰|dǎ rǎo|làm phiền|动
 抱歉|bào qiàn|xin lỗi (lịch sự)|形
 道歉|dào qiàn|xin lỗi|动
@@ -359,7 +359,7 @@ window.HSK4_RAW = [
 进 别人 的 房间 以前， 要 先 敲 门。|jìn biéren de fángjiān yǐqián, yào xiān qiāo mén.|Trước khi vào phòng người khác, phải gõ cửa trước.
 `,"客气 不必"],
 ["Bạn bè tụ họp","友",`
-友谊|yǒu yì|tình hữu nghị|名
+友谊|yǒu yì|tình hữu nghị; tình bạn|名
 友情|yǒu qíng|tình bạn|名
 感情|gǎn qíng|tình cảm|名
 爱情|ài qíng|tình yêu (nam nữ)|名
@@ -415,7 +415,7 @@ window.HSK4_RAW = [
 咸|xián|mặn|形
 苦|kǔ|đắng; khổ|形
 香|xiāng|thơm|形
-鲜|xiān|tươi|形
+鲜|xiān|tươi; ngọt (vị canh, hải sản)|形
 汤|tāng|canh|名
 油|yóu|dầu|名
 盐|yán|muối|名
@@ -924,7 +924,7 @@ window.HSK4_RAW = [
 她 抬头 看 了 看 天 上 的 鸟。|tā táitóu kànle kàn tiān shang de niǎo.|Cô ấy ngẩng đầu nhìn con chim trên trời.
 这个 办法 大大 提高 了 学习 效果。|zhège bànfǎ dàdà tígāole xuéxí xiàoguǒ.|Cách này nâng cao hiệu quả học tập rất nhiều.
 请 在 这里 写 上 你 的 年龄。|qǐng zài zhèlǐ xiě shang nǐ de niánlíng.|Xin viết tuổi của bạn vào đây.
-他 的 心 很 好， 常常 帮助 别人。|tā de xīn hěn hǎo, chángcháng bāngzhù biéren.|Anh ấy rất tốt bụng, thường giúp đỡ người khác.
+他 心 很 好， 常常 帮助 别人。|tā xīn hěn hǎo, chángcháng bāngzhù biéren.|Anh ấy rất tốt bụng, thường giúp đỡ người khác.
 `,""],
 ["Khí hậu Nam Bắc","冷",`
 气候|qì hòu|khí hậu|名
@@ -999,7 +999,7 @@ window.HSK4_RAW = [
 老虎|lǎo hǔ|con hổ|名
 熊|xióng|gấu|名
 棵|kē|cây (lượng từ)|量
-土|tǔ|đất; quê|名、形
+土|tǔ|đất; quê mùa|名、形
 保护|bǎo hù|bảo vệ|动
 污染|wū rǎn|ô nhiễm|动
 环保|huán bǎo|bảo vệ môi trường|名、形
@@ -1342,7 +1342,7 @@ window.HSK4_RAW = [
 你 怎么 老是 迟到？|nǐ zěnme lǎoshì chídào?|Sao bạn lúc nào cũng đến muộn thế?
 奶奶 喜欢 回忆 年轻 时候 的 事。|nǎinai xǐhuan huíyì niánqīng shíhou de shì.|Bà thích hồi tưởng chuyện thời trẻ.
 他 跑 一 百 米 只 用 十 几 秒。|tā pǎo yì bǎi mǐ zhǐ yòng shí jǐ miǎo.|Anh ấy chạy 100 mét chỉ mất mười mấy giây.
-参加 比赛 的 人 超过 了 一 千。|cānjiā bǐsài de rén chāoguòle yì qiān.|Số người tham gia thi đấu đã vượt quá một nghìn.
+来 参加 比赛 的 超过 了 一 千 人。|lái cānjiā bǐsài de chāoguòle yì qiān rén.|Số người đến tham gia thi đấu đã vượt quá một nghìn.
 你 必须 在 一 个 小时 以内 完成。|nǐ bìxū zài yí ge xiǎoshí yǐnèi wánchéng.|Bạn phải hoàn thành trong vòng một tiếng.
 请 看 一下儿 火车 的 时间表。|qǐng kàn yíxiàr huǒchē de shíjiānbiǎo.|Xin xem lịch trình tàu hỏa.
 `,"日期"],
@@ -1443,7 +1443,7 @@ window.HSK4_RAW = [
 作业 我 已经 全部 做 完 了。|zuòyè wǒ yǐjīng quánbù zuò wán le.|Tôi đã làm xong toàn bộ bài tập rồi.
 同学 们 全都 到 了。|tóngxuémen quándōu dào le.|Các bạn học đều đã đến đủ.
 所有 的 房间 都 有 空调。|suǒyǒu de fángjiān dōu yǒu kōngtiáo.|Tất cả các phòng đều có điều hòa.
-我 昨天 工作 了 整 十 个 小时。|wǒ zuótiān gōngzuòle zhěng shí ge xiǎoshí.|Hôm qua tôi làm việc tròn mười tiếng.
+他 整 天 都 在 玩儿 手机。|tā zhěng tiān dōu zài wánr shǒujī.|Cả ngày anh ấy chỉ chơi điện thoại.
 他 整个 暑假 都 在 打工。|tā zhěnggè shǔjià dōu zài dǎgōng.|Cả kỳ nghỉ hè anh ấy đều đi làm thêm.
 这 只是 问题 的 一 部分。|zhè zhǐshì wèntí de yí bùfen.|Đây chỉ là một phần của vấn đề.
 他 一 个 月 仅 休息 两 天。|tā yí ge yuè jǐn xiūxi liǎng tiān.|Một tháng anh ấy chỉ nghỉ hai ngày.
@@ -1759,7 +1759,7 @@ window.HSK4_RAW = [
 他 缺少 工作 经验。|tā quēshǎo gōngzuò jīngyàn.|Anh ấy thiếu kinh nghiệm làm việc.
 这个 箱子 很 轻， 我 自己 拿。|zhège xiāngzi hěn qīng, wǒ zìjǐ ná.|Cái va li này rất nhẹ, tôi tự xách.
 天 亮 了， 快 起床 吧。|tiān liàng le, kuài qǐchuáng ba.|Trời sáng rồi, mau dậy đi.
-真 巧， 我们 又 见面 了！|zhēn qiǎo, wǒmen yòu jiànmiàn le!|Khéo thật, chúng ta lại gặp nhau rồi!
+真 巧， 我们 又 见面 了！|zhēn qiǎo, wǒmen yòu jiànmiàn le!|Trùng hợp thật, chúng ta lại gặp nhau rồi!
 这 条 鱼 还 活 着。|zhè tiáo yú hái huózhe.|Con cá này vẫn còn sống.
 这 块 肉 是 生 的， 还 不 能 吃。|zhè kuài ròu shì shēng de, hái bù néng chī.|Miếng thịt này còn sống, chưa ăn được.
 我 下午 要 去 一 趟 银行。|wǒ xiàwǔ yào qù yí tàng yínháng.|Chiều nay tôi phải đi ngân hàng một chuyến.
@@ -1797,7 +1797,7 @@ window.HSK4_RAW = [
 他 很 努力， 然而 成绩 还是 不 好。|tā hěn nǔlì, rán'ér chéngjì háishi bù hǎo.|Cậu ấy rất cố gắng, tuy nhiên thành tích vẫn không tốt.
 他 对 汉语 产生 了 兴趣。|tā duì Hànyǔ chǎnshēngle xìngqù.|Anh ấy nảy sinh hứng thú với tiếng Trung.
 天 上 出现 了 很 多 星星。|tiān shang chūxiànle hěn duō xīngxing.|Trên trời xuất hiện rất nhiều ngôi sao.
-这 件 事 引起 了 大家 的 注意。|zhè jiàn shì yǐnqǐle dàjiā de zhùyì.|Việc này gây chú ý cho mọi người.
+这 件 事 引起 了 大家 的 注意。|zhè jiàn shì yǐnqǐle dàjiā de zhùyì.|Việc này thu hút sự chú ý của mọi người.
 冰箱 常常 发出 奇怪 的 声音。|bīngxiāng chángcháng fāchū qíguài de shēngyīn.|Tủ lạnh thường phát ra tiếng kêu lạ.
 考试 开始 以后 不 能 进入 教室。|kǎoshì kāishǐ yǐhòu bù néng jìnrù jiàoshì.|Sau khi bắt đầu thi không được vào phòng học.
 这里 的 风景 吸引 了 很 多 游客。|zhèlǐ de fēngjǐng xīyǐnle hěn duō yóukè.|Phong cảnh ở đây thu hút rất nhiều du khách.
@@ -1866,7 +1866,7 @@ window.HSK4_RAW = [
 棒|bàng|giỏi; cây gậy|形、名
 保证|bǎo zhèng|bảo đảm, cam kết|动、名
 著名|zhù míng|nổi tiếng, trứ danh|形
-准|zhǔn|chính xác; được|形、副
+准|zhǔn|chính xác; cho phép|形、副
 敢|gǎn|dám|动
 感|gǎn|cảm giác… (hậu tố)|后缀
 感受|gǎn shòu|cảm nhận|名、动

@@ -53,6 +53,7 @@ window.EXT_WORDS = `
 抽|chōu|hút (thuốc); rút|động từ|mo
 戒|jiè|cai, bỏ (thuốc, rượu)|động từ|mo
 觉|jiào|giấc ngủ (trong 睡觉, 睡不着觉)|danh từ|mo
+输入|shū rù|nhập (dữ liệu, mật khẩu)|động từ|mo
 `;
 /* Ghi chú ngắn cho các thẻ học mà người mới hay nhầm (hiện ở mục "Ghi nhớ") */
 window.WORD_NOTES = `

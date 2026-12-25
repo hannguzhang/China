@@ -14635,7 +14635,7 @@ window.KHOA = {
      "|我 最 喜欢 的 地方 是 我 的 房间： 打开 窗， 就 能 看见 院子 里 的 花 和 树。|wǒ zuì xǐhuan de dìfang shì wǒ de fángjiān: dǎkāi chuāng, jiù néng kànjiàn yuànzi li de huā hé shù.|Chỗ tôi thích nhất là phòng mình: mở cửa sổ ra là thấy hoa và cây trong sân.",
      "|我 自己 画 了 一 张 画， 挂 在 床 边。|wǒ zìjǐ huàle yì zhāng huà, guà zài chuáng biān.|Tôi tự vẽ một bức tranh, treo cạnh giường.",
      "|我 把 新 家 的 地址 发 给 大明， 请 他 周末 来 做客。|wǒ bǎ xīn jiā de dìzhǐ fā gěi Dàmíng, qǐng tā zhōumò lái zuòkè.|Tôi gửi địa chỉ nhà mới cho Đại Minh, mời cậu ấy cuối tuần đến chơi.",
-     "|大明 说： 房子 不大， 不过 很 暖和， 像 真的 家 一样。|Dàmíng shuō: fángzi búdà, búguò hěn nuǎnhuo, xiàng zhēnde jiā yíyàng.|Đại Minh nói: nhà không to, nhưng rất ấm, giống như nhà thật vậy."
+     "|大明 说： 房子 不大， 不过 很 暖和， 像 自己 的 家 一样。|Dàmíng shuō: fángzi búdà, búguò hěn nuǎnhuo, xiàng zìjǐ de jiā yíyàng.|Đại Minh nói: nhà không to, nhưng rất ấm, giống như nhà mình vậy."
     ],
     "qs": [
      {
@@ -14781,9 +14781,9 @@ window.KHOA = {
      "|弄 了 一 个 小时， 不但 没 修 好， 还 把 手 弄 破 了。|nòngle yí ge xiǎoshí, búdàn méi xiū hǎo, hái bǎ shǒu nòng pò le.|Loay hoay một tiếng, không những không sửa được mà còn làm xước cả tay.",
      "|我 只能 给 房东 打电话。|wǒ zhǐnéng gěi fángdōng dǎdiànhuà.|Tôi đành phải gọi cho chủ nhà.",
      "|下午 来 了 一 个 工人， 十 分钟 就 修理 好 了。|xiàwǔ láile yí ge gōngrén, shí fēnzhōng jiù xiūlǐ hǎo le.|Buổi chiều một người thợ đến, mười phút là sửa xong.",
-     "|他 说， 洗衣机 的 底 有 一 只 小 袜子， 拿 出来 就 没事儿 了。|tā shuō, xǐyījī de dǐ yǒu yì zhī xiǎo wàzi, ná chūlai jiù méishìr le.|Anh ấy nói dưới đáy máy giặt có một chiếc tất nhỏ, lấy ra là không sao nữa.",
+     "|他 说， 洗衣机 的 桶 底 有 一 只 小 袜子， 拿 出来 就 没事儿 了。|tā shuō, xǐyījī de tǒng dǐ yǒu yì zhī xiǎo wàzi, ná chūlai jiù méishìr le.|Anh ấy nói dưới đáy lồng máy giặt có một chiếc tất nhỏ, lấy ra là không sao nữa.",
      "|他 并 没有 要 很 多 钱， 还 告诉 我 平时 要 注意 什么。|tā bìng méiyǒu yào hěn duō qián, hái gàosu wǒ píngshí yào zhùyì shénme.|Anh ấy không hề lấy nhiều tiền, còn dặn tôi ngày thường cần chú ý gì.",
-     "|工人 走 后， 我 把 地 擦 干净， 把 垃圾 装 进 袋子， 扔 到 楼下。|gōngrén zǒu hòu, wǒ bǎ dì cā gānjìng, bǎ lājī zhuāng jìn dàizi, rēng dào lóuxià.|Người thợ đi rồi, tôi lau sạch sàn, cho rác vào túi rồi vứt xuống dưới nhà.",
+     "|工人 走 后， 我 把 地 擦 干净， 把 垃圾 装 进 袋子， 扔 到 楼下 的 垃圾 桶 里。|gōngrén zǒu hòu, wǒ bǎ dì cā gānjìng, bǎ lājī zhuāng jìn dàizi, rēng dào lóuxià de lājī tǒng li.|Người thợ đi rồi, tôi lau sạch sàn, cho rác vào túi rồi vứt vào thùng rác dưới nhà.",
      "|东西 坏 了， 还是 找 人 修 吧， 别 自己 乱 弄。|dōngxi huài le, háishi zhǎo rén xiū ba, bié zìjǐ luàn nòng.|Đồ hỏng thì vẫn nên tìm người sửa, đừng tự mày mò lung tung."
     ],
     "qs": [
@@ -14815,7 +14815,7 @@ window.KHOA = {
       ],
       "e": 5,
       "x": {
-       "y": "Dòng 6: 洗衣机的底有一只小袜子，拿出来就没事儿了.",
+       "y": "Dòng 6: 洗衣机的桶底有一只小袜子，拿出来就没事儿了.",
        "n": [
         "Bài không nói máy cũ.",
         "Chủ nhà chỉ được gọi điện nhờ giúp (dòng 4)."
@@ -14856,7 +14856,7 @@ window.KHOA = {
      "B|我 在 学 网购。 这个 网页 上 的 衣服 好看 是 好看， 就 是 太 贵 了。|wǒ zài xué wǎnggòu. zhège wǎngyè shang de yīfu hǎokàn shì hǎokàn, jiù shì tài guì le.|Bà đang học mua hàng online. Quần áo trên trang này đẹp thì đẹp, chỉ là đắt quá.",
      "A|您 看 下面 的 图片， 这 几 件 比较 便宜。|nín kàn xiàmiàn de túpiàn, zhè jǐ jiàn bǐjiào piányi.|Bà xem mấy hình bên dưới, mấy cái này rẻ hơn.",
      "B|那 怎么 付 钱 呢？ 我 只 会 用 现金。|nà zěnme fù qián ne? wǒ zhǐ huì yòng xiànjīn.|Thế trả tiền thế nào? Bà chỉ biết dùng tiền mặt.",
-     "A|网上 不 能 用 现金， 要 用 手机 支付。 请 您 写 一下儿 密码。|wǎngshang bù néng yòng xiànjīn, yào yòng shǒujī zhīfù. qǐng nín xiě yíxiàr mìmǎ.|Trên mạng không dùng tiền mặt được, phải thanh toán bằng điện thoại. Bà nhập mật khẩu đi ạ.",
+     "A|网上 不 能 用 现金， 要 用 手机 支付。 请 您 输入 密码。|wǎngshang bù néng yòng xiànjīn, yào yòng shǒujī zhīfù. qǐng nín shūrù mìmǎ.|Trên mạng không dùng tiền mặt được, phải thanh toán bằng điện thoại. Bà nhập mật khẩu đi ạ.",
      "B|密码？ 我 忘 了。|mìmǎ? wǒ wàng le.|Mật khẩu à? Bà quên rồi.",
      "A|没关系， 点 这里， 他们 会 给 您 发 一 条 短信， 里面 有 新 密码。|méiguānxi, diǎn zhèlǐ, tāmen huì gěi nín fā yì tiáo duǎnxìn, lǐmiàn yǒu xīn mìmǎ.|Không sao, bà bấm vào đây, họ sẽ gửi cho bà một tin nhắn, trong đó có mật khẩu mới.",
      "B|收到 了， 真 快！|shōudào le, zhēn kuài!|Nhận được rồi, nhanh thật!",
@@ -15451,7 +15451,7 @@ window.KHOA = {
      "A|很 鲜， 不过 有点儿 咸， 盐 放 多 了。|hěn xiān, búguò yǒudiǎnr xián, yán fàng duō le.|Rất ngọt nước, có điều hơi mặn, cho nhiều muối quá rồi.",
      "B|那 再 加 一点儿 水。 西红柿 鸡蛋 呢？|nà zài jiā yìdiǎnr shuǐ. xīhóngshì jīdàn ne?|Thế cho thêm ít nước. Còn trứng cà chua?",
      "A|有点儿 酸， 放 一点儿 糖 吧。 这个 红色 的 菜 辣 吗？|yǒudiǎnr suān, fàng yìdiǎnr táng ba. zhège hóngsè de cài là ma?|Hơi chua, cho ít đường đi. Món màu đỏ này có cay không?",
-     "B|辣 是 辣， 不过 很 好吃。 今天 有 十 来 个 人， 这些 馒头 够 不 够？|là shì là, búguò hěn hǎochī. jīntiān yǒu shí lái ge rén, zhèxiē mántou gòu bu gòu?|Cay thì cay, nhưng rất ngon. Hôm nay có khoảng mười mấy người, chỗ bánh bao này có đủ không?",
+     "B|辣 是 辣， 不过 很 好吃。 今天 有 十 来 个 人， 这些 馒头 够 不 够？|là shì là, búguò hěn hǎochī. jīntiān yǒu shí lái ge rén, zhèxiē mántou gòu bu gòu?|Cay thì cay, nhưng rất ngon. Hôm nay có khoảng mười người, chỗ bánh bao này có đủ không?",
      "A|不 够， 至少 要 二 十 个。 我 去 买 吧， 还 要 什么？|bú gòu, zhìshǎo yào èrshí ge. wǒ qù mǎi ba, hái yào shénme?|Không đủ, ít nhất phải hai mươi cái. Để mình đi mua, còn cần gì nữa?",
      "B|再 买 一点儿 葡萄 和 酸奶。|zài mǎi yìdiǎnr pútao hé suānnǎi.|Mua thêm ít nho và sữa chua.",
      "A|酒 呢？|jiǔ ne?|Còn rượu?",
@@ -15491,7 +15491,7 @@ window.KHOA = {
         "十来个 là số người (dòng 6).",
         "Không ai nói con số này."
        ],
-       "g": "至少 = ít nhất. 十来个 = khoảng mười mấy. 够 = đủ."
+       "g": "至少 = ít nhất. 十来个 = khoảng mười. 够 = đủ."
       }
      },
      {
@@ -16111,7 +16111,7 @@ window.KHOA = {
     "hz": "我家人的职业",
     "lines": [
      "|我 家 每 个 人 的 职业 都 不 一样。|wǒ jiā měi ge rén de zhíyè dōu bù yíyàng.|Mỗi người trong nhà tôi làm một nghề khác nhau.",
-     "|爸爸 是 律师， 每天 办公 到 很 晚。|bàba shì lǜshī, měitiān bàngōng dào hěn wǎn.|Bố là luật sư, ngày nào cũng làm việc đến khuya.",
+     "|爸爸 是 律师， 他 常常 在家 办公。|bàba shì lǜshī, tā chángcháng zàijiā bàngōng.|Bố là luật sư, bố hay làm việc ở nhà.",
      "|妈妈 是 警察， 每天 都 有 很 多 人 找 她 办理 证件。|māma shì jǐngchá, měitiān dōu yǒu hěn duō rén zhǎo tā bànlǐ zhèngjiàn.|Mẹ là cảnh sát, ngày nào cũng có nhiều người tìm mẹ làm giấy tờ.",
      "|哥哥 以前 是 公园 的 售票员， 收入 不 高。|gēge yǐqián shì gōngyuán de shòupiàoyuán, shōurù bù gāo.|Anh trai trước đây bán vé ở công viên, thu nhập không cao.",
      "|后来 他 努力 学习 外语， 成为 一 名 导游。|hòulái tā nǔlì xuéxí wàiyǔ, chéngwéi yì míng dǎoyóu.|Sau đó anh chăm chỉ học ngoại ngữ, trở thành hướng dẫn viên.",
@@ -18256,7 +18256,7 @@ window.KHOA = {
      "B|人数 是 六 十， 每 个 人 两 百 克， 共 十 二 千克。|rénshù shì liùshí, měi ge rén liǎng bǎi kè, gòng shí'èr qiānkè.|Số người là sáu mươi, mỗi người hai trăm gam, tổng cộng mười hai ki-lô-gam.",
      "A|买 苹果 和 香蕉 吧， 多数 人 都 喜欢。|mǎi píngguǒ hé xiāngjiāo ba, duōshù rén dōu xǐhuan.|Mua táo và chuối đi, đa số mọi người đều thích.",
      "B|少数 人 不 吃 香蕉， 再 买 少量 葡萄 吧。|shǎoshù rén bù chī xiāngjiāo, zài mǎi shǎoliàng pútao ba.|Một số ít người không ăn chuối, mua thêm ít nho đi.",
-     "A|行。 这 家 的 苹果 五 块 一 斤， 对面 仅仅 三 块 五。|xíng. zhè jiā de píngguǒ wǔ kuài yì jīn, duìmiàn jǐnjǐn sān kuài wǔ.|Được. Táo nhà này năm tệ một cân, bên kia chỉ có ba tệ rưỡi.",
+     "A|行。 这 家 的 苹果 五 块 一 斤， 对面 仅仅 三 块 五。|xíng. zhè jiā de píngguǒ wǔ kuài yì jīn, duìmiàn jǐnjǐn sān kuài wǔ.|Được. Táo nhà này năm tệ nửa ký, bên kia chỉ có ba tệ rưỡi.",
      "B|那 就 去 对面 买。 饮料 呢？|nà jiù qù duìmiàn mǎi. yǐnliào ne?|Thế sang bên kia mua. Còn đồ uống?",
      "A|去年 买 了 二 十 杯， 全都 喝 完 了， 有 人 还 没 喝 到。|qùnián mǎile èrshí bēi, quándōu hē wán le, yǒu rén hái méi hē dào.|Năm ngoái mua hai mươi cốc, uống hết sạch, có người còn không được uống.",
      "B|今年 的 人数 是 去年 的 两 倍， 要 多 买 一些。|jīnnián de rénshù shì qùnián de liǎng bèi, yào duō mǎi yìxiē.|Số người năm nay gấp đôi năm ngoái, phải mua nhiều hơn.",
@@ -19146,7 +19146,7 @@ window.KHOA = {
      "B|没关系， 还 能 吃。 下午 你 陪 我 去 一 趟 体育馆 吧。|méiguānxi, hái néng chī. xiàwǔ nǐ péi wǒ qù yí tàng tǐyùguǎn ba.|Không sao, vẫn ăn được. Chiều cậu đi với mình một chuyến đến nhà thi đấu nhé.",
      "A|去 干什么？|qù gànshénme?|Đến làm gì?",
      "B|学 功夫！ 昨天 老师 表扬 我 动作 做 得 好。|xué gōngfu! zuótiān lǎoshī biǎoyáng wǒ dòngzuò zuò de hǎo.|Học kung fu! Hôm qua thầy khen mình làm động tác tốt.",
-     "A|真 巧， 我 也 想 学！|zhēn qiǎo, wǒ yě xiǎng xué!|Khéo thật, mình cũng muốn học!"
+     "A|真 巧， 我 也 想 学！|zhēn qiǎo, wǒ yě xiǎng xué!|Trùng hợp thật, mình cũng muốn học!"
     ],
     "qs": [
      {
@@ -19509,7 +19509,7 @@ window.KHOA = {
      "|电梯 不 能 正常 使用， 大家 只好 走 楼梯。|diàntī bù néng zhèngcháng shǐyòng, dàjiā zhǐhǎo zǒu lóutī.|Thang máy không dùng được bình thường, mọi người đành đi cầu thang bộ.",
      "|有 一 位 老人 走路 有 困难， 两 个 小伙子 就 背 他 下 楼。|yǒu yí wèi lǎorén zǒulù yǒu kùnnan, liǎng ge xiǎohuǒzi jiù bēi tā xià lóu.|Có một ông cụ đi lại khó khăn, hai chàng trai cõng ông xuống.",
      "|警察 很 快 就 来 查看 情况， 调查 原因。|jǐngchá hěn kuài jiù lái chákàn qíngkuàng, diàochá yuányīn.|Cảnh sát nhanh chóng đến kiểm tra tình hình, điều tra nguyên nhân.",
-     "|原来， 有 人 把 电动车 停 在 楼 里， 引起 了 火。|yuánlái, yǒu rén bǎ diàndòngchē tíng zài lóu li, yǐnqǐle huǒ.|Hóa ra có người để xe điện trong tòa nhà, gây ra cháy.",
+     "|原来， 有 人 把 电动车 停 在 楼 里， 车 着火 了。|yuánlái, yǒu rén bǎ diàndòngchē tíng zài lóu li, chē zháohuǒ le.|Hóa ra có người để xe điện trong tòa nhà, xe bốc cháy.",
      "|在 公共 的 地方 乱 停 电动车， 不但 危险， 法律 也 是 禁止 的。|zài gōnggòng de dìfang luàn tíng diàndòngchē, búdàn wēixiǎn, fǎlǜ yě shì jìnzhǐ de.|Để xe điện bừa bãi ở nơi công cộng không những nguy hiểm mà pháp luật cũng cấm.",
      "|警察 说： 谁 不 想 安全 呢？ 可是， 不 注意 的 人 实在 太 多 了。|jǐngchá shuō: shéi bù xiǎng ānquán ne? kěshì, bú zhùyì de rén shízài tài duō le.|Cảnh sát nói: ai mà không muốn an toàn? Thế nhưng người không để ý thực sự quá nhiều.",
      "|从 那 以后， 小区 每 个 月 都 有 安全 活动， 教 大家 查找 危险。|cóng nà yǐhòu, xiǎoqū měi ge yuè dōu yǒu ānquán huódòng, jiāo dàjiā cházhǎo wēixiǎn.|Từ đó, tháng nào khu nhà cũng có hoạt động an toàn, dạy mọi người tìm ra chỗ nguy hiểm.",
@@ -19544,12 +19544,12 @@ window.KHOA = {
       ],
       "e": 4,
       "x": {
-       "y": "Dòng 5: 有人把电动车停在楼里，引起了火.",
+       "y": "Dòng 5: 有人把电动车停在楼里，车着火了.",
        "n": [
         "Bài không nói vậy.",
         "Bài không nói vậy."
        ],
-       "g": "引起 = gây ra. 原来 = hóa ra."
+       "g": "着火 = bốc cháy. 原来 = hóa ra."
       }
      },
      {
@@ -19768,7 +19768,7 @@ window.KHOA = {
       ],
       "e": 4,
       "x": {
-       "y": "Dòng 5: 按照现有/的人数，一间教室不够坐.",
+       "y": "Dòng 5: 按照现有的人数，一间教室不够坐.",
        "n": [
         "Bài không nói vậy.",
         "Thời gian là lý do bớt mục."
