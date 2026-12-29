@@ -16485,7 +16485,7 @@ window.KHOA = {
      "A|因为 什么 事？|yīnwèi shénme shì?|Vì chuyện gì?",
      "B|他 把 我 的 词典 弄 丢 了， 还 笑。 我 觉得 一点儿 也 不 好笑。|tā bǎ wǒ de cídiǎn nòng diū le, hái xiào. wǒ juéde yìdiǎnr yě bù hǎoxiào.|Cậu ấy làm mất từ điển của mình mà còn cười. Mình thấy chẳng buồn cười chút nào.",
      "A|你 先 冷静 一下儿， 他 可能 只是 不好意思。|nǐ xiān lěngjìng yíxiàr, tā kěnéng zhǐshì bùhǎoyìsi.|Cậu bình tĩnh đã, có thể cậu ấy chỉ là ngại thôi.",
-     "B|其实 我 也 后悔 了， 我 说 的话 太 让 人 伤心 了。|qíshí wǒ yě hòuhuǐ le, wǒ shuō dehuà tài ràng rén shāngxīn le.|Thật ra mình cũng hối hận rồi, lời mình nói làm người ta buồn quá.",
+     "B|其实 我 也 后悔 了， 我 说 的 话 太 让 人 伤心 了。|qíshí wǒ yě hòuhuǐ le, wǒ shuō de huà tài ràng rén shāngxīn le.|Thật ra mình cũng hối hận rồi, lời mình nói làm người ta buồn quá.",
      "A|那 你 就 给 他 打 个 电话 道歉 吧。|nà nǐ jiù gěi tā dǎ ge diànhuà dàoqiàn ba.|Vậy cậu gọi điện xin lỗi cậu ấy đi.",
      "B|我 有点儿 害羞， 不 知道 怎么 说。|wǒ yǒudiǎnr hàixiū, bù zhīdào zěnme shuō.|Mình hơi ngại, không biết nói thế nào.",
      "A|朋友 有 了 烦恼， 说 出来 就 好 了。 快 打 吧！|péngyou yǒule fánnǎo, shuō chūlai jiù hǎo le. kuài dǎ ba!|Bạn bè có chuyện phiền lòng thì nói ra là ổn thôi. Gọi đi!",
@@ -16857,7 +16857,7 @@ window.KHOA = {
      "|我 旁边 坐 着 一 位 老年 人， 他 的 手 很 粗， 拿 着 一 本 厚 书。|wǒ pángbiān zuòzhe yí wèi lǎonián rén, tā de shǒu hěn cū, názhe yì běn hòu shū.|Cạnh tôi có một người cao tuổi ngồi, bàn tay thô ráp, cầm một quyển sách dày.",
      "|书 上 的 字 又 小 又 细， 他 看 了 很 久 才 抬头。|shū shang de zì yòu xiǎo yòu xì, tā kànle hěn jiǔ cái táitóu.|Chữ trong sách vừa nhỏ vừa mảnh, ông xem rất lâu mới ngẩng đầu lên.",
      "|他 说 这 是 一 本 儿童 故事 书， 他 要 回家 讲 给 孩子 听。|tā shuō zhè shì yì běn értóng gùshi shū, tā yào huíjiā jiǎng gěi háizi tīng.|Ông nói đây là một quyển truyện thiếu nhi, ông sẽ về nhà kể cho cháu nghe.",
-     "|听 了 他 的话， 我 心里 很 暖和， 工作 的 压力 也 大大 减轻 了。|tīngle tā dehuà, wǒ xīnlǐ hěn nuǎnhuo, gōngzuò de yālì yě dàdà jiǎnqīng le.|Nghe ông nói, lòng tôi thấy ấm áp, áp lực công việc cũng nhẹ đi rất nhiều."
+     "|听 了 他 的 话， 我 心里 很 暖和， 工作 的 压力 也 大大 减轻 了。|tīngle tā de huà, wǒ xīnlǐ hěn nuǎnhuo, gōngzuò de yālì yě dàdà jiǎnqīng le.|Nghe ông nói, lòng tôi thấy ấm áp, áp lực công việc cũng nhẹ đi rất nhiều."
     ],
     "qs": [
      {
@@ -16898,7 +16898,7 @@ window.KHOA = {
      },
      {
       "id": "b68-k2-c3",
-      "q": "听 了 老人 的话， 他 觉得 怎么样？|tīngle lǎorén dehuà, tā juéde zěnmeyàng?|Nghe ông cụ nói, người kể thấy thế nào?",
+      "q": "听 了 老人 的 话， 他 觉得 怎么样？|tīngle lǎorén de huà, tā juéde zěnmeyàng?|Nghe ông cụ nói, người kể thấy thế nào?",
       "o": [
        "心里 很 暖和|xīnlǐ hěn nuǎnhuo",
        "压力 更 大 了|yālì gèng dà le",
@@ -17046,7 +17046,7 @@ window.KHOA = {
      },
      {
       "id": "b69-k2-c3",
-      "q": "朋友 的话 是 什么 意思？|péngyou dehuà shì shénme yìsi?|Lời người bạn có nghĩa là gì?",
+      "q": "朋友 的 话 是 什么 意思？|péngyou de huà shì shénme yìsi?|Lời người bạn có nghĩa là gì?",
       "o": [
        "这里 星星 很 多|zhèlǐ xīngxing hěn duō",
        "这里 看 不 到 星星|zhèlǐ kàn bu dào xīngxing",
@@ -17635,7 +17635,7 @@ window.KHOA = {
      },
      {
       "id": "b73-k2-c3",
-      "q": "母亲 的话 是 什么 意思？|mǔqīn dehuà shì shénme yìsi?|Lời của mẹ có nghĩa là gì?",
+      "q": "母亲 的 话 是 什么 意思？|mǔqīn de huà shì shénme yìsi?|Lời của mẹ có nghĩa là gì?",
       "o": [
        "错 了 也 没关系|cuòle yě méiguānxi",
        "不要 去 太 远 的 地方|búyào qù tài yuǎn de dìfang",
@@ -19109,7 +19109,7 @@ window.KHOA = {
      },
      {
       "id": "b83-k2-c3",
-      "q": "教练 的话 是 什么 意思？|jiàoliàn dehuà shì shénme yìsi?|Lời huấn luyện viên có nghĩa là gì?",
+      "q": "教练 的 话 是 什么 意思？|jiàoliàn de huà shì shénme yìsi?|Lời huấn luyện viên có nghĩa là gì?",
       "o": [
        "要 慢 慢 提高|yào mànmàn tígāo",
        "要 走 着 来 健身房|yào zǒuzhe lái jiànshēnfáng",
@@ -19406,7 +19406,7 @@ window.KHOA = {
      },
      {
       "id": "b85-k2-c3",
-      "q": "老师 的话 是 什么 意思？|lǎoshī dehuà shì shénme yìsi?|Lời thầy cô có nghĩa là gì?",
+      "q": "老师 的 话 是 什么 意思？|lǎoshī de huà shì shénme yìsi?|Lời thầy cô có nghĩa là gì?",
       "o": [
        "少 看 手机|shǎo kàn shǒujī",
        "每天 只 看 一 分钟|měitiān zhǐ kàn yì fēnzhōng",

@@ -856,7 +856,7 @@ Object.assign(window.NGHE4, {
     "id": "n157-4",
     "d": "cau",
     "lines": [
-     "|外婆 不 会 写 字， 可是 她 做 面 从来 不 会 错。 水 盛 多少， 面粉 放 几 碗， 她 用 手 一 摸 就 知道。 我 照 着 她 的话 写 下来， 在家 做 了 三 次 都 失败 了。 原来 有些 味道， 是 写 不 进 书 里 的。|wàipó bú huì xiě zì, kěshì tā zuò miàn cónglái bú huì cuò. shuǐ chéng duōshao, miànfěn fàng jǐ wǎn, tā yòng shǒu yì mō jiù zhīdào. wǒ zhàozhe tā dehuà xiě xiàlái, zàijiā zuòle sān cì dōu shībài le. yuánlái yǒuxiē wèidào, shì xiě bú jìn shū li de.|Bà ngoại không biết chữ, nhưng làm mì chưa bao giờ sai. Múc bao nhiêu nước, cho mấy bát bột, bà sờ tay là biết. Tôi chép lại lời bà, ở nhà làm ba lần đều hỏng. Thì ra có những hương vị không viết được vào sách."
+     "|外婆 不 会 写 字， 可是 她 做 面 从来 不 会 错。 水 盛 多少， 面粉 放 几 碗， 她 用 手 一 摸 就 知道。 我 照 着 她 的 话 写 下来， 在家 做 了 三 次 都 失败 了。 原来 有些 味道， 是 写 不 进 书 里 的。|wàipó bú huì xiě zì, kěshì tā zuò miàn cónglái bú huì cuò. shuǐ chéng duōshao, miànfěn fàng jǐ wǎn, tā yòng shǒu yì mō jiù zhīdào. wǒ zhàozhe tā de huà xiě xiàlái, zàijiā zuòle sān cì dōu shībài le. yuánlái yǒuxiē wèidào, shì xiě bú jìn shū li de.|Bà ngoại không biết chữ, nhưng làm mì chưa bao giờ sai. Múc bao nhiêu nước, cho mấy bát bột, bà sờ tay là biết. Tôi chép lại lời bà, ở nhà làm ba lần đều hỏng. Thì ra có những hương vị không viết được vào sách."
     ],
     "qs": [
      {
@@ -1115,7 +1115,7 @@ Object.assign(window.NGHE4, {
       "id": "n159-4-c1",
       "q": "年轻 人 是 怎么 做 的？|niánqīng rén shì zěnme zuò de?|Chàng trai đã làm gì?",
       "o": [
-       "按 医生 的话 急救|àn yīshēng dehuà jíjiù",
+       "按 医生 的 话 急救|àn yīshēng de huà jíjiù",
        "开车 送 他 去 医院|kāichē sòng tā qù yīyuàn",
        "给 他 吃 了 药|gěi tā chīle yào",
        "等 医生 来 才 帮忙|děng yīshēng lái cái bāngmáng"
@@ -1738,7 +1738,7 @@ Object.assign(window.NGHE4, {
     "id": "n164-4",
     "d": "cau",
     "lines": [
-     "|愤怒 的 时候， 最好 不要 马上 说话。 有 人 做 过 实验： 生气 后 先 数 到 二 十， 再 开 口， 说 出来 的话 会 客气 得 多。 因为 在 这 二 十 秒 里， 激动 的 情绪 慢 慢 降 下来， 我们 才 有 时间 想 清楚 自己 真正 在意 的 是 什么。|fènnù de shíhou, zuìhǎo búyào mǎshàng shuōhuà. yǒu rén zuòguo shíyàn: shēngqì hòu xiān shǔ dào èrshí, zài kāi kǒu, shuō chūlai dehuà huì kèqi de duō. yīnwèi zài zhè èrshí miǎo li, jīdòng de qíngxù mànmàn jiàng xiàlái, wǒmen cái yǒu shíjiān xiǎng qīngchu zìjǐ zhēnzhèng zàiyì de shì shénme.|Khi tức giận tốt nhất đừng nói ngay. Có người từng thử nghiệm: giận thì đếm đến hai mươi rồi hãy mở miệng, lời nói ra sẽ lịch sự hơn nhiều. Vì trong hai mươi giây đó cảm xúc kích động dần hạ xuống, ta mới có thời gian nghĩ rõ điều mình thật sự để tâm."
+     "|愤怒 的 时候， 最好 不要 马上 说话。 有 人 做 过 实验： 生气 后 先 数 到 二 十， 再 开 口， 说 出来 的 话 会 客气 得 多。 因为 在 这 二 十 秒 里， 激动 的 情绪 慢 慢 降 下来， 我们 才 有 时间 想 清楚 自己 真正 在意 的 是 什么。|fènnù de shíhou, zuìhǎo búyào mǎshàng shuōhuà. yǒu rén zuòguo shíyàn: shēngqì hòu xiān shǔ dào èrshí, zài kāi kǒu, shuō chūlai de huà huì kèqi de duō. yīnwèi zài zhè èrshí miǎo li, jīdòng de qíngxù mànmàn jiàng xiàlái, wǒmen cái yǒu shíjiān xiǎng qīngchu zìjǐ zhēnzhèng zàiyì de shì shénme.|Khi tức giận tốt nhất đừng nói ngay. Có người từng thử nghiệm: giận thì đếm đến hai mươi rồi hãy mở miệng, lời nói ra sẽ lịch sự hơn nhiều. Vì trong hai mươi giây đó cảm xúc kích động dần hạ xuống, ta mới có thời gian nghĩ rõ điều mình thật sự để tâm."
     ],
     "qs": [
      {
@@ -2913,7 +2913,7 @@ Object.assign(window.NGHE4, {
     "qs": [
      {
       "id": "n174-1-c1",
-      "q": "老 编辑 的话 是 什么 意思？|lǎo biānjí dehuà shì shénme yìsi?|Câu nói của biên tập viên già có ý gì?",
+      "q": "老 编辑 的 话 是 什么 意思？|lǎo biānjí de huà shì shénme yìsi?|Câu nói của biên tập viên già có ý gì?",
       "o": [
        "写 文章 要 认真 修改|xiě wénzhāng yào rènzhēn xiūgǎi",
        "读者 不 爱 看 书|dúzhě bú ài kàn shū",
@@ -5392,14 +5392,14 @@ Object.assign(window.NGHE4, {
     "id": "n193-4",
     "d": "cau",
     "lines": [
-     "|这 位 科普 作家 以前 是 医生。 他 发现， 很 多 病人 不 是 不 听话， 而 是 听 不 懂。 于是 他 开始 用 最 简单 的话 写 文章， 比如 说 血管 就 像 水 管。 他 说， 把 难 的 事 讲 得 简单， 不 是 降低 学问， 而 是 一 种 更 高 的 才能。|zhè wèi kēpǔ zuòjiā yǐqián shì yīshēng. tā fāxiàn, hěn duō bìngrén bú shì bù tīnghuà, ér shì tīng bu dǒng. yúshì tā kāishǐ yòng zuì jiǎndān dehuà xiě wénzhāng, bǐrú shuō xuèguǎn jiù xiàng shuǐ guǎn. tā shuō, bǎ nán de shì jiǎng de jiǎndān, bú shì jiàngdī xuéwen, ér shì yì zhǒng gèng gāo de cáinéng.|Nhà văn phổ biến khoa học này trước là bác sĩ. Ông nhận ra nhiều bệnh nhân không phải không nghe lời mà là nghe không hiểu. Thế là ông bắt đầu viết bằng lời đơn giản nhất, ví dụ ví mạch máu với ống nước. Ông nói giảng chuyện khó thành đơn giản không phải hạ thấp học vấn, mà là một tài năng cao hơn."
+     "|这 位 科普 作家 以前 是 医生。 他 发现， 很 多 病人 不 是 不 听话， 而 是 听 不 懂。 于是 他 开始 用 最 简单 的 话 写 文章， 比如 说 血管 就 像 水 管。 他 说， 把 难 的 事 讲 得 简单， 不 是 降低 学问， 而 是 一 种 更 高 的 才能。|zhè wèi kēpǔ zuòjiā yǐqián shì yīshēng. tā fāxiàn, hěn duō bìngrén bú shì bù tīnghuà, ér shì tīng bu dǒng. yúshì tā kāishǐ yòng zuì jiǎndān de huà xiě wénzhāng, bǐrú shuō xuèguǎn jiù xiàng shuǐ guǎn. tā shuō, bǎ nán de shì jiǎng de jiǎndān, bú shì jiàngdī xuéwen, ér shì yì zhǒng gèng gāo de cáinéng.|Nhà văn phổ biến khoa học này trước là bác sĩ. Ông nhận ra nhiều bệnh nhân không phải không nghe lời mà là nghe không hiểu. Thế là ông bắt đầu viết bằng lời đơn giản nhất, ví dụ ví mạch máu với ống nước. Ông nói giảng chuyện khó thành đơn giản không phải hạ thấp học vấn, mà là một tài năng cao hơn."
     ],
     "qs": [
      {
       "id": "n193-4-c1",
       "q": "这 位 作家 为什么 开始 写 文章？|zhè wèi zuòjiā wèishénme kāishǐ xiě wénzhāng?|Vì sao nhà văn này bắt đầu viết?",
       "o": [
-       "病人 听 不 懂 医生 的话|bìngrén tīng bu dǒng yīshēng dehuà",
+       "病人 听 不 懂 医生 的 话|bìngrén tīng bu dǒng yīshēng de huà",
        "不 想 当 医生 了|bù xiǎng dāng yīshēng le",
        "想 赚 更 多 的 钱|xiǎng zhuàn gèng duō de qián",
        "朋友 请 他 写|péngyou qǐng tā xiě"
@@ -5489,7 +5489,7 @@ Object.assign(window.NGHE4, {
     "id": "n194-3",
     "d": "cau",
     "lines": [
-     "|爷爷 以前 在 山 里 送 信， 三 十 年 走 了 二 十 多 万 公里。 下 大 雪 的 时候， 他 也 没有 晚 过 一 天。 别人 问 他 得 过 什么 荣誉， 他 指 着 墙 上 的 一 张 纸， 那 是 一 个 孩子 写 给 他 的话： 谢谢 您 把 爸爸 的 信 送 来。|yéye yǐqián zài shān li sòng xìn, sānshí nián zǒule èrshí duō wàn gōnglǐ. xià dà xuě de shíhou, tā yě méiyǒu wǎnguo yì tiān. biéren wèn tā déguo shénme róngyù, tā zhǐzhe qiáng shang de yì zhāng zhǐ, nà shì yí ge háizi xiě gěi tā dehuà: xièxie nín bǎ bàba de xìn sòng lái.|Ông tôi trước đưa thư trong núi, ba mươi năm đi hơn hai trăm nghìn cây số. Lúc tuyết lớn ông cũng chưa từng chậm một ngày. Người ta hỏi ông từng được vinh dự gì, ông chỉ tờ giấy trên tường, do một đứa trẻ viết cho ông: “Cảm ơn ông đã mang thư của bố đến.”"
+     "|爷爷 以前 在 山 里 送 信， 三 十 年 走 了 二 十 多 万 公里。 下 大 雪 的 时候， 他 也 没有 晚 过 一 天。 别人 问 他 得 过 什么 荣誉， 他 指 着 墙 上 的 一 张 纸， 那 是 一 个 孩子 写 给 他 的 话： 谢谢 您 把 爸爸 的 信 送 来。|yéye yǐqián zài shān li sòng xìn, sānshí nián zǒule èrshí duō wàn gōnglǐ. xià dà xuě de shíhou, tā yě méiyǒu wǎnguo yì tiān. biéren wèn tā déguo shénme róngyù, tā zhǐzhe qiáng shang de yì zhāng zhǐ, nà shì yí ge háizi xiě gěi tā de huà: xièxie nín bǎ bàba de xìn sòng lái.|Ông tôi trước đưa thư trong núi, ba mươi năm đi hơn hai trăm nghìn cây số. Lúc tuyết lớn ông cũng chưa từng chậm một ngày. Người ta hỏi ông từng được vinh dự gì, ông chỉ tờ giấy trên tường, do một đứa trẻ viết cho ông: “Cảm ơn ông đã mang thư của bố đến.”"
     ],
     "qs": [
      {
@@ -6252,7 +6252,7 @@ Object.assign(window.NGHE4, {
       "id": "n200-3-c1",
       "q": "大使 会见 客人 前 会 做 什么？|dàshǐ huìjiàn kèrén qián huì zuò shénme?|Trước khi gặp khách, vị đại sứ làm gì?",
       "o": [
-       "学 一 句 对方 的话|xué yí jù duìfāng dehuà",
+       "学 一 句 对方 的 话|xué yí jù duìfāng de huà",
        "准备 贵重 的 礼物|zhǔnbèi guìzhòng de lǐwù",
        "写 很 长 的 文件|xiě hěn cháng de wénjiàn",
        "请 人 唱 国歌|qǐng rén chàng guógē"
@@ -6875,7 +6875,7 @@ Object.assign(window.NGHE4, {
     "id": "n205-3",
     "d": "cau",
     "lines": [
-     "|机器人 会 不 会 取代 我们 的 工作？ 有 位 专家 说， 简单 重复 的 工作 会， 但是 有 三 样 东西 很 难 被 取代： 听 懂 别人 没 说 出来 的话， 在 没有 答案 的 时候 做 决定， 还有 对 陌生 人 的 关心。 所以， 与其 躲避 机器， 不如 把 这 三 样 练 好。|jīqìrén huì bu huì qǔdài wǒmen de gōngzuò? yǒu wèi zhuānjiā shuō, jiǎndān chóngfù de gōngzuò huì, dànshì yǒu sān yàng dōngxi hěn nán bèi qǔdài: tīng dǒng biéren méi shuō chūlai dehuà, zài méiyǒu dá'àn de shíhou zuò juédìng, háiyǒu duì mòshēng rén de guānxīn. suǒyǐ, yǔqí duǒbì jīqì, bùrú bǎ zhè sān yàng liàn hǎo.|Robot có thay thế công việc của chúng ta không? Một chuyên gia nói việc đơn giản lặp đi lặp lại thì có, nhưng có ba thứ khó bị thay thế: hiểu lời người khác chưa nói ra, quyết định khi chưa có đáp án, và quan tâm đến người lạ. Vì vậy thay vì né máy móc, chi bằng luyện tốt ba thứ này."
+     "|机器人 会 不 会 取代 我们 的 工作？ 有 位 专家 说， 简单 重复 的 工作 会， 但是 有 三 样 东西 很 难 被 取代： 听 懂 别人 没 说 出来 的 话， 在 没有 答案 的 时候 做 决定， 还有 对 陌生 人 的 关心。 所以， 与其 躲避 机器， 不如 把 这 三 样 练 好。|jīqìrén huì bu huì qǔdài wǒmen de gōngzuò? yǒu wèi zhuānjiā shuō, jiǎndān chóngfù de gōngzuò huì, dànshì yǒu sān yàng dōngxi hěn nán bèi qǔdài: tīng dǒng biéren méi shuō chūlai de huà, zài méiyǒu dá'àn de shíhou zuò juédìng, háiyǒu duì mòshēng rén de guānxīn. suǒyǐ, yǔqí duǒbì jīqì, bùrú bǎ zhè sān yàng liàn hǎo.|Robot có thay thế công việc của chúng ta không? Một chuyên gia nói việc đơn giản lặp đi lặp lại thì có, nhưng có ba thứ khó bị thay thế: hiểu lời người khác chưa nói ra, quyết định khi chưa có đáp án, và quan tâm đến người lạ. Vì vậy thay vì né máy móc, chi bằng luyện tốt ba thứ này."
     ],
     "qs": [
      {
@@ -7035,7 +7035,7 @@ Object.assign(window.NGHE4, {
     "qs": [
      {
       "id": "n206-4-c1",
-      "q": "父亲 的话 为什么 变 多 了？|fùqīn dehuà wèishénme biàn duō le?|Vì sao bố nói nhiều hơn?",
+      "q": "父亲 的 话 为什么 变 多 了？|fùqīn de huà wèishénme biàn duō le?|Vì sao bố nói nhiều hơn?",
       "o": [
        "被 问 到 年轻 时 的 事|bèi wèn dào niánqīng shí de shì",
        "换 了 新 手机|huànle xīn shǒujī",
@@ -8164,14 +8164,14 @@ Object.assign(window.NGHE4, {
     "id": "n215-4",
     "d": "cau",
     "lines": [
-     "|压缩 饼干 很 小， 可是 一 块 就 能 顶 一 顿 饭， 因为 里面 的 水 和 空气 都 没有 了。 有 位 作家 说， 好 文章 也 像 压缩 饼干： 把 多余 的话 全 去 掉， 剩 下 的， 读者 要 就 着 自己 的 生活 慢 慢 吃， 吃 到 最后， 会 比 刚 开始 更 多。|yāsuō bǐnggān hěn xiǎo, kěshì yí kuài jiù néng dǐng yí dùn fàn, yīnwèi lǐmiàn de shuǐ hé kōngqì dōu méiyǒu le. yǒu wèi zuòjiā shuō, hǎo wénzhāng yě xiàng yāsuō bǐnggān: bǎ duōyú dehuà quán qù diào, shèng xià de, dúzhě yào jiùzhe zìjǐ de shēnghuó mànmàn chī, chī dào zuìhòu, huì bǐ gāng kāishǐ gèng duō.|Bánh quy nén rất nhỏ mà một miếng bằng một bữa cơm, vì nước và không khí bên trong đều hết. Một nhà văn nói bài hay cũng như bánh quy nén: bỏ hết lời thừa, phần còn lại độc giả phải ăn từ từ cùng cuộc sống của mình, ăn đến cuối sẽ thấy nhiều hơn lúc đầu."
+     "|压缩 饼干 很 小， 可是 一 块 就 能 顶 一 顿 饭， 因为 里面 的 水 和 空气 都 没有 了。 有 位 作家 说， 好 文章 也 像 压缩 饼干： 把 多余 的 话 全 去 掉， 剩 下 的， 读者 要 就 着 自己 的 生活 慢 慢 吃， 吃 到 最后， 会 比 刚 开始 更 多。|yāsuō bǐnggān hěn xiǎo, kěshì yí kuài jiù néng dǐng yí dùn fàn, yīnwèi lǐmiàn de shuǐ hé kōngqì dōu méiyǒu le. yǒu wèi zuòjiā shuō, hǎo wénzhāng yě xiàng yāsuō bǐnggān: bǎ duōyú de huà quán qù diào, shèng xià de, dúzhě yào jiùzhe zìjǐ de shēnghuó mànmàn chī, chī dào zuìhòu, huì bǐ gāng kāishǐ gèng duō.|Bánh quy nén rất nhỏ mà một miếng bằng một bữa cơm, vì nước và không khí bên trong đều hết. Một nhà văn nói bài hay cũng như bánh quy nén: bỏ hết lời thừa, phần còn lại độc giả phải ăn từ từ cùng cuộc sống của mình, ăn đến cuối sẽ thấy nhiều hơn lúc đầu."
     ],
     "qs": [
      {
       "id": "n215-4-c1",
       "q": "作家 认为 好 文章 有 什么 特点？|zuòjiā rènwéi hǎo wénzhāng yǒu shénme tèdiǎn?|Nhà văn cho rằng bài hay có đặc điểm gì?",
       "o": [
-       "没有 多余 的话|méiyǒu duōyú dehuà",
+       "没有 多余 的 话|méiyǒu duōyú de huà",
        "写 得 非常 长|xiě de fēicháng cháng",
        "容易 很 快 读 完|róngyì hěn kuài dú wán",
        "介绍 好吃 的 东西|jièshào hǎochī de dōngxi"

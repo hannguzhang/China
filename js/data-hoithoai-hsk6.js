@@ -911,7 +911,7 @@ window.DIALOGS6 = [
   "gram": [
    {
     "t": "恰恰 相反: hoàn toàn ngược lại",
-    "x": "恰恰 相反。 大 而 空 的/话 谁 都 会 说. Dùng để phản bác nhẹ một phỏng đoán."
+    "x": "恰恰 相反。 大 而 空 的 话 谁 都 会 说. Dùng để phản bác nhẹ một phỏng đoán."
    },
    {
     "t": "不 就是……吗: chẳng phải là… sao",

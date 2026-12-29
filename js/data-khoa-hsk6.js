@@ -1465,7 +1465,7 @@ Object.assign(window.KHOA, {
   "texts": [
    {
     "id": "b161-k1",
-    "t": "Lên núi nhặt củi",
+    "t": "Bố dạy tôi trồng cây",
     "hz": "爸爸教我种树",
     "lines": [
      "A|爸， 这个 洞 要 挖 多 深 啊？ 我 都 快 站 不 起来 了。|bà, zhège dòng yào wā duō shēn a? wǒ dōu kuài zhàn bu qǐlai le.|Bố ơi, cái hố này phải đào sâu bao nhiêu ạ? Con sắp không đứng dậy nổi rồi.",
@@ -6234,7 +6234,7 @@ Object.assign(window.KHOA, {
       ],
       "e": 0,
       "x": {
-       "y": "Dòng 1: 还有一个很/特别/的才能：修文具.",
+       "y": "Dòng 1: 还有一个很特别的才能：修文具.",
        "n": [
         "Bài không nói vậy.",
         "Bài không nói vậy."
@@ -6786,7 +6786,7 @@ Object.assign(window.KHOA, {
       ],
       "e": 4,
       "x": {
-       "y": "Dòng 4–5: 可以/往火上泼水吗？ — 电器着火时千万不行.",
+       "y": "Dòng 4–5: 可以往火上泼水吗？ — 电器着火时千万不行.",
        "n": [
         "Gọi điện là việc phải làm.",
         "Đó là cách dùng bình chữa cháy."
@@ -7312,7 +7312,7 @@ Object.assign(window.KHOA, {
   "texts": [
    {
     "id": "b201-k1",
-    "t": "Quả sầu riêng quê tôi",
+    "t": "Hoa quả quê tôi",
     "hz": "家乡的水果",
     "lines": [
      "A|今年 你们 村 的 水果 卖 得 怎么样？|jīnnián nǐmen cūn de shuǐguǒ mài de zěnmeyàng?|Năm nay hoa quả làng cậu bán thế nào?",
@@ -9141,7 +9141,7 @@ Object.assign(window.KHOA, {
    },
    {
     "id": "b213-k2",
-    "t": "Hàng cây thứ mười",
+    "t": "Người không chịu dừng bước",
     "hz": "不肯停下的人",
     "lines": [
      "|这 座 城市 治理 沙漠， 斗争 了 几 十 年。|zhè zuò chéngshì zhìlǐ shāmò, dòuzhēngle jǐ shí nián.|Thành phố này trị sa mạc, đấu tranh mấy chục năm.",
@@ -9364,7 +9364,7 @@ Object.assign(window.KHOA, {
   "texts": [
    {
     "id": "b215-k1",
-    "t": "Trong bếp mùa đông",
+    "t": "Tuyết tan rồi",
     "hz": "雪化了",
     "lines": [
      "A|外面 的 雪 融化 了， 路上 全 是 水， 走路 小心。|wàimiàn de xuě rónghuà le, lùshang quán shì shuǐ, zǒulù xiǎoxīn.|Ngoài kia tuyết tan rồi, đường toàn nước, đi cẩn thận.",
@@ -9511,7 +9511,7 @@ Object.assign(window.KHOA, {
   "texts": [
    {
     "id": "b216-k1",
-    "t": "Dọn tủ lạnh đón khách",
+    "t": "Tiện đường ghé qua",
     "hz": "恰好路过",
     "lines": [
      "A|恰好 路过， 给 你 带 了 点心， 刚 出 锅 的！|qiàhǎo lùguò, gěi nǐ dàile diǎnxin, gāng chū guō de!|Vừa hay đi ngang, mang cho cậu ít bánh, mới ra lò!",
@@ -9864,7 +9864,7 @@ Object.assign(window.KHOA, {
       ],
       "e": 5,
       "x": {
-       "y": "Dòng 6: 你所说的/话，其实我都听进去了.",
+       "y": "Dòng 6: 你所说的话，其实我都听进去了.",
        "n": [
         "Cậu nói đùa vậy, thật ra đều nghe.",
         "Bài không nói vậy."
@@ -9974,7 +9974,7 @@ Object.assign(window.KHOA, {
       ],
       "e": 0,
       "x": {
-       "y": "Dòng 1: 用词太口语，要改/正式一点儿.",
+       "y": "Dòng 1: 用词太口语，要改正式一点儿.",
        "n": [
         "Bài không nói vậy.",
         "Số liệu đủ để nói lên vấn đề."

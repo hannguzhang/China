@@ -26,11 +26,13 @@ A.wordInfo=info; A.KIND=KIND; A.EXT=EXT;
 /* từ của HSK 5–6 dễ bị ghép nhầm qua ranh giới hai từ (25/12/2026): 一个|人, 早晚|会, 身体|会, 赶不上|车, 存在|于, 保存|在, 再|见过面, 看来看去, 晚|点儿, 听他的|话 */
 const tachNham=(w,c,i)=>i>0&&((w==='个人'&&/[一二两三四五六七八九十百千几这那每哪半多]/.test(c[i-1]))||(w==='晚会'&&c[i-1]==='早')||(w==='体会'&&c[i-1]==='身')||(w==='上车'&&c[i-1]==='不')||(w==='在于'&&c[i-1]==='存')||(w==='存在'&&c[i-1]==='保')||(w==='为了'&&c[i-1]==='选')||(w==='上来'&&c[i-1]==='头')||(w==='得了'&&/[取赢获]/.test(c[i-1]))||(w==='大地'&&c[i-1]==='极')
   ||(w==='的话'&&c.slice(Math.max(0,i-4),i).includes('听')))||(w==='还有'&&c[i+2]==='待')||(w==='看来'&&c[i+2]==='看')||(w==='再见'&&(c[i+2]==='面'||(c[i+2]==='过'&&c[i+3]==='面')))||(w==='晚点'&&c[i+2]==='儿')||(w==='不同'&&/[我你他她]/.test(c[i+2]||''));
+/* 的话 cuối vế vẫn là "lời của ai" khi đứng sau người hoặc lời nói (29/12/2026): 他的|话, 老师的|话, 没有多余的|话; còn lại là "nếu": 下雨的话 */
+const LOI=/(?:[我你您他她们说]|老师|医生|父亲|母亲|奶奶|孩子|对方|别人|朋友|经理|说过|说出来|多余|最温暖|新年|小时|大而空)$/;
 function seg(t){
   const c=[...t],n=c.length,b=new Array(n+1).fill(null); b[0]={x:0,k:0,w:[]};
   for(let i=0;i<n;i++){if(!b[i])continue;
     for(let L=1;L<=Math.min(5,n-i);L++){const w=c.slice(i,i+L).join(''),ok=info(w); if(!ok&&L>1)continue;
-      if((w==='有的'&&c[i-1]==='所')||(w==='的话'&&i>0&&(i+L<n||c[i-1]==='说')))continue;   /* 所有|的 · 他的|话使…, 说的|话; 的话 (nếu) đứng cuối vế */
+      if((w==='有的'&&c[i-1]==='所')||(w==='的话'&&i>0&&(i+L<n||LOI.test(c.slice(0,i).join('')))))continue;   /* 所有|的 · 他的|话使…, 他的|话, 说的|话; 的话 (nếu) đứng cuối vế */
       if(tachNham(w,c,i))continue;
       const z={x:b[i].x+(ok?0:1),k:b[i].k+1,w:[...b[i].w,w]},o=b[i+L]; if(!o||z.x<o.x||(z.x===o.x&&z.k<o.k))b[i+L]=z}}
   return b[n].w;

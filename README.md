@@ -229,3 +229,4 @@ tools/kiem-tra-luyen-hsk2.js  mở mọi màn của 3 module ở khổ đang m�
 | 25/12/2026 | `?v=20261227b` | Sửa 47 chỗ nội dung HSK 4 sau khi tự soát lại: câu hỏi có hơn một đáp án, nghĩa thẻ, câu gượng, dấu "/" lộ ở bài 38 (chưa duyệt bản ngữ) |
 | 29/12/2026 | `?v=20261229e` | Phát hành HSK 5 (60 bài) và HSK 6 (69 bài); tiến độ lưu lên mây dạng nén để không vượt giới hạn Firestore (commit `d6153fb`, chưa duyệt bản ngữ) |
 | 29/12/2026 | `?v=20261229f` | Thanh trên cùng xếp hai hàng khi màn hình hẹp hơn 768 px, sửa lỗi bị cắt bên phải ở khoảng 600 px vì có sáu nút cấp |
+| 29/12/2026 | `?v=20261229g` | Tách 的 话 ("lời của ai đó") ở 37 chỗ bị dính thành 的话 ("nếu … thì") trong bài khóa, bài nghe và đề HSK 4–6; bộ tách tự động (js/explain.js) nhận ra "lời của ai" ở cuối vế; đổi 5 tiêu đề bài khóa HSK 6 cho khớp nội dung; bỏ dấu "/" lộ ra ở 10 lời giải thích HSK 5–6 |

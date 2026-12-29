@@ -173,7 +173,7 @@ Object.assign(window.KHOA, {
       "q": "老师 让 学生 把 什么 录 下来？|lǎoshī ràng xuésheng bǎ shénme lù xiàlái?|Cô bảo học sinh ghi âm cái gì?",
       "o": [
        "自己 念 的 课文|zìjǐ niàn de kèwén",
-       "老师 说 的话|lǎoshī shuō dehuà",
+       "老师 说 的 话|lǎoshī shuō de huà",
        "朋友 的 发音|péngyou de fāyīn"
       ],
       "e": 3,
@@ -246,7 +246,7 @@ Object.assign(window.KHOA, {
       "o": [
        "说 不 出来|shuō bu chūlai",
        "词汇 太 少|cíhuì tài shǎo",
-       "听 不 懂 老师 的话|tīng bu dǒng lǎoshī dehuà"
+       "听 不 懂 老师 的 话|tīng bu dǒng lǎoshī de huà"
       ],
       "e": 1,
       "x": {
@@ -5486,7 +5486,7 @@ Object.assign(window.KHOA, {
      "A|那 你 说 怎么办？|nà nǐ shuō zěnmebàn?|Vậy anh bảo làm thế nào?",
      "B|跟 他 讲 道理， 每天 只 用 半 个 小时。|gēn tā jiǎng dàolǐ, měitiān zhǐ yòng bàn ge xiǎoshí.|Nói lý lẽ với con, mỗi ngày chỉ dùng nửa tiếng.",
      "A|不管 怎样 说， 还是 要 看 着 他。|bùguǎn zěnyàng shuō, háishi yào kànzhe tā.|Nói gì thì nói, vẫn phải để mắt đến nó.",
-     "B|好， 听 你 的。 我 来 劝 他， 他 最 听 我 的话。|hǎo, tīng nǐ de. wǒ lái quàn tā, tā zuì tīng wǒ dehuà.|Được, nghe em. Để anh khuyên con, nó nghe anh nhất."
+     "B|好， 听 你 的。 我 来 劝 他， 他 最 听 我 的 话。|hǎo, tīng nǐ de. wǒ lái quàn tā, tā zuì tīng wǒ de huà.|Được, nghe em. Để anh khuyên con, nó nghe anh nhất."
     ],
     "qs": [
      {
@@ -7694,7 +7694,7 @@ Object.assign(window.KHOA, {
      "A|那 就 随意 一点儿， 在家 休息， 别 喝 咖啡， 那 东西 刺激 胃。|nà jiù suíyì yìdiǎnr, zàijiā xiūxi, bié hē kāfēi, nà dōngxi cìjī wèi.|Thế thì cứ tùy ý, ở nhà nghỉ, đừng uống cà phê, thứ đó kích thích dạ dày.",
      "B|你 说 得 对。 身体 弱 了， 什么 也 做 不 了。|nǐ shuō de duì. shēntǐ ruò le, shénme yě zuò bu liǎo.|Cậu nói đúng. Người yếu đi thì chẳng làm được gì.",
      "A|幸福 不 在于 有 多少 钱， 而 在于 心 安。|xìngfú bú zàiyú yǒu duōshao qián, ér zàiyú xīn ān.|Hạnh phúc không nằm ở chỗ có bao nhiêu tiền, mà ở chỗ lòng yên.",
-     "B|这 简直 是 我 听 过 最 温暖 的话！|zhè jiǎnzhí shì wǒ tīngguo zuì wēnnuǎn dehuà!|Đây quả thực là câu ấm lòng nhất tớ từng nghe!"
+     "B|这 简直 是 我 听 过 最 温暖 的 话！|zhè jiǎnzhí shì wǒ tīngguo zuì wēnnuǎn de huà!|Đây quả thực là câu ấm lòng nhất tớ từng nghe!"
     ],
     "qs": [
      {
@@ -7909,7 +7909,7 @@ Object.assign(window.KHOA, {
      "|可是 老师 看 了 以后 说， 很 多 地方 不符， 需要 修改。|kěshì lǎoshī kànle yǐhòu shuō, hěn duō dìfang bùfú, xūyào xiūgǎi.|Nhưng thầy xem xong nói nhiều chỗ không khớp, cần sửa.",
      "|我 觉得 自己 写 得 很 丑， 差点儿 不 想 参加 了。|wǒ juéde zìjǐ xiě de hěn chǒu, chàdiǎnr bù xiǎng cānjiā le.|Tôi thấy mình viết xấu quá, suýt nữa không muốn tham gia.",
      "|老师 说： 谁 都 有 缺点， 改正 了 就 好， 别 轻易 放弃。|lǎoshī shuō: shéi dōu yǒu quēdiǎn, gǎizhèngle jiù hǎo, bié qīngyì fàngqì.|Thầy nói: Ai cũng có khuyết điểm, sửa là được, đừng dễ dàng bỏ cuộc.",
-     "|他 教 我 调整 顺序， 补充 了 一些 例子， 还 把 两 句 反 的话 改 了 过来。|tā jiāo wǒ tiáozhěng shùnxù, bǔchōngle yìxiē lìzi, hái bǎ liǎng jù fǎn dehuà gǎile guòlái.|Thầy dạy tôi điều chỉnh thứ tự, bổ sung vài ví dụ, còn sửa lại hai câu bị ngược.",
+     "|他 教 我 调整 顺序， 补充 了 一些 例子， 还 把 两 句 反 的 话 改 了 过来。|tā jiāo wǒ tiáozhěng shùnxù, bǔchōngle yìxiē lìzi, hái bǎ liǎng jù fǎn de huà gǎile guòlái.|Thầy dạy tôi điều chỉnh thứ tự, bổ sung vài ví dụ, còn sửa lại hai câu bị ngược.",
      "|那 天 外面 下 大 雨， 教室 漏 水， 我们 难以 安静 地 工作。|nà tiān wàimiàn xià dà yǔ, jiàoshì lòu shuǐ, wǒmen nányǐ ānjìng de gōngzuò.|Hôm ấy ngoài trời mưa to, lớp học dột, chúng tôi khó mà yên tĩnh làm việc.",
      "|但 我 没有 过于 担心， 因为 他 一直 在 旁边。|dàn wǒ méiyǒu guòyú dānxīn, yīnwèi tā yìzhí zài pángbiān.|Nhưng tôi không quá lo lắng, vì thầy luôn ở bên cạnh.",
      "|不幸 的 是， 交 的 时间 过 了， 我 的 第 一 次 报名 无效。|búxìng de shì, jiāo de shíjiān guò le, wǒ de dì yī cì bàomíng wúxiào.|Không may là hết hạn nộp, lần đăng ký đầu của tôi không có hiệu lực.",

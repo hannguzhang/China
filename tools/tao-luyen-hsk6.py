@@ -36,12 +36,12 @@ def cach(t, cho):
         ra = []
         for x in re.split(r'([，。？！、：]+)', m.group(0)):
             if not re.search(HAN, x): ra.append(x); continue
-            w = bk.tach(x.replace(' ', ''), 69)
+            w = [bk.tach(y, 69) for y in x.replace(' ', '').split('/')]; w = None if None in w else sum(w, [])   # dấu / là chỗ cần cắt: 的/话
             if w: w = [[c, '', ''] for c in w]; bk.tach_lai(w); w = [c[0] for c in w]   # 三个人 → 三 个 人
             if w is None: loi.append('%s: chữ chưa học trong lời giải thích "%s"' % (cho, x)); w = [x]
             ra.append(' '.join(w))
         return re.sub(r'([，。？！、：])(?=%s)' % HAN, r'\1 ', ''.join(ra))
-    return re.sub(r'%s(?:[㐀-鿿，。？！、： ]*%s)?' % (HAN, HAN), f, t)
+    return re.sub(r'%s(?:[㐀-鿿，。？！、： /]*%s)?' % (HAN, HAN), f, t)
 def doc():
     phan, D, R, SH, x = '', [], [], [], None
     for so, l in enumerate(open(NGUON, encoding='utf-8').read().splitlines(), 1):

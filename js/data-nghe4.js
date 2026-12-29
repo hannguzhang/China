@@ -16881,7 +16881,7 @@ window.NGHE4 = {
       "o": [
        "不 怕 说 不 会|bú pà shuō bú huì",
        "什么 都 会|shénme dōu huì",
-       "不 听 别人 的话|bù tīng biéren dehuà",
+       "不 听 别人 的 话|bù tīng biéren de huà",
        "总是 笑|zǒngshì xiào"
       ],
       "e": 0,
@@ -17988,7 +17988,7 @@ window.NGHE4 = {
     "id": "n73-5",
     "d": "cau",
     "lines": [
-     "|什么 是 幸福？ 我 母亲 说， 一 家人 健康， 每天 能 坐 在 一起 吃 晚饭， 就是 幸福。 以前 我 不 懂， 离开 家乡 工作 以后， 我 才 明白 她 的话。 现在 无论 多 忙， 每 个 月 我 都 要 回家 一 次。|shénme shì xìngfú? wǒ mǔqīn shuō, yì jiārén jiànkāng, měitiān néng zuò zài yìqǐ chī wǎnfàn, jiùshì xìngfú. yǐqián wǒ bù dǒng, líkāi jiāxiāng gōngzuò yǐhòu, wǒ cái míngbai tā dehuà. xiànzài wúlùn duō máng, měi ge yuè wǒ dōu yào huíjiā yí cì.|Hạnh phúc là gì? Mẹ tôi nói, cả nhà khỏe mạnh, ngày nào cũng ngồi ăn tối cùng nhau là hạnh phúc. Trước đây tôi không hiểu, rời quê đi làm rồi tôi mới hiểu lời bà. Bây giờ dù bận đến đâu, mỗi tháng tôi đều về nhà một lần."
+     "|什么 是 幸福？ 我 母亲 说， 一 家人 健康， 每天 能 坐 在 一起 吃 晚饭， 就是 幸福。 以前 我 不 懂， 离开 家乡 工作 以后， 我 才 明白 她 的 话。 现在 无论 多 忙， 每 个 月 我 都 要 回家 一 次。|shénme shì xìngfú? wǒ mǔqīn shuō, yì jiārén jiànkāng, měitiān néng zuò zài yìqǐ chī wǎnfàn, jiùshì xìngfú. yǐqián wǒ bù dǒng, líkāi jiāxiāng gōngzuò yǐhòu, wǒ cái míngbai tā de huà. xiànzài wúlùn duō máng, měi ge yuè wǒ dōu yào huíjiā yí cì.|Hạnh phúc là gì? Mẹ tôi nói, cả nhà khỏe mạnh, ngày nào cũng ngồi ăn tối cùng nhau là hạnh phúc. Trước đây tôi không hiểu, rời quê đi làm rồi tôi mới hiểu lời bà. Bây giờ dù bận đến đâu, mỗi tháng tôi đều về nhà một lần."
     ],
     "qs": [
      {

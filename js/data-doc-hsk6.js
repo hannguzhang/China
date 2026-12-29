@@ -761,7 +761,7 @@ window.READINGS6 = [
      7,
      8
     ],
-    "x": "未必 适合 每 一 个/人: ai tỉnh táo buổi tối thì làm buổi tối."
+    "x": "未必 适合 每 一 个 人: ai tỉnh táo buổi tối thì làm buổi tối."
    },
    {
     "k": "dien",
@@ -1421,7 +1421,7 @@ window.READINGS6 = [
     "e": [
      2
     ],
-    "x": "写 得 真 好， 不过， 这 不 像 你 说 的/话."
+    "x": "写 得 真 好， 不过， 这 不 像 你 说 的 话."
    },
    {
     "k": "mc",
@@ -1443,7 +1443,7 @@ window.READINGS6 = [
     "e": [
      4
     ],
-    "x": "拿 起 了 很 久 没有/用 过 的 钢笔."
+    "x": "拿 起 了 很 久 没有 用 过 的 钢笔."
    },
    {
     "k": "dien",
@@ -1540,7 +1540,7 @@ window.READINGS6 = [
     "e": [
      8
     ],
-    "x": "没有 一 个/人 抱怨: không ai phàn nàn."
+    "x": "没有 一 个 人 抱怨: không ai phàn nàn."
    },
    {
     "k": "dien",

@@ -197,7 +197,7 @@ Object.assign(window.NGHE4, {
     "id": "n92-3",
     "d": "cau",
     "lines": [
-     "|学 词汇 的 时候， 只 记住 意思 是 不够 的， 还 要 知道 它 的 用法。 最好 把 一 个 词 放 进 句子 里， 用 自己 的话 说 一 遍， 这样 才 能 真正 掌握 它。|xué cíhuì de shíhou, zhǐ jìzhù yìsi shì búgòu de, hái yào zhīdào tā de yòngfǎ. zuìhǎo bǎ yí ge cí fàng jìn jùzi li, yòng zìjǐ dehuà shuō yí biàn, zhèyàng cái néng zhēnzhèng zhǎngwò tā.|Khi học từ vựng, chỉ nhớ nghĩa là không đủ, còn phải biết cách dùng. Tốt nhất đặt từ vào câu, nói lại bằng lời của mình, như vậy mới thật sự nắm được."
+     "|学 词汇 的 时候， 只 记住 意思 是 不够 的， 还 要 知道 它 的 用法。 最好 把 一 个 词 放 进 句子 里， 用 自己 的 话 说 一 遍， 这样 才 能 真正 掌握 它。|xué cíhuì de shíhou, zhǐ jìzhù yìsi shì búgòu de, hái yào zhīdào tā de yòngfǎ. zuìhǎo bǎ yí ge cí fàng jìn jùzi li, yòng zìjǐ de huà shuō yí biàn, zhèyàng cái néng zhēnzhèng zhǎngwò tā.|Khi học từ vựng, chỉ nhớ nghĩa là không đủ, còn phải biết cách dùng. Tốt nhất đặt từ vào câu, nói lại bằng lời của mình, như vậy mới thật sự nắm được."
     ],
     "qs": [
      {
@@ -2751,7 +2751,7 @@ Object.assign(window.NGHE4, {
     "qs": [
      {
       "id": "n112-4-c1",
-      "q": "教练 的话 是 什么 意思？|jiàoliàn dehuà shì shénme yìsi?|Câu nói của huấn luyện viên có nghĩa gì?",
+      "q": "教练 的 话 是 什么 意思？|jiàoliàn de huà shì shénme yìsi?|Câu nói của huấn luyện viên có nghĩa gì?",
       "o": [
        "要 比 以前 的 自己 更 好|yào bǐ yǐqián de zìjǐ gèng hǎo",
        "要 打败 别人|yào dǎbài biéren",
@@ -4956,7 +4956,7 @@ Object.assign(window.NGHE4, {
      "A|这 届 大会 规模 真 大， 来 了 多少 客人？|zhè jiè dàhuì guīmó zhēn dà, láile duōshao kèrén?|Đại hội khóa này quy mô lớn thật, bao nhiêu khách đến?",
      "B|中外 客人 一共 三 千 多， 光 接待 组 就 有 两 百 人。|zhōngwài kèrén yígòng sān qiān duō, guāng jiēdài zǔ jiù yǒu liǎng bǎi rén.|Khách trong và ngoài nước hơn ba nghìn, riêng tổ tiếp đón đã hai trăm người.",
      "A|你 在 接待 组 做 什么？|nǐ zài jiēdài zǔ zuò shénme?|Cậu làm gì ở tổ tiếp đón?",
-     "B|我 负责 翻译， 一 天 要 说 八 个 小时 的话。|wǒ fùzé fānyì, yì tiān yào shuō bā ge xiǎoshí dehuà.|Mình phụ trách phiên dịch, mỗi ngày nói tám tiếng."
+     "B|我 负责 翻译， 一 天 要 说 八 个 小时 的 话。|wǒ fùzé fānyì, yì tiān yào shuō bā ge xiǎoshí de huà.|Mình phụ trách phiên dịch, mỗi ngày nói tám tiếng."
     ],
     "qs": [
      {
@@ -6153,7 +6153,7 @@ Object.assign(window.NGHE4, {
     "qs": [
      {
       "id": "n139-4-c1",
-      "q": "伙伴 的话 是 什么 意思？|huǒbàn dehuà shì shénme yìsi?|Câu nói của người bạn có nghĩa gì?",
+      "q": "伙伴 的 话 是 什么 意思？|huǒbàn de huà shì shénme yìsi?|Câu nói của người bạn có nghĩa gì?",
       "o": [
        "可以 请 别人 帮忙|kěyǐ qǐng biéren bāngmáng",
        "什么 事 都 要 靠 自己|shénme shì dōu yào kào zìjǐ",
@@ -7137,7 +7137,7 @@ Object.assign(window.NGHE4, {
        "做 坏 的 菜|zuò huài de cài",
        "客人 的 名字|kèrén de míngzi",
        "每天 的 收入|měitiān de shōurù",
-       "老师 说 的话|lǎoshī shuō dehuà"
+       "老师 说 的 话|lǎoshī shuō de huà"
       ],
       "e": 0,
       "x": {
@@ -7413,7 +7413,7 @@ Object.assign(window.NGHE4, {
     "qs": [
      {
       "id": "n149-4-c1",
-      "q": "照片 旁边 的话 是 谁 说 的？|zhàopiàn pángbiān dehuà shì shéi shuō de?|Câu bên cạnh ảnh do ai nói?",
+      "q": "照片 旁边 的 话 是 谁 说 的？|zhàopiàn pángbiān de huà shì shéi shuō de?|Câu bên cạnh ảnh do ai nói?",
       "o": [
        "照片 里 的 人|zhàopiàn li de rén",
        "拍照 的 人|pāizhào de rén",

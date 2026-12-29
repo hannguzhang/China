@@ -136,7 +136,7 @@ window.SHADOW6 = [
    10,
    11
   ],
-  "tip": "元宵 节 yuánxiāo jié. 恰恰 相反 đọc liền bốn âm, nhấn vào 恰恰. 大 而 空 的话: ngắt nhẹ trước 谁 都 会 说."
+  "tip": "元宵 节 yuánxiāo jié. 恰恰 相反 đọc liền bốn âm, nhấn vào 恰恰. 大 而 空 的 话: ngắt nhẹ trước 谁 都 会 说."
  },
  {
   "id": "h6sd-09",
