@@ -1,17 +1,17 @@
-/* ================= Luyện riêng HSK 2, HSK 3 và HSK 4: Hội thoại · Đọc hiểu · Shadowing =================
-   Chỉ chạy khi đang học HSK 2, HSK 3 hoặc HSK 4: các trang #hoithoai, #dochieu, #shadow chuyển sang đây; HSK 1 giữ nguyên module cũ.
+/* ================= Luyện riêng HSK 2 đến HSK 6: Hội thoại · Đọc hiểu · Shadowing =================
+   Chỉ chạy khi đang học HSK 2 đến HSK 6: các trang #hoithoai, #dochieu, #shadow chuyển sang đây; HSK 1 giữ nguyên module cũ.
    Dữ liệu HSK 2: data-hoithoai-hsk2.js, data-doc-hsk2.js, data-shadow-hsk2.js; HSK 3: data-hoithoai-hsk3.js, data-doc-hsk3.js,
-   data-shadow-hsk3.js; HSK 4: ba file cùng tên -hsk4 (tự soạn, CHƯA CÓ NGƯỜI BẢN NGỮ DUYỆT). Trang của HSK 3 và HSK 4 chỉ mở khi đã có dữ liệu.
-   Tiến độ: S.best / S.done với mã bài 'h2hk-…', 'h2doc-…', 'h2sd-…' (HSK 3: 'h3hk-…', 'h3doc-…', 'h3sd-…'; HSK 4: 'h4hk-…', 'h4doc-…', 'h4sd-…'). Firebase đã gộp
+   data-shadow-hsk3.js; HSK 4, HSK 5, HSK 6: ba file cùng tên -hsk4, -hsk5, -hsk6 (tự soạn, CHƯA CÓ NGƯỜI BẢN NGỮ DUYỆT). Trang của HSK 3 đến HSK 6 chỉ mở khi đã có dữ liệu.
+   Tiến độ: S.best / S.done với mã bài 'h2hk-…', 'h2doc-…', 'h2sd-…' (HSK 3: 'h3hk-…', 'h3doc-…', 'h3sd-…'; HSK 4: 'h4hk-…', 'h4doc-…', 'h4sd-…'; HSK 5: 'h5hk-…', 'h5doc-…', 'h5sd-…'; HSK 6: 'h6hk-…', 'h6doc-…', 'h6sd-…'). Firebase đã gộp
    hai bảng này theo giá trị lớn nhất, nên không đổi cấu trúc dữ liệu và không bắt buộc đăng nhập.
-   Bài đang học, tùy chọn hiển thị, từ đánh dấu: S.h2l, dùng chung cho các cấp; bài đang học của HSK 3 lưu ở khóa hk3, doc3, sd3, dg3, của HSK 4 ở hk4, doc4, sd4, dg4.
+   Bài đang học, tùy chọn hiển thị, từ đánh dấu: S.h2l, dùng chung cho các cấp; bài đang học của HSK 3 lưu ở khóa hk3, doc3, sd3, dg3, của HSK 4 ở hk4, doc4, sd4, dg4, của HSK 5 ở hk5, doc5, sd5, dg5, của HSK 6 ở hk6, doc6, sd6, dg6.
    Nhận diện giọng nói chỉ so CHỮ trình duyệt nghe được với câu mẫu (speech.js). KHÔNG chấm phát âm hay thanh điệu.
    Bản ghi âm tự nghe lại chỉ ở trong trang, không lưu, không gửi đi. */
 (function(){
 const A=window.App; if(!A)return;
 const {S,save,$,$$,esc,ICON,speak,shuffle}=A;
 const coBai=k=>(window[k]||[]).length>0;
-for(const [trang,ten] of [['hoithoai','DIALOGS'],['dochieu','READINGS'],['shadow','SHADOW']])A.levelOnly(trang,[1,2].concat([3,4].filter(n=>coBai(ten+n))));
+for(const [trang,ten] of [['hoithoai','DIALOGS'],['dochieu','READINGS'],['shadow','SHADOW']])A.levelOnly(trang,[1,2].concat([3,4,5,6].filter(n=>coBai(ten+n))));
 
 /* một bộ module cho mỗi cấp. LV: cấp; K: hậu tố khóa bài đang học trong S.h2l ('' cho HSK 2); NCH: độ dài bài đọc */
 function make(LV,D0,R0,G,SH0,NCH){
@@ -428,9 +428,11 @@ return {hkHome,docHome,sdHome,data:{DL,RL,SL,st}};
 const M2=make(2,window.DIALOGS2||[],window.READINGS2||[],window.DOC2_GROUPS||[],window.SHADOW2||[],'80–150');
 const M3=make(3,window.DIALOGS3||[],window.READINGS3||[],window.DOC3_GROUPS||[],window.SHADOW3||[],'120–220');
 const M4=make(4,window.DIALOGS4||[],window.READINGS4||[],window.DOC4_GROUPS||[],window.SHADOW4||[],'160–280');
-const cur=()=>A.LEVEL===4?M4:A.LEVEL===3?M3:M2;
+const M5=make(5,window.DIALOGS5||[],window.READINGS5||[],window.DOC5_GROUPS||[],window.SHADOW5||[],'200–340');
+const M6=make(6,window.DIALOGS6||[],window.READINGS6||[],window.DOC6_GROUPS||[],window.SHADOW6||[],'250–320');
+const cur=()=>A.LEVEL===6?M6:A.LEVEL===5?M5:A.LEVEL===4?M4:A.LEVEL===3?M3:M2;
 A.hk2=root=>{A.setMain(root);cur().hkHome(root)};
 A.doc2=root=>{A.setMain(root);cur().docHome(root)};
 A.sd2=root=>{A.setMain(root);cur().sdHome(root)};
-A.luyen2=M2.data; A.luyen3=M3.data; A.luyen4=M4.data;
+A.luyen2=M2.data; A.luyen3=M3.data; A.luyen4=M4.data; A.luyen5=M5.data; A.luyen6=M6.data;
 })();

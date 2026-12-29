@@ -1,10 +1,10 @@
 # Hán Ngữ 3.0 Luyện Tập
 
-Web tự học tiếng Trung cho người mới bắt đầu, bốn cấp **HSK 1**, **HSK 2**, **HSK 3** và **HSK 4** theo đề cương thi HSK mới 《中文水平考试 HSK 考试大纲》 (中外语言交流合作中心, phát hành 11/2025, áp dụng 07/2026). Thẻ HSK 1 gốc soạn từ danh sách cấp 1 của tiêu chuẩn GF0025-2021. GF0025-2021 là bộ tham chiếu khác, không thay cho đề cương thi.
+Web tự học tiếng Trung cho người mới bắt đầu, sáu cấp **HSK 1** đến **HSK 6** theo đề cương thi HSK mới 《中文水平考试 HSK 考试大纲》 (中外语言交流合作中心, phát hành 11/2025, áp dụng 07/2026). Thẻ HSK 1 gốc soạn từ danh sách cấp 1 của tiêu chuẩn GF0025-2021. GF0025-2021 là bộ tham chiếu khác, không thay cho đề cương thi.
 
 **Mở web:** https://hannguzhang.github.io/China/
 
-## Số liệu (đếm lại 16/12/2026, HSK 4 đếm 25/12/2026, bằng script từ file dữ liệu, không nhập tay)
+## Số liệu (đếm lại 16/12/2026, HSK 4, 5, 6 đếm 25/12/2026, bằng script từ file dữ liệu, không nhập tay)
 
 Từ vựng HSK 1 chia thành ba nhóm loại trừ nhau, gắn ở `js/curriculum.js` từ `js/data-cap30.js`. Bảng từng thẻ: `../docs/HSK1-300-TU-DOI-CHIEU.csv`, tạo bằng `tools/tao-doi-chieu-300.py`.
 
@@ -15,27 +15,27 @@ Từ vựng HSK 1 chia thành ba nhóm loại trừ nhau, gắn ở `js/curricul
 | Từ mở rộng (`w.moRong`) | 237 | Thẻ GF0025-2021 ngoài HSK 1 của đề cương: 178 thẻ đề cương xếp HSK 2–5, 59 thẻ không có mục riêng |
 | **Tổng thẻ học HSK 1** | **540** | 506 thẻ GF0025-2021 + 34 thẻ thêm ngày 04/12/2026 |
 
-| Nội dung | HSK 1 | HSK 2 | HSK 3 | HSK 4 |
-|---|---:|---:|---:|---:|
-| Bài học | 22 (bài 1–22) | 10 (bài 23–32) | 18 (bài 33–50, hiển thị Bài 1–18) | 40 (bài 51–90, hiển thị Bài 1–40) |
-| Thẻ từ vựng **mới** của cấp | 540 | 104 | 448 | 968 |
-| Mục từ thi của đề cương ở cấp này | 300 (300 thẻ) | 200 | 500 | 1000 |
-| … mục có thẻ mới ở chính cấp này | 300 | 104 | 416 | 968 thẻ mới |
-| … mục kế thừa thẻ của cấp trước (ôn lại) | — | 96 (thẻ HSK 1 có sẵn) | 84 (80 thẻ HSK 1 + 4 thẻ HSK 2) | phần còn lại: có thẻ cũ, hoặc thêm nghĩa vào 8 thẻ cũ |
-| Thẻ ngoài từ thi của cấp | 3 bổ trợ + 237 mở rộng | 0 | 32 (29 theo giáo trình 新HSK教程3 + 3 theo đề cương ngữ pháp) | 0 |
-| Câu mẫu | 511 | 110 | 452 | 962 |
-| Bài khóa | 98 | 30 | 54 | 80 |
-| Câu hỏi bài khóa | 365 | 90 | 162 | 240 |
-| Thẻ ngữ pháp | 56 (53 theo đề cương + 3 mở rộng theo giáo trình) | 35 (33 theo đề cương + 2 mở rộng theo giáo trình) | 82 (phủ 91/91 dòng ngữ pháp HSK 3 của đề cương) | 121 (156 mục đề cương, 80/80 điểm Hương Phạm) |
-| Đọc hiểu | 15 đoạn, 51 câu hỏi | 20 bài, 120 câu hỏi (6 câu/bài, có dòng làm bằng chứng) | 20 bài, 120 câu hỏi | 20 bài, 120 câu hỏi |
-| Hội thoại | 10 tình huống | 15 hội thoại, 105 bài luyện (7 bài/hội thoại), đóng vai theo từng nhân vật | 15 hội thoại, 105 bài luyện | 15 hội thoại, 105 bài luyện |
-| Shadowing | dùng chung bộ câu HSK 1 | 20 bộ câu lấy từ hội thoại và bài đọc HSK 2 | 20 bộ câu lấy từ hội thoại và bài đọc HSK 3 | 20 bộ câu lấy từ hội thoại và bài đọc HSK 4 |
-| Nghe cấp 4 (dạng câu đề thi) | 208 câu (bài 1–3: 6 câu, bài 4–22: 10 câu) | 100 câu (bài 23–32), đọc câu hỏi thành tiếng | 180 câu (bài 33–50) | 240 câu (bài 51–90), 4 đáp án |
-| Kiểm tra tổng hợp | đề 40 câu (nghe 20, đọc 20) | đề mô phỏng 60 câu (nghe 25, đọc 25, viết 10) | đề mô phỏng 70 câu (nghe 30, đọc 30, viết 10; thang 65 điểm, mốc 39 do web đặt) | đề mô phỏng 70 câu (nghe 32, đọc 32, viết 6; máy chấm 64 câu, mốc 39 do web đặt) |
-| Bài tập tổng hợp | — | — | — | 15 bộ, 180 câu có giải thích, theo tài liệu cô Trần Mỹ Hạnh |
+| Nội dung | HSK 1 | HSK 2 | HSK 3 | HSK 4 | HSK 5 | HSK 6 |
+|---|---:|---:|---:|---:|---:|---:|
+| Bài học | 22 (bài 1–22) | 10 (bài 23–32) | 18 (bài 33–50, hiển thị Bài 1–18) | 40 (bài 51–90, hiển thị Bài 1–40) | 60 (bài 91–150, hiển thị Bài 1–60) | 69 (bài 151–219, hiển thị Bài 1–69) |
+| Thẻ từ vựng **mới** của cấp | 540 | 104 | 448 | 968 | 1575 | 1773 |
+| Mục từ thi của đề cương ở cấp này | 300 (300 thẻ) | 200 | 500 | 1000 | 1600 | 1800 |
+| … mục có thẻ mới ở chính cấp này | 300 | 104 | 416 | 968 thẻ mới | 1575 thẻ mới | 1773 thẻ mới |
+| … mục kế thừa thẻ của cấp trước (ôn lại) | — | 96 (thẻ HSK 1 có sẵn) | 84 (80 thẻ HSK 1 + 4 thẻ HSK 2) | phần còn lại: có thẻ cũ, hoặc thêm nghĩa vào 8 thẻ cũ | phần còn lại: có thẻ cũ, hoặc thêm nghĩa vào thẻ cũ | phần còn lại: có thẻ cũ, hoặc thêm nghĩa vào thẻ cũ |
+| Thẻ ngoài từ thi của cấp | 3 bổ trợ + 237 mở rộng | 0 | 32 (29 theo giáo trình 新HSK教程3 + 3 theo đề cương ngữ pháp) | 0 | 0 | 0 |
+| Câu mẫu | 511 | 110 | 452 | 962 | 1571 | 1772 |
+| Bài khóa | 98 | 30 | 54 | 80 | 120 | 138 |
+| Câu hỏi bài khóa | 365 | 90 | 162 | 240 | 360 | 414 |
+| Thẻ ngữ pháp | 56 (53 theo đề cương + 3 mở rộng theo giáo trình) | 35 (33 theo đề cương + 2 mở rộng theo giáo trình) | 82 (phủ 91/91 dòng ngữ pháp HSK 3 của đề cương) | 121 (156 mục đề cương, 80/80 điểm Hương Phạm) | 99 (127 mục tách từ tài liệu cô Trần Mỹ Hạnh) | 73 (81 mục, cùng nguồn) |
+| Đọc hiểu | 15 đoạn, 51 câu hỏi | 20 bài, 120 câu hỏi (6 câu/bài, có dòng làm bằng chứng) | 20 bài, 120 câu hỏi | 20 bài, 120 câu hỏi | 20 bài, 120 câu hỏi | 20 bài, 120 câu hỏi |
+| Hội thoại | 10 tình huống | 15 hội thoại, 105 bài luyện (7 bài/hội thoại), đóng vai theo từng nhân vật | 15 hội thoại, 105 bài luyện | 15 hội thoại, 105 bài luyện | 15 hội thoại, 105 bài luyện | 15 hội thoại, 105 bài luyện |
+| Shadowing | dùng chung bộ câu HSK 1 | 20 bộ câu lấy từ hội thoại và bài đọc HSK 2 | 20 bộ câu lấy từ hội thoại và bài đọc HSK 3 | 20 bộ câu lấy từ hội thoại và bài đọc HSK 4 | 20 bộ câu lấy từ hội thoại và bài đọc HSK 5 | 20 bộ câu lấy từ hội thoại và bài đọc HSK 6 |
+| Nghe cấp 4 (dạng câu đề thi) | 208 câu (bài 1–3: 6 câu, bài 4–22: 10 câu) | 100 câu (bài 23–32), đọc câu hỏi thành tiếng | 180 câu (bài 33–50) | 240 câu (bài 51–90), 4 đáp án | 240 câu (bài 91–150), 4 đáp án | 276 câu (bài 151–219), 4 đáp án |
+| Kiểm tra tổng hợp | đề 40 câu (nghe 20, đọc 20) | đề mô phỏng 60 câu (nghe 25, đọc 25, viết 10) | đề mô phỏng 70 câu (nghe 30, đọc 30, viết 10; thang 65 điểm, mốc 39 do web đặt) | đề mô phỏng 70 câu (nghe 32, đọc 32, viết 6; máy chấm 64 câu, mốc 39 do web đặt) | đề mô phỏng 72 câu (nghe 35, đọc 35, viết 2; máy chấm 70 câu, mốc 42 do web đặt) | đề mô phỏng 82 câu (nghe 40, đọc 40, viết 2; máy chấm 80 câu, mốc 48 do web đặt) |
+| Bài tập tổng hợp | — | — | — | 15 bộ, 180 câu có giải thích, theo tài liệu cô Trần Mỹ Hạnh | 17 bộ, 200 câu, cùng nguồn | 18 bộ, 220 câu, cùng nguồn |
 
 **Cách đếm, không cộng trùng giữa các cấp:**
-- Mỗi thẻ thuộc đúng một cấp (cấp nó được dạy lần đầu). Tổng thẻ học của cả chương trình là **2.060 thẻ** (540 + 104 + 448 + 968); `tools/kiem-tra-cau-mau.py` đếm độc lập ra cùng số này. Thẻ "ôn lại" ở HSK 2, HSK 3 là thẻ cũ được nhắc lại, không tạo thẻ mới và không tính lần hai.
+- Mỗi thẻ thuộc đúng một cấp (cấp nó được dạy lần đầu). Tổng thẻ học của cả chương trình là **5.408 thẻ** (540 + 104 + 448 + 968 + 1575 + 1773); `tools/kiem-tra-cau-mau.py` đếm độc lập ra cùng số này. Thẻ "ôn lại" ở HSK 2, HSK 3 là thẻ cũ được nhắc lại, không tạo thẻ mới và không tính lần hai.
 - Mục từ thi của đề cương tính theo cấp của đề cương: HSK 1 có 300 mục, HSK 2 có 200 mục, HSK 3 có 500 mục, cộng lại 1.000 mục thi cấp 1–3, mỗi mục chỉ thuộc một cấp. Cả 1.000 mục đều có thẻ trên web (thẻ mới ở cấp đó hoặc thẻ của cấp trước). Ở HSK 3, 7 mục được phủ bằng cách thêm nghĩa vào thẻ cũ (长 只 还 会 得 地 过去).
 - Không có con số "tổng từ" nào khác. Riêng HSK 1–3: 1.092 là số thẻ, 1.000 là số mục thi; hai số này không trừ cho nhau được, vì một mặt có thẻ không ứng với mục thi cấp 1–3 nào (3 thẻ bổ trợ, phần thẻ mở rộng HSK 1 thuộc cấp 4–6 hoặc không có mục riêng, 32 thẻ ngoài từ thi HSK 3), mặt khác có mục thi dùng chung thẻ của cấp trước hoặc được phủ bằng nghĩa thêm vào thẻ cũ.
 
@@ -43,10 +43,12 @@ Từ vựng HSK 1 chia thành ba nhóm loại trừ nhau, gắn ở `js/curricul
 
 **HSK 4** (25/12/2026). 1000 từ, nghĩa, từ loại và 180 câu bài tập theo tài liệu của cô Trần Mỹ Hạnh (meidaychinese.com); bài chia theo chủ đề. **Câu mẫu, bài khóa, bài nghe, đề thi, hội thoại, bài đọc do web soạn, chưa có người bản ngữ duyệt.** Ghi âm từ HSK 4 chưa có người nghe duyệt, chưa thử trên iPhone thật. Báo cáo: `../docs/BAO-CAO-HSK4-*.md` (tổng kết kiểm thử ở `BAO-CAO-HSK4-BUOC-8.md`).
 
+**HSK 5 và HSK 6** (25/12/2026). Danh sách từ, nghĩa, từ loại, phần lớn điểm ngữ pháp và 200 + 220 câu bài tập theo tài liệu của cô Trần Mỹ Hạnh (meidaychinese.com); bài chia theo chủ đề. **Câu mẫu, bài khóa, bài nghe, đề thi, hội thoại, bài đọc do web soạn, chưa có người bản ngữ duyệt.** Ghi âm từ chưa có người nghe duyệt, chưa thử trên iPhone thật. Báo cáo: `../docs/BAO-CAO-HSK5-*.md`, `../docs/BAO-CAO-HSK6-*.md`.
+
 Nguồn số liệu: `tools/kiem-tra-cap30.py`, `kiem-tra-cau-mau.py`, `kiem-tra-bai-khoa.py`, `kiem-tra-ngu-phap.py`, `kiem-tra-luyen-hsk2.py`, `kiem-tra-nghe-cap4.py` và đếm trực tiếp `js/data-read.js`, `js/data-extra.js`. Trên giao diện, mọi con số từ thi / bổ trợ / mở rộng lấy từ cùng một chỗ (`App.CURRICULUM.stats()`, `App.isThi`, `App.unitCap`).
 
 **Mức hoàn thiện:**
-- **Có trong mã nguồn và đã kiểm thử tự động:** mọi số liệu ở trên; phân loại 300 / 3 / 237; luồng học theo bài, SRS, đồng bộ (mô phỏng, cả ba cấp); đổi cấp HSK 1 ↔ 2 ↔ 3; đề luyện HSK 1, HSK 2 và HSK 3.
+- **Có trong mã nguồn và đã kiểm thử tự động:** mọi số liệu ở trên; phân loại 300 / 3 / 237; luồng học theo bài, SRS, đồng bộ (mô phỏng, cả sáu cấp); đổi cấp HSK 1 ↔ 2 ↔ 3; đề luyện HSK 1, HSK 2 và HSK 3.
 - **Đã kiểm thử với Firebase thật:** đồng bộ hai máy HSK 1 + HSK 2 (bước 7, 08/12/2026). Đồng bộ có HSK 3 mới kiểm bằng mô phỏng (`tools/kiem-tra-dong-bo-hsk3.js`), chưa thử hai máy thật.
 - **3 module luyện HSK 2** (Hội thoại, Đọc hiểu, Shadowing; `js/luyen-hsk2.js`): deploy commit `00bc610` (?v=20261224c). Kiểm định 09/12/2026 (`../docs/BAO-CAO-QA-3-MODULE-HSK2.md`): kiểm dữ liệu tự động, làm hết mọi bài trên trình duyệt, 5 khổ màn hình **giả lập** (375×667, 375×812, 390×844, 430×932, 1280×800). **Chưa thử trên iPhone thật**: âm thanh, micro, ghi âm trên Safari iOS còn chờ người dùng thử theo danh sách trong báo cáo.
 - **Đã deploy lên GitHub Pages:** bản phát hành HSK 2 (commit `7a12b9d`, 08/12/2026). Bản sửa phân loại 300 từ thi / 3 bổ trợ / 237 mở rộng (`../docs/BAO-CAO-FIX-HSK1-300-TU.md`) deploy ngày 08/12/2026. Bản gần nhất trước đợt QA 10/12: commit `dbce8ba` (nghe cấp 4 HSK 2). Lịch sử thay đổi: mục **Lịch sử** cuối file.
@@ -65,7 +67,7 @@ Nguồn số liệu: `tools/kiem-tra-cap30.py`, `kiem-tra-cau-mau.py`, `kiem-tra
 | Học theo bài | 22 bài, mỗi bài là một hành trình: học từng từ (nghe, ví dụ, ghi âm, kiểm tra thanh điệu) → bài khóa và kiểm tra ngắn → ngữ pháp từng điểm → luyện tập tùy chọn (6 trò chơi, nghe 4 cấp, nói, kiểm tra cuối bài) → tổng kết. Lưu vị trí đang dở, bắt buộc: từ vựng, bài khóa, ngữ pháp (bỏ qua được) |
 | Học tự do | HSK 1: 540 thẻ chia 22 bài (hư từ cơ bản ở bài 1–3, động từ và từ chức năng hay dùng như 去 来 想 喜欢 会 能 được dạy sớm ở bài 4–12), 511 câu mẫu chỉ dùng từ đã học, từ nào cũng có câu ví dụ; thẻ từ có pinyin tô màu thanh điệu, flashcard ôn tập cách quãng (SRS: 4 mức Quên/Khó/Tốt/Rất dễ, hàng đợi từ quá hạn → đến hạn → từ mới, mặc định 10 từ mới/ngày), 3 game (Ghép cặp, Thử thách tốc độ, Bắt thanh điệu) và 3 bài luyện nghe |
 | Bài khóa | Bài khóa tự soạn (số hiện tại ở bảng Số liệu), hội thoại và đoạn văn, bài nào cũng có ít nhất 1 đoạn văn, chỉ dùng từ đã học, mọi từ mới của bài đều có trong bài khóa, kèm từ mới, ngữ pháp, đóng vai và câu hỏi; nằm trong tab Bài khóa của Học từ vựng |
-| Gõ từ theo nghĩa | Menu Luyện, dùng thẻ của cấp đang học (HSK 1 đến HSK 4). Nhìn nghĩa tiếng Việt và gợi ý pinyin (chữ cái đầu mỗi âm tiết, vd `l__ s__`), gõ chữ Hán (hoặc chọn 1 trong 4 khi máy chưa có bàn phím tiếng Trung) và gõ pinyin; pinyin không dấu, có dấu hay số thanh đều được, ü gõ v. Chọn bài, 10 / 20 / cả phạm vi. Điểm, chuỗi đúng, thưởng khi gõ đúng thanh điệu. Từ sai vào danh sách “Từ cần ôn” (`S.gotu.sai`) đến khi làm đúng ngay; từ đã học làm sai vào hàng ôn SRS như các trò chơi khác. Thay cho game Mưa từ vựng (đã gỡ ngày 10/12/2026; kỷ lục cũ `S.best['rain-*']` vẫn giữ trong dữ liệu). Dùng thẻ từ của web; cách chơi lấy ý tưởng từ một bảng tự kiểm tra từ vựng dạng Excel, không dùng nội dung của bảng đó |
+| Gõ từ theo nghĩa | Menu Luyện, dùng thẻ của cấp đang học (HSK 1 đến HSK 6). Nhìn nghĩa tiếng Việt và gợi ý pinyin (chữ cái đầu mỗi âm tiết, vd `l__ s__`), gõ chữ Hán (hoặc chọn 1 trong 4 khi máy chưa có bàn phím tiếng Trung) và gõ pinyin; pinyin không dấu, có dấu hay số thanh đều được, ü gõ v. Chọn bài, 10 / 20 / cả phạm vi. Điểm, chuỗi đúng, thưởng khi gõ đúng thanh điệu. Từ sai vào danh sách “Từ cần ôn” (`S.gotu.sai`) đến khi làm đúng ngay; từ đã học làm sai vào hàng ôn SRS như các trò chơi khác. Thay cho game Mưa từ vựng (đã gỡ ngày 10/12/2026; kỷ lục cũ `S.best['rain-*']` vẫn giữ trong dữ liệu). Dùng thẻ từ của web; cách chơi lấy ý tưởng từ một bảng tự kiểm tra từ vựng dạng Excel, không dùng nội dung của bảng đó |
 | Luyện viết | Xem thứ tự nét và tự viết trên ô Mễ tự cách, báo nét sai (dùng thư viện Hanzi Writer) |
 | Pinyin | Thanh điệu, 23 thanh mẫu, 36 vận mẫu có âm thanh; luyện nghe thanh điệu và cặp âm dễ nhầm |
 | Luyện nói | Đọc to câu/từ: hiện câu trình duyệt nhận diện được, từ nào chưa nhận diện và *độ khớp nhận diện văn bản (tham khảo)*, không phải điểm phát âm. Luyện phát âm thanh 1–4, cặp âm dễ nhầm, biến điệu (thanh 3, 不, 一) bằng ghi âm tự nghe lại (không lưu, không gửi đi) |
@@ -78,14 +80,14 @@ Nguồn số liệu: `tools/kiem-tra-cap30.py`, `kiem-tra-cau-mau.py`, `kiem-tra
 | Sơ đồ từ ghép | Chữ Hán có mặt trong từ 4 từ trở lên, kèm bài điền chữ còn thiếu |
 | Bộ thủ | 214 bộ thủ lọc theo số nét, ví dụ chữ HSK 1, trò chơi đoán nghĩa |
 | Shadowing | Nghe từng câu rồi nói đuổi theo: nhại theo có ngắt chờ, lặp câu, nghe chay, chấm độ khớp |
-| Luyện HSK 2, HSK 3 và HSK 4 (menu Luyện khi chọn cấp đó; số bài ở bảng Số liệu) | **Hội thoại** 15 bài: nghe cả bài hoặc từng câu, 3 tốc độ, bật/tắt pinyin và nghĩa, chạm từ xem nghĩa, 7 bài luyện, đóng vai từng nhân vật (nói theo lượt, % là độ khớp văn bản). **Đọc hiểu** 20 bài: đọc, nghe, đánh dấu từ mới, 6 câu hỏi có giải thích và tô dòng bằng chứng. **Shadowing** 20 bộ: nghe → nghe chậm đọc theo → ghi âm → nghe lại bản của mình và mẫu → làm lại; mẹo ngắt hơi, biến điệu, thanh nhẹ. Điểm lưu ở `S.best`, tùy chọn và vị trí ở `S.h2l`, đồng bộ cùng tiến độ |
-| Kiểm tra tổng hợp | HSK 1: đề luyện tập nội bộ 40 câu nghe + đọc, 30 phút; ô "Chỉ từ thi HSK 1" thì câu hỏi từ vựng chỉ dùng 300 từ thi, câu ví dụ có thể có 3 từ bổ trợ. HSK 2: đề mô phỏng 60 câu. HSK 3 và HSK 4: đề mô phỏng 70 câu. Chấm điểm và xem lại câu sai (không phải đề thi HSK chính thức) |
+| Luyện HSK 2 đến HSK 6 (menu Luyện khi chọn cấp đó; số bài ở bảng Số liệu) | **Hội thoại** 15 bài: nghe cả bài hoặc từng câu, 3 tốc độ, bật/tắt pinyin và nghĩa, chạm từ xem nghĩa, 7 bài luyện, đóng vai từng nhân vật (nói theo lượt, % là độ khớp văn bản). **Đọc hiểu** 20 bài: đọc, nghe, đánh dấu từ mới, 6 câu hỏi có giải thích và tô dòng bằng chứng. **Shadowing** 20 bộ: nghe → nghe chậm đọc theo → ghi âm → nghe lại bản của mình và mẫu → làm lại; mẹo ngắt hơi, biến điệu, thanh nhẹ. Điểm lưu ở `S.best`, tùy chọn và vị trí ở `S.h2l`, đồng bộ cùng tiến độ |
+| Kiểm tra tổng hợp | HSK 1: đề luyện tập nội bộ 40 câu nghe + đọc, 30 phút; ô "Chỉ từ thi HSK 1" thì câu hỏi từ vựng chỉ dùng 300 từ thi, câu ví dụ có thể có 3 từ bổ trợ. HSK 2: đề mô phỏng 60 câu. HSK 3 và HSK 4: đề mô phỏng 70 câu. HSK 5: 72 câu. HSK 6: 82 câu. Chấm điểm và xem lại câu sai (không phải đề thi HSK chính thức) |
 | Lịch sử | Lịch học, phút học, nhật ký, sao lưu/khôi phục, đồng bộ giữa máy tính và điện thoại (Firebase) |
 
 ## Ghi chú
 
 - **Luồng học theo bài** (`js/lesson*.js`): `S.lesson[n]` chỉ giữ vị trí và từ đã xem / đã đánh dấu; hoàn thành đọc từ `S.done`, mức nhớ chỉ ở `S.review`. "Đã nhớ" với từ mới là một lần ôn mức Khó (hỏi lại ngày mai), ở chế độ Tự kiểm tra là mức Tốt (3 ngày); từ đang ôn chưa đến hạn giữ lịch. "Cần ôn lại": từ mới vào học lại sau 10 phút, từ đang ôn vào hàng ôn. Chỉ xem thẻ thì không đổi gì. Không đổi `schemaVersion`; máy cũ thiếu `S.lesson` vẫn chạy. Phần chưa đến lượt mở được sau khi xác nhận bỏ qua (`S.skipSteps`, ghi “Đã bỏ qua”). Hai máy đánh dấu cùng một từ: lấy lần đánh dấu mới hơn của chính từ đó.
-- **Đồng bộ** (`js/sync.js`): mỗi lần gửi là một giao dịch Firestore đọc bản trên mây, gộp rồi mới ghi, nên hai máy cùng mở không ghi đè nhau. Ngoại tuyến thì dữ liệu nằm ở máy, có mạng lại sẽ gộp. Luyện HSK 2 (`S.h2l`, từ 09/12/2026): câu shadowing đã luyện và từ đánh dấu ở hai máy được hợp lại, lần học gần nhất lấy mốc mới hơn, tùy chọn (tốc độ, pinyin, nghĩa) theo máy đang dùng; điểm ở `S.best` lấy giá trị lớn nhất. Chỉ kiểm thử bằng mô phỏng (`tools/kiem-tra-tien-do.js`), chưa thử lại với Firebase thật. Gõ từ theo nghĩa (`S.gotu`, từ 10/12/2026): mỗi từ trong “Từ cần ôn” giữ lần sai và lần đúng mới nhất của hai máy; chế độ và số từ theo máy đang dùng (cũng chỉ thử bằng mô phỏng).
+- **Đồng bộ** (`js/sync.js`): mỗi lần gửi là một giao dịch Firestore đọc bản trên mây, gộp rồi mới ghi, nên hai máy cùng mở không ghi đè nhau. Ngoại tuyến thì dữ liệu nằm ở máy, có mạng lại sẽ gộp. Luyện HSK 2 (`S.h2l`, từ 09/12/2026): câu shadowing đã luyện và từ đánh dấu ở hai máy được hợp lại, lần học gần nhất lấy mốc mới hơn, tùy chọn (tốc độ, pinyin, nghĩa) theo máy đang dùng; điểm ở `S.best` lấy giá trị lớn nhất. Chỉ kiểm thử bằng mô phỏng (`tools/kiem-tra-tien-do.js`), chưa thử lại với Firebase thật. Gõ từ theo nghĩa (`S.gotu`, từ 10/12/2026): mỗi từ trong “Từ cần ôn” giữ lần sai và lần đúng mới nhất của hai máy; chế độ và số từ theo máy đang dùng (cũng chỉ thử bằng mô phỏng). Từ 29/12/2026 tiến độ trên mây được **nén** vào trường `z` để không vượt giới hạn của Firestore (1 MiB và 40.000 mục chỉ mục mỗi tài liệu); tiến độ còn nhỏ thì ghi kèm `state` dạng cũ. Bản nén đọc không được thì báo lỗi, không ghi đè. Đã thử bằng mô phỏng (`tools/kiem-tra-dong-bo-nen.js`) và trên Firebase thật với 5.408 từ (29/12/2026).
 - **Âm thanh:** từ một âm tiết dùng ghi âm người thật, từ nhiều âm tiết dùng giọng máy đọc cả từ (không ghép từng âm).
 
 - **So cao độ** (`js/pitch.js`): ở Luyện nói (từ 1–2 âm tiết, Thanh 1–4, Cặp âm, Biến điệu), web đo cao độ giọng đọc ngay trên máy, vẽ chồng lên đường của ghi âm người thật và báo giống thanh nào. Không cần tài khoản hay khóa, âm thanh không lưu và không gửi đi. Cần hiệu chỉnh giọng một lần trên mỗi máy (đọc mā má mǎ mà; hai con số ở localStorage `hanngu30-giong`). Chỉ chấm thanh điệu, không chấm phụ âm, nguyên âm, thanh nhẹ hay cả câu. Kiểm chứng khi làm (12/2026): mô hình học từ giọng máy nhận đúng thanh 359/408 (88%) ghi âm người thật, báo lệch nhầm 5,6%; thử chéo trên giọng chưa học: báo nhầm 2,5% và bắt được 91% thanh sai với âm đơn, khoảng 5–6% và 89% với từ hai chữ. Chưa thử với giọng người học thật.
@@ -133,6 +135,7 @@ tools/kiem-tra-hoi-quy.js  so chữ hiển thị của 46 trang HSK 1 và số l
 tools/kiem-tra-cap-do.js   kiểm tra chuyển cấp HSK 1 / HSK 2, cần bản sao thử có data-hsk2.js (chỉ ở 127.0.0.1:8769)
 tools/kiem-tra-hoi-quy-hsk2.js  như kiem-tra-hoi-quy.js nhưng cho HSK 2 (trang phải ở HSK 2; bản chuẩn ở khóa riêng; chỉ ở 127.0.0.1:8768)
 tools/kiem-tra-cap3.js     kiểm tra khung cấp 3, cần bản sao thử có js/data-hsk3.js, trang ở HSK 3 (chỉ ở 127.0.0.1:8769)
+tools/kiem-tra-dong-bo-hsk5.js  mô phỏng đồng bộ hai máy với HSK 1 đến HSK 5 (osascript -l JavaScript tools/kiem-tra-dong-bo-hsk5.js)
 tools/kiem-tra-dong-bo-hsk4.js  mô phỏng đồng bộ với HSK 1 đến HSK 4 (osascript -l JavaScript tools/kiem-tra-dong-bo-hsk4.js)
 tools/kiem-tra-dong-bo-hsk3.js  mô phỏng đồng bộ hai máy với HSK 1 + 2 + 3, máy chạy bản cũ lấy code ở ../China-repo nếu có (osascript -l JavaScript tools/kiem-tra-dong-bo-hsk3.js)
 js/data-hsk4.js    HSK 4: 968 thẻ, 40 bài (51–90); tạo bằng tools/tao-hsk4.py từ ../docs/HSK4-NGUON-THE.txt, không sửa tay
@@ -142,6 +145,12 @@ js/data-exam-hsk4.js, js/exam-hsk4.js  đề mô phỏng dạng HSK 4 (70 câu) 
 js/data-hoithoai-hsk4.js, js/data-doc-hsk4.js, js/data-shadow-hsk4.js  15 hội thoại (h4hk-), 20 bài đọc (h4doc-), 20 bộ shadowing (h4sd-); tạo bằng tools/tao-luyen-hsk4.py từ ../docs/HSK4-NGUON-LUYEN.txt
 tools/tao-bai-khoa-hsk4.py, tao-nghe4-hsk4.py  ghi phần HSK 4 vào js/data-khoa.js, js/data-nghe4.js từ ../docs/HSK4-NGUON-BAI-KHOA.txt, HSK4-NGUON-NGHE4.txt
 tools/kiem-tra-cap4.js, kiem-tra-bai-khoa-hsk4.js, kiem-tra-bai-tap-hsk4.js, kiem-tra-de-hsk4.py  kiểm tra HSK 4 (các file .js chạy trên trang ở HSK 4, chỉ ở 127.0.0.1:8769)
+js/data-hsk5.js, js/data-hsk6.js    HSK 5: 1575 thẻ, 60 bài (91–150); HSK 6: 1773 thẻ, 69 bài (151–219); tạo bằng tools/tao-hsk5.py, tao-hsk6.py từ ../docs/HSK5-NGUON-THE.txt, HSK6-NGUON-THE.txt, không sửa tay
+js/data-khoa-hsk5.js, data-gram-, data-baitap-, data-nghe4-, data-exam-, data-hoithoai-, data-doc-, data-shadow- (đuôi hsk5, hsk6)  bài khóa, ngữ pháp, bài tập, bài nghe, đề thi, ba phần luyện; mỗi file có một công cụ tools/tao-*-hsk5.py / -hsk6.py và một file nguồn ../docs/HSK5-NGUON-*.txt / HSK6-NGUON-*.txt
+js/exam-hsk5.js, js/exam-hsk6.js  trang Kiểm tra ở HSK 5 và HSK 6; trang #baitap của HSK 4, 5, 6 dùng chung js/baitap-hsk4.js
+tools/kiem-tra-cap5.js, kiem-tra-cap6.js, kiem-tra-bai-khoa-hsk5.js / -hsk6.js, kiem-tra-bai-tap-hsk5.js / -hsk6.js, kiem-tra-nghe-de-hsk5.js / -hsk6.js, kiem-tra-de-hsk5.py / -hsk6.py  kiểm tra HSK 5, HSK 6
+tools/kiem-tra-dong-bo-hsk6.js  mô phỏng đồng bộ hai máy với HSK 1 đến HSK 6 (osascript -l JavaScript tools/kiem-tra-dong-bo-hsk6.js)
+tools/ra-cach-doc.py  liệt kê các cặp chữ đứng liền nhau có hơn một cách đọc, để người soát xem từng cặp (python3 tools/ra-cach-doc.py js/data-khoa-hsk6.js …)
 js/data-hsk3.js    HSK 3: 448 thẻ, 18 bài (33–50); tạo bằng tools/tao-hsk3.py, không sửa tay
 js/data-gram-hsk3.js  thẻ ngữ pháp HSK 3 (lv:3) và bảng GRAM_DC3
 js/data-exam-hsk3.js, js/exam-hsk3.js  đề mô phỏng dạng HSK 3 (70 câu) và trang Kiểm tra ở HSK 3
@@ -151,6 +160,7 @@ js/exam-hsk2.js        trang Kiểm tra ở HSK 2: đề mô phỏng 60 câu (ng
 tools/kiem-tra-de-hsk2.py  kiểm tra dữ liệu đề HSK 2: từ vựng thi HSK 1–2, 书写字, định dạng (python3 tools/kiem-tra-de-hsk2.py)
 tools/kiem-tra-de-hsk2.js  kiểm tra đề HSK 2 trên trình duyệt, trang ở HSK 2 (chỉ ở 127.0.0.1:8769): await kiemTraDeHsk2()
 tools/kiem-tra-dong-bo-hsk2.js  mô phỏng đồng bộ hai máy với dữ liệu HSK 1 + HSK 2, cả máy chạy bản cũ (osascript -l JavaScript tools/kiem-tra-dong-bo-hsk2.js, hoặc node)
+tools/kiem-tra-dong-bo-nen.js   lưu tiến độ dạng nén, Firebase giả có đúng giới hạn 1 MiB và 40.000 mục (osascript -l JavaScript tools/kiem-tra-dong-bo-nen.js)
 tools/kiem-tra-hai-cap.js  mở mọi trang, 10 bài HSK 2 và các bài luyện tập ở cấp và khổ màn hình đang mở; báo lỗi JS, trang trống, tràn ngang (chỉ ở 127.0.0.1:8769): await kiemTraHaiCap()
 tools/quan-ly-hinh/        công cụ tìm, duyệt, lưu ảnh từ vựng (chạy trên máy)
 tools/kiem-tra-ghi-am.py   kiểm kê mọi từ HSK 1 và HSK 2 theo file thật: định dạng, giải mã, thời lượng, âm lượng, mapping

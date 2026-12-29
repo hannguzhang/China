@@ -10,7 +10,7 @@ const GAMES=[['match','配对','Ghép cặp','Nối chữ Hán với nghĩa ti�
 const LIS=[['lword','Cấp 1','Nghe và chọn từ','Nghe một từ, chọn chữ Hán.'],['lsent','Cấp 2','Nghe và chọn nghĩa','Nghe một câu, chọn nghĩa tiếng Việt.'],['lfill','Cấp 3','Nghe và điền từ','Nghe câu, chọn từ còn thiếu.'],['lcomp','Cấp 4','Nghe và hiểu','Nghe bài khóa, trả lời câu hỏi.']];
 /* bài đã có bộ câu nghe dạng đề HSK 1 (js/data-nghe4.js): cấp 4 dùng bộ đó, bài chưa có bộ này vẫn nghe bài khóa như cũ */
 const N4=n=>!!(window.NGHE4&&window.NGHE4[n]);
-const lisDesc=(k,c,n)=>k==='lcomp'&&N4(n)?(n>50?'Hội thoại hai hoặc bốn lượt và đoạn ngắn như đề HSK 4, nghe câu hỏi rồi chọn 1 trong 4.':n>32?'Hội thoại hai hoặc bốn lượt và đoạn ngắn như đề HSK 3, nghe câu hỏi rồi chọn.':n>22?'Câu ngắn, hội thoại hai lượt như đề HSK 2, nghe câu hỏi rồi chọn.':'Câu ngắn, hội thoại hai lượt như đề HSK 1, trả lời câu hỏi.'):c;
+const lisDesc=(k,c,n)=>k==='lcomp'&&N4(n)?(n>90?'Hội thoại bốn lượt và đoạn ngắn, nghe câu hỏi rồi chọn 1 trong 4.':n>50?'Hội thoại hai hoặc bốn lượt và đoạn ngắn như đề HSK 4, nghe câu hỏi rồi chọn 1 trong 4.':n>32?'Hội thoại hai hoặc bốn lượt và đoạn ngắn như đề HSK 3, nghe câu hỏi rồi chọn.':n>22?'Câu ngắn, hội thoại hai lượt như đề HSK 2, nghe câu hỏi rồi chọn.':'Câu ngắn, hội thoại hai lượt như đề HSK 1, trả lời câu hỏi.'):c;
 /* bài chưa có bài khóa (HSK 4 đang soạn): bỏ nghe cấp 4, nói một đoạn bài khóa và câu hỏi đọc, các phần khác vẫn chạy */
 const coKhoa=n=>A.khoa.has(n), LISn=n=>LIS.filter(([k])=>k!=='lcomp'||N4(n)||coKhoa(n)), SPKn=n=>SPK.filter(([k])=>k!=='khoa'||coKhoa(n));
 const SPK=[['word','Từ vựng của bài'],['sent','Câu ví dụ'],['khoa','Một đoạn bài khóa']];

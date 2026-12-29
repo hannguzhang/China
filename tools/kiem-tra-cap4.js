@@ -3,7 +3,7 @@
      await fetch('tools/kiem-tra-cap4.js').then(r=>r.text()).then(eval); await kiemTraCap4()
    Chỉ đổi bài, tab đang mở của địa chỉ thử rồi đặt lại như cũ. */
 (function(){
-if(location.host!=='127.0.0.1:8769')throw new Error('Chỉ chạy ở 127.0.0.1:8769 (bản sao thử).');
+if(!/^127\.0\.0\.1:876[89]$/.test(location.host))throw new Error('Chỉ chạy ở 127.0.0.1:8768 hoặc 8769 (bản sao thử).');
 const W=ms=>new Promise(r=>setTimeout(r,ms)),$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 window.kiemTraCap4=async()=>{
   const A=window.App,S=A.S,out=[];let bad=0;
@@ -20,7 +20,7 @@ window.kiemTraCap4=async()=>{
     ok('UNITS, ALLWORDS chỉ có HSK 4',A.UNITS.length===u4.length&&A.ALLWORDS.every(w=>w.L===4));
     const chu=A.ALL_UNITS.flatMap(u=>u.words).map(w=>w.h);
     ok('không thẻ nào trùng chữ giữa các cấp',new Set(chu).size===chu.length);
-    ok('nút chọn cấp có 4 nút, HSK 4 đang bật',$$('#lvsw [data-lv]').length===4&&!!$('#lvsw [data-lv="4"].on'));
+    ok('nút chọn cấp đủ các cấp, HSK 4 đang bật',$$('#lvsw [data-lv]').length===[1,2,3,4,5,6].filter(l=>A.hasLevel(l)).length&&!!$('#lvsw [data-lv="4"].on'));
     ok('chương trình HSK 4, 1000 từ thi',A.CURRICULUM.CURRENT==='GF0025-2021-L4'&&A.soTuThi===1000,A.CURRICULUM.CURRENT+' '+A.soTuThi);
     ok('hàng đợi ôn chỉ có từ HSK 4',A.srs.queue('all').items.every(x=>x.w.L===4));
     const routes=[...new Set($$('#nav a[data-r]').map(a=>a.dataset.r))],tran=[];

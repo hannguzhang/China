@@ -32,6 +32,16 @@ core4 = {}
 if (js / 'data-hsk4.js').exists():
     for u in re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`', rd('data-hsk4.js'), re.S):
         for l in u.strip().splitlines(): core4[l.split('|')[0]] = l.split('|')
+# HSK 5 (25/12/2026): như HSK 4, chỉ so pinyin
+core5 = {}
+if (js / 'data-hsk5.js').exists():
+    for u in re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`', rd('data-hsk5.js'), re.S):
+        for l in u.strip().splitlines(): core5[l.split('|')[0]] = l.split('|')
+# HSK 6 (25/12/2026): như HSK 5
+core6 = {}
+if (js / 'data-hsk6.js').exists():
+    for u in re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`', rd('data-hsk6.js'), re.S):
+        for l in u.strip().splitlines(): core6[l.split('|')[0]] = l.split('|')
 ext_src = rd('data-mo-rong.js')
 block = lambda n: re.search(n + r' = `\n(.*?)`', ext_src, re.S).group(1).strip().splitlines()
 err, ext = [], {}
@@ -47,6 +57,10 @@ for l in block('EXT_WORDS'):
         err.append('pinyin từ mở rộng %s (%s) khác thẻ HSK 3 (%s)' % (c[0], c[1], core3[c[0]][1]))
     if c[0] in core4 and c[1].replace(' ', '') != core4[c[0]][1].replace(' ', ''):
         err.append('pinyin từ mở rộng %s (%s) khác thẻ HSK 4 (%s)' % (c[0], c[1], core4[c[0]][1]))
+    if c[0] in core5 and c[1].replace(' ', '') != core5[c[0]][1].replace(' ', ''):
+        err.append('pinyin từ mở rộng %s (%s) khác thẻ HSK 5 (%s)' % (c[0], c[1], core5[c[0]][1]))
+    if c[0] in core6 and c[1].replace(' ', '') != core6[c[0]][1].replace(' ', ''):
+        err.append('pinyin từ mở rộng %s (%s) khác thẻ HSK 6 (%s)' % (c[0], c[1], core6[c[0]][1]))
     ext[c[0]] = c
 for l in block('WORD_NOTES'):
     if l.split('|')[0] not in core: err.append('ghi chú cho từ không phải thẻ học: ' + l.split('|')[0])
@@ -113,8 +127,37 @@ if bt4:
     bt4 = '\n'.join(json.dumps({k: v for k, v in json.loads(l.rstrip(',')).items() if k != 'm'}, ensure_ascii=False) if l.startswith('{"n"') else l
                     for l in bt4[bt4.index('window.BAITAP4'):].splitlines())
     parts4['Bài tập HSK 4'] = re.sub(r'([㐀-鿿])\1([㐀-鿿])\2', lambda m: m.group(1) + m.group(2) if m.group(1) + m.group(2) in known4 else m.group(0), bt4)
-for name, txt in list(parts.items()) + list(parts2.items()) + list(parts3.items()) + list(parts4.items()):
-    kn = known4 if name in parts4 else known3 if name in parts3 else known2 if name in parts2 else known
+# HSK 5 (bước 2): như HSK 4; bài cụ thể do tools/tao-ngu-phap-hsk5.py kiểm
+known5 = known4 | set(core5)
+g5 = rd('data-gram-hsk5.js') if (js / 'data-gram-hsk5.js').exists() else ''
+if 'const C5=[' in g5: g5 = g5[g5.index('const C5=['):g5.index('/* cấp theo đề cương')]
+parts5 = {'Ngữ pháp HSK 5': g5} if g5 else {}
+# bài tập HSK 5 (bước 3): như HSK 4; lời giải thích của câu 31–40 nói về cách đọc từng chữ (似, 答, 角) nên không tách từ
+bt5 = rd('data-baitap-hsk5.js') if (js / 'data-baitap-hsk5.js').exists() else ''
+if bt5:
+    parts5['Bài tập HSK 5'] = '\n'.join(json.dumps({k: v for k, v in json.loads(l.rstrip(',')).items() if k != 'm' and not (k == 'x' and '"o":["' in l and re.match(r'\{"n":(3[1-9]|40),', l))}, ensure_ascii=False) if l.startswith('{"n"') else l
+                                        for l in bt5[bt5.index('window.BAITAP5'):].splitlines())
+# 3 module luyện HSK 5 (bước 7; kiểm tra chi tiết ở tools/kiem-tra-luyen-hsk2.py --cap 5)
+for f, n in (('data-hoithoai-hsk5.js', 'Hội thoại HSK 5'), ('data-doc-hsk5.js', 'Đọc hiểu HSK 5'), ('data-shadow-hsk5.js', 'Shadowing HSK 5')):
+    if (js / f).exists(): parts5[n] = rd(f)
+# bài khóa HSK 5, HSK 6 (bước 4): mỗi cấp một file riêng; bài cụ thể do tools/kiem-tra-bai-khoa.py kiểm
+if (js / 'data-khoa-hsk5.js').exists():
+    k5 = rd('data-khoa-hsk5.js'); parts5['Bài khóa HSK 5'] = k5[k5.index('Object.assign(window.KHOA'):]
+# HSK 6 (bước 2): như HSK 5
+known6 = known5 | set(core6)
+g6 = rd('data-gram-hsk6.js') if (js / 'data-gram-hsk6.js').exists() else ''
+if 'const C6=[' in g6: g6 = g6[g6.index('const C6=['):g6.index('/* cấp theo đề cương')]
+parts6 = {'Ngữ pháp HSK 6': g6} if g6 else {}
+# bài tập HSK 6 (bước 3): như HSK 5; lời giải thích của câu 36–45 nói về cách đọc từng chữ nên không tách từ
+bt6 = rd('data-baitap-hsk6.js') if (js / 'data-baitap-hsk6.js').exists() else ''
+if bt6:
+    bt6 = '\n'.join(json.dumps({k: v for k, v in json.loads(l.rstrip(',')).items() if k != 'm' and not (k == 'x' and re.match(r'\{"n":(3[6-9]|4[0-5]),', l))}, ensure_ascii=False) if l.startswith('{"n"') else l
+                    for l in bt6[bt6.index('window.BAITAP6'):].splitlines())
+    parts6['Bài tập HSK 6'] = re.sub(r'([㐀-鿿])\1([㐀-鿿])\2', lambda m: m.group(1) + m.group(2) if m.group(1) + m.group(2) in known6 else m.group(0), bt6)
+if (js / 'data-khoa-hsk6.js').exists():
+    k6 = rd('data-khoa-hsk6.js'); parts6['Bài khóa HSK 6'] = k6[k6.index('Object.assign(window.KHOA'):]
+for name, txt in list(parts.items()) + list(parts2.items()) + list(parts3.items()) + list(parts4.items()) + list(parts5.items()) + list(parts6.items()):
+    kn = known6 if name in parts6 else known5 if name in parts5 else known4 if name in parts4 else known3 if name in parts3 else known2 if name in parts2 else known
     for run in re.findall('[㐀-鿿][㐀-鿿 ]*', txt):
         for w, miss in seg(run.replace(' ', ''), kn):
             if miss and w != '儿': err.append(f'{name}: "{w}" chưa phân loại — {run.strip()}')

@@ -48,6 +48,65 @@ def the_hsk4():
 def muc_hsk4():
     return {r['Mục từ'] for r in csv.DictReader(open(BANG4, encoding='utf-8-sig')) if r['Trạng thái trên web'].startswith('đã có thẻ')}
 
+# HSK 5 (25/12/2026): như HSK 4. Thẻ GT3/NP3 có trong danh sách HSK 5 (mà không có ở HSK 4) được ghi cấp 5.
+HSK5 = os.path.join(WEB, 'js', 'data-hsk5.js')
+BANG5 = os.path.join(DOCS, 'HSK5-DOI-CHIEU-TU-VUNG.csv')
+THEM5 = [
+    ('白', '白', 'phó từ "uổng công" thêm vào thẻ HSK 1 白'),
+    ('背 bèi', '背', 'bèi "lưng" thêm vào thẻ HSK 4 背 bēi'),
+    ('本', '本', '"này, của mình" thêm vào thẻ HSK 1 本'),
+    ('别', '别', '"chia tay" thêm vào thẻ HSK 1 别'),
+    ('才', '才', '"tài năng" thêm vào thẻ HSK 3 才'),
+    ('当 dàng', '当', 'dàng "coi là; tưởng là" thêm vào thẻ HSK 4 当 dāng'),
+    ('倒 dǎo', '倒', 'dǎo "đổ, ngã; phá sản" thêm vào thẻ HSK 4 倒 dào'),
+    ('行 háng', '行', 'háng "hàng, dòng; ngành" thêm vào thẻ HSK 1 行 xíng'),
+    ('好 hào', '好', 'hào "thích, ham" thêm vào thẻ HSK 1 好 hǎo'),
+    ('看 kān', '看', 'kān "trông, coi giữ" thêm vào thẻ HSK 1 看 kàn'),
+    ('量 liàng', '量', 'liàng "lượng, mức" thêm vào thẻ HSK 4 量 liáng'),
+    ('面', '面', '"khuôn mặt; mì" thêm vào thẻ HSK 2 面'),
+    ('省', '省', '"tiết kiệm" thêm vào thẻ HSK 4 省'),
+    ('数 shǔ', '数', 'shǔ "đếm" thêm vào thẻ HSK 4 数 shù'),
+    ('所', '所', '"nơi, chỗ" thêm vào thẻ HSK 3 所'),
+    ('头 tou', '头', 'tou hậu tố danh từ thêm vào thẻ HSK 2 头 tóu'),
+    ('为 wéi (为……所)', '为', 'wéi "bị, được" thêm vào thẻ HSK 3 为 wèi'),
+    ('喂', '喂', '"cho ăn" thêm vào thẻ HSK 1 喂'),
+]
+def the_hsk5():
+    if not os.path.exists(HSK5): return []
+    src = open(HSK5, encoding='utf-8').read()
+    return [l.split('|')[0] for u in re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`', src, re.S) for l in u.strip().splitlines()]
+def muc_hsk5():
+    if not os.path.exists(HSK5): return set()
+    return {r['Mục từ'] for r in csv.DictReader(open(BANG5, encoding='utf-8-sig')) if r['Trạng thái trên web'].startswith('đã có thẻ')}
+
+# HSK 6 (25/12/2026): như HSK 5.
+HSK6 = os.path.join(WEB, 'js', 'data-hsk6.js')
+BANG6 = os.path.join(DOCS, 'HSK6-DOI-CHIEU-TU-VUNG.csv')
+THEM6 = [
+    ('冲 chòng', '冲', 'chòng "hướng về" thêm vào thẻ HSK 5 冲 chōng'),
+    ('待 dài', '待', 'dài "chờ; đối đãi" thêm vào thẻ HSK 4 待 dāi'),
+    ('地方 dìfāng', '地方', 'dìfāng "địa phương" thêm vào thẻ HSK 1 地方 dìfang'),
+    ('该', '该', '"này, đó" (văn viết) thêm vào thẻ HSK 3 该'),
+    ('划 huà', '划', 'huà "vạch, phân chia" thêm vào thẻ HSK 5 划 huá'),
+    ('结 jiē', '结', 'jiē "ra (quả)" thêm vào thẻ HSK 5 结 jié'),
+    ('结果 jiēguǒ', '结果', 'jiēguǒ "ra quả" thêm vào thẻ HSK 4 结果 jiéguǒ'),
+    ('落 là', '落', 'là "bỏ sót, để quên" thêm vào thẻ HSK 4 落 luò'),
+    ('扇 shàn', '扇', 'shàn "cánh (lượng từ)" thêm vào thẻ HSK 5 扇 shān'),
+    ('升', '升', '"lít" thêm vào thẻ HSK 5 升'),
+    ('所', '所', 'trợ từ 所 + động từ thêm vào thẻ HSK 3 所'),
+    ('炸 zhà', '炸', 'zhà "nổ" thêm vào thẻ HSK 5 炸 zhá'),
+    ('支', '支', '"chống đỡ, chi trả" thêm vào thẻ HSK 5 支'),
+    ('中 zhòng', '中', 'zhòng "trúng" thêm vào thẻ HSK 1 中 zhōng'),
+    ('转 zhuàn', '转', 'zhuàn "xoay vòng" thêm vào thẻ HSK 4 转 zhuǎn'),
+]
+def the_hsk6():
+    if not os.path.exists(HSK6): return []
+    src = open(HSK6, encoding='utf-8').read()
+    return [l.split('|')[0] for u in re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`', src, re.S) for l in u.strip().splitlines()]
+def muc_hsk6():
+    if not os.path.exists(HSK6): return set()
+    return {r['Mục từ'] for r in csv.DictReader(open(BANG6, encoding='utf-8-sig')) if r['Trạng thái'].startswith('đã có thẻ')}
+
 def the_hsk3():
     """(từ thi, từ theo giáo trình, từ theo đề cương ngữ pháp) của data-hsk3.js theo thứ tự; từ theo giáo trình = từ không có STT đề cương trong bảng HSK 3."""
     if not os.path.exists(HSK3): return [], [], []
@@ -123,9 +182,9 @@ def tao():
     moi2 = the_hsk2()
     dong += ['%s|2|%s|' % (h, DANG2.get(h, '')) for h in moi2]
     moi3, gt3, np3 = the_hsk3()
-    m4 = muc_hsk4(); moi4 = the_hsk4()
-    dong += ['%s|3||' % h for h in moi3] + ['%s|%d||' % (h, 4 if h in m4 else 0) for h in gt3 + np3]
-    dong += ['%s|4||' % h for h in moi4]
+    m4 = muc_hsk4(); moi4 = the_hsk4(); m5 = muc_hsk5(); moi5 = the_hsk5(); m6 = muc_hsk6(); moi6 = the_hsk6()
+    dong += ['%s|3||' % h for h in moi3] + ['%s|%d||' % (h, 4 if h in m4 else 5 if h in m5 else 6 if h in m6 else 0) for h in gt3 + np3]
+    dong += ['%s|4||' % h for h in moi4] + ['%s|5||' % h for h in moi5] + ['%s|6||' % h for h in moi6]
     t = ['%s|%s|%s' % (r['Chữ Hán'], r['Pinyin'], r['STT đề cương 2025']) for r in thieu if r['Chữ Hán'] not in co]
     so1 = sum(1 for d in dong if d.split('|')[1] == '1' and not d.split('|')[3])   # thẻ thi HSK 1, không đếm thẻ bổ trợ
     bo_tro = [d.split('|')[0] for d in dong if d.split('|')[1] == '1' and d.split('|')[3]]
@@ -147,6 +206,8 @@ def tao():
         '   NP3: thẻ HSK 3 "theo đề cương ngữ pháp" (có trong phần ngữ pháp của đề cương, ngoài 500 từ thi), cấp 0.\n'
         '   MOI4: thẻ HSK 4 mới của js/data-hsk4.js (24/12/2026), cấp 4. Thẻ GT3/NP3 có trong danh sách HSK 4 cũng ghi cấp 4.\n'
         '   THEM4: mục HSK 4 trùng chữ với thẻ cũ, phủ bằng nghĩa thêm vào thẻ cũ: mục|thẻ|ghi chú.\n'
+        '   MOI5, THEM5: như MOI4, THEM4 cho HSK 5 (js/data-hsk5.js, 25/12/2026), cấp 5.\n'
+        '   MOI6, THEM6: như trên cho HSK 6 (js/data-hsk6.js, 25/12/2026), cấp 6.\n'
         '   THIEU: từ HSK 1 của đề cương web chưa có thẻ: chữ|pinyin|STT đề cương. */\n'
         'window.CAP30 = {\n'
         '  ten: "中文水平考试 HSK 考试大纲",\n'
@@ -166,9 +227,13 @@ def tao():
         '  THEM3: `\n%s\n`,\n'
         '  MOI4: "%s",\n'
         '  THEM4: `\n%s\n`,\n'
+        '  MOI5: "%s",\n'
+        '  THEM5: `\n%s\n`,\n'
+        '  MOI6: "%s",\n'
+        '  THEM6: `\n%s\n`,\n'
         '  THIEU: `\n%s\n`\n'
         '};\n'
-    ) % (len(dong), so1, ' '.join(bo_tro), '\n'.join(dong), ' '.join(moi), ' '.join(moi2), '\n'.join('|'.join(x) for x in THEM2), ' '.join(moi3), ' '.join(gt3), ' '.join(np3), '\n'.join('|'.join(x) for x in THEM3), ' '.join(moi4), '\n'.join('|'.join(x) for x in THEM4), '\n'.join(t))
+    ) % (len(dong), so1, ' '.join(bo_tro), '\n'.join(dong), ' '.join(moi), ' '.join(moi2), '\n'.join('|'.join(x) for x in THEM2), ' '.join(moi3), ' '.join(gt3), ' '.join(np3), '\n'.join('|'.join(x) for x in THEM3), ' '.join(moi4), '\n'.join('|'.join(x) for x in THEM4), ' '.join(moi5), '\n'.join('|'.join(x) for x in THEM5), ' '.join(moi6), '\n'.join('|'.join(x) for x in THEM6), '\n'.join(t))
     return out, so1, len(t), len(dong), len(moi)
 
 if __name__ == '__main__':

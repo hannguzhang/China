@@ -110,7 +110,7 @@ window.HSK2_RAW = [
 外面|wài miàn|bên ngoài|名
 上面|shàng miàn|phía trên, bên trên|名
 下面|xià miàn|phía dưới, bên dưới|名
-面|miàn|phía, mặt (hậu tố chỉ phương hướng: 前面, 外面)|后缀
+面|miàn|phía, mặt (hậu tố chỉ phương hướng: 前面, 外面); khuôn mặt; mì|后缀
 离|lí|cách (khoảng cách)|动
 近|jìn|gần|形
 往|wǎng|về phía, hướng về|动、介
@@ -178,7 +178,7 @@ window.HSK2_RAW = [
 这 本 书 我 看 完 了。|zhè běn shū wǒ kàn wán le.|Quyển sách này tôi đọc xong rồi.
 `,"爱好 球 打 跑 上网 网上 笑"],
 ["Sức khỏe","药",`
-头|tóu|đầu|名
+头|tóu|đầu; tou: hậu tố danh từ (木头, 石头)|名
 眼睛|yǎn jing|mắt|名
 个子|gè zi|vóc dáng, chiều cao|名
 疼|téng|đau|形

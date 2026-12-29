@@ -4,7 +4,7 @@
      await kiemTraCap3()
    Test đổi dữ liệu học của địa chỉ đang mở (đặt bài, mở từng trang), nên sao lưu localStorage trước và khôi phục sau. */
 (function(){
-if(location.host!=='127.0.0.1:8769')throw new Error('Chỉ chạy ở 127.0.0.1:8769 (bản sao thử).');
+if(!/^127\.0\.0\.1:876[89]$/.test(location.host))throw new Error('Chỉ chạy ở 127.0.0.1:8768 hoặc 8769 (bản sao thử).');
 window.kiemTraCap3=async()=>{
   const A=window.App, S=A.S, out=[]; let bad=0;
   const ok=(name,c,info)=>{if(!c)bad++;out.push((c?'đạt  ':'LỖI  ')+name+(info&&!c?' · '+info:''))};
@@ -17,7 +17,7 @@ window.kiemTraCap3=async()=>{
   ok('UNITS chỉ có bài HSK 3',A.UNITS.every(u=>u.L===3)&&A.UNITS.length===u3.length);
   ok('ALLWORDS chỉ có từ HSK 3',A.ALLWORDS.every(w=>w.L===3));
   ok('KNOWN_WORDS có cả từ HSK 1, 2 (tra nghĩa khi chạm)',[1,2,3].every(L=>A.KNOWN_WORDS.some(w=>(w.L||1)===L)));
-  const NL=[1,2,3,4].filter(l=>A.hasLevel(l)).length; /* từ 24/12/2026 có thêm HSK 4 */
+  const NL=[1,2,3,4,5,6].filter(l=>A.hasLevel(l)).length; /* từ 24/12/2026 có thêm HSK 4 */
   ok('nút chọn cấp đủ '+NL+' nút',document.querySelectorAll('#lvsw [data-lv]').length===NL);
   ok('nút HSK 3 đang bật',!!document.querySelector('#lvsw [data-lv="3"].on'));
   ok('phiên bản chương trình HSK 3',A.CURRICULUM.CURRENT==='GF0025-2021-L3'&&/HSK 3/.test(A.CURRICULUM.version.name),A.CURRICULUM.CURRENT);

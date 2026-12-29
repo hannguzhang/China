@@ -66,12 +66,12 @@ function mergeState(L,R){
   o.schemaVersion=Math.max(+L.schemaVersion||1,+R.schemaVersion||1);
   if(L.srsDay||R.srsDay){const a=L.srsDay||{d:'',n:0},b=R.srsDay||{d:'',n:0};o.srsDay=a.d===b.d?{d:a.d,n:Math.max(a.n,b.n)}:(a.d>b.d?a:b)}
   if(L.sh||R.sh)o.sh={...(R.sh||{}),...(L.sh||{}),best:maxMap((L.sh||{}).best,(R.sh||{}).best)};
-  /* luyện HSK 2, HSK 3, HSK 4 (js/luyen-hsk2.js; HSK 3 dùng khóa hk3, doc3, sd3, HSK 4 dùng hk4, doc4, sd4): tùy chọn theo máy hiện tại; câu shadowing đã luyện và từ đánh dấu hợp lại;
+  /* luyện HSK 2 đến HSK 6 (js/luyen-hsk2.js; HSK 3 dùng khóa hk3, doc3, sd3, HSK 4 dùng hk4, doc4, sd4, HSK 5 dùng hk5, doc5, sd5, HSK 6 dùng hk6, doc6, sd6): tùy chọn theo máy hiện tại; câu shadowing đã luyện và từ đánh dấu hợp lại;
      lần học gần nhất lấy mốc mới hơn; bài đang học theo máy có lần học gần hơn của module đó */
   if(L.h2l||R.h2l){const a=L.h2l||{},b=R.h2l||{},ta=a.at||{},tb=b.at||{},sp={...(b.sp||{})},arr=x=>Array.isArray(x)?x:[];
     for(const [k,v] of Object.entries(a.sp||{})){const mine=arr(v);sp[k]=[...mine,...arr(sp[k]).filter(i=>!mine.includes(i))]}
     const h={...b,...a,at:maxMap(ta,tb),nw:{...(b.nw||{}),...(a.nw||{})},sp};
-    for(const k of ['hk','doc','sd','hk3','doc3','sd3','hk4','doc4','sd4'])if((+tb[k]||0)>(+ta[k]||0)&&b[k])h[k]=b[k];
+    for(const k of ['hk','doc','sd','hk3','doc3','sd3','hk4','doc4','sd4','hk5','doc5','sd5','hk6','doc6','sd6'])if((+tb[k]||0)>(+ta[k]||0)&&b[k])h[k]=b[k];
     o.h2l=h}
   /* Gõ từ theo nghĩa (js/gotu.js): chế độ theo máy hiện tại; mỗi từ giữ lần sai và lần đúng mới nhất của cả hai máy */
   if(L.gotu||R.gotu){const a=L.gotu||{},b=R.gotu||{},sai={},arr=x=>Array.isArray(x)?x:[0,0];
@@ -93,6 +93,44 @@ function mergeState(L,R){
   return o;
 }
 A.mergeState=mergeState;
+
+/* ---------- dạng nén để lưu lên mây ----------
+   Firestore giới hạn mỗi tài liệu 1 MiB và 40.000 mục chỉ mục; mỗi trường con trong state tốn 2 mục, nên khoảng 1.400 từ đã ôn là hết.
+   Vì vậy tiến độ được nén (LZW) thành một chuỗi ở trường z = "1:<số ký tự gốc>:<dữ liệu>", chỉ tính là một trường.
+   Mỗi mã 18 bit = 3 ký tự; mã dưới 65536 là chính ký tự đó, từ 65536 là cụm đã gặp. */
+const B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', MAXC=1<<18;
+function pack(s){
+  const D=new Map(), out=[], put=c=>out.push(B64[c>>12]+B64[c>>6&63]+B64[c&63]); let next=65536, w=-1;
+  for(let i=0;i<s.length;i++){
+    const c=s.charCodeAt(i); if(w<0){w=c;continue}
+    const k=w*65536+c, x=D.get(k);
+    if(x!==undefined)w=x; else{put(w); if(next<MAXC)D.set(k,next++); w=c}
+  }
+  if(w>=0)put(w);
+  return '1:'+s.length+':'+out.join('');
+}
+function unpack(z){
+  const h=/^(\d+):(\d+):/.exec(z||''); if(!h||h[1]!=='1')throw new Error('Tiến độ trên mây được lưu bằng bản web mới hơn. Hãy tải lại trang.');
+  const bad=()=>new Error('Tiến độ trên mây đọc không được. Dữ liệu trên máy này vẫn còn nguyên.');
+  const R=new Map(), D=[], out=[]; for(let i=0;i<64;i++)R.set(B64[i],i);
+  let prev=null;
+  for(let i=h[0].length;i<z.length;i+=3){
+    const c=R.get(z[i])*4096+R.get(z[i+1])*64+R.get(z[i+2]); let e;
+    if(c<65536)e=String.fromCharCode(c); else if(c-65536<D.length)e=D[c-65536]; else if(c-65536===D.length&&prev!==null)e=prev+prev[0]; else throw bad();
+    if(prev!==null&&65536+D.length<MAXC)D.push(prev+e[0]);
+    out.push(e); prev=e;
+  }
+  const s=out.join(''); if(s.length!==+h[2])throw bad();
+  return s;
+}
+/* số trường (kể cả trường cha) trong state: ước tính mục chỉ mục = 2 lần số này */
+const fields=o=>{let n=0;if(o&&typeof o==='object')for(const v of Object.values(o))n+=1+fields(v);return n};
+const OLDMAX=15000;
+/* z là bản chính. Khi còn nhỏ thì ghi kèm state dạng cũ để máy còn mở bản web cũ đọc được; bản cũ ghi đè cả tài liệu nên z và state không bao giờ lệch nhau.
+   Đọc z không được thì báo lỗi, không coi là "mây trống", để không ghi đè dữ liệu của máy khác. */
+function toCloud(m){const s=JSON.stringify(m), o={z:pack(s)}, p=JSON.parse(s);if(fields(p)<=OLDMAX&&s.length<300000)o.state=p;return o}
+function fromCloud(snap){if(!snap.exists)return null;const d=snap.data();return d.z!=null?JSON.parse(unpack(d.z)):d.state||null}
+A.syncPack=pack; A.syncUnpack=unpack;
 
 /* ---------- Firebase ---------- */
 function setStatus(st,err){SY.status=st;SY.err=err||'';renderSyncUI()}
@@ -133,7 +171,7 @@ async function pull(first){
   if(!SY.user||(A.isReplaced&&A.isReplaced()))return; lastPull=Date.now(); setStatus('syncing');
   try{
     const snap=await docRef().get();
-    const remote=snap.exists?snap.data().state:null;
+    const remote=fromCloud(snap);
     const merged=remote?mergeState(S,remote):mergeState(S,{});
     if(!merged.name&&SY.user.displayName)merged.name=SY.user.displayName.split(' ').slice(-1)[0];
     const changed=JSON.stringify(merged)!==JSON.stringify(S);
@@ -151,8 +189,8 @@ async function push(now){
     try{
       /* đọc bản trên mây, gộp rồi mới ghi, trong một giao dịch: hai máy cùng mở không ghi đè nhau */
       let at=0; const ref=docRef(), merged=await db.runTransaction(async tx=>{
-        const snap=await tx.get(ref), remote=snap.exists?snap.data().state:null, m=mergeState(S,remote||{}); at=ver;
-        tx.set(ref,{state:JSON.parse(JSON.stringify(m)),updatedAt:firebase.firestore.FieldValue.serverTimestamp(),device:(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||''});
+        const snap=await tx.get(ref), remote=fromCloud(snap), m=mergeState(S,remote||{}); at=ver;
+        tx.set(ref,{...toCloud(m),updatedAt:firebase.firestore.FieldValue.serverTimestamp(),device:(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||''});
         return m});
       /* chỉ xóa cờ khi trong lúc chờ mạng không có thay đổi mới */
       if(at===ver)dirty=0; apply(merged); SY.last=Date.now(); setStatus('ok');

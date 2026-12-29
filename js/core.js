@@ -3,12 +3,12 @@
 const W = window;
 
 /* ---------- dữ liệu ----------
-   Cấp độ: HSK1_RAW (js/data-hsk1.js), HSK2_RAW (js/data-hsk2.js), HSK3_RAW (js/data-hsk3.js) và HSK4_RAW (js/data-hsk4.js, có thể chưa có). Số bài n đánh TOÀN CỤC:
-   HSK 1 là bài 1–22, HSK 2 nối tiếp từ 23, HSK 3 nối tiếp sau bài cuối của HSK 2 (33–50), HSK 4 từ 51. Mọi khóa tiến độ (S.lesson[n], khoa-n, final-n…) nhờ vậy không trùng giữa hai cấp
+   Cấp độ: HSK1_RAW (js/data-hsk1.js), HSK2_RAW (js/data-hsk2.js), HSK3_RAW (js/data-hsk3.js) , HSK4_RAW (js/data-hsk4.js), HSK5_RAW (js/data-hsk5.js) và HSK6_RAW (js/data-hsk6.js, có thể chưa có). Số bài n đánh TOÀN CỤC:
+   HSK 1 là bài 1–22, HSK 2 nối tiếp từ 23, HSK 3 nối tiếp sau bài cuối của HSK 2 (33–50), HSK 4 là 51–90, HSK 5 là 91–150, HSK 6 từ 151. Mọi khóa tiến độ (S.lesson[n], khoa-n, final-n…) nhờ vậy không trùng giữa hai cấp
    và không phải đổi tên khóa cũ. Mỗi bài có thêm k (số thứ tự trong cấp, hiển thị "Bài k") và L (cấp).
    UNITS / ALLWORDS / ALLSENTS: chỉ cấp đang học (S.level) — các mô-đun cũ dùng như trước, ở HSK 1 chạy y hệt.
    ALL_UNITS / ALL_WORDS: mọi cấp (SRS, kiểm tra dữ liệu). KNOWN_WORDS / KNOWN_SENTS: các cấp đến cấp đang học (tra nghĩa khi chạm từ). */
-const LEVELS=[{L:1,name:'HSK 1',raw:W.HSK1_RAW||[]},{L:2,name:'HSK 2',raw:W.HSK2_RAW||[]},{L:3,name:'HSK 3',raw:W.HSK3_RAW||[]},{L:4,name:'HSK 4',raw:W.HSK4_RAW||[]}];
+const LEVELS=[{L:1,name:'HSK 1',raw:W.HSK1_RAW||[]},{L:2,name:'HSK 2',raw:W.HSK2_RAW||[]},{L:3,name:'HSK 3',raw:W.HSK3_RAW||[]},{L:4,name:'HSK 4',raw:W.HSK4_RAW||[]},{L:5,name:'HSK 5',raw:W.HSK5_RAW||[]},{L:6,name:'HSK 6',raw:W.HSK6_RAW||[]}];
 let unitOff=0;
 const ALL_UNITS=LEVELS.flatMap(lv=>{const us=lv.raw.map((r,i)=>mkUnit(r,unitOff+i+1,lv.L,i+1));unitOff+=us.length;return us});
 function mkUnit(r,n,L,k){
@@ -464,8 +464,8 @@ const ROUTES={}, NAVG=[
   {g:'luyen',l:'Luyện',s:'Luyện',ic:'练',items:[['gotu','Gõ từ theo nghĩa'],['viet','Luyện viết'],['noi','Luyện nói'],['shadow','Shadowing'],['hoithoai','Hội thoại'],['quiz','Mini quiz'],['dochieu','Đọc hiểu'],['chinhta','Chép chính tả'],['sodo','Sơ đồ từ ghép']]},
   {g:'tra',l:'Tra cứu & kiểm tra',s:'Tra cứu',ic:'查',items:[['tukho','Kho từ'],['bothu','Bộ thủ'],['thi','Kiểm tra']]},
   {g:'tiendo',l:'Tiến độ',s:'Tiến độ',ic:'进',items:[['lichsu','Lịch sử']]}];
-/* bài tập tổng hợp (js/baitap-hsk4.js): chỉ có mục này khi học HSK 4 */
-if(LEVEL===4&&(W.BAITAP4||[]).length)NAVG.find(x=>x.g==='luyen').items.unshift(['baitap','Bài tập tổng hợp']);
+/* bài tập tổng hợp (js/baitap-hsk4.js): chỉ có mục này khi học HSK 4, HSK 5, HSK 6 */
+if((LEVEL>=4&&LEVEL<=6)&&(W['BAITAP'+LEVEL]||[]).length)NAVG.find(x=>x.g==='luyen').items.unshift(['baitap','Bài tập tổng hợp']);
 const NAV=NAVG.flatMap(x=>x.items);
 function navHTML(){
   const lab=x=>`<span class="ngic hz" aria-hidden="true">${x.ic}</span><span class="ngl"><span class="navl">${esc(x.l)}</span><span class="navs">${esc(x.s)}</span></span>`;
@@ -535,8 +535,9 @@ function start(){
 }
 
 /* ---------- trang chủ ---------- */
-/* cấp đang học chưa có nội dung ở một phần: ghi rõ các cấp đã có (HSK 1 đến cấp liền trước) */
-const COBAN='Hiện có bản HSK 1'+(LEVEL>3?'–':' và HSK ')+(LEVEL-1)+'.';
+/* cấp đang học chưa có nội dung ở một phần: ghi rõ các cấp đã có (HSK 1 đến cấp liền trước; DU là cấp cao nhất đã đủ mọi phần, từ 25/12/2026 là HSK 6) */
+const DU=6;
+const COBAN='Hiện có bản HSK 1'+(LEVEL>3?'–':' và HSK ')+Math.min(LEVEL-1,DU)+'.';
 const MODS=[
   ['bai','课','Học theo bài',`${UNITS.length} bài, mỗi bài đi từng bước: từ vựng, bài khóa, ngữ pháp rồi luyện tập.`,'Mới'],
   ['hoc','学','Học tự do',`${ALLWORDS.length} từ chia ${UNITS.length} bài: vào thẳng thẻ từ, flashcard, bài khóa, 3 game và 3 bài luyện nghe.`],
@@ -552,7 +553,7 @@ const MODS=[
   ['sodo','词','Sơ đồ từ ghép','Một chữ Hán nối với các từ chứa nó, kèm bài điền chữ còn thiếu.','Mới'],
   ['tukho','典','Kho từ',`Tra ${ALLWORDS.length} từ theo chữ, pinyin hoặc nghĩa; xem câu ví dụ, bộ thủ, thứ tự nét và từ cùng chữ.`,'Mới'],
   ['bothu','部','214 bộ thủ','Tra bộ thủ theo số nét, xem ví dụ trong từ HSK và chơi đoán nghĩa.'],
-  ['thi','考',LEVEL>2?'Kiểm tra tổng hợp HSK '+LEVEL:'Kiểm tra tổng hợp cấp 1',LEVEL>4?'Phần kiểm tra HSK '+LEVEL+' đang được biên soạn. '+COBAN:LEVEL>2?'Đề mô phỏng 70 câu theo cấu trúc đề HSK '+LEVEL+' và kiểm tra nhanh 40 câu từ vựng, bấm giờ, chấm điểm.':'Đề luyện tập nội bộ 40 câu nghe và đọc từ các thẻ của web, bấm giờ, chấm điểm, xem lại câu sai.'],
+  ['thi','考',LEVEL>2?'Kiểm tra tổng hợp HSK '+LEVEL:'Kiểm tra tổng hợp cấp 1',LEVEL>2?'Đề mô phỏng '+({5:72,6:82}[LEVEL]||70)+' câu theo cấu trúc đề HSK '+LEVEL+' và kiểm tra nhanh 40 câu từ vựng, bấm giờ, chấm điểm.':'Đề luyện tập nội bộ 40 câu nghe và đọc từ các thẻ của web, bấm giờ, chấm điểm, xem lại câu sai.'],
   ['lichsu','历','Lịch sử học','Lịch các ngày đã học, số phút, XP, từ mới mỗi ngày và nhật ký từng bài. Sao lưu tiến độ sang máy khác.'],
 ];
 function ago(t){

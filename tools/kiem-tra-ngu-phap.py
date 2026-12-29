@@ -23,9 +23,9 @@ import re, sys, json, pathlib, subprocess, tempfile, os
 
 JS = pathlib.Path(__file__).resolve().parent.parent / 'js'
 # đọc dữ liệu bằng JavaScriptCore (osascript) để không phải tự phân tích cú pháp JS
-FILES = ['data-extra.js', 'data-gram2.js', 'data-gram-chitiet.js', 'data-gram-cap.js'] + [f for f in ('data-gram-hsk2.js', 'data-gram-hsk3.js', 'data-gram-hsk4.js') if (JS / f).exists()]
+FILES = ['data-extra.js', 'data-gram2.js', 'data-gram-chitiet.js', 'data-gram-cap.js'] + [f for f in ('data-gram-hsk2.js', 'data-gram-hsk3.js', 'data-gram-hsk4.js', 'data-gram-hsk5.js', 'data-gram-hsk6.js') if (JS / f).exists()]
 src = '\n'.join((JS / f).read_text(encoding='utf8') for f in FILES)
-prog = 'var window=this;\n' + src + '\nJSON.stringify({G:GRAMMAR.map(function(g){return {t:g.t,f:g.f,d:g.d,ex:g.ex,q:g.q,lv:g.lv||1,bai:g.bai||null,hp:g.hp||null}}),D:GRAM_DETAIL,C:GRAM_CAP,DC2:this.GRAM_DC2||null,DC3:this.GRAM_DC3||null,DC4:this.GRAM_DC4||null})'
+prog = 'var window=this;\n' + src + '\nJSON.stringify({G:GRAMMAR.map(function(g){return {t:g.t,f:g.f,d:g.d,ex:g.ex,q:g.q,lv:g.lv||1,bai:g.bai||null,hp:g.hp||null}}),D:GRAM_DETAIL,C:GRAM_CAP,DC2:this.GRAM_DC2||null,DC3:this.GRAM_DC3||null,DC4:this.GRAM_DC4||null,DC5:this.GRAM_DC5||null,DC6:this.GRAM_DC6||null})'
 with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False, encoding='utf8') as f:
     f.write(prog); tmp = f.name
 try:
@@ -64,7 +64,7 @@ for g in G:
     c = C.get(t)
     if not c: err.append(t + ': chưa có cấp trong GRAM_CAP')
     else:
-        if c.get('c') not in ('1', '1+', '2', '3', '2-3', '4', 'gt'): err.append(t + ': cấp không hợp lệ ' + str(c.get('c')))
+        if c.get('c') not in ('1', '1+', '2', '3', '2-3', '4', '5', '6', 'gt'): err.append(t + ': cấp không hợp lệ ' + str(c.get('c')))
         if not (c.get('dc') or '').strip(): err.append(t + ': chưa ghi mục đề cương (dc)')
         if c.get('c') != '1' and not (c.get('mr') or '').strip(): err.append(t + ': cấp %s nhưng chưa ghi phần ngoài HSK 1 (mr)' % c.get('c'))
 for t in D:
@@ -78,7 +78,9 @@ for t, l in lv.items():
     if l == 2 and c not in ('2', 'gt'): err.append(t + ': thẻ HSK 2 (lv:2) phải có cấp 2, đang là ' + str(c))
     if l == 3 and c not in ('3', 'gt'): err.append(t + ': thẻ HSK 3 (lv:3) phải có cấp 3, đang là ' + str(c))
     if l == 4 and c not in ('4', 'gt'): err.append(t + ': thẻ HSK 4 (lv:4) phải có cấp 4, đang là ' + str(c))
-    if l not in (1, 2, 3, 4): err.append(t + ': lv không hợp lệ ' + str(l))
+    if l == 5 and c not in ('5', 'gt'): err.append(t + ': thẻ HSK 5 (lv:5) phải có cấp 5, đang là ' + str(c))
+    if l == 6 and c not in ('6', 'gt'): err.append(t + ': thẻ HSK 6 (lv:6) phải có cấp 6, đang là ' + str(c))
+    if l not in (1, 2, 3, 4, 5, 6): err.append(t + ': lv không hợp lệ ' + str(l))
 bai = {g['t']: g for g in G}
 for t, l in lv.items():
     g = bai[t]
@@ -89,7 +91,11 @@ for t, l in lv.items():
     elif l == 4:   # hp của HSK 4 là mục trong tài liệu HSK 4, tách khỏi HSK 3; một thẻ có thể gộp hai mục ("19.3 19.4")
         if not (isinstance(g['bai'], int) and 1 <= g['bai'] <= 40): err.append(t + ': thẻ HSK 4 thiếu bai (1–40)')
         if g['hp'] and not re.fullmatch(r'\d{1,2}\.[1-4]( \d{1,2}\.[1-4])*', g['hp']): err.append(t + ': hp sai dạng ' + str(g['hp']))
-    elif g['bai'] or g['hp']: err.append(t + ': chỉ thẻ HSK 3–4 mới có bai / hp')
+    elif l == 5:
+        if not (isinstance(g['bai'], int) and 1 <= g['bai'] <= 60): err.append(t + ': thẻ HSK 5 thiếu bai (1–60)')
+    elif l == 6:
+        if not (isinstance(g['bai'], int) and 1 <= g['bai'] <= 69): err.append(t + ': thẻ HSK 6 thiếu bai (1–69)')
+    elif g['bai'] or g['hp']: err.append(t + ': chỉ thẻ HSK 3–6 mới có bai / hp')
 hps = [bai[t]['hp'] for t in lv if bai[t]['hp'] and lv[t] == 3]
 for h in {h for h in hps if hps.count(h) > 1}: err.append('hai thẻ cùng mục Hương Phạm ' + h)
 DC2, cho = data.get('DC2'), []
@@ -169,9 +175,49 @@ if any(l == 4 for l in lv.values()):
             if l == 4 and t not in dung4 and (C.get(t) or {}).get('c') != 'gt': err.append(t + ': thẻ HSK 4 không được mục nào của GRAM_DC4 trỏ tới')
         print('HSK 4: %d thẻ mới (%d thẻ ngoài đề cương); %d/80 điểm Hương Phạm; bảng đề cương %d mục, %d mục do thẻ từ dạy' % (
             sum(1 for l in lv.values() if l == 4), sum(1 for t in lv if lv[t] == 4 and C[t]['c'] == 'gt'), len(hp4), len(DC4), tu4))
+DC5 = data.get('DC5')
+if any(l == 5 for l in lv.values()):
+    the5 = set()
+    for n in range(1, 6):
+        for u in re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`', (JS / ('data-hsk%d.js' % n)).read_text(encoding='utf8'), re.S):
+            the5 |= {l.split('|')[0].strip() for l in u.strip().splitlines()}
+    if not DC5: err.append('có thẻ HSK 5 nhưng thiếu bảng GRAM_DC5')
+    else:
+        dung5, muc5 = set(), [m for m, _ in DC5]
+        for m in {m for m in muc5 if muc5.count(m) > 1}: err.append('GRAM_DC5: mục ghi hai lần: ' + m)
+        for muc, cover in DC5:
+            if not cover: err.append('GRAM_DC5: mục chưa trỏ tới đâu: ' + muc)
+            for x in cover:
+                if x.startswith('tu:'):
+                    if x[3:] not in the5: err.append('GRAM_DC5 %s: không có thẻ từ %s' % (muc, x[3:]))
+                elif x not in lv: err.append('GRAM_DC5 %s: không có thẻ ngữ pháp "%s"' % (muc, x))
+                else: dung5.add(x)
+        for t, l in lv.items():
+            if l == 5 and t not in dung5 and (C.get(t) or {}).get('c') != 'gt': err.append(t + ': thẻ HSK 5 không được mục nào của GRAM_DC5 trỏ tới')
+        print('HSK 5: %d thẻ mới; bảng đề cương %d mục' % (sum(1 for l in lv.values() if l == 5), len(DC5)))
+DC6 = data.get('DC6')
+if any(l == 6 for l in lv.values()):
+    the6 = set()
+    for n in range(1, 7):
+        for u in re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`', (JS / ('data-hsk%d.js' % n)).read_text(encoding='utf8'), re.S):
+            the6 |= {l.split('|')[0].strip() for l in u.strip().splitlines()}
+    if not DC6: err.append('có thẻ HSK 6 nhưng thiếu bảng GRAM_DC6')
+    else:
+        dung6, muc6 = set(), [m for m, _ in DC6]
+        for m in {m for m in muc6 if muc6.count(m) > 1}: err.append('GRAM_DC6: mục ghi hai lần: ' + m)
+        for muc, cover in DC6:
+            if not cover: err.append('GRAM_DC6: mục chưa trỏ tới đâu: ' + muc)
+            for x in cover:
+                if x.startswith('tu:'):
+                    if x[3:] not in the6: err.append('GRAM_DC6 %s: không có thẻ từ %s' % (muc, x[3:]))
+                elif x not in lv: err.append('GRAM_DC6 %s: không có thẻ ngữ pháp "%s"' % (muc, x))
+                else: dung6.add(x)
+        for t, l in lv.items():
+            if l == 6 and t not in dung6 and (C.get(t) or {}).get('c') != 'gt': err.append(t + ': thẻ HSK 6 không được mục nào của GRAM_DC6 trỏ tới')
+        print('HSK 6: %d thẻ mới; bảng đề cương %d mục' % (sum(1 for l in lv.values() if l == 6), len(DC6)))
 dem = {}
 for t in names:
-    if lv.get(t) in (2, 3, 4): continue
+    if lv.get(t) in (2, 3, 4, 5, 6): continue
     k = (C.get(t) or {}).get('c', '?'); dem[k] = dem.get(k, 0) + 1
 moi = sum(1 for t in names if (C.get(t) or {}).get('moi'))
 gt = [t for t in names if (C.get(t) or {}).get('c') == 'gt']

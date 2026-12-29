@@ -19,6 +19,7 @@ window.EXT_WORDS = `
 部|bù|bộ (lượng từ cho phim, sách dài)|lượng từ|mo
 份|fèn|phần, suất (lượng từ cho món ăn)|lượng từ|mo
 越南|Yuè nán|Việt Nam|tên riêng|bo
+上海|Shàng hǎi|Thượng Hải|tên riêng|bo
 小文|Xiǎo Wén|Tiểu Văn (tên người)|tên riêng|bo
 大明|Dà Míng|Đại Minh (tên người)|tên riêng|bo
 王|Wáng|Vương (họ)|tên riêng|bo
@@ -38,6 +39,10 @@ window.EXT_WORDS = `
 又|yòu|lại (việc đã lặp lại)|phó từ|np
 盒|hé|hộp (lượng từ, mượn từ 盒子)|lượng từ|np
 袋|dài|túi, bao (lượng từ, mượn từ 袋子)|lượng từ|np
+散|sàn|tan, giải tán (trong 不见不散)|động từ|np
+亚|yà|kém một bậc, thứ hai (trong 亚健康, 亚军)|tiền tố|np
+型|xíng|loại, kiểu (trong 新型, 大型)|hậu tố|np
+偏偏|piān piān|lại cứ, lại đúng lúc (trái ý muốn)|phó từ|np
 玩|wán|chơi (cách viết khác của 玩儿)|động từ|mo
 李|Lǐ|Lý (họ)|tên riêng|bo
 林|Lín|Lâm (họ)|tên riêng|bo
@@ -53,7 +58,54 @@ window.EXT_WORDS = `
 抽|chōu|hút (thuốc); rút|động từ|mo
 戒|jiè|cai, bỏ (thuốc, rượu)|động từ|mo
 觉|jiào|giấc ngủ (trong 睡觉, 睡不着觉)|danh từ|mo
+于|yú|ở, vào, tại (văn viết)|giới từ|mo
+露出|lù chū|lộ ra, để lộ|động từ|mo
+写成|xiě chéng|viết thành|động từ|mo
+晕|yūn|choáng, ngất|động từ|mo
+工|gōng|công, việc làm (trong 打两份工; từ 打工 tách ra)|danh từ|mo
+房价|fáng jià|giá nhà|danh từ|mo
+圈|quān|vòng tròn; khoanh tròn|danh từ, động từ|mo
+扣|kòu|trừ (tiền, điểm)|động từ|mo
+一时|yì shí|nhất thời, trong chốc lát|phó từ|mo
+糊涂|hú tu|hồ đồ, lẫn lộn|tính từ|mo
+户|hù|hộ (gia đình)|lượng từ|mo
+指定|zhǐ dìng|chỉ định|động từ|mo
+一辈子|yí bèi zi|cả đời|danh từ|mo
+班长|bān zhǎng|lớp trưởng|danh từ|mo
+冲动|chōng dòng|bốc đồng, nông nổi|tính từ|mo
+单车|dān chē|xe đạp|danh từ|mo
+小张|Xiǎo Zhāng|Tiểu Trương (gọi người họ Trương)|tên riêng|bo
 输入|shū rù|nhập (dữ liệu, mật khẩu)|động từ|mo
+树叶|shù yè|lá cây|danh từ|mo
+水珠|shuǐ zhū|giọt nước|danh từ|mo
+扩散|kuò sàn|lan ra, khuếch tán|động từ|mo
+始建|shǐ jiàn|bắt đầu xây dựng (văn viết)|động từ|mo
+账|zhàng|sổ sách, khoản tiền cần tính|danh từ|mo
+蓝色|lán sè|màu xanh lam|danh từ|mo
+责备|zé bèi|trách mắng|động từ|mo
+若干|ruò gān|một số, vài|số từ|mo
+巷|xiàng|ngõ|danh từ|mo
+巷子|xiàng zi|con ngõ|danh từ|mo
+京城|jīng chéng|kinh thành, thủ đô|danh từ|mo
+大意|dà yì|ý chính, đại ý|danh từ|mo
+惭愧|cán kuì|hổ thẹn|tính từ|mo
+告|gào|kiện, thưa kiện|động từ|mo
+来访|lái fǎng|đến thăm|động từ|mo
+茶饮|chá yǐn|đồ uống từ trà|danh từ|mo
+话语|huà yǔ|lời nói|danh từ|mo
+旁|páng|bên cạnh|danh từ chỉ vị trí|mo
+究其原因|jiū qí yuán yīn|xét nguyên nhân của việc đó|cụm từ|mo
+张英|Zhāng Yīng|Trương Anh (tên người)|tên riêng|bo
+吴|Wú|Ngô (họ)|tên riêng|bo
+秦始皇|Qín shǐ huáng|Tần Thủy Hoàng|tên riêng|bo
+清朝|Qīng cháo|nhà Thanh (1644–1912)|tên riêng|bo
+长城|Cháng chéng|Vạn Lý Trường Thành|tên riêng|bo
+社交|shè jiāo|giao tiếp xã hội|danh từ|mo
+有待|yǒu dài|còn chờ, còn cần (làm)|động từ|mo
+让步|ràng bù|nhượng bộ|động từ|mo
+退让|tuì ràng|nhượng bộ, nhường|động từ|mo
+逃避|táo bì|trốn tránh|động từ|mo
+跟团游|gēn tuán yóu|du lịch theo đoàn|danh từ|mo
 `;
 /* Ghi chú ngắn cho các thẻ học mà người mới hay nhầm (hiện ở mục "Ghi nhớ") */
 window.WORD_NOTES = `

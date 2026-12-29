@@ -47,8 +47,18 @@ p4 = os.path.join(WEB, 'js', 'data-hsk4.js')
 if os.path.exists(p4):
     for b in re.findall(r'\["[^"]*","[^"]*",`\n?(.*?)`,`', open(p4, encoding='utf-8').read(), re.S):
         the4 += [l.split('|')[0] for l in b.strip().split('\n')]
+the5 = []
+p5 = os.path.join(WEB, 'js', 'data-hsk5.js')
+if os.path.exists(p5):
+    for b in re.findall(r'\["[^"]*","[^"]*",`\n?(.*?)`,`', open(p5, encoding='utf-8').read(), re.S):
+        the5 += [l.split('|')[0] for l in b.strip().split('\n')]
+the6 = []
+p6 = os.path.join(WEB, 'js', 'data-hsk6.js')
+if os.path.exists(p6):
+    for b in re.findall(r'\["[^"]*","[^"]*",`\n?(.*?)`,`', open(p6, encoding='utf-8').read(), re.S):
+        the6 += [l.split('|')[0] for l in b.strip().split('\n')]
 the1 = the[:]
-the += the2 + the3 + the4
+the += the2 + the3 + the4 + the5 + the6
 c30 = open(os.path.join(WEB, 'js', 'data-cap30.js'), encoding='utf-8').read()
 m = re.search(r'MOI: "(.*?)"', c30)
 moi = m.group(1).split() if m else []
@@ -67,6 +77,16 @@ if len(set(the3)) != len(the3): loi.append('Thẻ HSK 3 bị trùng')
 m4 = re.search(r'MOI4: "(.*?)"', c30); moi4 = m4.group(1).split() if m4 else []
 if moi4 != the4: loi.append('MOI4 phải đúng là các thẻ của data-hsk4.js theo thứ tự (%d / %d thẻ)' % (len(moi4), len(the4)))
 if len(set(the4)) != len(the4): loi.append('Thẻ HSK 4 bị trùng')
+m = re.search(r'MOI5: "(.*?)"', c30)
+moi5 = m.group(1).split() if m else []
+if moi5 != the5: loi.append('MOI5 phải đúng là các thẻ của data-hsk5.js theo thứ tự (%d / %d thẻ)' % (len(moi5), len(the5)))
+if len(set(the5)) != len(the5): loi.append('Thẻ HSK 5 bị trùng')
+if set(the5) & set(the1 + the2 + the3 + the4): loi.append('Thẻ HSK 5 trùng chữ với thẻ HSK 1–4 (khóa SRS): %s' % ' '.join(sorted(set(the5) & set(the1 + the2 + the3 + the4))))
+m = re.search(r'MOI6: "(.*?)"', c30)
+moi6 = m.group(1).split() if m else []
+if moi6 != the6: loi.append('MOI6 phải đúng là các thẻ của data-hsk6.js theo thứ tự (%d / %d thẻ)' % (len(moi6), len(the6)))
+if len(set(the6)) != len(the6): loi.append('Thẻ HSK 6 bị trùng')
+if set(the6) & set(the1 + the2 + the3 + the4 + the5): loi.append('Thẻ HSK 6 trùng chữ với thẻ HSK 1–5 (khóa SRS): %s' % ' '.join(sorted(set(the6) & set(the1 + the2 + the3 + the4 + the5))))
 if set(the4) & (set(the1) | set(the2) | set(the3)): loi.append('Thẻ HSK 4 trùng chữ với thẻ HSK 1–3 (khóa SRS): %s' % ' '.join(sorted(set(the4) & (set(the1) | set(the2) | set(the3)))))
 if set(the1) & set(the2): loi.append('Thẻ HSK 2 trùng chữ với thẻ HSK 1 (khóa SRS): %s' % ' '.join(sorted(set(the1) & set(the2))))
 def khoi(ten):
@@ -154,7 +174,7 @@ if the3:
         if len(x) != 3 or x[1] not in S or x[1] in the3: loi.append('Dòng THEM3 sai hoặc không trỏ tới thẻ HSK 1/2: %s' % '|'.join(x))
     print('HSK 3: %d mục phủ bằng nghĩa thêm vào thẻ cũ: %s' % (len(them3), ' '.join(x[0] for x in them3)))
     for h in gt3 + np3:
-        if cap_cua.get(h) not in ('0', '4'): loi.append('Thẻ theo giáo trình / đề cương ngữ pháp %s phải là cấp 0 (hoặc 4 nếu thuộc danh sách HSK 4)' % h)
+        if cap_cua.get(h) not in ('0', '4', '5', '6'): loi.append('Thẻ theo giáo trình / đề cương ngữ pháp %s phải là cấp 0 (hoặc 4 nếu thuộc danh sách HSK 4)' % h)
     for h in moi3:
         if cap_cua.get(h) != '3': loi.append('Thẻ HSK 3 mới %s phải là cấp 3' % h)
 if the4:
@@ -164,6 +184,20 @@ if the4:
     for x in them4:
         if len(x) != 3 or x[1] not in S or x[1] in the4: loi.append('Dòng THEM4 sai hoặc không trỏ tới thẻ cấp trước: %s' % '|'.join(x))
     print('HSK 4: %d thẻ mới ở data-hsk4.js; %d thẻ cấp 4 trên web; %d mục phủ bằng nghĩa thêm vào thẻ cũ: %s' % (len(the4), cap['4'], len(them4), ', '.join(x[0] for x in them4)))
+if the5:
+    for h in moi5:
+        if cap_cua.get(h) != '5': loi.append('Thẻ HSK 5 mới %s phải là cấp 5' % h)
+    them5 = [l.split('|') for l in khoi('THEM5')]
+    for x in them5:
+        if len(x) != 3 or x[1] not in S or x[1] in the5: loi.append('Dòng THEM5 sai hoặc không trỏ tới thẻ cấp trước: %s' % '|'.join(x))
+    print('HSK 5: %d thẻ mới ở data-hsk5.js; %d thẻ cấp 5 trên web; %d mục phủ bằng nghĩa thêm vào thẻ cũ' % (len(the5), cap['5'], len(them5)))
+if the6:
+    for h in moi6:
+        if cap_cua.get(h) != '6': loi.append('Thẻ HSK 6 mới %s phải là cấp 6' % h)
+    them6 = [l.split('|') for l in khoi('THEM6')]
+    for x in them6:
+        if len(x) != 3 or x[1] not in S or x[1] in the6: loi.append('Dòng THEM6 sai hoặc không trỏ tới thẻ cấp trước: %s' % '|'.join(x))
+    print('HSK 6: %d thẻ mới ở data-hsk6.js; %d thẻ cấp 6 trên web; %d mục phủ bằng nghĩa thêm vào thẻ cũ' % (len(the6), cap['6'], len(them6)))
 if loi:
     print('LỖI:'); [print('  - ' + l) for l in loi]; sys.exit(1)
 print('HSK 1 (%d thẻ): %d thi + %d bổ trợ + %d mở rộng' % (len(the1), len(the_thi), len(the_bt), so_mr))

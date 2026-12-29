@@ -6,7 +6,7 @@ Chạy: python3 tools/kiem-tra-ghi-am.py          kiểm tra, thoát mã 1 nếu
 Kiểm tra: file tồn tại, đúng định dạng, không rỗng, giải mã được, thời lượng, âm lượng, vỡ tiếng, sát mép (có thể bị cắt), nền ồn, file thừa, tên ứng đúng từ.
 KHÔNG kết luận thanh điệu đúng hay sai: các cờ chỉ để chọn từ cần người nghe. Kết quả nghe ghi ở audio/tu/duyet.json ({"từ": "dat" hoặc "sai"}).
 """
-import csv, json, math, multiprocessing, re, sys, pathlib
+import csv, hashlib, json, math, multiprocessing, re, sys, tempfile, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import importlib; T = importlib.import_module('them-ghi-am')
 R = pathlib.Path(__file__).resolve().parent.parent; A = R / 'audio/tu'; GHI = '--ghi' in sys.argv
@@ -21,6 +21,12 @@ if (R / 'js/data-hsk3.js').exists():
 # thẻ HSK 4 (js/data-hsk4.js, bài 51–90) đứng sau thẻ HSK 3
 if (R / 'js/data-hsk4.js').exists():
     W += [(u, *[c.strip() for c in l.split('|')[:3]]) for u, (w, _) in enumerate(re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`(.*?)`(?:,"[^"]*")?\]', (R / 'js/data-hsk4.js').read_text(encoding='utf8'), re.S), 51) for l in w.strip().splitlines()]
+# thẻ HSK 5 (js/data-hsk5.js, bài 91 trở đi) đứng sau thẻ HSK 4
+if (R / 'js/data-hsk5.js').exists():
+    W += [(u, *[c.strip() for c in l.split('|')[:3]]) for u, (w, _) in enumerate(re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`(.*?)`(?:,"[^"]*")?\]', (R / 'js/data-hsk5.js').read_text(encoding='utf8'), re.S), 91) for l in w.strip().splitlines()]
+# thẻ HSK 6 (js/data-hsk6.js, bài 151 trở đi) đứng sau thẻ HSK 5
+if (R / 'js/data-hsk6.js').exists():
+    W += [(u, *[c.strip() for c in l.split('|')[:3]]) for u, (w, _) in enumerate(re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`(.*?)`(?:,"[^"]*")?\]', (R / 'js/data-hsk6.js').read_text(encoding='utf8'), re.S), 151) for l in w.strip().splitlines()]
 load = lambda f: json.load(open(f, encoding='utf8')) if f.exists() else {}
 SRC, DUYET, CO = load(A / 'nguon.json'), load(A / 'duyet.json'), load(A / 'co.json')
 TONE = {c: (b, i + 1) for b, s in {'a': 'āáǎà', 'e': 'ēéěè', 'i': 'īíǐì', 'o': 'ōóǒò', 'u': 'ūúǔù', 'v': 'ǖǘǚǜ'}.items() for i, c in enumerate(s)}
@@ -45,8 +51,17 @@ def measure(f):
     return (d, v, warn), bad
 
 # đo trước mọi file cùng lúc cho nhanh (kết quả như đo lần lượt)
+# File có nội dung không đổi thì dùng lại kết quả đo lần trước (khóa: nội dung file + mã của hai công cụ đo, lưu ở thư mục tạm). Đo lại hết: --do-lai
 _do = [files[n] for n in sorted(files)]
-DO = dict(zip(_do, multiprocessing.get_context('fork').Pool(6).map(measure, _do, 8)))
+_ma = hashlib.sha256(b''.join((R / 'tools' / t).read_bytes() for t in ('kiem-tra-ghi-am.py', 'them-ghi-am.py'))).hexdigest()
+_nho = pathlib.Path(tempfile.gettempdir()) / 'hanngu-do-ghi-am.json'
+try: _cu = {} if '--do-lai' in sys.argv else json.loads(_nho.read_text(encoding='utf8'))
+except (OSError, ValueError): _cu = {}
+_khoa = {f: hashlib.sha256((_ma + f.suffix).encode() + f.read_bytes()).hexdigest() for f in _do}
+_moi = [f for f in _do if _khoa[f] not in _cu]
+if _moi: _cu.update(zip((_khoa[f] for f in _moi), multiprocessing.get_context('fork').Pool(6).map(measure, _moi, 8)))
+DO = {f: _cu[_khoa[f]] for f in _do}
+_nho.write_text(json.dumps({_khoa[f]: DO[f] for f in _do}), encoding='utf8')
 
 for u, h, p, vi in W:
     syl = p.split(); cand = [T.code(h) + e for e in ('.mp3', '.m4a') if T.code(h) + e in files]

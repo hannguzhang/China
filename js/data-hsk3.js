@@ -116,7 +116,7 @@ window.HSK3_RAW = [
 搬家|bān jiā|chuyển nhà|动
 办|bàn|làm (thủ tục), giải quyết|动
 冰箱|bīng xiāng|tủ lạnh|名
-才|cái|mới (muộn, chậm hơn dự kiến)|副
+才|cái|mới (muộn, chậm hơn dự kiến); tài năng|副
 层|céng|tầng, lớp|量
 初中|chū zhōng|trung học cơ sở (cấp 2)|名
 打扫|dǎ sǎo|quét dọn|动
@@ -277,7 +277,7 @@ window.HSK3_RAW = [
 电梯|diàn tī|thang máy|名
 耳机|ěr jī|tai nghe|名
 分开|fēn kāi|tách ra, chia ra|动
-该|gāi|nên; đến lúc phải (该…了)|动
+该|gāi|nên; đến lúc phải (该…了); (văn viết) này, đó|动
 红绿灯|hóng lǜ dēng|đèn giao thông|名
 后来|hòu lái|sau đó, về sau|名
 急|jí|gấp, vội; sốt ruột|形、动
@@ -562,7 +562,7 @@ window.HSK3_RAW = [
 难听|nán tīng|khó nghe|形
 室|shì|phòng (办公室, 教室)|名
 同事|tóng shì|đồng nghiệp|名
-为|wèi|vì, cho; wéi: là, làm|介
+为|wèi|vì, cho; wéi: là, làm; wéi: bị, được (为……所)|介
 休假|xiū jià|nghỉ phép|动
 邮箱|yóu xiāng|hộp thư, hòm thư điện tử|名
 愿意|yuàn yì|muốn, bằng lòng|动
@@ -776,7 +776,7 @@ window.HSK3_RAW = [
 游客|yóu kè|du khách|名
 游戏|yóu xì|trò chơi|名
 遇见|yù jiàn|gặp, tình cờ gặp|动
-所|suǒ|ngôi, trường (lượng từ cho trường học, bệnh viện)|量
+所|suǒ|ngôi, trường (lượng từ cho trường học, bệnh viện); nơi, chỗ; điều mà (所 + động từ)|量
 `,`
 我 在 南京 住 了 十 年， 是 半 个 南京 人。|wǒ zài Nánjīng zhùle shí nián, shì bàn ge Nánjīng rén.|Tôi sống ở Nam Kinh mười năm, là nửa người Nam Kinh.
 南京 有 很 多 有名 的 景点。|Nánjīng yǒu hěn duō yǒumíng de jǐngdiǎn.|Nam Kinh có nhiều điểm tham quan nổi tiếng.

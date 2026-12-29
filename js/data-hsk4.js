@@ -883,7 +883,7 @@ window.HSK4_RAW = [
 皮鞋|pí xié|giày da|名
 帽子|mào zi|mũ|名
 眼镜|yǎn jìng|kính mắt|名
-背|bēi|đeo, vác (trên lưng)|动
+背|bēi|đeo, vác (trên lưng); bèi: lưng|动
 背包|bēi bāo|ba lô|名
 少年|shào nián|thiếu niên|名
 青年|qīng nián|thanh niên|名
@@ -1101,7 +1101,7 @@ window.HSK4_RAW = [
 研究|yán jiū|nghiên cứu|动
 肯定|kěn dìng|chắc chắn|动、形、副
 原因|yuán yīn|nguyên nhân|名
-结果|jié guǒ|kết quả|名、连
+结果|jié guǒ|kết quả; jiēguǒ: ra quả|名、连
 过程|guò chéng|quá trình|名
 目的|mù dì|mục đích|名
 关键|guān jiàn|then chốt|名、形
@@ -1266,7 +1266,7 @@ window.HSK4_RAW = [
 前后|qián hòu|trước sau|名
 之前|zhī qián|trước đó|名
 之后|zhī hòu|sau đó|名
-当|dāng|làm; khi|动、介
+当|dāng|làm; khi; dàng: coi là; tưởng là|动、介
 `,`
 学校 每 个 月 都 有 很 多 活动。|xuéxiào měi ge yuè dōu yǒu hěn duō huódòng.|Tháng nào trường cũng có nhiều hoạt động.
 北京 举办 过 奥运会。|Běijīng jǔbànguo Àoyùnhuì.|Bắc Kinh từng tổ chức Thế vận hội.
@@ -1402,7 +1402,7 @@ window.HSK4_RAW = [
 这 件 衣服 不 值 这么 多 钱。|zhè jiàn yīfu bù zhí zhème duō qián.|Bộ quần áo này không đáng nhiều tiền thế.
 `,""],
 ["Số lượng","数",`
-数|shù|số, con số|名
+数|shù|số, con số; shǔ: đếm|名
 数字|shù zì|con số|名
 数量|shù liàng|số lượng|名
 倍|bèi|lần (gấp … lần)|量
@@ -1715,11 +1715,11 @@ window.HSK4_RAW = [
 `,""],
 ["Động tác","动",`
 功夫|gōng fu|võ thuật, công phu; thời gian, công sức|名
-倒|dào|rót, đổ; ngược lại|动、副
+倒|dào|rót, đổ; ngược lại; dǎo: đổ, ngã; phá sản|动、副
 留|liú|ở lại; giữ|动
 留下|liú xià|để lại|动
 流|liú|chảy|动
-转|zhuǎn|rẽ, quay; chuyển|动
+转|zhuǎn|rẽ, quay; chuyển; zhuàn: xoay vòng|动
 压|yā|đè; ép|动
 闻|wén|ngửi; nghe|动
 响|xiǎng|vang; kêu|动、形
@@ -1974,7 +1974,7 @@ window.HSK4_RAW = [
 道|dào|đường; món (ăn), câu (hỏi), lượng từ|名、量
 部|bù|bộ, phần; bộ (phim), chiếc (máy, xe)|名、量
 拍|pāi|chụp; vỗ|动、名
-待|dāi|ở lại|动
+待|dāi|ở lại; dài: chờ; đối đãi|动
 定|dìng|định, quyết định|动
 光|guāng|ánh sáng; chỉ; hết sạch|名、形、副
 忽然|hū rán|bỗng nhiên, đột nhiên|副
@@ -2014,7 +2014,7 @@ window.HSK4_RAW = [
 假|jiǎ|giả|形
 叫作|jiào zuò|gọi là|动
 距离|jù lí|khoảng cách|名、动
-落|luò|rơi; hạ|动
+落|luò|rơi; hạ; là: bỏ sót, để quên|动
 普遍|pǔ biàn|phổ biến|形
 通|tōng|thông; qua|动、形
 无法|wú fǎ|không thể|动
@@ -2026,9 +2026,9 @@ window.HSK4_RAW = [
 赶快|gǎn kuài|nhanh lên, mau chóng|副
 重新|chóng xīn|lại (từ đầu)|副
 故意|gù yì|cố tình|副
-省|shěng|tỉnh|名
+省|shěng|tỉnh; tiết kiệm|名
 区|qū|khu vực|名
-量|liáng|đo|动
+量|liáng|đo; liàng: lượng, mức|动
 `,`
 对不起， 我 来 迟 了。|duìbuqǐ, wǒ lái chí le.|Xin lỗi, tôi đến muộn.
 学 好 日常 口语 很 重要。|xué hǎo rìcháng kǒuyǔ hěn zhòngyào.|Học tốt khẩu ngữ hằng ngày rất quan trọng.

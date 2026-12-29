@@ -4,6 +4,8 @@ Với --cap 3: kiểm tra bản HSK 3 (data-hoithoai-hsk3.js, data-doc-hsk3.js, 
 hội thoại 10–16 lượt lời, bài đọc 120–220 chữ, mỗi hội thoại và bài đọc dùng ít nhất 6 thẻ HSK 3 khác nhau,
 mã bài h3hk-, h3doc-, h3sd- không trùng mã HSK 2. File nào chưa có thì bỏ qua (làm theo đợt).
 Với --cap 4: bản HSK 4, được dùng thêm thẻ HSK 4, bài đọc 160–280 chữ, mỗi bài dùng ít nhất 8 thẻ HSK 4 khác nhau, mã h4…
+Với --cap 5: bản HSK 5, được dùng thêm thẻ HSK 5, bài đọc 200–340 chữ, mỗi bài dùng ít nhất 8 thẻ HSK 5 khác nhau, mã h5…
+Với --cap 6: bản HSK 6, được dùng thêm thẻ HSK 6, bài đọc 250–420 chữ, mỗi bài dùng ít nhất 10 thẻ HSK 6 khác nhau, mã h6…
 
 - Mã bài không trùng, đúng tiền tố (h2hk-, h2doc-, h2sd-).
 - Mọi chữ Hán (câu, câu hỏi, lựa chọn, giải thích, ghi chú ngữ pháp) tách được thành thẻ HSK 1, thẻ HSK 2, chữ số
@@ -14,7 +16,7 @@ Với --cap 4: bản HSK 4, được dùng thêm thẻ HSK 4, bài đọc 160–
 - Shadowing: bài nguồn và câu có thật, không có hai bài trùng nhau.
 Số bài so với mục tiêu (15 / 20 / 20) chỉ in ra để theo dõi, không tính là lỗi.
 
-Chạy: python3 tools/kiem-tra-luyen-hsk2.py [--cap 3 | --cap 4]   (thoát với mã 1 nếu có lỗi). Cần macOS (đọc file JS bằng osascript).
+Chạy: python3 tools/kiem-tra-luyen-hsk2.py [--cap 3 | --cap 4 | --cap 5]   (thoát với mã 1 nếu có lỗi). Cần macOS (đọc file JS bằng osascript).
 """
 import re, sys, json, pathlib, subprocess
 
@@ -28,11 +30,11 @@ def load(*files):
     return json.loads(out.stdout)
 
 CAP = int(sys.argv[sys.argv.index('--cap') + 1]) if '--cap' in sys.argv else 2
-if CAP not in (2, 3, 4): sys.exit('--cap phải là 2, 3 hoặc 4')
+if CAP not in (2, 3, 4, 5, 6): sys.exit('--cap phải là 2, 3, 4, 5 hoặc 6')
 FILES = [f'data-{x}-hsk{CAP}.js' for x in ('hoithoai', 'doc', 'shadow')]
 W = load(*[f for f in FILES if (js / f).exists()])
 D, G, R, SH = W.get(f'DIALOGS{CAP}', []), W.get(f'DOC{CAP}_GROUPS', []), W.get(f'READINGS{CAP}', []), W.get(f'SHADOW{CAP}', [])
-NL, NC, NT = {2: ((8, 14), (80, 150), 0), 3: ((10, 16), (120, 220), 6), 4: ((10, 16), (160, 280), 8)}[CAP]   # số lượt lời, số chữ bài đọc, số thẻ của cấp
+NL, NC, NT = {2: ((8, 14), (80, 150), 0), 3: ((10, 16), (120, 220), 6), 4: ((10, 16), (160, 280), 8), 5: ((10, 16), (200, 340), 8), 6: ((10, 16), (250, 420), 10)}[CAP]   # số lượt lời, số chữ bài đọc, số thẻ của cấp
 TARGET = (15, 20, 20)
 
 # ---- từ được phép ----
@@ -40,11 +42,13 @@ core = [l.split('|')[0] for u in re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`', rd('
 core2 = [l.split('|')[0] for u in re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`', rd('data-hsk2.js'), re.S) for l in u.strip().splitlines()]
 ext = [l.split('|')[0] for l in re.search(r'EXT_WORDS = `\n(.*?)`', rd('data-mo-rong.js'), re.S).group(1).strip().splitlines()]
 core3 = [l.split('|')[0] for u in re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`', rd('data-hsk3.js'), re.S) for l in u.strip().splitlines()] if CAP >= 3 else []
-core4 = [l.split('|')[0] for u in re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`', rd('data-hsk4.js'), re.S) for l in u.strip().splitlines()] if CAP == 4 else []
-known = set(core) | set(core2) | set(core3) | set(core4) | set(ext)
-NEW3 = set(core4) - set(core) - set(core2) - set(core3) if CAP == 4 else set(core3) - set(core) - set(core2)
+core4 = [l.split('|')[0] for u in re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`', rd('data-hsk4.js'), re.S) for l in u.strip().splitlines()] if CAP >= 4 else []
+core5 = [l.split('|')[0] for u in re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`', rd('data-hsk5.js'), re.S) for l in u.strip().splitlines()] if CAP >= 5 else []
+core6 = [l.split('|')[0] for u in re.findall(r'\["[^"]*","[^"]*",`(.*?)`,`', rd('data-hsk6.js'), re.S) for l in u.strip().splitlines()] if CAP == 6 else []
+known = set(core) | set(core2) | set(core3) | set(core4) | set(core5) | set(core6) | set(ext)
+NEW3 = set(core6) - set(core) - set(core2) - set(core3) - set(core4) - set(core5) if CAP == 6 else set(core5) - set(core) - set(core2) - set(core3) - set(core4) if CAP == 5 else set(core4) - set(core) - set(core2) - set(core3) if CAP == 4 else set(core3) - set(core) - set(core2)
 def lv3(txt):
-    """các thẻ của cấp đang kiểm tra (HSK 3 hoặc HSK 4) dùng trong đoạn chữ đã cách theo từ"""
+    """các thẻ của cấp đang kiểm tra (HSK 3 đến HSK 6) dùng trong đoạn chữ đã cách theo từ"""
     return {re.sub(r'[，。？！、：；]', '', t) for t in txt.split()} & NEW3
 DIG = set('零一二三四五六七八九十百')
 HAN = re.compile('[㐀-鿿]')

@@ -11,6 +11,8 @@ function examHome(root){
   if(A.LEVEL===2&&A.examHome2)return A.examHome2(root);
   if(A.LEVEL===3&&A.examHome3)return A.examHome3(root);
   if(A.LEVEL===4&&A.examHome4)return A.examHome4(root);
+  if(A.LEVEL===5&&A.examHome5)return A.examHome5(root);
+  if(A.LEVEL===6&&A.examHome6)return A.examHome6(root);
   A.cleanup();
   const hist=(S.exams||[]).filter(h=>!h.lv||h.lv===1).slice(-8).reverse();
   root.innerHTML=`<h2 class="sect">Kiểm tra tổng hợp cấp 1</h2>
@@ -525,7 +527,7 @@ A.register('nguphap',root=>{gramView(root,S.gTab||'g')});
 function gramView(root,tab){
   A.cleanup(); S.gTab=tab; save();
   root.innerHTML=`<h2 class="sect">Lượng từ & ngữ pháp</h2>
-  <p class="lead">${A.LEVEL===4?'Các điểm ngữ pháp HSK 4 theo tài liệu của cô Trần Mỹ Hạnh (meidaychinese.com) và giáo trình 新HSK教程4 (tài liệu Hương Phạm), kèm những lượng từ hay gặp':A.LEVEL===3?'Các điểm ngữ pháp HSK 3 theo giáo trình 新HSK教程3 (tài liệu Hương Phạm) và phần ngữ pháp của đề cương thi HSK 2025, kèm phần ôn lại các thẻ HSK 1–2 có liên quan và những lượng từ hay gặp':A.LEVEL===2?'Các điểm ngữ pháp HSK 2 theo phần ngữ pháp của đề cương thi HSK 2025, kèm phần ôn lại các thẻ HSK 1 có liên quan và những lượng từ hay gặp':'Các điểm ngữ pháp cấp 1 (GF0025-2021), vài thẻ bổ sung và những lượng từ hay gặp'}. Giải thích do web biên soạn, chưa có giáo viên bản ngữ duyệt. Mỗi phần đều có bài tập ngắn.</p>
+  <p class="lead">${A.LEVEL===6?'Các điểm ngữ pháp HSK 6 theo tài liệu của cô Trần Mỹ Hạnh (meidaychinese.com), kèm những lượng từ hay gặp':A.LEVEL===5?'Các điểm ngữ pháp HSK 5 theo tài liệu của cô Trần Mỹ Hạnh (meidaychinese.com), kèm những lượng từ hay gặp':A.LEVEL===4?'Các điểm ngữ pháp HSK 4 theo tài liệu của cô Trần Mỹ Hạnh (meidaychinese.com) và giáo trình 新HSK教程4 (tài liệu Hương Phạm), kèm những lượng từ hay gặp':A.LEVEL===3?'Các điểm ngữ pháp HSK 3 theo giáo trình 新HSK教程3 (tài liệu Hương Phạm) và phần ngữ pháp của đề cương thi HSK 2025, kèm phần ôn lại các thẻ HSK 1–2 có liên quan và những lượng từ hay gặp':A.LEVEL===2?'Các điểm ngữ pháp HSK 2 theo phần ngữ pháp của đề cương thi HSK 2025, kèm phần ôn lại các thẻ HSK 1 có liên quan và những lượng từ hay gặp':'Các điểm ngữ pháp cấp 1 (GF0025-2021), vài thẻ bổ sung và những lượng từ hay gặp'}. Giải thích do web biên soạn, chưa có giáo viên bản ngữ duyệt. Mỗi phần đều có bài tập ngắn.</p>
   <nav class="tabs" id="gtabs">${[['g','Ngữ pháp'],['m','Lượng từ'],['q','Bài tập']].map(([k,l])=>`<button class="tab ${k===tab?'on':''}" data-t="${k}">${l}</button>`).join('')}</nav><div id="gmain"></div>`;
   $('#gtabs').onclick=e=>{const b=e.target.closest('.tab');if(b)gramView(root,b.dataset.t)};
   const M=$('#gmain'); A.setMain(M);

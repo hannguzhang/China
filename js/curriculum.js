@@ -39,7 +39,23 @@ VERSIONS['GF0025-2021-L4']={
   goal:'Học 1000 từ HSK 4 của đề cương thi HSK 2025, nối tiếp HSK 3',
   note:'Hoàn thành 25/12/2026: 40 bài theo chủ đề, đủ 1000 từ của danh sách HSK 4 (968 thẻ mới, phần còn lại đã có thẻ ở HSK 1–3). Danh sách, nghĩa và từ loại theo tài liệu "Từ vựng HSK4" của cô Trần Mỹ Hạnh (meidaychinese.com), bám đề cương phát hành 11/2025. Bài chia theo chủ đề, câu mẫu do web soạn, chưa có giáo viên bản ngữ duyệt.'
 };
-const BY_LEVEL={1:'GF0025-2021-L1',2:'GF0025-2021-L2',3:'GF0025-2021-L3',4:'GF0025-2021-L4'};
+VERSIONS['GF0025-2021-L5']={
+  id:'GF0025-2021-L5',
+  name:'HSK 5 · theo đề cương thi HSK 2025',
+  standard:VERSIONS['GF0025-2021-L1'].standard,
+  level:5,
+  goal:'Học 1600 từ HSK 5 của đề cương thi HSK 2025, nối tiếp HSK 4',
+  note:'Hoàn thành 25/12/2026: 60 bài theo chủ đề, đủ 1600 từ của danh sách HSK 5 (1575 thẻ mới, phần còn lại đã có thẻ ở HSK 1–4). Danh sách, nghĩa và từ loại theo tài liệu "Từ vựng HSK5" của cô Trần Mỹ Hạnh (meidaychinese.com), bám đề cương phát hành 11/2025. Bài chia theo chủ đề, câu mẫu do web soạn, chưa có giáo viên bản ngữ duyệt.'
+};
+VERSIONS['GF0025-2021-L6']={
+  id:'GF0025-2021-L6',
+  name:'HSK 6 · theo đề cương thi HSK 2025',
+  standard:VERSIONS['GF0025-2021-L1'].standard,
+  level:6,
+  goal:'Học 1800 từ HSK 6 của đề cương thi HSK 2025, nối tiếp HSK 5',
+  note:'Hoàn thành 25/12/2026: 69 bài theo chủ đề, đủ 1800 từ của danh sách HSK 6 (1773 thẻ mới, phần còn lại đã có thẻ ở HSK 1–5). Danh sách, nghĩa và từ loại theo tài liệu "Từ vựng HSK6" của cô Trần Mỹ Hạnh (meidaychinese.com). Bài chia theo chủ đề, câu mẫu do web soạn, chưa có giáo viên bản ngữ duyệt.'
+};
+const BY_LEVEL={1:'GF0025-2021-L1',2:'GF0025-2021-L2',3:'GF0025-2021-L3',4:'GF0025-2021-L4',5:'GF0025-2021-L5',6:'GF0025-2021-L6'};
 const CURRENT=BY_LEVEL[A.LEVEL||1]||'GF0025-2021-L1';
 
 /* ---------- nguồn đối chiếu ----------
@@ -139,7 +155,7 @@ const THI_KEY='hanngu30-chi-tu-thi';
 const capName=lv=>'HSK '+(lv===7?'7–9':lv);
 /* "từ thi" của cấp đang học (bước 1a của HSK 2): ở HSK 1 là w.thi như B2; ở HSK n là thẻ đề cương xếp ở cấp n.
    Thẻ HSK 1 thi vẫn giữ nhãn "HSK 1 thi" khi gặp ở HSK 2. */
-const LV=A.LEVEL||1, SO_TU={1:300,2:200,3:500,4:1000};
+const LV=A.LEVEL||1, SO_TU={1:300,2:200,3:500,4:1000,5:1600,6:1800};
 const isThi=w=>!!w&&(LV===1?!!w.thi:w.cap30===LV);
 const thiTag=w=>!!w&&(!!w.thi||isThi(w));
 A.isThi=isThi; A.thiName='HSK '+LV;

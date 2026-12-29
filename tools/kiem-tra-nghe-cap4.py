@@ -12,6 +12,8 @@
   Bài HSK 3 dùng mọi thẻ HSK 1–2 và thẻ HSK 3 đến bài đó; bài HSK 1–2 không thấy thẻ HSK 3.
 - HSK 4 (bài 51 trở đi, bước 6 của HSK 4, 24/12/2026; nguồn ../docs/HSK4-NGUON-NGHE4.txt, tools/tao-nghe4-hsk4.py): như HSK 3
   nhưng mỗi câu có 4 lựa chọn như đề HSK 4 mới, đoạn độc thoại dài 35–110 chữ; mỗi bài đủ 6 câu (2 hội thoại 2 lượt, 2 hội thoại 4 lượt, 2 đoạn).
+- HSK 6 (bài 151 trở đi, bước 6 của HSK 6, 25/12/2026; js/data-nghe4-hsk6.js, nguồn ../docs/HSK6-NGUON-NGHE4.txt, tools/tao-nghe4-hsk6.py): như HSK 4
+  nhưng mỗi bài 4 câu (2 hội thoại 4 lượt, 2 đoạn); HSK 5 (bài 91–150, bước 6 của HSK 5, 25/12/2026; js/data-nghe4-hsk5.js, nguồn ../docs/HSK5-NGUON-NGHE4.txt, tools/tao-nghe4-hsk5.py) cũng vậy.
 - HSK 2: câu hỏi phải có chữ Hán (đề HSK 2 đọc câu hỏi thành tiếng sau lời nghe), không có dạng 'dap'.
 - Bài HSK 2 dùng mọi thẻ HSK 1 và thẻ HSK 2 đến bài đó; bài HSK 1 không thấy thẻ HSK 2.
 - Định dạng: id n01-1 / n01-1-c1 duy nhất, dạng d là dap | hoi | cau, mỗi câu nghe có đúng 1 câu hỏi, 3 lựa chọn khác nhau
@@ -30,7 +32,11 @@ N2 = len(units)
 if (root / 'data-hsk3.js').exists(): units += re.findall(PAT, (root / 'data-hsk3.js').read_text(encoding='utf8'), re.S)
 N3 = len(units)
 if (root / 'data-hsk4.js').exists(): units += re.findall(PAT, (root / 'data-hsk4.js').read_text(encoding='utf8'), re.S)
-cap = lambda x: 1 if x <= N1 else 2 if x <= N2 else 3 if x <= N3 else 4
+N4 = len(units)
+for k in (5, 6):
+    if (root / f'data-hsk{k}.js').exists(): units += re.findall(PAT, (root / f'data-hsk{k}.js').read_text(encoding='utf8'), re.S)
+    if k == 5: N5 = len(units)
+cap = lambda x: 1 if x <= N1 else 2 if x <= N2 else 3 if x <= N3 else 4 if x <= N4 else 5 if x <= N5 else 6
 first = {}
 for i, (_, words, _) in enumerate(units, 1):
     for line in words.strip().splitlines(): first.setdefault(line.split('|')[0].strip(), i)
@@ -38,6 +44,11 @@ ext = re.search(r'window\.EXT_WORDS\s*=\s*`(.*?)`', (root / 'data-mo-rong.js').r
 EXT = {l.split('|')[0].strip() for l in ext.strip().splitlines() if '|' in l}
 raw = (root / 'data-nghe4.js').read_text(encoding='utf8')
 D = json.loads(raw[raw.index('window.NGHE4 = ') + len('window.NGHE4 = '):].rstrip().rstrip(';'))
+for f in sorted(root.glob('data-nghe4-hsk*.js')):   # các cấp để ở file riêng, gộp vào NGHE4 khi chạy trên web
+    raw = f.read_text(encoding='utf8'); h = 'Object.assign(window.NGHE4, '
+    them = json.loads(raw[raw.index(h) + len(h):].rstrip().rstrip(';').rstrip(')'))
+    assert not set(them) & set(D), f'{f.name}: trùng bài với file khác'
+    D.update(them)
 DIGITS = '零一二三四五六七八九十百千'
 VOWEL = re.compile('[aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]+', re.I)
 toks = lambda s: re.sub(r'[，。？！、：]', ' ', s).split()
@@ -55,12 +66,14 @@ def check(n, s, where):
         elif t in EXT: ext_used[t] = ext_used.get(t, 0) + 1
         else: err.append(f'Bài {n} ({where}): "{t}" không có trong danh sách thẻ học — {s}')
 def pinyin(n, han, py, where):
-    chars = re.findall('[㐀-鿿]', re.sub('(?<=[哪那这会点孩块事条下玩天])儿', '', han))
+    chars = re.findall('[㐀-鿿]', re.sub('(?<=[哪那这会点孩块事条下玩天偷伙])儿', '', han))
+    py = re.sub('(?<![a-z])ǹg(?![a-z])', 'èn', py)   # 嗯 ǹg: một âm tiết không có nguyên âm
     syl = [s for w in re.split(r"[\s']+", py) for s in VOWEL.findall(w)]
     if len(syl) != len(chars): err.append(f'Bài {n} ({where}): {len(chars)} chữ nhưng {len(syl)} âm tiết — {han} / {py}')
 for ns, k in D.items():
     n = int(ns)
-    if n > N3 and [(t.get('d'), len(t.get('lines', []))) for t in k['texts']] != [('hoi', 2)] * 2 + [('hoi', 4)] * 2 + [('cau', 1)] * 2:
+    if n > N4 and [(t.get('d'), len(t.get('lines', []))) for t in k['texts']] != [('hoi', 4)] * 2 + [('cau', 1)] * 2: err.append(f'Bài {n}: cần 2 hội thoại 4 lượt, 2 đoạn')
+    if N3 < n <= N4 and [(t.get('d'), len(t.get('lines', []))) for t in k['texts']] != [('hoi', 2)] * 2 + [('hoi', 4)] * 2 + [('cau', 1)] * 2:
         err.append(f'Bài {n}: cần 2 hội thoại 2 lượt, 2 hội thoại 4 lượt, 2 đoạn')
     for ti, t in enumerate(k['texts']):
         n_items += 1; tid = t.get('id'); want = f'n{n:02d}-{ti + 1}'

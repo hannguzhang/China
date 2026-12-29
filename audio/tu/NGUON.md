@@ -51,3 +51,27 @@ Bảng đầy đủ từng từ: `KIEM-KE.csv`. File `.m4a` là nguồn bổ sun
   - **Luilui6666** (CC-BY-SA 4.0): 听力 早餐 午餐 外套.
 - **135 từ dùng giọng máy**: 本科 毕业生 师生 自习 举例 提出 市区 纸巾 袋子 底下 网页 网址 网购 扫码 转发 发送 回复 线上 线下 不光 快递 身份证 打印机 上门 收费 聚餐 红包 葡萄酒 酸奶 零食 美食 结账 月饼 头痛 体检 远离 全身 晚安 负责人 售票员 起到 错过 游玩 度假 假日 节假日 歌声 感人 难忘 好笑 男士 此次 毛衣 背包 点头 抬头 降温 零下 再次 全球 美景 景区 环保 考生 试题 期中 期末 年底 父母 父子 父女 母子 母女 爱心 参赛 大赛 获奖 之间 最终 老是 时间表 低价 高价 加上 零花钱 说明书 人数 低于 高于 面试 能否 各位 加快 推出 用于 用来 基本上 实际上 登机 转机 安检 使馆 入住 目的地 出行 大厅 停车 停车场 车位 车速 十字路口 大巴 动车 电动车 换乘 交警 健身房 留下 分为 提到 不便 查看 查找 收听 好好 有着 少见 各个 各地 多样 现有 嗯 电视剧 叫作 暂停.
 - Ngày tải: 24/12/2026. Chưa có người nghe lại; danh sách cần nghe ở `CAN-NGHE.md`.
+
+## HSK 5 (bước 5, 25/12/2026)
+
+- **1293 file `.mp3` của Yue Tan**, cùng nguồn audio-cmn `64k/hsk/`, cùng giấy phép và cách xử lý (`tools/chuan-hoa-ghi-am.py --theo-hien-co`, không ghi đè file cũ).
+- audio-cmn có 1323/1575 từ HSK 5. Không dùng 30 từ:
+  - 29 chữ có nhiều cách đọc: 炸 切 薄 调 亲 唉 呀 哦 挣 涨 度 传 曾 据 朝 单 结 冲 划 藏 占 系 令 称 合 处 同 便 挑. Dùng ghi âm âm tiết của Chen Wang theo pinyin trên thẻ.
+  - 尽量 (bảng pinyin của gói gốc ghi jìnliàng, thẻ là jǐn liàng): dùng giọng máy.
+- 签 泪 赠 键 扇: hai nguồn đều không có, dùng ghi âm âm tiết của Chen Wang.
+- Đã đối chiếu pinyin trên thẻ với bảng `index.tags.txt` của gói gốc. 18 từ khác bảng được ghi chú trong `co.json` (16 từ khác ở thanh nhẹ; 高度, 高大 do bảng gõ sai).
+- **28 file Lingua Libre** (Wikimedia Commons), xử lý bằng `tools/them-ghi-am.py`. Chi tiết từng file trong `nguon.json`.
+  - **CanonNi** (CC0): 拼音 公寓 中介 口味 外公 分手 婚礼 恭喜 哈 减肥 名片 员工 账户 网络 下载 删除 嘉宾 魅力 合影 休闲 迷路 宠物 大象 压岁钱 商务 占线 唯一.
+  - **Luilui6666** (CC-BY-SA 4.0): 及.
+- **220 từ dùng giọng máy**: 学分 发音 读音 中级 住址 押金 书房 阳台 车库 物业 社区 装修 家电 台灯 闹钟 拖鞋 油条 美味 火锅 烧烤 海鲜 甜品 雪糕 盒饭 餐饮 打包 吸管 橙子 夜市 酒吧 子女 姥爷 大爷 大妈 老公 亲情 亲朋好友 成年 失恋 相处 陪伴 纪念日 约定 泪水 惊喜 无奈 胆小 急诊 过敏 流感 疼痛 救护车 熬夜 缓解 心态 低头 简历 离职 职场 公务员 总部 团队 作出 高效 电商 商家 客服 客户 售价 折扣 促销 好评 配送 运费 品牌 二手 保质期 过期 账号 充值 话费 登录 上传 浏览 点赞 鼠标 屏幕 在线 留言 二维码 媒体 影视 收看 纪录片 平台 互动 分享 动画 图书 久远 酸甜苦辣 角色 国画 歌词 音量 完美 赛场 纪录 汗水 旅行社 住宿 相册 户外 本地 前来 时差 车祸 车主 超速 驾照 安全带 站台 飞行员 路人 城区 省份 非洲 欧洲 降水 升温 灯光 年夜饭 国庆 生肖 中华 中华民族 好运 丰富多彩 日历 西装 领带 牛仔裤 样式 灰色 五颜六色 此前 近日 中期 年初 宽度 小于 轻重 机器人 工艺 高科技 实验 实验室 研发 电动 充电 调研 销量 消费者 便利店 开业 报警 保安 特有 无关 开幕式 志愿者 在场 展示 中外 拨打 打断 领取 全新 升级 开通 电子版 一次性 适用 造成 尽量 从不 改天 正如 由此 凭借 人际 熟人 总体 单一 在内 问卷 近年来 一代 知名 没法儿 不符 面向 原有 应对 称为 视为 当作 当成 最佳 足够 有助于 行走 向上 共享 大事 提起 出自 首次 一路 刚好.
+- Ngày tải: 25/12/2026. Chưa có người nghe lại; danh sách cần nghe ở `CAN-NGHE.md`.
+
+## HSK 6 (bước 5, 25/12/2026)
+
+- **1304 file `.mp3` của Yue Tan**, cùng nguồn audio-cmn `64k/hsk/`, cùng giấy phép và cách xử lý (`tools/chuan-hoa-ghi-am.py --theo-hien-co`, không ghi đè file cũ).
+- Đã đối chiếu pinyin trên thẻ với bảng `index.tags.txt` của gói gốc Shtooka cmn-caen-tan. Không dùng 5 bản ghi đọc khác thẻ: 得了 播种 地道 人家 用人. Các từ này dùng giọng máy.
+- Chữ có nhiều cách đọc dùng ghi âm âm tiết của Chen Wang theo pinyin trên thẻ: 泡 杂 夹 叉 塞 盛 服 吐 晕 仰 撒 吓 券 卷 曲 剑 哇 圈 横 漂 轮 率 粘 扎 钻 铺 棍 栏 酷 尽 散 混 露 识 折 解 业.
+- 14 từ chỉ khác ở thanh nhẹ, vẫn dùng ghi âm và có ghi chú trong `co.json`: 夫人 媳妇 近视 痛快 打交道 佩服 尺寸 码头 徒弟 教训 周到 势力 情形 用处.
+- **32 file Lingua Libre** (Wikimedia Commons), người đọc **CanonNi** (CC0), xử lý bằng `tools/them-ghi-am.py`: 附件 内涵 偶像 话筒 王子 公主 公元 剑 夏令营 托运 北极 基因 母语 钓鱼 特长 公正 投诉 周边 一流 出示 回报 长辈 胃口 颈椎 免疫 小气 冲动 不耐烦 总裁 兼职 彩票 羽绒服. Chi tiết trong `nguon.json`.
+- **401 từ dùng giọng máy**; danh sách ở `docs/BAO-CAO-HSK6-BUOC-5.md`.
+- Ngày tải: 25/12/2026. Chưa có người nghe lại; danh sách cần nghe ở `CAN-NGHE.md`.

@@ -1,8 +1,8 @@
 /* Hồi quy hai cấp trên TRANG THẬT (bước 7 HSK 2): ở cấp đang mở, vẽ mọi trang và (ở HSK 2, HSK 3) mọi phần của từng bài,
    bấm vào từng bài luyện tập, ghi lỗi JS, trang trống và tràn ngang ở cỡ màn hình hiện tại.
-   Chỉ chạy ở bản sao thử http://127.0.0.1:8769 (ghi tạm dữ liệu học của địa chỉ đó rồi trả lại như cũ). Chạy ở từng cỡ màn hình:
+   Chỉ chạy ở bản sao thử cổng 8769; muốn nhanh thì mở thêm tab http://localhost:8769 (dữ liệu học riêng) và chia khoảng bài cho hai tab (ghi tạm dữ liệu học của địa chỉ đó rồi trả lại như cũ). Chạy ở từng cỡ màn hình:
    await (await fetch('tools/kiem-tra-hai-cap.js',{cache:'reload'})).text().then(eval); await kiemTraHaiCap() */
-(function(){if(location.host!=='127.0.0.1:8769')throw new Error('Chỉ chạy ở bản sao thử 127.0.0.1:8769');
+(function(){if(!/^(127\.0\.0\.1|localhost):8769$/.test(location.host))throw new Error('Chỉ chạy ở bản sao thử 127.0.0.1:8769');
 const W=ms=>new Promise(r=>setTimeout(r,ms)),$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],A=App,S=A.S,out=[];let bad=0;
 const ok=(n,c,x)=>{out.push((c?'đạt  ':'LỖI  ')+n+(c||x===undefined?'':' → '+JSON.stringify(x)));if(!c)bad++};
 const ROUTES=['home','bai','baihoc','hoc','nguphap','pinyin','gotu','viet','noi','shadow','quiz','chinhta','tukho','sodo','bothu','thi','hoithoai','dochieu','lichsu'];
@@ -15,7 +15,7 @@ const wide=()=>{const d=document.documentElement.scrollWidth-window.innerWidth;r
 /* phần tử thật sự tràn ra ngoài khung (để chỉ chỗ khi có tràn ngang) */
 const culprit=()=>{const vw=window.innerWidth;const el=$$('#root *').find(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>vw+1&&getComputedStyle(e).position!=='fixed'});return el?(el.tagName+'.'+[...el.classList].join('.')).slice(0,60):''};
 const go=async r=>{history.replaceState(null,'','#'+r);A.route();await W(120)};
-window.kiemTraHaiCap=async()=>{
+window.kiemTraHaiCap=async(tu=1,den=999)=>{ /* tu, den: chỉ kiểm tra các bài trong khoảng này (số bài hiển thị, vd 11, 20) */
  const s0=JSON.stringify(S), vw=window.innerWidth, lv=A.LEVEL, tag=`HSK ${lv} · ${vw}px`;
  const fails=[], over=[];
  try{
@@ -24,7 +24,7 @@ window.kiemTraHaiCap=async()=>{
   ok(`${tag}: ${ROUTES.length} trang vẽ được, không lỗi JS`,!fails.length,fails);
   ok(`${tag}: ${ROUTES.length} trang không tràn ngang`,!over.length,over);
   if(lv>=2){
-   const US=A.UNITS, F=[], O=[]; let nItems=0;
+   const US=A.UNITS.slice(tu-1,den), F=[], O=[]; let nItems=0;
    /* mở được mọi phần: đánh dấu bỏ qua mọi phần bắt buộc (chỉ trong lúc kiểm tra) */
    S.skipSteps=Object.assign({},S.skipSteps,...US.flatMap(u=>['vocab','khoa','gram'].map(k=>({[`u${u.n}-${k}`]:1}))));
    for(const u of US){

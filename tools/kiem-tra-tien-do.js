@@ -151,6 +151,14 @@ function tests(){
   var t4=m({h2l:{hk3:'h3hk-02',doc4:'h4doc-01',at:{hk3:900,doc4:100}},best:{'h4doc-01':50}},{h2l:{hk3:'h3hk-04',doc4:'h4doc-07',at:{hk3:100,doc4:800}},best:{'h4doc-01':83}});
   ok('HSK 4: bài đang học theo máy có lần học HSK 4 gần hơn, HSK 3 theo mốc riêng',t4.h2l.doc4==='h4doc-07'&&t4.h2l.hk3==='h3hk-02'&&t4.h2l.at.doc4===800,t4.h2l);
   ok('HSK 4: điểm bài HSK 4 theo giá trị lớn nhất',t4.best['h4doc-01']===83,t4.best);
+  /* --- luyện HSK 5: khóa hk5/doc5/sd5, không đè bài đang học của HSK 4 --- */
+  var t5=m({h2l:{hk4:'h4hk-02',doc5:'h5doc-01',sd5:'h5sd-03',at:{hk4:900,doc5:100,sd5:700}},best:{'h5doc-01':50}},{h2l:{hk4:'h4hk-04',doc5:'h5doc-07',sd5:'h5sd-09',at:{hk4:100,doc5:800,sd5:200}},best:{'h5doc-01':83}});
+  ok('HSK 5: bài đang học theo máy có lần học HSK 5 gần hơn, HSK 4 theo mốc riêng',t5.h2l.doc5==='h5doc-07'&&t5.h2l.sd5==='h5sd-03'&&t5.h2l.hk4==='h4hk-02'&&t5.h2l.at.doc5===800,t5.h2l);
+  ok('HSK 5: điểm bài HSK 5 theo giá trị lớn nhất',t5.best['h5doc-01']===83,t5.best);
+  /* --- luyện HSK 6: khóa hk6/doc6/sd6, không đè bài đang học của HSK 5 --- */
+  var t6=m({h2l:{hk5:'h5hk-02',doc6:'h6doc-01',sd6:'h6sd-03',at:{hk5:900,doc6:100,sd6:700}},best:{'h6doc-01':50}},{h2l:{hk5:'h5hk-04',doc6:'h6doc-07',sd6:'h6sd-09',at:{hk5:100,doc6:800,sd6:200}},best:{'h6doc-01':83}});
+  ok('HSK 6: bài đang học theo máy có lần học HSK 6 gần hơn, HSK 5 theo mốc riêng',t6.h2l.doc6==='h6doc-07'&&t6.h2l.sd6==='h6sd-03'&&t6.h2l.hk5==='h5hk-02'&&t6.h2l.at.doc6===800,t6.h2l);
+  ok('HSK 6: điểm bài HSK 6 theo giá trị lớn nhất',t6.best['h6doc-01']===83,t6.best);
   /* --- Gõ từ theo nghĩa: mỗi từ giữ lần sai và lần đúng mới nhất của hai máy; chế độ theo máy hiện tại --- */
   var gA={gotu:{mode:'chon',n:20,sai:{'老师':[100,50],'学生':[10,80]}}}, gB={gotu:{mode:'han',n:10,sai:{'老师':[90,200],'朋友':[30,0]}}};
   var gm=m(JSON.parse(JSON.stringify(gA)),JSON.parse(JSON.stringify(gB))).gotu;

@@ -37,10 +37,10 @@ window.HSK1_RAW = [
 呢|ne|còn…thì sao? (trợ từ)
 很|hěn|rất
 也|yě|cũng
-好|hǎo|tốt, hay
+好|hǎo|tốt, hay; hào: thích, ham
 的|de|của (trợ từ)
 你好|nǐ hǎo|xin chào
-喂|wèi|a lô (nghe điện thoại); này (gọi người)`,`
+喂|wèi|a lô (nghe điện thoại); này (gọi người); cho ăn`,`
 谢谢 你！|xièxie nǐ!|Cảm ơn bạn!
 对不起。 没关系。|duìbuqǐ. méiguānxi.|Xin lỗi. Không sao.
 请问， 他 是 谁？|qǐngwèn, tā shì shéi?|Xin hỏi, anh ấy là ai?
@@ -362,7 +362,7 @@ window.HSK1_RAW = [
 要|yào|muốn; cần; sẽ
 想|xiǎng|muốn; nghĩ; nhớ
 喜欢|xǐ huan|thích
-看|kàn|xem, nhìn
+看|kàn|xem, nhìn; kān: trông, coi giữ
 买|mǎi|mua
 饺子|jiǎo zi|sủi cảo
 做饭|zuò fàn|nấu cơm, nấu ăn`,`
@@ -416,7 +416,7 @@ window.HSK1_RAW = [
 班|bān|lớp
 书|shū|sách
 书包|shū bāo|cặp sách
-本|běn|quyển (lượng từ)
+本|běn|quyển (lượng từ); này, của mình (本店, 本校)
 本子|běn zi|quyển vở
 读书|dú shū|đọc sách, đi học
 听写|tīng xiě|chính tả, nghe viết
@@ -561,7 +561,7 @@ window.HSK1_RAW = [
 后|hòu|sau
 里|lǐ|trong
 外|wài|ngoài
-中|zhōng|giữa
+中|zhōng|giữa; zhòng: trúng
 中间|zhōng jiān|ở giữa
 旁边|páng biān|bên cạnh
 上边|shàng bian|phía trên
@@ -677,7 +677,7 @@ window.HSK1_RAW = [
 路口|lù kǒu|ngã tư, giao lộ
 路上|lù shang|trên đường
 远|yuǎn|xa
-地方|dì fang|nơi, chỗ
+地方|dì fang|nơi, chỗ; dìfāng: địa phương
 地点|dì diǎn|địa điểm
 地图|dì tú|bản đồ
 北京|Běi jīng|Bắc Kinh
@@ -930,7 +930,7 @@ window.HSK1_RAW = [
 累|lèi|mệt
 难|nán|khó
 干净|gān jìng|sạch sẽ
-白|bái|trắng
+白|bái|trắng; uổng công, vô ích
 真|zhēn|thật
 有名|yǒu míng|nổi tiếng
 重要|zhòng yào|quan trọng
@@ -939,7 +939,7 @@ window.HSK1_RAW = [
 不对|bú duì|không đúng
 错|cuò|sai; lỗi (是我的错)
 差|chà|kém
-行|xíng|được, ổn
+行|xíng|được, ổn; háng: hàng, dòng; ngành
 重|zhòng|nặng; chóng: lại, lần nữa
 比|bǐ|so với
 漂亮|piào liang|đẹp
@@ -997,7 +997,7 @@ window.HSK1_RAW = [
 下雨|xià yǔ|trời mưa
 树|shù|cây
 山|shān|núi
-别|bié|đừng
+别|bié|đừng; chia tay
 地|de|một cách (trợ từ); dì: đất, mặt đất
 有点儿|yǒu diǎnr|hơi, có chút
 雪|xuě|tuyết`,`

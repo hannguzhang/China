@@ -48,7 +48,7 @@ register('home',root=>{
   const recent=UNITS.slice(from,from+4);
   const uStat=n=>{if(!L)return ['pending','Chưa học'];if(L.completed(n))return ['','Hoàn thành'];if(L.finished(n))return ['','Đã qua'];if(L.started(n))return ['now','Đang học'];return ['pending','Chưa học']};
   const uSub=u=>{if(!L)return `${u.words.length} từ`;const rq=L.required(u.n),d=rq.filter(s=>s.st==='done'||s.st==='skip').length;return `${u.words.length} từ · ${d}/${rq.length} phần`};
-  const LVD={1:['Nền tảng','Sơ cấp','Làm quen chữ Hán, pinyin và những mẫu câu đầu tiên.'],2:['Mở rộng','Sơ cấp','Mở rộng vốn từ và diễn đạt các tình huống quen thuộc.'],3:['Phát triển','Trung cấp đầu','Đọc hiểu dài hơn, giao tiếp và dùng ngữ pháp linh hoạt.'],4:['Vững vàng','Trung cấp','Nói rõ ý kiến, dùng câu ghép và hiểu bài dài về đời sống, công việc.']};
+  const LVD={1:['Nền tảng','Sơ cấp','Làm quen chữ Hán, pinyin và những mẫu câu đầu tiên.'],2:['Mở rộng','Sơ cấp','Mở rộng vốn từ và diễn đạt các tình huống quen thuộc.'],3:['Phát triển','Trung cấp đầu','Đọc hiểu dài hơn, giao tiếp và dùng ngữ pháp linh hoạt.'],4:['Vững vàng','Trung cấp','Nói rõ ý kiến, dùng câu ghép và hiểu bài dài về đời sống, công việc.'],5:['Thành thạo','Trung cấp cao','Vốn từ rộng về công việc, xã hội, khoa học; đọc và diễn đạt mạch lạc.'],6:['Tinh thông','Cao cấp','Từ ngữ văn viết, văn hóa, kinh tế, khoa học; hiểu và trình bày ý sâu.']};
   const lvs=(A.LEVELS||[]).filter(x=>A.hasLevel&&A.hasLevel(x.L));
   const lvCard=x=>{const us=A.ALL_UNITS.filter(u=>u.L===x.L), nw=us.reduce((a,u)=>a+u.words.length,0), on=x.L===A.LEVEL, d=LVD[x.L]||['','',''];
     return `<button type="button" class="hlv${on?' on':''}" data-lvc="${x.L}"${on?' aria-current="true"':''}><span class="hlv-top"><span class="hlv-tag">${on?'Đang học':d[0]}</span><span class="hlv-num">0${x.L}</span></span>
@@ -57,8 +57,9 @@ register('home',root=>{
       <span class="hlv-ft"><span>${us.length} bài học · ${nw} thẻ từ</span><strong>${on?'Tiếp tục':'Chuyển sang'} →</strong></span></button>`};
   const QL=[['bai','词汇','Học từ vựng','Theo bài, từng bước'],['hoc:khoa','课文','Bài khóa',khoa?`${khoa} bài khóa`:'Đang biên soạn'],['nguphap','语法','Ngữ pháp',gram?`${gram} thẻ ngữ pháp`:'Đang biên soạn'],['quiz','练习','Luyện tập','Quiz, trò chơi, kiểm tra'],
     ['shadow','听力','Luyện nghe','Nghe và nói đuổi theo'],['noi','口语','Luyện nói','Ghi âm, so giọng mẫu'],['dochieu','阅读','Đọc hiểu','Đoạn văn theo cấp'],['chinhta','听写','Chép chính tả','Nghe rồi viết lại']];
-  /* HSK 4 chưa có bài đọc hiểu riêng: lối tắt đó dẫn tới bài tập tổng hợp (180 câu, có phần đọc hiểu) */
-  if(A.LEVEL===4&&(window.BAITAP4||[]).length&&!(window.READINGS4||[]).length)QL.splice(QL.findIndex(x=>x[0]==='dochieu'),1,['baitap','习题','Bài tập tổng hợp','180 câu có giải thích']);
+  /* cấp chưa có bài đọc hiểu riêng (HSK 5 lúc này): lối tắt đó dẫn tới bài tập tổng hợp, có phần đọc hiểu */
+  const BT=A.baitap?A.baitap.D:[];
+  if(BT.length&&!(window['READINGS'+A.LEVEL]||[]).length)QL.splice(QL.findIndex(x=>x[0]==='dochieu'),1,['baitap','习题','Bài tập tổng hợp',`${BT.reduce((t,b)=>t+b.q.length,0)} câu có giải thích`]);
   root.innerHTML=`<div class="hed-home">
    ${S.name?'':`<div class="hnamebar">${A.helloBlock?A.helloBlock():''}</div>`}
    <section class="hhero hed">
@@ -69,7 +70,7 @@ register('home',root=>{
         <p class="hslogan">Từ vựng, ngữ pháp, bài khóa, nghe, đọc và nói theo lộ trình HSK 1–${lvs.length||1}, học đều mỗi ngày một chút.</p>
         <div class="hacts"><button class="hcta" id="hgo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Bắt đầu học ngay</span>${ico('arrow')}</button><a class="btn h2nd" href="#bai">Xem bài học</a></div>
       </div>
-      <div class="hed-art" aria-hidden="true"><span class="hed-stamp hz">汉语 · 学习</span><div class="hed-cap"><span class="hed-zi hz">你好<br>世界</span><p>Một hành trình · ${['','Một','Hai','Ba','Bốn'][lvs.length]||lvs.length} cấp độ</p></div></div>
+      <div class="hed-art" aria-hidden="true"><span class="hed-stamp hz">汉语 · 学习</span><div class="hed-cap"><span class="hed-zi hz">你好<br>世界</span><p>Một hành trình · ${['','Một','Hai','Ba','Bốn','Năm','Sáu'][lvs.length]||lvs.length} cấp độ</p></div></div>
    </section>
    ${o?`<section class="hkpis" aria-label="Tiến độ học tập">
      <div class="hst1"><span class="hst-l">Ngày học liên tiếp</span><span class="hst-v">${o.streak} <small>ngày</small></span><span class="hst-n">${S.xp||0} XP tích lũy</span></div>

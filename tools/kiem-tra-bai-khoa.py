@@ -27,6 +27,8 @@
 - HSK 4 (js/data-hsk4.js, bước 4 của kế hoạch HSK 4, 24/12/2026): như HSK 3, dùng thêm thẻ HSK 4 đến bài đó; bài HSK 1–3
   không thấy thẻ HSK 4. Ghép số còn dùng 千, 万, 亿.
 
+- HSK 5, HSK 6 (js/data-khoa-hsk5.js, js/data-khoa-hsk6.js, 25/12/2026): như HSK 4, mỗi cấp một file riêng gộp vào window.KHOA.
+
 Chạy: python3 tools/kiem-tra-bai-khoa.py   (thoát với mã 1 nếu có lỗi)
 """
 import re, sys, json, pathlib
@@ -43,6 +45,12 @@ if (root / 'data-hsk3.js').exists():
 N3 = len(units)
 if (root / 'data-hsk4.js').exists():
     units += re.findall(PAT, (root / 'data-hsk4.js').read_text(encoding='utf8'), re.S)
+N4 = len(units)   # HSK 5 (25/12/2026) đang biên soạn, bài khóa ở bước 4
+if (root / 'data-hsk5.js').exists():
+    units += re.findall(PAT, (root / 'data-hsk5.js').read_text(encoding='utf8'), re.S)
+N5 = len(units)   # HSK 6 (25/12/2026) đang biên soạn
+if (root / 'data-hsk6.js').exists():
+    units += re.findall(PAT, (root / 'data-hsk6.js').read_text(encoding='utf8'), re.S)
 DU = '--du' in sys.argv
 first = {}
 for i, (_, words, _) in enumerate(units, 1):
@@ -51,7 +59,7 @@ for i, (_, words, _) in enumerate(units, 1):
 def known(t, n):
     """Bài đầu tiên dạy thẻ t, nếu thẻ thuộc cấp mà bài n học được (bài HSK 1 không thấy thẻ HSK 2, bài HSK 1–2 không thấy thẻ HSK 3, bài HSK 1–3 không thấy thẻ HSK 4)."""
     u = first.get(t)
-    cap = lambda x: 1 if x <= N1 else 2 if x <= N2 else 3 if x <= N3 else 4
+    cap = lambda x: 1 if x <= N1 else 2 if x <= N2 else 3 if x <= N3 else 4 if x <= N4 else 5 if x <= N5 else 6
     return u if u is not None and cap(u) <= cap(n) else None
 ext_src = (root / 'data-mo-rong.js').read_text(encoding='utf8')
 ext_block = re.search(r'window\.EXT_WORDS\s*=\s*`(.*?)`', ext_src, re.S).group(1)
@@ -63,6 +71,15 @@ SOM = {'b02-k2': {'家', '人'}}
 som_used = {}
 raw = (root / 'data-khoa.js').read_text(encoding='utf8')
 K = json.loads(raw[raw.index('window.KHOA = ') + len('window.KHOA = '):].rstrip().rstrip(';'))
+for c in (5, 6):   # HSK 5, HSK 6: file riêng, gộp vào window.KHOA bằng Object.assign (25/12/2026)
+    f = root / f'data-khoa-hsk{c}.js'
+    if not f.exists(): continue
+    r = f.read_text(encoding='utf8'); h = 'Object.assign(window.KHOA, '
+    them = json.loads(r[r.index(h) + len(h):].rstrip()[:-2])
+    dau, cuoi = (N4, N5) if c == 5 else (N5, len(units))
+    lac = [n for n in them if not dau < int(n) <= cuoi]
+    if lac: sys.exit(f'LỖI data-khoa-hsk{c}.js: bài không thuộc HSK {c}: ' + ' '.join(lac))
+    K.update(them)
 
 DIGITS = '零一二三四五六七八九十百'
 VOWEL = re.compile('[aeiouüāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]+|[ńňǹ]g', re.I)   # ǹg (嗯) không có nguyên âm
@@ -88,7 +105,7 @@ def check(n, s, where, tid=None):
 
 def pinyin(n, han, py, where):
     """Số âm tiết pinyin phải bằng số chữ Hán (儿 viết liền vào âm tiết trước)."""
-    chars = re.findall('[㐀-鿿]', re.sub('(?<=[哪那这会点孩块事条下玩天活])儿', '', han))
+    chars = re.findall('[㐀-鿿]', re.sub('(?<=[哪那这会点孩块事条下玩天活法特偷伙])儿', '', han))
     syl = [s for w in re.split(r"[\s']+", py) for s in VOWEL.findall(w)]
     if '?' in re.sub(r'\?(?=\s|$)', '', py) or len(syl) != len(chars):
         errors.append(f'Bài {n} ({where}): {len(chars)} chữ nhưng {len(syl)} âm tiết — {han} / {py}')
@@ -96,7 +113,7 @@ def pinyin(n, han, py, where):
 for n in range(1, len(units) + 1):
     k = K.get(str(n))
     if not k or not k['texts']:
-        if n > N2 and not DU: chua_k.append(f'{n - N2} (HSK 3)' if n <= N3 else f'{n - N3} (HSK 4)'); continue
+        if n > N2 and not DU: chua_k.append(f'{n - N2} (HSK 3)' if n <= N3 else f'{n - N3} (HSK 4)' if n <= N4 else f'{n - N4} (HSK 5)' if n <= N5 else f'{n - N5} (HSK 6)'); continue
         errors.append(f'Bài {n}: chưa có bài khóa'); continue
     used = []
     for ti, t in enumerate(k['texts']):
@@ -146,9 +163,9 @@ for n in range(1, len(units) + 1):
             if sig in seen and seen[sig] != tid: errors.append(f'Bài {n} ({where}): trùng câu hỏi của bài khóa {seen[sig]}')
             seen.setdefault(sig, tid)
 
-print(f'{len(units)} bài (HSK 1: {N1}, HSK 2: {N2 - N1}, HSK 3: {N3 - N2}, HSK 4: {len(units) - N3}), {ntext} bài khóa, {nset} bộ câu hỏi riêng, {nq} câu hỏi')
-if chua_q: print(f'Bài khóa HSK 2–4 chưa có câu hỏi: {len(chua_q)} — ' + ' '.join(chua_q))
-if chua_k: print(f'Bài HSK 3–4 chưa có bài khóa (soạn theo đợt): {len(chua_k)} — Bài ' + ' '.join(map(str, chua_k)))
+print(f'{len(units)} bài (HSK 1: {N1}, HSK 2: {N2 - N1}, HSK 3: {N3 - N2}, HSK 4: {N4 - N3}, HSK 5: {N5 - N4}, HSK 6: {len(units) - N5}), {ntext} bài khóa, {nset} bộ câu hỏi riêng, {nq} câu hỏi')
+if chua_q: print(f'Bài khóa HSK 2–6 chưa có câu hỏi: {len(chua_q)} — ' + ' '.join(chua_q))
+if chua_k: print(f'Bài HSK 3–6 chưa có bài khóa (soạn theo đợt): {len(chua_k)} — Bài ' + ' '.join(map(str, chua_k)))
 if ext_used: print('Từ mở rộng (EXT_WORDS) đã dùng: ' + ', '.join(f'{w} ×{c}' for w, c in sorted(ext_used.items(), key=lambda a: -a[1])))
 if som_used: print('Ngoại lệ dùng sớm (SOM): ' + ', '.join(f'{k} ×{c}' for k, c in som_used.items()))
 for e in errors: print('LỖI', e)

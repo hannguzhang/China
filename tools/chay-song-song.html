@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><title>Chạy kiểm tra song song</title>
+<!-- Chạy một file kiểm tra trình duyệt trong nhiều khung cùng lúc, mỗi khung một địa chỉ thử riêng (t1.localhost, t2.localhost…) nên dữ liệu học không lẫn nhau.
+     Chỉ dùng ở bản thử trên máy: mở http://t0.localhost:8769/tools/chay-song-song.html rồi trong Console:
+       await chay([{file:'kiem-tra-hai-cap.js',fn:'kiemTraHaiCap',args:[1,10],lv:6,w:375}, …])      kết quả ở window.KQ -->
+<body style="margin:0"><script>
+const q=new URLSearchParams(location.search);
+if(!/^t\d+\.localhost:876[89]$/.test(location.host))document.body.textContent='Chỉ chạy ở tN.localhost:8768 hoặc 8769 (bản thử trên máy).';
+else if(q.has('viec')){ /* khung con: mở trang thật cùng địa chỉ, đổi cấp, chạy file kiểm tra */
+  const v=JSON.parse(q.get('viec')), w=new Worker(URL.createObjectURL(new Blob(['onmessage=e=>setTimeout(()=>postMessage(e.data[0]),e.data[1])']))), M=new Map(); let i=0;
+  w.onmessage=e=>{const f=M.get(e.data);M.delete(e.data);f&&f()}; const wt=(f,ms)=>{M.set(++i,f);w.postMessage([i,ms||0])}, ngu=ms=>new Promise(r=>wt(r,ms));
+  const f=document.createElement('iframe'); f.style.cssText=`border:0;width:${v.w}px;height:${v.h||812}px`; f.src='/'; document.body.append(f);
+  const san=async()=>{for(let k=0;k<300;k++){await ngu(100);const x=f.contentWindow;let loi=false;try{if(x&&x.App&&x.App.mergeState&&x.document.readyState==='complete'&&!x.__cu)return x;loi=k%60===59&&x.document.readyState==='complete'&&!x.App}catch(e){loi=true} if(loi){f.src='/?'+k;await ngu(1500)}}throw new Error('trang không mở được')};
+  (async()=>{const t0=Date.now();let kq;try{
+    let x=await san(); if(x.App.LEVEL!==v.lv){x.__cu=1;x.App.setLevel(v.lv);x=await san()} if(x.App.LEVEL!==v.lv)throw new Error('không đổi được cấp');
+    /* khung vừa mở có lúc rộng 0px, đo khi đó sẽ báo tràn ngang sai: chờ đủ bề rộng */
+    for(let k=0;k<200&&x.innerWidth!==v.w;k++)await ngu(100); if(x.innerWidth!==v.w)throw new Error('khung rộng '+x.innerWidth+'px, không phải '+v.w); x.App.route();
+    x.__wt=wt; let t=await (await fetch('/tools/'+v.file,{cache:'reload'})).text();
+    t=t.replace(/setTimeout\((r|res|ok|f),/g,'__wt($1,').replace(/location\.host/g,`'${v.host||'127.0.0.1:8769'}'`);
+    const r=x.eval(t); kq=v.fn?await x[v.fn](...(v.args||[])):await r;
+  }catch(e){kq='LỖI chạy '+(e&&e.stack||e)} parent.postMessage({viec:v,kq,rong:f.contentWindow.innerWidth,s:Math.round((Date.now()-t0)/1000)},'*')})();
+}else{ /* khung mẹ: mở lần lượt, mỗi khung cách nhau 1 giây, cùng lúc tối đa 5 khung (nhiều hơn làm máy quá tải); cần máy chủ đa luồng .claude/serve.py (cấu hình web-test-song-song), máy chủ Perl sẽ tắt giữa chừng */
+  addEventListener('message',e=>{if(e.data&&e.data.viec&&window.KQ)KQ.push(e.data)});
+  window.chay=async(ds,toiDa)=>{document.querySelectorAll('iframe').forEach(f=>f.remove());window.KQ=[];window.TONG=ds.length;
+    for(let i=0;i<ds.length;i++){const v=ds[i],f=document.createElement('iframe');f.style.cssText=`border:0;width:${v.w}px;height:${v.h||812}px;position:absolute;left:0;top:0`;
+      f.src=`http://t${i+1}.${location.host.replace(/^t\d+\./,'')}/tools/chay-song-song.html?viec=${encodeURIComponent(JSON.stringify(v))}`;document.body.append(f);await new Promise(r=>setTimeout(r,1000));while(i+1-KQ.length>=(toiDa||5))await new Promise(r=>setTimeout(r,500))}};
+}
+</script>
