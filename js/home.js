@@ -86,7 +86,7 @@ register('home',root=>{
        <p class="htipx"><span class="eyebrow">Mẹo học</span> “${esc(tip)}”</p></div>
      <aside class="hpanel hnext" aria-labelledby="hnxh"><div class="hsh"><div><p class="eyebrow">Hôm nay</p><h2 id="hnxh">Hôm nay học gì?</h2></div></div>
        <div class="hrev">${D?D.ctaBlock()||'<p>Bạn đã đi hết các bước gợi ý. Hãy ôn tập hoặc làm bài kiểm tra.</p>':''}</div>
-       <div class="hql">${QL.map(([r,z,t,d])=>`<a class="hqlk" href="#${r.split(':')[0]}"${r.includes(':')?` data-tab="${r.split(':')[1]}"`:''}><b><span class="hz">${z}</span> · ${t}</b><small>${esc(d)}</small></a>`).join('')}</div>
+       <div class="hql">${QL.map(([r,z,t,d])=>`<a class="hqlk" href="#${r.split(':')[0]}"${r.includes(':')?` data-tab="${r.split(':')[1]}"`:''}><b><span class="hz">${z}</span> · ${t}</b><small>${esc(d)}</small></a>`).join('')}${(window.TRUYEN||[]).length?`<a class="hqlk hqltr" href="#truyen"><b><span class="hz">故事</span> · Truyện thiếu nhi</b><small>${window.TRUYEN.length} truyện tranh có phụ đề và pinyin</small></a>`:''}</div>
      </aside>
    </section>
    ${D?`<details class="homemore"><summary>Việc cần làm hôm nay, lộ trình chi tiết, điểm cần cải thiện</summary>${D.todayBlock()}${D.pathBlock()}${D.weakBlock()}${A.curBlock?A.curBlock():''}</details>`:''}

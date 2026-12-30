@@ -461,7 +461,7 @@ function unitSelect(onChange){
 const ROUTES={}, NAVG=[
   {g:'home',l:'Trang chủ',s:'Trang chủ',ic:'首',items:[['home','Trang chủ']]},
   {g:'hocg',l:'Học',s:'Học',ic:'学',items:[['bai','Học theo bài'],['pinyin','Pinyin'],['hoc','Học tự do'],['nguphap','Ngữ pháp']]},
-  {g:'luyen',l:'Luyện',s:'Luyện',ic:'练',items:[['gotu','Gõ từ theo nghĩa'],['viet','Luyện viết'],['noi','Luyện nói'],['shadow','Shadowing'],['hoithoai','Hội thoại'],['quiz','Mini quiz'],['dochieu','Đọc hiểu'],['chinhta','Chép chính tả'],['sodo','Sơ đồ từ ghép']]},
+  {g:'luyen',l:'Luyện',s:'Luyện',ic:'练',items:[['gotu','Gõ từ theo nghĩa'],['viet','Luyện viết'],['noi','Luyện nói'],['shadow','Shadowing'],['hoithoai','Hội thoại'],['quiz','Mini quiz'],['dochieu','Đọc hiểu'],['truyen','Truyện thiếu nhi'],['chinhta','Chép chính tả'],['sodo','Sơ đồ từ ghép']]},
   {g:'tra',l:'Tra cứu & kiểm tra',s:'Tra cứu',ic:'查',items:[['tukho','Kho từ'],['bothu','Bộ thủ'],['thi','Kiểm tra']]},
   {g:'tiendo',l:'Tiến độ',s:'Tiến độ',ic:'进',items:[['lichsu','Lịch sử']]}];
 /* bài tập tổng hợp (js/baitap-hsk4.js): chỉ có mục này khi học HSK 4, HSK 5, HSK 6 */
@@ -549,6 +549,7 @@ const MODS=[
   ['nguphap','语','Lượng từ & ngữ pháp',LEVEL>2&&!(W.GRAMMAR||[]).some(g=>+g.lv===LEVEL)?'Thẻ ngữ pháp HSK '+LEVEL+' đang được biên soạn. '+COBAN:LEVEL>=2?`${(W.GRAMMAR||[]).filter(g=>(+g.lv||1)===LEVEL).length} thẻ ngữ pháp HSK ${LEVEL} theo đề cương thi HSK 2025, ôn lại thẻ ${LEVEL>2?'cấp trước':'HSK 1'} liên quan, 20 lượng từ thông dụng, kèm bài tập.`:`${(W.GRAMMAR||[]).filter(g=>(+g.lv||1)===1).length} thẻ ngữ pháp theo 48 điểm cấp 1 của GF0025-2021 (kèm thẻ bổ sung), 20 lượng từ thông dụng, kèm bài tập.`],
   ['quiz','测','Mini quiz','Chọn phạm vi, dạng bài và số câu: Trung → Việt, Việt → Trung, đúng/sai, nhìn hình, điền từ, đối đáp.','Mới'],
   ['dochieu','读','Đọc hiểu',LEVEL>2&&!(W['READINGS'+LEVEL]||[]).length?'Nội dung HSK '+LEVEL+' đang được biên soạn. '+COBAN:LEVEL>=2?`${(W['READINGS'+LEVEL]||[]).length} bài đọc HSK ${LEVEL} theo chủ đề, câu hỏi có giải thích và câu căn cứ trong bài.`:'Đoạn văn ngắn chỉ dùng từ cấp 1, nghe từng câu, chạm từ xem nghĩa và trả lời câu hỏi.','Mới'],
+  ['truyen','故','Truyện thiếu nhi',`${(W.TRUYEN||[]).length} truyện tranh có giọng kể, phụ đề, pinyin và màu theo cấp HSK của từng từ.`,'Mới'],
   ['chinhta','听','Chép chính tả','Nghe câu rồi gõ lại bằng chữ Hán hoặc pinyin, web so từng chữ.','Mới'],
   ['sodo','词','Sơ đồ từ ghép','Một chữ Hán nối với các từ chứa nó, kèm bài điền chữ còn thiếu.','Mới'],
   ['tukho','典','Kho từ',`Tra ${ALLWORDS.length} từ theo chữ, pinyin hoặc nghĩa; xem câu ví dụ, bộ thủ, thứ tự nét và từ cùng chữ.`,'Mới'],

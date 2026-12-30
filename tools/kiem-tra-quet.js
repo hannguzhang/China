@@ -3,7 +3,7 @@
    Dùng: await (await fetch('tools/kiem-tra-quet.js',{cache:'reload'})).text().then(eval); await quetTrang() */
 (function(){
   if(location.host!=='127.0.0.1:8769'){console.warn('kiem-tra-quet: chỉ chạy ở 127.0.0.1:8769');return}
-  const TRANG=['home','bai','pinyin','hoc','nguphap','gotu','viet','noi','shadow','hoithoai','quiz','dochieu','chinhta','sodo','tukho','bothu','thi','lichsu'];
+  const TRANG=['home','bai','pinyin','hoc','nguphap','gotu','viet','noi','shadow','hoithoai','quiz','dochieu','truyen','chinhta','sodo','tukho','bothu','thi','lichsu'];
   const ngu=ms=>new Promise(r=>setTimeout(r,ms));
   window.quetTrang=async function(ds){
     ds=ds||TRANG; const loi=[]; const oe=window.onerror, ce=console.error;
