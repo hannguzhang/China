@@ -31,7 +31,8 @@ const DATA=[...T].sort((a,b)=>a.lv-b.lv).map(t=>{
   return {...t,pages,words,han,pct:Math.round(inl/n*100)};
 });
 const st=()=>S.tt=Object.assign({py:true,vi:true,mau:true,rate:0.8,at:{}},S.tt||{});
-const pic=(t,i)=>t.goc?`<img src="img/truyen/${t.id}-${i+1}.jpg" alt="" loading="lazy">`:(t.img||[]).includes(i+1)?`<img src="img/truyen/${t.id}-${i+1}.webp" alt="">`:((window.TRANH||{})[t.id]||[])[i]?window.TRANH[t.id][i]():'';
+const soTranh=(t,i)=>t.tranh?t.tranh[i]:i+1;
+const pic=(t,i)=>t.goc?`<img src="img/truyen/${t.id}-${soTranh(t,i)}.jpg" alt="" loading="lazy">`:(t.img||[]).includes(i+1)?`<img src="img/truyen/${t.id}-${i+1}.webp" alt="">`:((window.TRANH||{})[t.id]||[])[i]?window.TRANH[t.id][i]():'';
 /* bản ghi gốc: dùng lại một thẻ audio để iPhone cho phát tiếp ở chế độ Tự kể; trả về false nếu không phát được */
 let EL=null,ket=null;
 const stopClip=()=>{if(EL)EL.pause();if(ket)ket(true)};
@@ -81,7 +82,7 @@ function read(root,t){
     if(!A.voices().main)await wait(Math.max(0,1200+l.h.length*260-(Date.now()-t0)))};
   function draw(){
     closeW(); const pg=t.pages[V.p];
-    $('#ttpic').innerHTML=pic(t,V.p); if(t.goc&&V.p<N-1)new Image().src=`img/truyen/${t.id}-${V.p+2}.jpg`;
+    $('#ttpic').innerHTML=pic(t,V.p); if(t.goc&&V.p<N-1)new Image().src=`img/truyen/${t.id}-${soTranh(t,V.p+1)}.jpg`;
     sub.innerHTML=pg.map((l,i)=>`<div class="ttl"><button class="say" type="button" data-s="${i}" aria-label="Nghe câu ${i+1}">${ICON.spk}</button><div><p class="tthan">${l.toks.map(x=>`<span class="ttk">${x.a?`<span class="ttq hz">${x.a}</span>`:''}<button type="button" class="ttw" data-l="${x.L}" data-w="${esc(x.id)}"><span class="ttpy">${esc(x.p)}</span><span class="hz">${x.h}</span></button>${x.z?`<span class="ttq hz">${x.z}</span>`:''}</span>`).join('')}</p><p class="ttvi">${esc(l.m)}</p></div></div>`).join('');
     $('#ttno').textContent=`Trang ${V.p+1}/${N}`; $('#ttprev').disabled=V.p===0; $('#ttnext').textContent=V.p===N-1?'Đọc xong ✓':'Sau →';
     if(!done(t)){o.at[t.id]=V.p;save()} hot_(); btn();

@@ -27,7 +27,7 @@ for(const t of W.TRUYEN){
   }));
   const pc=Math.round(inl/n*100);if(pc<70)err(t.id,`chỉ ${pc}% từ trong cấp`);
   for(const w of G.keys()){if(!used.has(w))err(t.id,'tu thừa:',w);if(D.has(w)&&D.get(w).p.replace(/\s/g,'')===G.get(w).p.replace(/\s/g,'')&&!t.goc)err(t.id,'tu trùng thẻ có sẵn:',w)}
-  if(t.goc){const c=t.pages.flat().length;t.pages.forEach((_,i)=>{if(!fs.existsSync(`${R}/img/truyen/${t.id}-${i+1}.jpg`))err(t.id,'thiếu tranh trang',i+1)});for(let i=1;i<=c;i++)if(fs.existsSync(`${R}/audio/truyen/${t.id}-${i}.m4a`)===(t.khong||[]).includes(i))err(t.id,'bản ghi không khớp khai báo, câu',i)}
+  if(t.goc){if(t.tranh&&t.tranh.length!==t.pages.length)err(t.id,'tranh khác số trang');const c=t.pages.flat().length;t.pages.forEach((_,i)=>{if(!fs.existsSync(`${R}/img/truyen/${t.id}-${t.tranh?t.tranh[i]:i+1}.jpg`))err(t.id,'thiếu tranh trang',i+1)});for(let i=1;i<=c;i++)if(fs.existsSync(`${R}/audio/truyen/${t.id}-${i}.m4a`)===(t.khong||[]).includes(i))err(t.id,'bản ghi không khớp khai báo, câu',i)}
   else if(W.TRANH&&(!W.TRANH[t.id]||W.TRANH[t.id].length!==t.pages.length))err(t.id,'số tranh khác số trang');
   console.log(`${t.id} HSK${t.lv}: ${t.pages.length} trang, ${han} chữ, ${pc}% từ trong cấp; ngoài: ${[...out].join(' ')}`);
 }
