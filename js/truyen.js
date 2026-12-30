@@ -10,7 +10,7 @@ const key=(h,p)=>h+'|'+p.replace(/[\s_'’-]/g,'').toLowerCase();
 const row=l=>{const c=l.split('|');return {h:c[0],p:c[1],m:c[2]}};
 const CHUNG=new Map((window.TRUYEN_TU||'').trim().split('\n').filter(Boolean).map(l=>{const w=row(l);return [key(w.h,w.p),w]}));
 /* chữ đa âm: ghi âm của thẻ là âm khác (长 cháng), nên đọc trong cụm ngắn có đúng âm */
-const CUM={'长|zhǎng':'长高','种|zhòng':'种树','只|zhǐ':'只是','地|dì':'地上'};
+const CUM={'长|zhǎng':'长高','种|zhòng':'种树','只|zhǐ':'只是','地|dì':'地上','得|děi':'我得走'};
 const sayW=(w,b)=>CUM[key(w.h,w.p)]?A.tts(CUM[key(w.h,w.p)],false,b):A.speak(w.h,false,b);
 const SO='零一二三四五六七八九十';
 const lvOf=h=>{const n=LV.get(h);return n>=1&&n<=6?n:h.length===1&&SO.includes(h)?1:0};
