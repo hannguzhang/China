@@ -166,13 +166,15 @@ window.TRUYEN = [
  ['其他 小 兔子们 吃 着 面包 和 黑莓。|qítā xiǎo tùzimen chī zhe miànbāo hé hēiméi.|Mấy chú thỏ con khác ăn bánh mì và mâm xôi.','彼得 打 了 个 喷嚏。|Bǐdé dǎ le ge pēntì.|Peter hắt xì một cái.'],
  ['兔子 太太 把 药 递 给 它。|tùzi tàitai bǎ yào dì gěi tā.|Bà Thỏ đưa thuốc cho nó.','她 送 彼得 去 睡觉 了。|tā sòng Bǐdé qù shuìjiào le.|Bà đưa Peter đi ngủ.']
  ]},
-{id:'qua-duong', lv:2, goc:1, tranh:[1,2,3,4], hz:'过马路', py:'Guò mǎlù', t:'Qua đường', src:'Truyện tranh thiếu nhi', bia:1,
+{id:'qua-duong', lv:2, goc:1, tranh:[1,2,5,3,6,4], hz:'过马路', py:'Guò mǎlù', t:'Qua đường', src:'Truyện tranh thiếu nhi', bia:1,
  bh:'Đèn xanh mới được qua đường. Thấy đèn đỏ thì phải dừng lại chờ.',
  tu:['绿灯|lǜ dēng|đèn xanh','黄灯|huáng dēng|đèn vàng','红灯|hóng dēng|đèn đỏ','马路|mǎ lù|đường cái, đường xe chạy','过|guò|đi qua, băng qua'],
  pages:[
  ['“ 一 二 一， 一 二 一。”|yī èr yī, yī èr yī.|Vịt mẹ: “Một hai một, một hai một.”'],
- ['“ 妈妈， 现在 可以 过 马路 吗？”|māma, xiànzài kěyǐ guò mǎlù ma?|Vịt con: “Mẹ ơi, bây giờ qua đường được không ạ?”','“ 现在 是 绿灯， 可以 过。”|xiànzài shì lǜdēng, kěyǐ guò.|Vịt mẹ: “Bây giờ là đèn xanh, qua được.”'],
+ ['“ 妈妈， 现在 可以 过 马路 吗？”|māma, xiànzài kěyǐ guò mǎlù ma?|Vịt con: “Mẹ ơi, bây giờ qua đường được không ạ?”'],
+ ['“ 现在 是 绿灯， 可以 过。”|xiànzài shì lǜdēng, kěyǐ guò.|Vịt mẹ: “Bây giờ là đèn xanh, qua được.”'],
  ['“ 现在 可以 过 马路 吗？”|xiànzài kěyǐ guò mǎlù ma?|Vịt con: “Bây giờ qua đường được không ạ?”','“ 现在 是 黄灯， 快！ 快！”|xiànzài shì huángdēng, kuài! kuài!|Vịt mẹ: “Bây giờ là đèn vàng, nhanh lên! Nhanh lên!”'],
- ['“ 现在 可以 过 马路 吗？”|xiànzài kěyǐ guò mǎlù ma?|Vịt con: “Bây giờ qua đường được không ạ?”','“ 现在 是 红灯， 不 可以 过。”|xiànzài shì hóngdēng, bù kěyǐ guò.|Vịt mẹ: “Bây giờ là đèn đỏ, không được qua.”']
+ ['“ 现在 可以 过 马路 吗？”|xiànzài kěyǐ guò mǎlù ma?|Vịt con: “Bây giờ qua đường được không ạ?”'],
+ ['“ 现在 是 红灯， 不 可以 过。”|xiànzài shì hóngdēng, bù kěyǐ guò.|Vịt mẹ: “Bây giờ là đèn đỏ, không được qua.”']
  ]}
 ];
